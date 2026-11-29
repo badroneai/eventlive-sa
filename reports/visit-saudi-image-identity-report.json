@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T10:40:22.788Z",
+  "generated_at": "2026-11-29T10:58:50.626Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,39 +9,46 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 62,
-    "verified": 57,
-    "struck": 5,
-    "slots_seen_this_cycle": 62
+    "pdf_crop_assignments": 58,
+    "verified": 52,
+    "struck": 6,
+    "slots_seen_this_cycle": 57
   },
   "struck": [
     {
-      "id": "event-الاخطبوطية-كيدز",
-      "title": "األخطبوطية كيدز",
-      "file": "visit-saudi-summer-2026-p004-top-right.jpg",
+      "id": "event-الأخطبوطية",
+      "title": "الاخطبوطية",
+      "file": "visit-saudi-summer-2026-p012-bottom-right.png",
       "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 4 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      "detail": "no dated card currently occupies page 12 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     },
     {
-      "id": "event-in-act-anniversary-act-xi-2",
-      "title": "IN ACT ANNIVERSARY - ACT XI",
-      "file": "visit-saudi-summer-2026-p083-top-left.jpg",
+      "id": "event-شتاًء-إثراًء-يف-الظهران-اكسبو",
+      "title": "شتاًء إثراًء يف الظهران اكسبو",
+      "file": "visit-saudi-summer-2026-p053-bottom-right.jpg",
       "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 83 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      "detail": "no dated card currently occupies page 53 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     },
     {
-      "id": "event-واقف-momos",
-      "title": "واقف! Momos",
-      "file": "visit-saudi-summer-2026-p051-top-left.png",
+      "id": "event-موسم-ملح-القصب-الرابع",
+      "title": "موسم ملح القصب الرابع",
+      "file": "visit-saudi-summer-2026-p063-top-right.jpg",
       "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 51 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      "detail": "no dated card currently occupies page 63 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     },
     {
-      "id": "event-حفل-أصيل-هميم-يف-فوكالي-الرياض",
-      "title": "حفل صابر الرباعي يف فوكالي الرياض",
-      "file": "visit-saudi-summer-2026-p006-bottom-right.jpg",
+      "id": "event-متاهة-الحصن",
+      "title": "متاهة الحصن",
+      "file": "visit-saudi-summer-2026-p005-bottom-left.jpg",
       "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 6 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      "detail": "no dated card currently occupies page 5 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-بطولة-تي-100-للترايثلون",
+      "title": "بطولة تي 100 للترايثلون",
+      "file": "visit-saudi-summer-2026-p083-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 83 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     },
     {
       "id": "event-يو-إف-سي",
@@ -94,14 +101,6 @@
         "تتبع",
         "ذكريات",
         "غامره"
-      ]
-    },
-    {
-      "id": "event-الأخطبوطية",
-      "title": "الاخطبوطية",
-      "file": "visit-saudi-summer-2026-p012-bottom-right.png",
-      "matched_tokens": [
-        "الاخطبوطيه"
       ]
     },
     {
@@ -226,47 +225,6 @@
       "matched_tokens": [
         "سيرك",
         "فونتانا"
-      ]
-    },
-    {
-      "id": "event-شتاًء-إثراًء-يف-الظهران-اكسبو",
-      "title": "شتاًء إثراًء يف الظهران اكسبو",
-      "file": "visit-saudi-summer-2026-p053-bottom-right.jpg",
-      "matched_tokens": [
-        "شتاء",
-        "اثراء",
-        "الظهران",
-        "اكسبو"
-      ]
-    },
-    {
-      "id": "event-موسم-ملح-القصب-الرابع",
-      "title": "موسم ملح القصب الرابع",
-      "file": "visit-saudi-summer-2026-p063-top-right.jpg",
-      "matched_tokens": [
-        "موسم",
-        "ملح",
-        "القصب",
-        "الرابع"
-      ]
-    },
-    {
-      "id": "event-متاهة-الحصن",
-      "title": "متاهة الحصن",
-      "file": "visit-saudi-summer-2026-p005-bottom-left.jpg",
-      "matched_tokens": [
-        "متاهه",
-        "الحصن"
-      ]
-    },
-    {
-      "id": "event-بطولة-تي-100-للترايثلون",
-      "title": "بطولة تي 100 للترايثلون",
-      "file": "visit-saudi-summer-2026-p083-top-right.jpg",
-      "matched_tokens": [
-        "بطوله",
-        "100",
-        "للترايثلون"
       ]
     },
     {

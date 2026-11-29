@@ -1,13 +1,12 @@
 # Future Skills Program Enrichment Report
 
-- generated_at: 2026-11-28T10:40:28.234Z
+- generated_at: 2026-11-29T10:58:54.925Z
 - targets: 29
-- enriched: 28
-- failed: 1
+- enriched: 26
+- failed: 3
 
 ## Enriched
 
-- Introduction to Generative AI-مقدمة في الذكاء الاصطناعي التوليدي (13037) - outcomes=1, topics=3, requirements=4, metadata=8
 - دورة +CompTIA A (13039) - outcomes=5, topics=15, requirements=5, metadata=8
 - Security Operations, Threat Detection & Incident Response - عمليات الأمن السيبراني، واكتشاف التهديدات، والاستجابة للحوادث (13040) - outcomes=1, topics=3, requirements=4, metadata=8
 - أساسيات الحوسبة السحابية - Cloud Computing Essentials (13035) - outcomes=6, topics=13, requirements=3, metadata=8
@@ -27,7 +26,6 @@
 - AWS Solutions Architect – Associate Practical (13054) - outcomes=1, topics=1, requirements=4, metadata=8
 - CompTIA Network+ (13055) - outcomes=1, topics=1, requirements=4, metadata=8
 - Power BI for Beginners (13056) - outcomes=1, topics=1, requirements=4, metadata=8
-- CCNA (13058) - outcomes=1, topics=1, requirements=4, metadata=8
 - Responsible AI, Ethics and AI Governance (13059) - outcomes=1, topics=1, requirements=4, metadata=8
 - Cloud for AI, Big Data & Machine Learning (13060) - outcomes=1, topics=1, requirements=4, metadata=8
 - CCNP (13061) - outcomes=1, topics=1, requirements=4, metadata=8
@@ -38,4 +36,6 @@
 
 ## Failed
 
+- Introduction to Generative AI-مقدمة في الذكاء الاصطناعي التوليدي (13037) - fetch failed
 - Linux Administration (13057) - HTTP 404
+- CCNA (13058) - fetch failed

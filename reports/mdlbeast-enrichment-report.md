@@ -1,6 +1,6 @@
 # MDLBEAST Enrichment Report
 
-- generated_at: 2026-11-28T10:43:52.539Z
+- generated_at: 2026-11-29T11:04:26.513Z
 - targets: 6
 - candidates: 3
 - enriched: 3

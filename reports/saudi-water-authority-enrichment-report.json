@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T10:43:44.956Z",
+  "generated_at": "2026-11-29T11:04:17.603Z",
   "catalog": "data/events_catalog.json",
   "source": "Saudi Water Authority Events",
   "totals": {
@@ -45,9 +45,9 @@
     },
     {
       "id": "event-the-global-water-sustainability-conference-2026",
-      "title": "The Global Water Sustainability Confer… | Saudi Water Authority",
+      "title": "Innovation Driven Water Sustainability… | Saudi Water Authority",
       "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/a1b3becf671a43428fe8aefe050dcd10_2026_06_10_11_37_54_033.png",
+      "image_url": "https://swa-cdn.swa.gov.sa/Events/IDWS2026.png",
       "fetched": true,
       "features": 7
     },

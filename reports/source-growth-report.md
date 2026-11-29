@@ -1,17 +1,18 @@
 # EventLive Source Growth
 
-- generated_at: 2026-11-28T10:48:43.248Z
-- status: healthy
-- public_events: 2104
-- public_delta: 0
-- new_active_candidates: 44
+- generated_at: 2026-11-29T11:07:45.589Z
+- status: degraded
+- public_events: 2105
+- public_delta: 1
+- new_active_candidates: 24
 - new_ended_events: 0
-- published_new: 2
-- collector_errors: 0
-- no_growth_streak: 3
+- published_new: 3
+- collector_errors: 8
+- no_growth_streak: 0
 
 | Run | Public | Delta | New candidates | New ended | Published | Errors | Status |
 |---|---:|---:|---:|---:|---:|---:|---|
+| 2026-11-29T10:47:13.802Z | 2105 | 1 | 24 | 0 | 3 | 8 | degraded |
 | 2026-11-28T10:34:33.789Z | 2104 | 0 | 44 | 0 | 2 | 0 | healthy |
 | 2026-11-27T11:11:28.701Z | 2104 | 0 | 44 | 0 | 4 | 9 | degraded |
 | 2026-11-26T11:00:41.961Z | 2104 | 0 | 14 | 0 | 4 | 1 | degraded |
@@ -23,4 +24,3 @@
 | 2026-11-21T10:06:45.122Z | 2052 | 0 | 44 | 0 | 1 | 9 | degraded |
 | 2026-11-20T10:08:37.957Z | 2052 | 5 | 46 | 0 | 6 | 2 | degraded |
 | 2026-11-19T10:44:07.541Z | 2047 | 4 | 56 | 0 | 5 | 9 | degraded |
-| 2026-11-18T10:17:25.298Z | 2043 | 3 | 38 | 0 | 4 | 1 | degraded |

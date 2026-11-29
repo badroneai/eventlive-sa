@@ -1,17 +1,18 @@
 # EventLive Visit Saudi Image Identity Report
 
-- generated_at: 2026-11-28T10:40:22.788Z
-- pdf_crop_assignments: 62
-- verified: 57
-- struck: 5
-- slots_seen_this_cycle: 62
+- generated_at: 2026-11-29T10:58:50.626Z
+- pdf_crop_assignments: 58
+- verified: 52
+- struck: 6
+- slots_seen_this_cycle: 57
 
 ## Struck (fell back to generated cover)
 
-- األخطبوطية كيدز (visit-saudi-summer-2026-p004-top-right.jpg) - slot-vacated - no dated card currently occupies page 4 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- IN ACT ANNIVERSARY - ACT XI (visit-saudi-summer-2026-p083-top-left.jpg) - slot-vacated - no dated card currently occupies page 83 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- واقف! Momos (visit-saudi-summer-2026-p051-top-left.png) - slot-vacated - no dated card currently occupies page 51 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- حفل صابر الرباعي يف فوكالي الرياض (visit-saudi-summer-2026-p006-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 6 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
+- الاخطبوطية (visit-saudi-summer-2026-p012-bottom-right.png) - slot-vacated - no dated card currently occupies page 12 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
+- شتاًء إثراًء يف الظهران اكسبو (visit-saudi-summer-2026-p053-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 53 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
+- موسم ملح القصب الرابع (visit-saudi-summer-2026-p063-top-right.jpg) - slot-vacated - no dated card currently occupies page 63 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
+- متاهة الحصن (visit-saudi-summer-2026-p005-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 5 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
+- بطولة تي 100 للترايثلون (visit-saudi-summer-2026-p083-top-right.jpg) - slot-vacated - no dated card currently occupies page 83 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
 - يو إف سي (visit-saudi-summer-2026-p006-bottom-left.jpg) - identity-mismatch - page 6 bottom-left is now "يو إف سي"
 
 ## Verified
@@ -20,7 +21,6 @@
 - صندوق أسامة من مخرج ثمانية (visit-saudi-summer-2026-p010-top-right.png)
 - معرض قلب البحر (visit-saudi-summer-2026-p084-bottom-left.jpg)
 - معرض في تتبّع ذكريات غامرة (visit-saudi-summer-2026-p060-bottom-right.png)
-- الاخطبوطية (visit-saudi-summer-2026-p012-bottom-right.png)
 - قصة بقصة (visit-saudi-summer-2026-p038-top-right.jpg)
 - مسار المشي بين معالم الحِ جر الجيولوجية (visit-saudi-summer-2026-p023-bottom-right.png)
 - مسار المشي بين معالم الحِ جر الجيولوُجية (visit-saudi-summer-2026-p038-top-left.jpg)
@@ -33,10 +33,6 @@
 - دكة نخل (visit-saudi-summer-2026-p004-bottom-right.jpg)
 - ُجُالا س يف الرياض (visit-saudi-summer-2026-p005-top-left.jpg)
 - سيرك فونتانا (visit-saudi-summer-2026-p005-bottom-right.jpg)
-- شتاًء إثراًء يف الظهران اكسبو (visit-saudi-summer-2026-p053-bottom-right.jpg)
-- موسم ملح القصب الرابع (visit-saudi-summer-2026-p063-top-right.jpg)
-- متاهة الحصن (visit-saudi-summer-2026-p005-bottom-left.jpg)
-- بطولة تي 100 للترايثلون (visit-saudi-summer-2026-p083-top-right.jpg)
 - دخول مسائي حصري إىل دادان (visit-saudi-summer-2026-p039-bottom-right.jpg)
 - تاريخ الفن عىل طريق البخور (visit-saudi-summer-2026-p039-top-left.jpg)
 - ُجولة األطفال يف الحِ جر (visit-saudi-summer-2026-p039-bottom-left.jpg)

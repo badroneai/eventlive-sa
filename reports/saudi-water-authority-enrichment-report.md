@@ -1,6 +1,6 @@
 # Saudi Water Authority Enrichment Report
 
-- generated_at: 2026-11-28T10:43:44.956Z
+- generated_at: 2026-11-29T11:04:17.603Z
 - targets: 7
 - candidates: 5
 - enriched: 7
@@ -14,7 +14,7 @@
 - World Conference on Desalination and W… | Saudi Water Authority - official-page-html - image=yes - features=7
 - Saudi Water Partnerships Company Forum… | Saudi Water Authority - official-page-html - image=yes - features=7
 - Global Prize for Innovation in Water | Saudi Water Authority - official-page-html - image=yes - features=7
-- The Global Water Sustainability Confer… | Saudi Water Authority - official-page-html - image=yes - features=7
+- Innovation Driven Water Sustainability… | Saudi Water Authority - official-page-html - image=yes - features=7
 - Foundation Day | Saudi Water Authority - official-page-html - image=yes - features=7
 - Saudi Flag Day | Saudi Water Authority - official-page-html - image=yes - features=7
 

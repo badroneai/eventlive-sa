@@ -1,6 +1,6 @@
 {
   "schema": "eventlive.source-strategic-platform-radar.v1",
-  "generated_at": "2026-11-27T10:59:43.092Z",
+  "generated_at": "2026-11-29T10:36:13.777Z",
   "policy": {
     "allowed_use": "official source evidence refresh, API-surface mapping, partnership prioritization, extractor backlog decisions",
     "disallowed_use": "direct catalog publication without official confirmation and duplicate review"
@@ -133,7 +133,7 @@
       "final_url": "https://nec.gov.sa/ar",
       "via": "fetch",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 129686,
+      "bytes": 129600,
       "title": "المركز الوطني للفعاليات",
       "classification": "protected",
       "error": "",
@@ -256,11 +256,11 @@
         {
           "url": "https://www.visitsaudi.com/bin/api/v3/events?locale=ar",
           "status": 200,
-          "bytes": 67285,
+          "bytes": 57869,
           "classification": "reachable",
           "summary": {
             "parse_ok": true,
-            "item_count": 20,
+            "item_count": 17,
             "sample_titles": [
               "معرض اللغة العربية 28",
               "مزاد نادي الصقور السعودي",
@@ -274,11 +274,11 @@
         {
           "url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
           "status": 200,
-          "bytes": 69690,
+          "bytes": 60318,
           "classification": "reachable",
           "summary": {
             "parse_ok": true,
-            "item_count": 20,
+            "item_count": 17,
             "sample_titles": [
               "Arabic Language Exhibition 28",
               "Saudi Falcons Club Auction",
@@ -303,7 +303,7 @@
       "final_url": "https://webook.com/ar/explore",
       "via": "fetch",
       "content_type": "text/html",
-      "bytes": 5018,
+      "bytes": 5019,
       "title": "",
       "classification": "protected",
       "error": "",
@@ -331,7 +331,7 @@
         "https://wbk-assets.webook.com/8.6/locales/en/currency_common.json",
         "https://wbk-assets.webook.com/8.6/locales/en/payment_common.json",
         "https://wbk-assets.webook.com/8.6/locales/en/subscription_common.json",
-        "https://webook.com/cdn-cgi/content?id=n6.Uj6hYWi1vXNQwX0S5aFRU6w3Ur0UNoWvX9hrbcFg-1795777194.541109-1.2.1.1-E773L7C_WMzFQdAL6Iaeck9DWg328B4OaM7t6TydvnLJPLRPoSKO.xw71LdjVDlB",
+        "https://webook.com/cdn-cgi/content?id=5N0_hPVpWbzrT6GIGurNVVhXXcrEZeHw6QQmjof_m0g-1795948582.7819242-1.2.1.1-czRyO4HGFmp2KbBAj4QzMinQjlHi4hIL70lKwdUP1._mUqyBMwHBeYm3MCfUqoUh",
         "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
       ],
       "page_hint_words": [

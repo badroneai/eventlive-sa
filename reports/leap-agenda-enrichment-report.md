@@ -1,6 +1,6 @@
 # LEAP 2026 Agenda Enrichment
 
-- generated_at: 2026-11-28T10:43:55.053Z
+- generated_at: 2026-11-29T11:04:28.828Z
 - catalog_targets: 1
 - candidate_targets: 0
 - official_sessions: 821
