@@ -1,19 +1,19 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-11-29T11:16:53.002Z",
-  "pages_scanned": 2234,
-  "pages_with_arabic": 444,
+  "generated_at": "2026-11-30T12:39:16.743Z",
+  "pages_scanned": 2244,
+  "pages_with_arabic": 452,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
   "recurring_surface_debt": [
     {
       "text": "../assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 47,
+      "pages": 55,
       "example": "events/event-إعداد-التقارير-الاحصائية.html",
       "script": true
     }
   ],
   "recurring_total": 1,
-  "content_prose_lines": 2362
+  "content_prose_lines": 2398
 }

@@ -1,6 +1,6 @@
 # EventLive Official Agenda Radar
 
-Generated at: 2026-11-29T10:35:53.405Z
+Generated at: 2026-11-30T11:46:57.145Z
 
 Time scope: current-and-upcoming-only
 
@@ -8,7 +8,7 @@ This radar detects when first-party event pages expose a complete timed programm
 
 - Targets: 16
 - Published timed agendas: 3
-- Announced without timed agenda: 5
+- Announced without timed agenda: 7
 - Placeholder agendas rejected: 0
 - Not published: 0
 - Protected or partnership: 2
@@ -18,8 +18,8 @@ This radar detects when first-party event pages expose a complete timed programm
 | LEAP 2026 | published-browser-extractor-active | 200 | 838 | 838 | public-browser-production-extractor |
 | Money20/20 Middle East 2026 | unavailable | - | 0 | 0 | watch-until-published |
 | Future Investment Initiative 10th Edition | protected-or-partnership | 403 | 0 | 0 | watch-until-timed-program |
-| Global AI Summit 2026 | watch | 200 | 0 | 0 | watch-official-event-page |
-| Global Forum on the Ethics of AI 2026 | watch | 200 | 0 | 0 | watch-official-event-page |
+| Global AI Summit 2026 | announced-no-timed-agenda | 200 | 0 | 0 | watch-official-event-page |
+| Global Forum on the Ethics of AI 2026 | announced-no-timed-agenda | 200 | 0 | 0 | watch-official-event-page |
 | Cityscape Global 2026 | protected-or-partnership | 403 | 0 | 0 | public-browser-or-partnership-only |
 | XP Music Futures 2026 | watch | 200 | 0 | 0 | watch-official-event-page |
 | The Global Water Sustainability Conference 2026 | watch | 200 | 1 | 0 | watch-official-event-page |

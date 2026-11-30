@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:06:06.054Z",
+  "generated_at": "2026-11-30T12:25:26.554Z",
   "max_duration_hours": 8,
   "totals": {
     "activated": 54,
@@ -478,8 +478,8 @@
       "id": "event-beast-house",
       "title": "Beast House",
       "source_label": "MDLBEAST Events",
-      "starts_at": "2026-11-27T21:00:00+03:00",
-      "ends_at": "2026-11-28T03:00:00+03:00",
+      "starts_at": "2026-12-04T21:00:00+03:00",
+      "ends_at": "2026-12-05T03:00:00+03:00",
       "duration_hours": 6,
       "session_type": "official-entertainment-session"
     },

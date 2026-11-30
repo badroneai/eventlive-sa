@@ -1,18 +1,13 @@
 # EventLive Visit Saudi Image Identity Report
 
-- generated_at: 2026-11-29T10:58:50.626Z
-- pdf_crop_assignments: 58
+- generated_at: 2026-11-30T12:18:18.559Z
+- pdf_crop_assignments: 53
 - verified: 52
-- struck: 6
-- slots_seen_this_cycle: 57
+- struck: 1
+- slots_seen_this_cycle: 56
 
 ## Struck (fell back to generated cover)
 
-- الاخطبوطية (visit-saudi-summer-2026-p012-bottom-right.png) - slot-vacated - no dated card currently occupies page 12 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- شتاًء إثراًء يف الظهران اكسبو (visit-saudi-summer-2026-p053-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 53 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- موسم ملح القصب الرابع (visit-saudi-summer-2026-p063-top-right.jpg) - slot-vacated - no dated card currently occupies page 63 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- متاهة الحصن (visit-saudi-summer-2026-p005-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 5 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- بطولة تي 100 للترايثلون (visit-saudi-summer-2026-p083-top-right.jpg) - slot-vacated - no dated card currently occupies page 83 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
 - يو إف سي (visit-saudi-summer-2026-p006-bottom-left.jpg) - identity-mismatch - page 6 bottom-left is now "يو إف سي"
 
 ## Verified

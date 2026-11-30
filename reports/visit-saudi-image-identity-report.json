@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:58:50.626Z",
+  "generated_at": "2026-11-30T12:18:18.559Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,47 +9,12 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 58,
+    "pdf_crop_assignments": 53,
     "verified": 52,
-    "struck": 6,
-    "slots_seen_this_cycle": 57
+    "struck": 1,
+    "slots_seen_this_cycle": 56
   },
   "struck": [
-    {
-      "id": "event-الأخطبوطية",
-      "title": "الاخطبوطية",
-      "file": "visit-saudi-summer-2026-p012-bottom-right.png",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 12 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-شتاًء-إثراًء-يف-الظهران-اكسبو",
-      "title": "شتاًء إثراًء يف الظهران اكسبو",
-      "file": "visit-saudi-summer-2026-p053-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 53 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-موسم-ملح-القصب-الرابع",
-      "title": "موسم ملح القصب الرابع",
-      "file": "visit-saudi-summer-2026-p063-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 63 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-متاهة-الحصن",
-      "title": "متاهة الحصن",
-      "file": "visit-saudi-summer-2026-p005-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 5 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-بطولة-تي-100-للترايثلون",
-      "title": "بطولة تي 100 للترايثلون",
-      "file": "visit-saudi-summer-2026-p083-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 83 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
     {
       "id": "event-يو-إف-سي",
       "title": "يو إف سي",

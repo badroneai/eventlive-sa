@@ -1,6 +1,6 @@
 {
   "schema": "eventlive.source-official-evidence-report.v1",
-  "generated_at": "2026-11-29T10:58:44.463Z",
+  "generated_at": "2026-11-30T12:18:07.206Z",
   "source_candidates": "data/source_candidates.json",
   "source_evidence": "data/source_official_evidence.json",
   "totals": {
@@ -14,13 +14,13 @@
       "id": "middle-east-banking-ai-summit-2026",
       "status": "failed",
       "matched": 0,
-      "note": "Required official title/date/venue tokens did not all match. Fetch: fetch failed"
+      "note": "Required official title/date/venue tokens did not all match."
     },
     {
       "id": "middle-east-enterprise-ai-summit-2026",
       "status": "failed",
       "matched": 0,
-      "note": "Required official title/date/venue tokens did not all match. Fetch: fetch failed"
+      "note": "Required official title/date/venue tokens did not all match."
     },
     {
       "id": "jeddah-fintech-week-2026",

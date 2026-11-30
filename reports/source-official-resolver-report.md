@@ -1,6 +1,6 @@
 # EventLive Official Resolver Report
 
-- generated_at: 2026-11-29T11:06:11.660Z
+- generated_at: 2026-11-30T12:25:32.137Z
 - source_ops_report: reports/source-ops-report.json
 - leads_seen: 10
 - resolver_tasks: 6
@@ -10,24 +10,14 @@
 
 | Priority | Lead | Source | City | Quality | Target sources | Next action |
 |---:|---|---|---|---|---|---|
+| 132 | Innovation Driven Water Sustainability Conference 2026 | Eventbrite Saudi Arabia | Jeddah | strong-lead/70 | informa-connect-saudi-events, dhahran-expo-calendar, madinah-chamber-events, ricec-events, sdaia-calendar-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 122 | EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | future-skills-catalog, informa-connect-saudi-events, saudi-digital-academy, sdaia-academy-programs, sdaia-calendar-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
-| 119 | Innovation Driven Water Sustainability Conference 2026 | Eventbrite Saudi Arabia | Jeddah | strong-lead/70 | informa-connect-saudi-events, dhahran-expo-calendar, madinah-chamber-events, ricec-events, sdaia-calendar-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 107 | 12th Middle East Banking AI & Analytics Summit 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | informa-connect-saudi-events, ricec-events, sdaia-calendar-events, dhahran-expo-calendar, madinah-chamber-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 107 | Livestock Future Expo & Confrence 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 107 | Smart Cities Saudi Expo | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 67 | CPHI Middle East | Eventbrite Saudi Arabia | Saudi Arabia | watch-lead/55 | abha-chamber-events, aseer-season-asda, asharqia-chamber-events, baha-amanah-events, baha-chamber-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 
 ## Search Pack
-
-### EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair
-
-- [site:futureskills.mcit.gov.sa "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Afutureskills.mcit.gov.sa%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
-- [site:informaconnect.com "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
-- [site:sda.edu.sa "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Asda.edu.sa%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
-- [site:sdaia.gov.sa "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Asdaia.gov.sa%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
-- ["EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh" official](https://www.google.com/search?q=%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22%20official)
-- ["EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh" organizer](https://www.google.com/search?q=%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22%20organizer)
-- ["EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh" tickets](https://www.google.com/search?q=%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22%20tickets)
 
 ### Innovation Driven Water Sustainability Conference 2026
 
@@ -39,6 +29,16 @@
 - ["Innovation Driven Water Sustainability Conference 2026" "Jeddah" official](https://www.google.com/search?q=%22Innovation%20Driven%20Water%20Sustainability%20Conference%202026%22%20%22Jeddah%22%20official)
 - ["Innovation Driven Water Sustainability Conference 2026" "Jeddah" organizer](https://www.google.com/search?q=%22Innovation%20Driven%20Water%20Sustainability%20Conference%202026%22%20%22Jeddah%22%20organizer)
 - ["Innovation Driven Water Sustainability Conference 2026" "Jeddah" tickets](https://www.google.com/search?q=%22Innovation%20Driven%20Water%20Sustainability%20Conference%202026%22%20%22Jeddah%22%20tickets)
+
+### EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair
+
+- [site:futureskills.mcit.gov.sa "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Afutureskills.mcit.gov.sa%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
+- [site:informaconnect.com "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
+- [site:sda.edu.sa "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Asda.edu.sa%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
+- [site:sdaia.gov.sa "EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh"](https://www.google.com/search?q=site%3Asdaia.gov.sa%20%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22)
+- ["EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh" official](https://www.google.com/search?q=%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22%20official)
+- ["EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh" organizer](https://www.google.com/search?q=%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22%20organizer)
+- ["EDUGATE Riyadh 2nd Edition – International Universities & Career Path Fair" "Riyadh" tickets](https://www.google.com/search?q=%22EDUGATE%20Riyadh%202nd%20Edition%20%E2%80%93%20International%20Universities%20%26%20Career%20Path%20Fair%22%20%22Riyadh%22%20tickets)
 
 ### 12th Middle East Banking AI & Analytics Summit 2027
 

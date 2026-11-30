@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-11-29T11:06:06.411Z",
-  "targets": 7,
+  "checked_at": "2026-11-30T12:25:27.038Z",
+  "targets": 8,
   "evidence_found": 3,
   "changed": 0,
-  "no_evidence": 4,
+  "no_evidence": 5,
   "failed": 0,
   "results": [
+    {
+      "id": "event-beast-house",
+      "host": "nofomo.com",
+      "url": "https://nofomo.com/collections/beast-house",
+      "status": "no-evidence",
+      "reason": "no-explicit-public-price"
+    },
     {
       "id": "event-unstable",
       "host": "nofomo.com",

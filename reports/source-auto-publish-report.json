@@ -1,18 +1,18 @@
 {
-  "published_at": "2026-11-29T10:58:46.404Z",
+  "published_at": "2026-11-30T12:18:11.947Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 302,
+  "candidates_seen": 315,
   "totals": {
-    "candidates_seen": 302,
-    "published": 3,
-    "linked_existing": 274,
+    "candidates_seen": 315,
+    "published": 12,
+    "linked_existing": 278,
     "blocked": 25,
     "duplicate_review_alerts": 1,
     "category_fallback_alerts": 0,
-    "reconciled": 277,
+    "reconciled": 290,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
@@ -53,9 +53,54 @@
       "title": "مكونات البخور"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-بأمان-نختبر-الإسعافات-الأولية-وخدمات-العيادة-الطبية-الجامعية-خلال-الاختب-20261202-aa35c886",
-      "event_id": "event-بأمان-نختبر-الإسعافات-الأولية-وخدمات-العيادة-الطبية-الجامعية-خلال-الاختب",
-      "title": "بأمان نختبر: الإسعافات الأولية وخدمات العيادة الطبية الجامعية خلال الاختبارات"
+      "candidate_id": "candidate-umm-al-qura-events-فعالية-بعنوان-أسبوع-الأمن-السيبراني-20261130-611a5979",
+      "event_id": "event-فعالية-بعنوان-أسبوع-الأمن-السيبراني",
+      "title": "فعالية بعنوان أسبوع الأمن السيبراني"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-ورشة-عمل-بعنوان-الاستلال-العلمي-20261130-fad296e6",
+      "event_id": "event-ورشة-عمل-بعنوان-الاستلال-العلمي",
+      "title": "ورشة عمل بعنوان الاستلال العلمي"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-فعالية-رياضية-بعنوان-ألعاب-الشعوب-20261201-61f023c4",
+      "event_id": "event-فعالية-رياضية-بعنوان-ألعاب-الشعوب",
+      "title": "فعالية رياضية بعنوان ألعاب الشعوب"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-المعايير-التخصصية-والإطار-الوطني-للمؤهلات-20261201-53cad6c1",
+      "event_id": "event-المعايير-التخصصية-والإطار-الوطني-للمؤهلات",
+      "title": "المعايير التخصصية والإطار الوطني للمؤهلات"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-ورشة-عمل-بعنوان-صناع-الجمال-20261202-3932fa9f",
+      "event_id": "event-ورشة-عمل-بعنوان-صناع-الجمال",
+      "title": "ورشة عمل بعنوان صناع الجمال"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-مراجعة-توصيف-البرنامج-الأكاديمي-20261202-229a96f8",
+      "event_id": "event-مراجعة-توصيف-البرنامج-الأكاديمي",
+      "title": "مراجعة توصيف البرنامج الأكاديمي"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-دورة-تدريبية-بعنوان-خلف-الشاشة-إنسان-دور-الإعلام-الرقمي-في-ترسيخ-ثقافة-ا-20261202-1b57e0bc",
+      "event_id": "event-دورة-تدريبية-بعنوان-خلف-الشاشة-إنسان-دور-الإعلام-الرقمي-في-ترسيخ-ثقافة-ا",
+      "title": "دورة تدريبية بعنوان خلف الشاشة إنسان: دور الإعلام الرقمي في ترسيخ ثقافة السلامة والصحة المهنية"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-ورشة-عمل-بعنوان-فن-القطيفة-20261203-8858afd8",
+      "event_id": "event-ورشة-عمل-بعنوان-فن-القطيفة",
+      "title": "ورشة عمل بعنوان فن القطيفة"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-hayy-arts-guided-exhibition-tour-with-the-curator-of-made-with-your-magi-20261206-fe68cc69",
+      "event_id": "event-hayy-arts-guided-exhibition-tour-with-the-curator-of-made-with-your-magi",
+      "title": "Hayy Arts | Guided Exhibition Tour with the Curator of ‘Made With Your Magic - Jeddah’"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-1-2-3-lets-rhyme-20261212-527a1e04",
+      "event_id": "event-1-2-3-lets-rhyme-3",
+      "title": "1, 2, 3, Let's Rhyme!"
     }
   ],
   "linked_existing": [
@@ -336,12 +381,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-رابط-سداد-الزمالة-التطبيقية-في-الأنظمة-الوقفية-20260901-7703e69c",
-      "event_id": "event-رابط-سداد-الزمالة-التطبيقية-في-الأنظمة-الوقفية",
-      "title": "رابط سداد الزمالة التطبيقية في الأنظمة الوقفية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-misk-hub-programs-the-innovation-diwan-20260905-6f9de2e0",
       "event_id": "event-the-innovation-diwan",
       "title": "The Innovation Diwan",
@@ -552,21 +591,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-enc-2026-20261102-4a38d19e",
-      "event_id": "event-esports-nations-cup",
-      "title": "ENC 2026",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-ُجُالا-س-يف-الرياض-20261102-4a38d19e",
       "event_id": "event-ُجُالا-س-يف-الرياض",
       "title": "ُجُالا س يف الرياض",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-riyadh-city-events-esports-nations-cup-20261102-62c39964",
-      "event_id": "event-esports-nations-cup",
-      "title": "Esports Nations Cup",
       "reason": "already linked to catalog event"
     },
     {
@@ -654,12 +681,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-ithra-readers-club-20261124-59a0cf0c",
-      "event_id": "event-ithra-readers-club",
-      "title": "Ithra Readers Club",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-تاريخ-الفن-عىل-طريق-البخور-20261126-4a38d19e",
       "event_id": "event-مكونات-البخور",
       "title": "تاريخ الفن عىل طريق البخور",
@@ -714,27 +735,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-spot-of-inspiration-20261130-5bac584c",
-      "event_id": "event-spot-of-inspiration",
-      "title": "Spot of Inspiration",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-aramcorama-exhibit-20261130-854df5c1",
-      "event_id": "event-aramcorama-exhibit",
-      "title": "Aramcorama Exhibit",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-childrens-museum-20261130-7da7af7c",
       "event_id": "event-childrens-museum",
       "title": "Children's Museum",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-echoes-of-the-familiar-20261130-cc43c2bd",
-      "event_id": "event-echoes-of-the-familiar",
-      "title": "Echoes of the Familiar",
       "reason": "already linked to catalog event"
     },
     {
@@ -744,27 +747,39 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-ithra-art-prize-exhibition-20261130-83c2ab55",
-      "event_id": "event-ithra-art-prize-exhibition",
-      "title": "Ithra Art Prize Exhibition",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-tafasahu-make-room-20261130-562bc61d",
       "event_id": "event-tafasahu-make-room",
       "title": "Tafasahu: Make Room",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-childrens-art-studio-20261130-2bf92d17",
-      "event_id": "event-childrens-art-studio",
-      "title": "Children's Art Studio",
+      "candidate_id": "candidate-ithra-events-aramcorama-exhibit-20261130-854df5c1",
+      "event_id": "event-aramcorama-exhibit",
+      "title": "Aramcorama Exhibit",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-echoes-of-the-familiar-20261130-cc43c2bd",
+      "event_id": "event-echoes-of-the-familiar",
+      "title": "Echoes of the Familiar",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-ithra-art-prize-exhibition-20261130-83c2ab55",
+      "event_id": "event-ithra-art-prize-exhibition",
+      "title": "Ithra Art Prize Exhibition",
       "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-riyadh-city-events-industrial-transformation-saudi-arabia-20261130-12e8d203",
       "event_id": "event-industrial-transformation-saudi-arabia",
       "title": "Industrial Transformation Saudi Arabia",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-childrens-art-studio-20261130-2bf92d17",
+      "event_id": "event-childrens-art-studio",
+      "title": "Children's Art Studio",
       "reason": "already linked to catalog event"
     },
     {
@@ -783,6 +798,12 @@
       "candidate_id": "candidate-ithra-events-trivia-night-energy-memory-20261130-0b124a27",
       "event_id": "event-trivia-night-energy-memory",
       "title": "Trivia Night - Energy Memory",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-spot-of-inspiration-20261130-5bac584c",
+      "event_id": "event-spot-of-inspiration",
+      "title": "Spot of Inspiration",
       "reason": "already linked to catalog event"
     },
     {
@@ -864,6 +885,18 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-ithra-events-tinkering-stations-20261201-5a2c4c0e",
+      "event_id": "event-tinkering-stations",
+      "title": "Tinkering Stations",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-toddler-tuesday-20261201-1afead7d",
+      "event_id": "event-toddler-tuesday",
+      "title": "Toddler Tuesday",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
       "candidate_id": "candidate-saudi-water-authority-events-saudi-water-partnerships-company-forum-and-awards-ceremony-20261201-0e07fb1a",
       "event_id": "event-saudi-water-partnerships-company-forum-and-awards-ceremony",
       "title": "Saudi Water Partnerships Company Forum and Awards Ceremony",
@@ -882,21 +915,33 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-ithra-events-on-this-carpet-20261201-2972e041",
+      "event_id": "event-on-this-carpet",
+      "title": "On This Carpet",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
       "candidate_id": "candidate-ithra-events-family-challenges-20261201-3726c868",
       "event_id": "event-family-challenges",
       "title": "Family Challenges",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر-20261201-52a01fe0",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر",
-      "title": "الترشح للدبلوم المتوسط إدارة الموارد البشرية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-marine-missions-20261201-5739b78e",
       "event_id": "event-marine-missions",
       "title": "Marine Missions",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-champions-challenge-20261201-92484ae4",
+      "event_id": "event-champions-challenge",
+      "title": "Champions' Challenge",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر-20261201-52a01fe0",
+      "event_id": "event-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر",
+      "title": "الترشح للدبلوم المتوسط إدارة الموارد البشرية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
       "reason": "already linked to catalog event"
     },
     {
@@ -924,10 +969,22 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-umm-al-qura-events-بأمان-نختبر-الإسعافات-الأولية-وخدمات-العيادة-الطبية-الجامعية-خلال-الاختب-20261202-aa35c886",
+      "event_id": "event-بأمان-نختبر-الإسعافات-الأولية-وخدمات-العيادة-الطبية-الجامعية-خلال-الاختب",
+      "title": "بأمان نختبر: الإسعافات الأولية وخدمات العيادة الطبية الجامعية خلال الاختبارات",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-saudi-university-events-kaust-bruker-x-ray-microscopy-workshop-2026-20261202-f6770df9",
       "event_id": "event-kaust-bruker-x-ray-microscopy-workshop-2026",
       "title": "KAUST-Bruker X-ray Microscopy Workshop 2026",
       "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-story-land-20261202-bb5dc01b",
+      "event_id": "event-story-land",
+      "title": "Story Land",
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-ithra-events-from-saudi-home-20261202-e97ae151",
@@ -972,15 +1029,21 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-the-moral-of-the-story-20261203-bfa3f2a8",
-      "event_id": "event-the-moral-of-the-story",
-      "title": "The Moral of the Story",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-energy-in-motion-20261203-e0404048",
       "event_id": "event-energy-in-motion",
       "title": "Energy in Motion",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-games-hub-20261203-fb83124c",
+      "event_id": "event-games-hub",
+      "title": "Games Hub",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-the-moral-of-the-story-20261203-bfa3f2a8",
+      "event_id": "event-the-moral-of-the-story",
+      "title": "The Moral of the Story",
       "reason": "already linked to catalog event"
     },
     {
@@ -996,6 +1059,12 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-ithra-events-survival-journey-20261204-4fd1e78d",
+      "event_id": "event-survival-journey",
+      "title": "Survival Journey",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-ithra-events-paint-like-an-artist-20261204-a67d8ec3",
       "event_id": "event-paint-like-an-artist",
       "title": "Paint Like an Artist",
@@ -1005,12 +1074,6 @@
       "candidate_id": "candidate-ithra-events-stories-from-ithras-library-20261204-4116de16",
       "event_id": "event-stories-from-ithras-library",
       "title": "Stories from Ithra's Library",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-survival-journey-20261204-4fd1e78d",
-      "event_id": "event-survival-journey",
-      "title": "Survival Journey",
       "reason": "already linked to catalog event"
     },
     {
@@ -1119,6 +1182,12 @@
       "candidate_id": "candidate-ithra-events-english-children-book-club-7-9-20261208-fceb6af6",
       "event_id": "event-english-children-book-club-7-9",
       "title": "English Children Book Club (7-9)",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-ithra-readers-club-20261208-59a0cf0c",
+      "event_id": "event-ithra-readers-club",
+      "title": "Ithra Readers Club",
       "reason": "already linked to catalog event"
     },
     {

@@ -1,6 +1,6 @@
 {
   "schema": "eventlive.source-strategic-platform-radar.v1",
-  "generated_at": "2026-11-29T10:36:13.777Z",
+  "generated_at": "2026-11-30T11:47:15.052Z",
   "policy": {
     "allowed_use": "official source evidence refresh, API-surface mapping, partnership prioritization, extractor backlog decisions",
     "disallowed_use": "direct catalog publication without official confirmation and duplicate review"
@@ -256,11 +256,11 @@
         {
           "url": "https://www.visitsaudi.com/bin/api/v3/events?locale=ar",
           "status": 200,
-          "bytes": 57869,
+          "bytes": 54737,
           "classification": "reachable",
           "summary": {
             "parse_ok": true,
-            "item_count": 17,
+            "item_count": 16,
             "sample_titles": [
               "معرض اللغة العربية 28",
               "مزاد نادي الصقور السعودي",
@@ -274,11 +274,11 @@
         {
           "url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
           "status": 200,
-          "bytes": 60318,
+          "bytes": 57187,
           "classification": "reachable",
           "summary": {
             "parse_ok": true,
-            "item_count": 17,
+            "item_count": 16,
             "sample_titles": [
               "Arabic Language Exhibition 28",
               "Saudi Falcons Club Auction",
@@ -303,7 +303,7 @@
       "final_url": "https://webook.com/ar/explore",
       "via": "fetch",
       "content_type": "text/html",
-      "bytes": 5019,
+      "bytes": 5018,
       "title": "",
       "classification": "protected",
       "error": "",
@@ -331,7 +331,7 @@
         "https://wbk-assets.webook.com/8.6/locales/en/currency_common.json",
         "https://wbk-assets.webook.com/8.6/locales/en/payment_common.json",
         "https://wbk-assets.webook.com/8.6/locales/en/subscription_common.json",
-        "https://webook.com/cdn-cgi/content?id=5N0_hPVpWbzrT6GIGurNVVhXXcrEZeHw6QQmjof_m0g-1795948582.7819242-1.2.1.1-czRyO4HGFmp2KbBAj4QzMinQjlHi4hIL70lKwdUP1._mUqyBMwHBeYm3MCfUqoUh",
+        "https://webook.com/cdn-cgi/content?id=fXLcf1lmNTwKk2i65e_lIgRwEiTpvrTNu8rBISNPeD8-1796039243.707536-1.2.1.1-WdLpxWliyXywCCMpNuQIdJn8NNNAzFlH5x.Jx1hmoE18vs.OVGXjCCHRV7ihlYdy",
         "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
       ],
       "page_hint_words": [

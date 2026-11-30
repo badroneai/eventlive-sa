@@ -1,58 +1,58 @@
 # EventLive Source Yield Report
 
-Generated at: 2026-11-29T10:36:27.037Z
+Generated at: 2026-11-30T11:47:26.682Z
 Sources attempted: 48
 
 | Source | Status | Signals | Extracted raw | Future complete | Written last run | Drop reasons | Note |
 |---|---|---:|---:|---:|---:|---|---|
-| visit-saudi-calendar | ok | bytes 60369, rows 17, dates 0 | 17 | 16 | 18 | future-complete:16, past-date:1 |  |
+| visit-saudi-calendar | ok | bytes 57234, rows 16, dates 0 | 16 | 16 | 16 | future-complete:16 |  |
 | moc-cultural-calendar | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
 | mos-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [ETIMEDOUT, ENETUNREACH] |
-| experience-alula-events | ok | bytes 593551, rows 0, dates 14 | 9 | 4 | 5 | future-complete:4, past-date:5 |  |
+| experience-alula-events | ok | bytes 594037, rows 0, dates 14 | 9 | 4 | 4 | future-complete:4, past-date:5 |  |
 | mdlbeast-events | ok | bytes 381988, rows 0, dates 86 | 39 | 2 | 2 | future-complete:2, past-date:37 |  |
 | monshaat-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
 | invest-saudi-events | ok | bytes 6078, rows 8, dates 0 | 8 | 0 | 0 | past-date:8 |  |
-| rfecc-whats-on | ok | bytes 147919, rows 0, dates 3 | 20 | 2 | 2 | future-complete:2, past-date:18 |  |
+| rfecc-whats-on | ok | bytes 144321, rows 0, dates 3 | 20 | 2 | 2 | future-complete:2, past-date:18 |  |
 | eye-of-riyadh-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 403 |
-| eventbrite-saudi | ok | bytes 712194, rows 0, dates 186 | 15 | 15 | 0 | future-complete:15 |  |
+| eventbrite-saudi | error | bytes 0, rows 0, dates 0 | 0 | 0 | 15 | - | HTTP 405 |
 | tuwaiq-academy-bootcamps | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 403 |
-| future-skills-catalog | ok | bytes 168991, rows 0, dates 0 | 12 | 0 | 0 | past-date:12 |  |
-| visit-saudi-seasons | ok | bytes 60369, rows 17, dates 0 | 11 | 11 | 12 | future-complete:11 |  |
+| future-skills-catalog | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | The operation was aborted due to timeout |
+| visit-saudi-seasons | ok | bytes 57234, rows 16, dates 0 | 11 | 11 | 11 | future-complete:11 |  |
 | code-mcit-programs | ok | bytes 42936, rows 0, dates 0 | 0 | 0 | 0 | - |  |
 | misk-hub-programs | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 403 |
 | dhahran-expo-calendar | ok | bytes 475596, rows 0, dates 0 | 19 | 5 | 5 | past-date:14, future-complete:5 |  |
-| ithra-events | ok | bytes 4104502, rows 0, dates 2411 | 249 | 40 | 64 | past-date:209, future-complete:40 |  |
-| sdaia-academy-programs | ok | bytes 43528, rows 0, dates 1 | 0 | 0 | 0 | - |  |
+| ithra-events | ok | bytes 4123277, rows 0, dates 2368 | 251 | 46 | 40 | past-date:205, future-complete:46 |  |
+| sdaia-academy-programs | ok | bytes 43367, rows 0, dates 1 | 0 | 0 | 0 | - |  |
 | misk-hub-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 403 |
-| jcci-events-center | ok | bytes 1386169, rows 0, dates 0 | 13 | 0 | 0 | past-date:13 |  |
+| jcci-events-center | ok | bytes 1386229, rows 0, dates 0 | 13 | 0 | 0 | past-date:13 |  |
 | saudi-pro-league-fixtures | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [EAI_AGAIN] |
 | saudi-space-agency-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
 | visit-saudi-calendar-pdf | ok | bytes 492025, rows 0, dates 0 | 76 | 47 | 0 | past-date:29, future-complete:47 |  |
 | moc-cultural-subportals | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
 | discover-aseer-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 404 |
-| saudi-water-authority-events | ok | bytes 154090, rows 0, dates 18 | 0 | 0 | 0 | - |  |
-| saudi-university-events | ok | bytes 92390, rows 0, dates 1 | 7 | 7 | 0 | future-complete:7 |  |
-| sfda-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 404 |
+| saudi-water-authority-events | ok | bytes 154061, rows 0, dates 18 | 0 | 0 | 0 | - |  |
+| saudi-university-events | ok | bytes 92213, rows 0, dates 1 | 8 | 7 | 0 | future-complete:7, past-date:1 |  |
+| sfda-events | ok | bytes 126530, rows 0, dates 40 | 0 | 0 | 0 | - |  |
 | riyadh-city-events | ok | bytes 83686, rows 0, dates 0 | 0 | 0 | 0 | - |  |
 | sdaia-calendar-events | ok | bytes 45497, rows 0, dates 1 | 0 | 0 | 0 | - |  |
-| makkah-chamber-events | ok | bytes 69474, rows 0, dates 14 | 10 | 0 | 0 | past-date:10 |  |
+| makkah-chamber-events | ok | bytes 69102, rows 0, dates 14 | 10 | 0 | 0 | past-date:10 |  |
 | scega-exhibitions-conferences | ok | bytes 141, rows 0, dates 0 | 0 | 0 | 0 | - |  |
 | asharqia-chamber-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 404 |
 | qassim-chamber-events | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | HTTP 403 |
-| abha-chamber-events | ok | bytes 41546, rows 0, dates 0 | 5 | 0 | 0 | past-date:5 |  |
+| abha-chamber-events | ok | bytes 41581, rows 0, dates 0 | 5 | 0 | 0 | past-date:5 |  |
 | northern-borders-chamber-events | ok | bytes 111243, rows 9, dates 0 | 4 | 0 | 0 | past-date:4 |  |
 | tabuk-chamber-events | ok | bytes 35173, rows 0, dates 18 | 2 | 0 | 0 | past-date:2 |  |
 | jazan-chamber-events | ok | bytes 8197, rows 5, dates 0 | 5 | 0 | 0 | past-date:5 |  |
-| najran-municipality-summer-events | ok | bytes 133787, rows 0, dates 8 | 0 | 0 | 0 | - |  |
-| umm-al-qura-events | ok | bytes 508649, rows 0, dates 16 | 7 | 4 | 3 | future-complete:4, past-date:3 |  |
-| qassim-university-events | ok | bytes 558143, rows 0, dates 14 | 2 | 1 | 0 | future-complete:1, past-date:1 |  |
-| jouf-university-programs | error | bytes 0, rows 0, dates 0 | 0 | 0 | 0 | - | fetch failed [ETIMEDOUT, ENETUNREACH] |
+| najran-municipality-summer-events | ok | bytes 133983, rows 0, dates 7 | 0 | 0 | 0 | - |  |
+| umm-al-qura-events | ok | bytes 510640, rows 0, dates 16 | 10 | 8 | 4 | future-complete:8, past-date:2 |  |
+| qassim-university-events | ok | bytes 558843, rows 0, dates 14 | 2 | 1 | 0 | future-complete:1, past-date:1 |  |
+| jouf-university-programs | ok | bytes 864091, rows 0, dates 350 | 1 | 0 | 0 | past-date:1 |  |
 | madinah-chamber-events | ok | bytes 32077, rows 12, dates 2 | 12 | 0 | 0 | past-date:12 |  |
 | madinah-architecture-festival | ok | bytes 88593, rows 0, dates 9 | 1 | 1 | 1 | future-complete:1 |  |
-| hayy-jameel-events | ok | bytes 177372, rows 0, dates 0 | 5 | 5 | 7 | future-complete:5 |  |
-| informa-connect-saudi-events | ok | bytes 287004, rows 0, dates 0 | 7 | 5 | 0 | past-date:2, future-complete:5 |  |
-| kau-events | ok | bytes 198005, rows 0, dates 27 | 0 | 0 | 0 | - |  |
-| saudicon-events | ok | bytes 609868, rows 0, dates 0 | 15 | 6 | 0 | past-date:9, future-complete:6 |  |
+| hayy-jameel-events | ok | bytes 177866, rows 0, dates 0 | 5 | 5 | 5 | future-complete:5 |  |
+| informa-connect-saudi-events | ok | bytes 287005, rows 0, dates 0 | 7 | 5 | 0 | past-date:2, future-complete:5 |  |
+| kau-events | ok | bytes 197454, rows 0, dates 27 | 0 | 0 | 0 | - |  |
+| saudicon-events | ok | bytes 609868, rows 0, dates 0 | 15 | 6 | 6 | past-date:9, future-complete:6 |  |
 
 ## Zero Yield Sources
 
@@ -63,8 +63,9 @@ Sources attempted: 48
 | monshaat-events | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] | 0 |
 | invest-saudi-events | past-date:8 | 0 |
 | eye-of-riyadh-events | collector-error: HTTP 403 | 0 |
+| eventbrite-saudi | collector-error: HTTP 405 | 0 |
 | tuwaiq-academy-bootcamps | collector-error: HTTP 403 | 0 |
-| future-skills-catalog | past-date:12 | 0 |
+| future-skills-catalog | collector-error: The operation was aborted due to timeout | 0 |
 | code-mcit-programs | no rows detected by extractor | 0 |
 | misk-hub-programs | collector-error: HTTP 403 | 0 |
 | sdaia-academy-programs | date/content signals exist but extractor returned no complete future rows | 0 |
@@ -75,7 +76,7 @@ Sources attempted: 48
 | moc-cultural-subportals | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] | 0 |
 | discover-aseer-events | collector-error: HTTP 404 | 0 |
 | saudi-water-authority-events | date/content signals exist but extractor returned no complete future rows | 0 |
-| sfda-events | collector-error: HTTP 404 | 0 |
+| sfda-events | date/content signals exist but extractor returned no complete future rows | 0 |
 | riyadh-city-events | no rows detected by extractor | 0 |
 | sdaia-calendar-events | date/content signals exist but extractor returned no complete future rows | 0 |
 | makkah-chamber-events | past-date:10 | 0 |
@@ -87,7 +88,7 @@ Sources attempted: 48
 | tabuk-chamber-events | past-date:2 | 0 |
 | jazan-chamber-events | past-date:5 | 0 |
 | najran-municipality-summer-events | date/content signals exist but extractor returned no complete future rows | 0 |
-| jouf-university-programs | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH] | 0 |
+| jouf-university-programs | past-date:1 | 0 |
 | madinah-chamber-events | past-date:12 | 0 |
 | kau-events | date/content signals exist but extractor returned no complete future rows | 0 |
 
@@ -95,12 +96,11 @@ Sources attempted: 48
 
 | Source | Title | Reason | Raw date text | Converted date | City |
 |---|---|---|---|---|---|
-| visit-saudi-calendar | Al Ahsa Esports Tournament | past-date | - | 2026-11-24T15:00:00+03:00 - 2026-11-29T00:00:00+03:00 | Al Ahsa |
-| experience-alula-events | Desert X AlUla 2026 | past-date | 16 Jan - 28 Feb / 10:30 - 18:00 | 2026-01-16T09:00:00+03:00 - 2026-02-28T18:00:00+03:00 | AlUla |
-| experience-alula-events | FEI Endurance World Championship 2026 | past-date | 28 Nov 2026 | 2026-11-28T09:00:00+03:00 - 2026-11-28T18:00:00+03:00 | AlUla |
-| experience-alula-events | Tethered Hot Air Balloon Experience | past-date | 6-15 Nov 2026 | 2026-11-06T09:00:00+03:00 - 2026-11-15T18:00:00+03:00 | AlUla |
-| experience-alula-events | Leonid Meteor Shower at Jabal Ikmah | past-date | 15 Nov 2026 / 20:00 – 00:00 / Free | 2026-11-15T09:00:00+03:00 - 2026-11-15T18:00:00+03:00 | AlUla |
 | experience-alula-events | Summer Fruits Season in AlUla | past-date | Available from 16 July to 22 July 2026 | 2026-07-16T09:00:00+03:00 - 2026-07-22T18:00:00+03:00 | AlUla |
+| experience-alula-events | Desert X AlUla 2026 | past-date | 16 Jan - 28 Feb / 10:30 - 18:00 | 2026-01-16T09:00:00+03:00 - 2026-02-28T18:00:00+03:00 | AlUla |
+| experience-alula-events | Tethered Hot Air Balloon Experience | past-date | 6-15 Nov 2026 | 2026-11-06T09:00:00+03:00 - 2026-11-15T18:00:00+03:00 | AlUla |
+| experience-alula-events | FEI Endurance World Championship 2026 | past-date | 28 Nov 2026 | 2026-11-28T09:00:00+03:00 - 2026-11-28T18:00:00+03:00 | AlUla |
+| experience-alula-events | Leonid Meteor Shower at Jabal Ikmah | past-date | 15 Nov 2026 / 20:00 – 00:00 / Free | 2026-11-15T09:00:00+03:00 - 2026-11-15T18:00:00+03:00 | AlUla |
 | mdlbeast-events | MDLBEAST Radio MixTape | past-date | 2026-09-03T21:00:00+00:00 - 2026-09-04T21:00:00+00:00 | 2026-09-04T00:00:00+03:00 - 2026-09-05T00:00:00+03:00 | Riyadh |
 | mdlbeast-events | Balad Beast 2026 | past-date | 2026-02-04T21:00:00+00:00 - 2026-02-05T21:00:00+00:00 | 2026-02-05T00:00:00+03:00 - 2026-02-06T00:00:00+03:00 | Jeddah |
 | mdlbeast-events | SOUNDSTORM 25 | past-date | 2025-12-10T21:00:00+00:00 - 2025-12-12T21:00:00+00:00 | 2025-12-11T00:00:00+03:00 - 2025-12-13T00:00:00+03:00 | Riyadh |
@@ -116,11 +116,6 @@ Sources attempted: 48
 | rfecc-whats-on | Natrual Expo | past-date | - | 2026-10-26T09:00:00+03:00 - 2026-10-29T18:00:00+03:00 | Riyadh |
 | rfecc-whats-on | FIBO 2026 | past-date | - | 2026-09-08T09:00:00+03:00 - 2026-09-10T18:00:00+03:00 | Riyadh |
 | rfecc-whats-on | WTM Spotlight Riyadh | past-date | - | 2026-09-08T09:00:00+03:00 - 2026-09-10T18:00:00+03:00 | Riyadh |
-| future-skills-catalog | Introduction to APIs and Web Services | past-date | تبدأ 27-09-2026 إلى 01-10-2026 لمدة 20 ساعات | 2026-09-27T09:00:00+03:00 - 2026-10-01T18:00:00+03:00 | Online |
-| future-skills-catalog | ⁠Data Preparation & Cleaning Essentials | past-date | تبدأ 13-09-2026 إلى 15-09-2026 لمدة 12 ساعات | 2026-09-13T09:00:00+03:00 - 2026-09-15T18:00:00+03:00 | Online |
-| future-skills-catalog | ⁠Cloud Security and Compliance Fundamentals | past-date | تبدأ 13-09-2026 إلى 15-09-2026 لمدة 12 ساعات | 2026-09-13T09:00:00+03:00 - 2026-09-15T18:00:00+03:00 | Online |
-| future-skills-catalog | ⁠Data Science Foundations | past-date | تبدأ 13-09-2026 إلى 16-09-2026 لمدة 16 ساعات | 2026-09-13T09:00:00+03:00 - 2026-09-16T18:00:00+03:00 | Online |
-| future-skills-catalog | ⁠CCNP | past-date | تبدأ 06-09-2026 إلى 10-09-2026 لمدة 20 ساعات | 2026-09-06T09:00:00+03:00 - 2026-09-10T18:00:00+03:00 | Online |
 | dhahran-expo-calendar | Offer Home Expo | past-date | - | 2026-01-08T09:00:00+03:00 - 2026-01-11T18:00:00+03:00 | Dhahran |
 | dhahran-expo-calendar | Heavy Equipment Connect | past-date | - | 2026-02-02T09:00:00+03:00 - 2026-02-04T18:00:00+03:00 | Dhahran |
 | dhahran-expo-calendar | Real Estate Auction | past-date | - | 2026-02-02T09:00:00+03:00 - 2026-02-02T18:00:00+03:00 | Dhahran |
@@ -128,9 +123,9 @@ Sources attempted: 48
 | dhahran-expo-calendar | Lamatna Expo | past-date | - | 2026-02-26T09:00:00+03:00 - 2026-03-06T18:00:00+03:00 | Dhahran |
 | ithra-events | Energy Lab | past-date | 24th August 2026 - 4:00 PM - 9:00 PM | 2026-04-02T16:00:00+03:00 - 2026-08-31T21:00:00+03:00 | Dhahran |
 | ithra-events | Where Does It Come From? | past-date | 18th May 2026 - 10:30 AM - 11:00 AM · 30 mins | 2026-05-18T10:30:00+03:00 - 2026-05-23T20:30:00+03:00 | Dhahran |
-| ithra-events | Land of Khuzama (1999) | past-date | 18th May 2026 - 6:00 PM - 8:30 PM | 2026-05-18T18:00:00+03:00 - 2026-05-23T20:30:00+03:00 | Dhahran |
 | ithra-events | Connect and Create! | past-date | 21st May 2026 - 5:00 PM - 7:00 PM | 2026-05-21T17:00:00+03:00 - 2026-08-25T19:00:00+03:00 | Dhahran |
 | ithra-events | Literary Debates: A Dialogue of Thought and the Art of Persuasion | past-date | 21st May 2026 - 6:30 PM - 8:00 PM · 1 hr 30 mins | 2026-05-21T18:30:00+03:00 - 2026-05-21T20:00:00+03:00 | Dhahran |
+| ithra-events | Capture the Joy! | past-date | 28th May 2026 - 4:00 PM - 11:00 PM | 2026-05-28T16:00:00+03:00 - 2026-05-30T23:00:00+03:00 | Dhahran |
 | jcci-events-center | Saudi Real Estate Development and Ownership Exhibition | past-date | 5/14/24 | 2024-05-14T09:00:00+03:00 - 2024-05-14T18:00:00+03:00 | Jeddah |
 | jcci-events-center | Jeddah International Building Exhibition | past-date | 5/7/24 | 2024-05-07T09:00:00+03:00 - 2024-05-07T18:00:00+03:00 | Jeddah |
 | jcci-events-center | Jeddah International Construction Exhibition | past-date | 5/7/24 | 2024-05-07T09:00:00+03:00 - 2024-05-07T18:00:00+03:00 | Jeddah |
@@ -141,6 +136,7 @@ Sources attempted: 48
 | visit-saudi-calendar-pdf | أبو سارة و سري الخالد يف ليالي الديرة الكوميدية | past-date | 26 نوفمبر | 2026-11-26T00:00:00+03:00 - 2026-11-26T23:59:00+03:00 | Aseer |
 | visit-saudi-calendar-pdf | حفل أصيل هميم يف فوكالي الرياض | past-date | 27 نوفمبر | 2026-11-27T00:00:00+03:00 - 2026-11-27T23:59:00+03:00 | Aseer |
 | visit-saudi-calendar-pdf | حفل صابر الرباعي يف فوكالي الرياض | past-date | 27 نوفمبر | 2026-11-27T00:00:00+03:00 - 2026-11-27T23:59:00+03:00 | Aseer |
+| saudi-university-events | Building stronger connections with your child: Parent information session by KAUST Health | past-date | 2026-11-30 11:00:00 2026-11-30 12:00:00 | 2026-11-30T11:00:00+03:00 - 2026-11-30T12:00:00+03:00 | Thuwal |
 | makkah-chamber-events | التوسع الذكي: متى وكيف تكبر مشروعك؟ | past-date | 01/03/2026 إلى 02/03/2026 23:3 0:3 | 2026-03-01T23:03:00+03:00 - 2026-03-02T00:03:00+03:00 | Makkah |
 | makkah-chamber-events | الذكاء العاطفي وبناء علاقات قوية في عالم الأعمال | past-date | 01/03/2026 إلى 01/03/2026 22:3 23:3 | 2026-03-01T22:03:00+03:00 - 2026-03-01T23:03:00+03:00 | Makkah |
 | makkah-chamber-events | ذكاء الأعمال: من البيانات إلى القرار | past-date | 28/02/2026 إلى 01/03/2026 23:2 0:3 | 2026-02-28T23:02:00+03:00 - 2026-03-01T00:03:00+03:00 | Makkah |
@@ -162,10 +158,10 @@ Sources attempted: 48
 | jazan-chamber-events | ورشة عمل التعريف بنظام إمدادات الطاقة، ونظام المواد البترولية والبتروكيماوية، ولائحته التنفيذية | past-date | 2026-11-12T10:00:00.000Z - 2026-11-12T11:30:00.000Z | 2026-11-12T13:00:00+03:00 - 2026-11-12T14:30:00+03:00 | Jazan |
 | jazan-chamber-events | حماية المؤسسات في عصر التحول الرقمي | past-date | 2026-11-18T10:04:00.000Z - 2026-11-18T13:04:00.000Z | 2026-11-18T13:04:00+03:00 - 2026-11-18T16:04:00+03:00 | Jazan |
 | jazan-chamber-events | استراتيجيات النمو عبر snap chat & tiktok والذكاء الاصطناعي | past-date | 2026-11-25T14:00:00.000Z - 2026-11-25T17:00:00.000Z | 2026-11-25T17:00:00+03:00 - 2026-11-25T20:00:00+03:00 | Jazan |
-| umm-al-qura-events | فعالية بعنوان هنا تنمو المشاريع | past-date | تبدأ في: 2026/11/19 - 10:00 - صباحاً · 1 يوم | 2026-11-19T10:00:00+03:00 - 2026-11-19T12:00:00+03:00 | Makkah |
-| umm-al-qura-events | لقاء بعنوان الفكرة وحدها لا تكفي | past-date | تبدأ في: 2026/11/19 - 12:30 - مساءً · 1 يوم | 2026-11-19T12:30:00+03:00 - 2026-11-19T14:30:00+03:00 | Makkah |
-| umm-al-qura-events | ورشة عمل بعنوان من الفكرة إلى براءة الاختراع | past-date | تبدأ في: 2026/11/19 - 10:00 - صباحاً · 1 يوم | 2026-11-19T10:00:00+03:00 - 2026-11-19T12:00:00+03:00 | Makkah |
+| umm-al-qura-events | متطلبات الاعتماد البرامجي والوثائق الاساسية | past-date | تبدأ في: 2026/11/30 - 11:00 - صباحاً · 1 يوم | 2026-11-30T11:00:00+03:00 - 2026-11-30T13:00:00+03:00 | Online |
+| umm-al-qura-events | فعالية بعنوان برنامج هندسة الأثر الإعلامي النسخة الثانية | past-date | تبدأ في: 2026/11/30 - 10:00 - صباحاً · 1 يوم | 2026-11-30T10:00:00+03:00 - 2026-11-30T12:00:00+03:00 | Makkah |
 | qassim-university-events | الذكاء الاصطناعي الرشيد في البحث العلمي باستخدام LeapSpace – جزء 2 | past-date | 25 نوفمبر 2026 11:00 صباحًا | 2026-11-25T11:00:00+03:00 - 2026-11-25T13:00:00+03:00 | Buraydah |
+| jouf-university-programs | البرنامج الصيفي بجامعة الجوف 2026 | past-date | 2026-07-08 - نهاية أغسطس 2026 | 2026-07-08T00:00:00+03:00 - 2026-08-31T23:59:00+03:00 | Sakaka |
 | madinah-chamber-events | ⁧‫ورشة عمل‬⁩ اشتراطات ومعايير الحصول على شهادة اعتماد المقاولين | past-date | 2026-09-01T18:00:00 | 2026-09-01T18:00:00+03:00 - 2026-09-01T20:00:00+03:00 | Madinah |
 | madinah-chamber-events | ⁧‫ورشة عمل‬⁩ بالتعاون مع ⁦‪alibaba‬⁩ بعنوان:تصدير منتجات المدينة من المدينة إلى العالم | past-date | 2026-08-31T18:00:00 | 2026-08-31T18:00:00+03:00 - 2026-08-31T20:00:00+03:00 | Madinah |
 | madinah-chamber-events | معسكر التخصصات الجامعية، لاكتشاف تخصصك والتعرّف على التخصصات والمجالات المهنية المتنوعة | past-date | 2026-08-24T18:00:00 | 2026-08-24T18:00:00+03:00 - 2026-08-24T20:00:00+03:00 | Online |
@@ -173,9 +169,9 @@ Sources attempted: 48
 | madinah-chamber-events | برنامج الارشاد البيئي لنظام البيئة ولوائحه التنفيذية | past-date | 2026-07-22T15:00:00 | 2026-07-22T15:00:00+03:00 - 2026-07-22T17:00:00+03:00 | Madinah |
 | informa-connect-saudi-events | Saudi Maritime & Logistics Congress 2025 | past-date | 2025-10-01 - 2025-10-02 | 2025-10-01T09:00:00+03:00 - 2025-10-02T17:20:00+03:00 | Dammam |
 | informa-connect-saudi-events | Saudi HR Week | past-date | 2025-12-14 - 2025-12-17 | 2025-12-14T09:00:00+03:00 - 2025-12-17T15:40:00+03:00 | Riyadh |
+| saudicon-events | القمة الرابعة للملاعب والابتكار الرياضي | past-date | 2026-05-18 - 2026-05-19 | 2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00 | Riyadh |
 | saudicon-events | 4th Stadiums and Sports Innovation Summit | past-date | 2026-05-18 - 2026-05-19 | 2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00 | Riyadh |
 | saudicon-events | 2026年第四届体育场馆与体育创新峰会（4th Stadiums and Sports Innovation Summit） | past-date | 2026-05-18 - 2026-05-19 | 2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00 | Riyadh |
-| saudicon-events | القمة الرابعة للملاعب والابتكار الرياضي | past-date | 2026-05-18 - 2026-05-19 | 2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00 | Riyadh |
 | saudicon-events | ملتقى الذكاء الاصطناعي في الرعاية الصحية 2026 | past-date | 2026-09-13 - 2026-09-14 | 2026-09-13T09:00:00+03:00 - 2026-09-14T18:00:00+03:00 | Riyadh |
-| saudicon-events | AI Health Connect 2026 | past-date | 2026-09-13 - 2026-09-14 | 2026-09-13T09:00:00+03:00 - 2026-09-14T18:00:00+03:00 | Riyadh |
+| saudicon-events | 2026年医疗人工智能大会（AI Health Connect 2026） | past-date | 2026-09-13 - 2026-09-14 | 2026-09-13T09:00:00+03:00 - 2026-09-14T18:00:00+03:00 | Riyadh |
 
