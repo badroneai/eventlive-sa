@@ -65,6 +65,27 @@ function collectEventJsonLd(value, events = []) {
   return events;
 }
 
+// A finished event must not promise a live schedule in its structured data.
+// The English localizer used to replace any still-Arabic Event.description
+// with one generic "... live schedule ..." sentence, on archived pages too
+// (342 pages measured 2026-12-02). The matcher asserts the invariant (no
+// live-schedule/updates/status/agenda or "follow live" claim), not one exact
+// sentence, and is negative-checked right below against the old phrasing.
+const LIVE_CLAIM_PATTERN = /\blive\s+(?:schedule|updates?|status|agenda)\b|\bfollow\s+live\b/i;
+function assertHistoricalDescription(description, label) {
+  assert.ok(!LIVE_CLAIM_PATTERN.test(String(description || '')), `${label}: ended event Event.description promises a live schedule: ${description}`);
+}
+for (const oldPhrasing of [
+  'Verified event timing, venue, directions, live schedule, and official source information on EventLive Saudi Arabia.',
+  'Follow live updates and the official agenda.',
+  'Check the official source and live schedule on EventLive.'
+]) {
+  assert.throws(() => assertHistoricalDescription(oldPhrasing, 'negative-check'), /promises a live schedule/, `negative check: matcher must reject "${oldPhrasing}"`);
+}
+assert.doesNotThrow(() => assertHistoricalDescription('Past event. Gulf Steel Expo in Dhahran from 20/09/2026 to 22/09/2026. Archived from the official source on EventLive.', 'positive-check'));
+let endedEventDescriptionsChecked = 0;
+let endedEventDescriptionsEqualSummary = 0;
+
 function eventJsonLdFromPage($) {
   const events = [];
   $('script[type="application/ld+json"]').each((_, element) => {
@@ -186,6 +207,11 @@ for (const route of registry.routes) {
       for (const eventNode of eventNodes) {
         eventJsonLdNodesChecked += 1;
         assert.ok(eventNode.description?.trim(), `${relative} ${locale} Event nodes must include description`);
+        if (locale === 'en-SA' && String(eventNode.eventStatus || '').includes('EventCompleted')) {
+          assertHistoricalDescription(eventNode.description, `${relative} en-SA`);
+          endedEventDescriptionsChecked += 1;
+          if (eventNode.description === page.$('meta[name="description"]').attr('content')) endedEventDescriptionsEqualSummary += 1;
+        }
         assert.ok(Array.isArray(eventNode.image) && eventNode.image.length > 0, `${relative} ${locale} Event nodes must include image`);
       }
     }
@@ -304,4 +330,6 @@ assert.ok(serviceWorker.includes("pathname.startsWith('/en/')"), 'service worker
 assert.ok(fs.readFileSync(path.join(dist, 'en', 'index.html'), 'utf8').includes("serviceWorker.register('/sw.js', { scope: '/' })"), 'English pages must register the root service worker');
 assert.ok(fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8').includes('https://eventme.live/en/'), 'root llms.txt must advertise the English site');
 
-console.log(`I18N_SITE_OK routes=${registry.routes.length} pages=${registry.routes.length * 2} events=${enCatalog.events.length} event_nodes=${eventJsonLdNodesChecked}`);
+assert.ok(endedEventDescriptionsChecked > 0, 'the ended-event description check must have evaluated at least one page (cannot-evaluate is not a pass)');
+assert.ok(endedEventDescriptionsEqualSummary > 0, 'at least one ended English event must carry the historical summary (the meta description) as its Event.description');
+console.log(`I18N_SITE_OK routes=${registry.routes.length} pages=${registry.routes.length * 2} events=${enCatalog.events.length} event_nodes=${eventJsonLdNodesChecked} ended_descriptions=${endedEventDescriptionsChecked}`);

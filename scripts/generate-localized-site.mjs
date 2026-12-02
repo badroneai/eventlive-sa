@@ -1277,6 +1277,40 @@ function localizeJsonLdValue(value, key = '') {
   return value;
 }
 
+// A page about an event that has finished must not promise a live schedule.
+// localizeJsonLdValue() falls back to one generic sentence ("... live schedule
+// ...") whenever the description is still Arabic after translation; on an
+// archived event that contradicts the page and its own meta description, which
+// already carries the documented historical summary (englishEventDescription).
+// Matches the claim, not one exact sentence, so a reworded fallback is caught too.
+export const LIVE_SCHEDULE_CLAIM_PATTERN = /\blive\s+(?:schedule|updates?|status|agenda)\b|\bfollow\s+live\b/i;
+
+export function reconcileEndedEventJsonLd($, historicalDescription) {
+  if (!historicalDescription) return;
+  $('script[type="application/ld+json"]').each((_, element) => {
+    try {
+      const value = JSON.parse($(element).html() || '{}');
+      // Session subEvents of an archived event carry the same fallback, so the
+      // walk covers every nested Event node, not only the top-level one.
+      let changed = false;
+      const walk = (node) => {
+        if (Array.isArray(node)) return node.forEach(walk);
+        if (!node || typeof node !== 'object') return;
+        const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+        if (types.includes('Event') && LIVE_SCHEDULE_CLAIM_PATTERN.test(String(node.description || ''))) {
+          node.description = historicalDescription;
+          changed = true;
+        }
+        Object.values(node).forEach(walk);
+      };
+      walk(value);
+      if (changed) $(element).html(JSON.stringify(value));
+    } catch {
+      // Malformed JSON-LD is owned by the existing validation, not rewritten here.
+    }
+  });
+}
+
 function translateJsonLd($) {
   $('script[type="application/ld+json"]').each((_, element) => {
     try {
@@ -1559,6 +1593,7 @@ function englishMeta($, relativePath) {
     // composite cannot be dictionary-translated, so rebuild the marker here.
     $('title').text(englishEventTitle($('title').text(), event, originalTitle));
   }
+  if (event && /—\s*منتهية/u.test(originalTitle)) reconcileEndedEventJsonLd($, description);
   $('meta[name="description"]').attr('content', description);
   $('meta[property="og:description"]').attr('content', description);
   $('meta[property="og:title"]').attr('content', $('title').text());
