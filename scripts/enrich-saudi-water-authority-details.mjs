@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { assignEventCategory, categoryLabels, normalizeEventCategoryMetadata } from './category-taxonomy.mjs';
@@ -179,6 +180,39 @@ export function assessSwaCandidate(event, candidates) {
   return { candidate };
 }
 
+// A remote HOLD is evidence only for the exact approved identity attempted
+// in this specific workflow job/attempt. Local candidate contradictions can
+// be re-evaluated without a saved report; an old committed report never
+// waives coverage for an otherwise eligible row in a PR.
+export function swaRemoteEvidenceFingerprint(event, candidates) {
+  const { candidate, reason } = assessSwaCandidate(event, candidates);
+  if (reason) return '';
+  return createHash('sha256').update(JSON.stringify([
+    event.id, event.source_label, event.source_url, event.evidence_url,
+    event.starts_at, event.ends_at, cleanText(event.description || event.rich_summary || event.summary),
+    candidate.id, candidate.matched_catalog_event_id, candidate.source_label,
+    candidate.source_url, candidate.evidence_url, candidate.starts_at, candidate.ends_at,
+    candidate.confidence, candidate.review_status, candidate.publication_gate
+  ])).digest('hex');
+}
+
+function workflowAttempt(env) {
+  if (!env.GITHUB_RUN_ID || !env.GITHUB_RUN_ATTEMPT || !env.GITHUB_JOB || !env.GITHUB_EVENT_NAME
+    || env.GITHUB_EVENT_NAME.startsWith('pull_request')) return null;
+  return { run_id: env.GITHUB_RUN_ID, attempt: env.GITHUB_RUN_ATTEMPT, job: env.GITHUB_JOB, event: env.GITHUB_EVENT_NAME };
+}
+
+export function hasCurrentSwaRemoteHold(event, candidates, report, env = process.env) {
+  const attempt = workflowAttempt(env);
+  if (!attempt || !report?.workflow_attempt || !Object.keys(attempt).every(key => report.workflow_attempt[key] === attempt[key])
+    || report.source !== 'Saudi Water Authority Events' || !Array.isArray(report.held)) return false;
+  const rows = report.held.filter(row => row.id === event.id);
+  const fingerprint = swaRemoteEvidenceFingerprint(event, candidates);
+  return rows.length === 1 && Boolean(fingerprint) && rows[0].evidence_fingerprint === fingerprint &&
+    rows[0].source_url === event.source_url &&
+    ['source-fetch-failed','page-source-mismatch','page-date-evidence-missing','page-date-mismatch'].includes(rows[0].reason);
+}
+
 export async function enrichSwaEvent(event, candidates, fetchPage = fetchSwaPage) {
   const assessed = assessSwaCandidate(event, candidates);
   if (assessed.reason) return { held: true, reason: assessed.reason };
@@ -274,9 +308,10 @@ export async function main() {
   const held = [];
 
   for (const event of targets) {
+    const evidenceFingerprint = swaRemoteEvidenceFingerprint(event, swaCandidates);
     const result = await enrichSwaEvent(event, swaCandidates);
     if (result.held) {
-      const row = { id: event.id, title: event.title, source_url: event.source_url, reason: result.reason };
+      const row = { id: event.id, title: event.title, source_url: event.source_url, reason: result.reason, evidence_fingerprint: evidenceFingerprint };
       held.push(row);
       if (result.fetchError) failed.push({ ...row, reason: result.fetchError });
       continue;
@@ -297,6 +332,7 @@ export async function main() {
 
   const report = {
     generated_at: generatedAt,
+    workflow_attempt: workflowAttempt(process.env),
     catalog: path.relative(root, catalogPath),
     source: 'Saudi Water Authority Events',
     totals: {

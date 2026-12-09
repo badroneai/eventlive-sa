@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
 
-import { enrichSwaEvent } from './enrich-saudi-water-authority-details.mjs';
+import { enrichSwaEvent, assessSwaCandidate, swaRemoteEvidenceFingerprint, hasCurrentSwaRemoteHold } from './enrich-saudi-water-authority-details.mjs';
 
 const eventUrl = 'https://www.swa.gov.sa/en/events/Event-12345';
 const base = {
@@ -64,6 +64,30 @@ assert.equal(failed.reason, 'source-fetch-failed');
 assert.deepEqual(failedEvent, base);
 console.log('SWA identity/date evidence fixtures: 1 accepted, 10 held, no canonical fields changed');
 
+// Test identical identity in current vs stale workflow attempt. Copying a
+// HOLD id, changing approval/date, or relying on a PR checkout cannot waive
+// the coverage gate even if the saved report claims a recent generated_at.
+const currentEnv = { GITHUB_RUN_ID:'123', GITHUB_RUN_ATTEMPT:'2', GITHUB_JOB:'sync', GITHUB_EVENT_NAME:'schedule' };
+const currentReport = { source:'Saudi Water Authority Events',
+  workflow_attempt:{run_id:'123',attempt:'2',job:'sync',event:'schedule'},
+  held:[{ id:base.id, source_url:eventUrl, reason:'source-fetch-failed',
+    evidence_fingerprint:swaRemoteEvidenceFingerprint(base, [approved]) }] };
+assert.equal(hasCurrentSwaRemoteHold(base, [approved], currentReport, currentEnv), true);
+for (const badEnv of [{}, {...currentEnv,GITHUB_RUN_ID:'122'}, {...currentEnv,GITHUB_RUN_ATTEMPT:'1'},
+  {...currentEnv,GITHUB_JOB:'other'}, {...currentEnv,GITHUB_EVENT_NAME:'pull_request'}]) {
+  assert.equal(hasCurrentSwaRemoteHold(base, [approved], currentReport, badEnv), false);
+}
+for (const badReport of [{...currentReport,workflow_attempt:undefined},
+  {...currentReport,held:[{...currentReport.held[0],evidence_fingerprint:''}]},
+  {...currentReport,held:[currentReport.held[0],currentReport.held[0]]},
+  {...currentReport,held:[{...currentReport.held[0],reason:'unexplained'}]}]) {
+  assert.equal(hasCurrentSwaRemoteHold(base, [approved], badReport, currentEnv), false);
+}
+assert.equal(hasCurrentSwaRemoteHold({...base,starts_at:'2026-12-08T09:00:00+03:00'}, [approved], currentReport, currentEnv), false);
+assert.equal(hasCurrentSwaRemoteHold(base, [{...approved,publication_gate:'source-evidence'}], currentReport, currentEnv), false);
+assert.equal(hasCurrentSwaRemoteHold(base, [{...approved,id:'new-candidate'}], currentReport, currentEnv), false);
+console.log('SWA current-attempt HOLD: 1 accepted, 12 stale/changed/unexplained denied');
+
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
 const distEventsPath = path.join(root, 'dist', 'events.json');
@@ -79,11 +103,21 @@ const enrichedCatalog = swaCatalog.filter((event) => event.program_outline?.prov
 
 assert.ok(swaCatalog.length >= 7, 'catalog must include multiple Saudi Water Authority event rows');
 const report = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : undefined;
-const heldIds = new Set((report?.held || []).map(row => row.id));
-// A newly discovered event with conflicting or missing source evidence can be
-// held without forcing live source-sync offline. Unexplained omissions fail.
-assert.ok(swaCatalog.every(event => event.program_outline?.provider === 'Saudi Water Authority' || heldIds.has(event.id)),
-  'SWA catalog rows must be enriched or explicitly recorded HOLD');
+const catalogCandidates = JSON.parse(fs.readFileSync(path.join(root, 'data', 'source_candidates.json'), 'utf8')).candidates || [];
+const swaCandidates = catalogCandidates.filter(candidate => candidate.source_label === 'Saudi Water Authority Events');
+// Coverage is derived from the CURRENT catalog/candidate assessment. A
+// remotely held eligible row may only use current job evidence, never a
+// committed report on a PR or a previous attempt with the same event ID.
+const preflightHeld = [];
+const currentRemoteHeld = [];
+for (const event of swaCatalog) {
+  if (event.program_outline?.provider === 'Saudi Water Authority') continue;
+  const assessment = assessSwaCandidate(event, swaCandidates);
+  if (assessment.reason) { preflightHeld.push({ id: event.id, reason: assessment.reason }); continue; }
+  assert.ok(hasCurrentSwaRemoteHold(event, swaCandidates, report), `${event.id}: eligible but not enriched; no current workflow-attempt remote HOLD evidence`);
+  currentRemoteHeld.push(event.id);
+}
+console.log(`SWA current coverage: enriched=${enrichedCatalog.length} preflight-held=${preflightHeld.length} remote-held=${currentRemoteHeld.length}`);
 
 for (const event of enrichedCatalog) {
   assert.ok(event.program_outline.official_description, `${event.id} must include official description`);

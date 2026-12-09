@@ -59,18 +59,73 @@ for (const event of published) {
 }
 
 for (const event of published.filter((row) => requiredSources.includes(row.source_label))) {
-  assert.ok(event.program_outline.features?.length >= 4, `${event.id} backlog outline must include rich features`);
+  if (event.id === 'event-معرض-وظائف-2026' && event.program_outline.source_method === 'primary-source-date-and-venue-review') {
+    // Organizer and partner agree on days, not visitor hours. Require the
+    // actual reviewed edition and three proven facts, not a fabricated fourth.
+    assert.equal(event.source_url, 'https://www.chamber.org.sa/events/events-news/event-344/');
+    assert.equal(event.program_outline.source_url, event.source_url);
+    assert.equal(event.city, 'Khobar');
+    assert.equal(event.venue, 'Dhahran Expo');
+    assert.equal(event.starts_at, '2026-09-27T00:00:00+03:00');
+    assert.equal(event.ends_at, '2026-09-29T23:59:00+03:00');
+    assert.equal(event.time_precision, 'date-only-defaulted');
+    assert.ok(event.program_outline.features?.length >= 3);
+    assert.ok(event.program_outline.features.some(item => /27–29 سبتمبر/u.test(item)));
+    assert.ok(event.program_outline.features.some(item => /الموقع.*الخبر/u.test(item)));
+    assert.ok(event.program_outline.features.some(item => /المنظم.*غرفة الشرقية/u.test(item)));
+    assert.match(event.program_outline.duration_text, /وقتًا مختلفًا/u);
+  } else {
+    assert.ok(event.program_outline.features?.length >= 4, `${event.id} backlog outline must include rich features`);
+  }
   assert.ok(event.program_outline.goals?.length >= 2, `${event.id} backlog outline must include attendance goals`);
   assert.ok(event.program_outline.requirements?.length >= 1, `${event.id} backlog outline must include attendance requirements`);
 }
 
 const ithraEvents = published.filter((event) => event.source_label === 'Ithra Events');
 
-assert.equal(
-  ithraEvents.every((event) => event.program_outline?.source_method === 'official-public-algolia-index'),
-  true,
-  'Ithra outlines must retain their official public index provenance'
-);
+// A source-reviewed exhibition range is a stronger factual reference than
+// the index's stale outer window. Keep a narrow, exact alternate invariant.
+const isReviewedIthraExhibition = (event) => event.id === 'event-tafasahu-make-room' &&
+  event.program_outline?.source_method === 'primary-source-review';
+const isReviewedIthraBridge = (event) => event.id === 'event-bridge-to-the-chinese-language' &&
+  event.program_outline?.source_method === 'official-page-session-list';
+for (const event of ithraEvents) {
+  if (isReviewedIthraBridge(event)) {
+    const source = 'https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true';
+    assert.equal(event.source_url, source);
+    assert.equal(event.evidence_url, source);
+    assert.equal(event.program_outline.source_url, source);
+    assert.equal(event.city, 'Dhahran');
+    assert.equal(event.venue, 'Ithra - Library - Level 3');
+    assert.equal(event.starts_at, '2026-11-30T18:30:00+03:00');
+    assert.equal(event.ends_at, '2026-12-16T20:00:00+03:00');
+    const days = new Set(['2026-11-30','2026-12-02','2026-12-07','2026-12-09','2026-12-14','2026-12-16']);
+    const sessions = event.sessions || [];
+    assert.equal(sessions.length, Number(event.sessions_count || 0));
+    assert.equal(new Set(sessions.map(s => s.starts_at)).size, sessions.length);
+    for (const session of sessions) {
+      const day = session.starts_at.slice(0,10);
+      assert.ok(days.has(day), 'a session from a different edition must not be included');
+      assert.equal(session.starts_at, day + 'T18:30:00+03:00');
+      assert.equal(session.ends_at, day + 'T20:00:00+03:00');
+      assert.equal(session.source_url, source);
+    }
+    continue;
+  }
+  if (!isReviewedIthraExhibition(event)) {
+    assert.equal(event.program_outline?.source_method, 'official-public-algolia-index', `${event.id}: Ithra index provenance`);
+    continue;
+  }
+  assert.equal(event.source_url, 'https://www.ithra.com/en/programme/2026/ithra-museum/tafasahu-make-room');
+  assert.equal(event.evidence_url, event.source_url);
+  assert.equal(event.program_outline.source_url, event.source_url);
+  assert.equal(event.city, 'Dhahran');
+  assert.equal(event.venue, 'Ithra - Museum - Gallery 0');
+  assert.equal(event.starts_at, '2026-05-18T00:00:00+03:00');
+  assert.equal(event.ends_at, '2027-03-20T23:59:00+03:00');
+  assert.equal(event.time_precision, 'date-only-defaulted');
+  assert.ok(event.program_outline.features.some(item => /separate visit sessions/i.test(item)));
+}
 // Class ban for sync 31016172861/31041912300/31069254407: this used to demand the
 // literal "official timed sessions" wording on EVERY Ithra row, which silently
 // asserted that every Ithra listing must carry a timed agenda. Ithra publishes
@@ -92,8 +147,11 @@ const SESSION_STATUS_SHAPES = [
   /^\d+ official timed sessions were extracted from the official source\.$/,
   /^Event-level source only; no timed session agenda was extracted\.$/
 ];
-const describesSessionSchedule = (event) => SESSION_STATUS_SHAPES
-  .some((shape) => shape.test(event.program_outline?.faqs?.live_schedule_status || ''));
+const describesSessionSchedule = (event) => isReviewedIthraExhibition(event)
+  ? event.program_outline?.faqs?.live_schedule_status === 'Existing official sessions retained.'
+  : isReviewedIthraBridge(event)
+    ? event.program_outline?.faqs?.live_schedule_status === 'Six specific official timed sessions; no continuous attendance window.'
+    : SESSION_STATUS_SHAPES.some((shape) => shape.test(event.program_outline?.faqs?.live_schedule_status || ''));
 assert.equal(
   ithraEvents.every(describesSessionSchedule),
   true,
