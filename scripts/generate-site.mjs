@@ -1,5 +1,6 @@
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import crypto from 'node:crypto';
+import { renderNeutralCover } from './neutral-event-cover.mjs';
 import { sessionCalendarInfo, writeSessionCalendarFolder } from './session-calendar-pilot.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +27,7 @@ import { CITY_NAME_REGISTRY, cityNameBySlug } from './city-name-registry.mjs';
 import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
 import { renderCityPlacesJsonLd, renderCityPlacesSection } from './city-places-render.mjs';
 import { LEGACY_CATEGORY_REDIRECTS, LEGACY_REDIRECT_PAGES, LEGACY_TOP_LEVEL_REDIRECTS } from './legacy-redirect-pages.mjs';
-import { createContentTranslator } from './content-translation-cache.mjs';
+import { createContentTranslator, normalizeContentText } from './content-translation-cache.mjs';
 import { ARABIC_DAYS_LABEL_JS, DURATION_LABEL_RUNTIME_JS } from './duration-label.mjs';
 import { eventDateRangeLabel, isMultiDayEvent } from './event-date-range.mjs';
 import { canonicalEventSlug, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
@@ -115,6 +116,11 @@ function organizerJsonLdForEvent(event = {}) {
 }
 
 fs.mkdirSync(distDir, { recursive: true });
+// Copy the exact, licensed source fonts to the public tree on every build, including incremental ones.
+const cardFontNames = ['IBMPlexSansArabic-Regular.woff2','IBMPlexSansArabic-Bold.woff2','IBMPlexSans-Regular.woff2','IBMPlexSans-Bold.woff2','OFL-Arabic.txt'];
+const cardFontOutput = path.join(distDir, 'assets', 'fonts', 'eventlive');
+fs.mkdirSync(cardFontOutput, { recursive: true });
+for (const name of cardFontNames) fs.copyFileSync(new URL(`../assets/fonts/eventlive/${name}`, import.meta.url),path.join(cardFontOutput,name));
 fs.mkdirSync(reportsDir, { recursive: true });
 const initialArabicHtmlHashes = snapshotArabicHtmlHashes();
 const resetGeneratedDirs = incrementalBuild
@@ -140,6 +146,7 @@ fs.mkdirSync(coversDir, { recursive: true });
 const cityPlacesData = loadCityPlacesFile();
 const cityPlacesMap = cityPlacesBySlug(cityPlacesData);
 
+const { eventCardDesignCss, refineCatalogCards, isReviewedMismatchedCrop, coverIllustrationNote } = await import('./event-card-design.mjs');
 const brandVisual = '<span class="brand-word" aria-label="EventLive"><span class="brand-sr">EventLive</span><span aria-hidden="true">EventL<span class="live-i">ı</span>ve</span></span>';
 const brandCss = `<style id="eventlive-brand-pulse">
 @keyframes eventliveLiveDotPulse {
@@ -828,27 +835,6 @@ function eventIdentity(event) {
   return `${normalizeArabicSearch(event.title || '')}|${event.starts_at || ''}|${normalizeSaudiCity(event.city || event.venue || '', 'Saudi Arabia')}`;
 }
 
-function coverTitleLines(title) {
-  const words = String(title || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-  if (!words.length) return ['EventLive'];
-  const hasArabic = /[\u0600-\u06ff]/.test(title);
-  const softLimit = hasArabic ? 24 : 20;
-  const maxLines = 5;
-  const lines = [];
-  let current = '';
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length > softLimit && current && lines.length < maxLines - 1) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = candidate;
-    }
-  }
-  if (current) lines.push(current);
-  return lines.length > maxLines ? [...lines.slice(0, maxLines - 1), lines.slice(maxLines - 1).join(' ')] : lines;
-}
-
 function coverContentSignature(event) {
   return crypto.createHash('sha1').update(`${event.title || ''}|${event.city || ''}`).digest('hex').slice(0, 16);
 }
@@ -875,8 +861,11 @@ function enTitleExactMap() {
   for (const category of CATEGORY_TAXONOMY) map[category.label_ar] = category.label_en;
   for (const entry of Object.values(contentTranslator.cache.entries || {})) {
     if (!entry?.source || !entry?.text) continue;
-    if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !map[entry.text]) map[entry.text] = entry.source;
-    else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !map[entry.source]) map[entry.source] = entry.text;
+    const source = normalizeContentText(entry.source);
+    const translated = normalizeContentText(entry.text);
+    if (!source || !translated) continue;
+    if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !map[translated]) map[translated] = source;
+    else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !map[source]) map[source] = translated;
   }
   cachedEnTitleExactMap = map;
   return map;
@@ -886,8 +875,8 @@ function enTitleExactMap() {
 // settled event.title/event.title_original for this build (same ordering
 // requirement as fallbackCover() above — see buildEvents()).
 function resolveEventTitleEn(event) {
-  const trimmedTitle = String(event.title || '').trim();
-  return event.title_original || enTitleExactMap()[trimmedTitle] || event.title;
+  const trimmedTitle = normalizeContentText(event.title);
+  return normalizeContentText(event.title_original || enTitleExactMap()[trimmedTitle] || event.title);
 }
 
 function coverContentSignatureEn(titleEn, city) {
@@ -905,13 +894,10 @@ function fallbackCoverEn(event, titleEn) {
   const file = `${event.file_slug || event.id}.svg`;
   const fullPath = path.join(coversEnDir, file);
   const cityEn = event.city || 'Saudi Arabia';
-  const titleLines = coverTitleLines(titleEn);
-  const fontSize = titleLines.length <= 2 ? 60 : titleLines.length === 3 ? 52 : 44;
-  const lineHeight = Math.round(fontSize * 1.24);
-  const firstY = 320 - Math.round(((titleLines.length - 1) * lineHeight) / 2);
-  const titleText = titleLines.map((line, index) => `<text x="700" y="${firstY + index * lineHeight}" text-anchor="middle" direction="ltr" unicode-bidi="plaintext" fill="#fff" font-family="Arial, sans-serif" font-size="${fontSize}" font-weight="800" paint-order="stroke" stroke="rgba(7,35,28,.34)" stroke-width="5" stroke-linejoin="round">${escapeHtml(line)}</text>`).join('');
-  const hue = Math.abs([...String(event.id || titleEn)].reduce((sum, char) => sum + char.charCodeAt(0), 0)) % 360;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788" role="img" aria-label="${escapeHtml(titleEn)}"><!-- eventlive-cover-signature: ${coverContentSignatureEn(titleEn, cityEn)} --><title>${escapeHtml(titleEn)}</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${hue} 48% 22%)"/><stop offset="1" stop-color="hsl(${(hue + 48) % 360} 54% 38%)"/></linearGradient><pattern id="p" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 36h72M36 0v72" stroke="rgba(255,255,255,.11)" stroke-width="2"/></pattern></defs><rect width="1400" height="788" fill="url(#g)"/><rect width="1400" height="788" fill="url(#p)"/><rect x="72" y="92" width="1256" height="604" rx="42" fill="rgba(7,35,28,.18)" stroke="rgba(255,255,255,.12)"/><circle cx="1160" cy="154" r="126" fill="rgba(229,72,77,.2)"/><text x="700" y="166" text-anchor="middle" fill="#f7df9a" font-family="Arial, sans-serif" font-size="38" font-weight="700">${platformName}</text>${titleText}<text x="700" y="650" text-anchor="middle" fill="rgba(255,255,255,.84)" font-family="Arial, sans-serif" font-size="32" font-weight="700">${escapeHtml(cityEn)}</text></svg>`;
+  const svg = renderNeutralCover({
+    title: titleEn, city: cityEn, categoryKey: event.category_slug,
+    locale: 'en', signature: coverContentSignatureEn(titleEn, cityEn)
+  });
   writeText(fullPath, svg);
   return `/assets/event-covers/en/${file}`;
 }
@@ -919,19 +905,10 @@ function fallbackCoverEn(event, titleEn) {
 function fallbackCover(event) {
   const file = `${event.file_slug || event.id}.svg`;
   const fullPath = path.join(coversDir, file);
-  const titleLines = coverTitleLines(event.title);
-  const hasArabic = /[\u0600-\u06ff]/.test(event.title || '');
-  const fontSize = titleLines.length <= 2 ? 60 : titleLines.length === 3 ? 52 : 44;
-  const lineHeight = Math.round(fontSize * 1.24);
-  const firstY = 320 - Math.round(((titleLines.length - 1) * lineHeight) / 2);
-  const titleText = titleLines.map((line, index) => `<text x="700" y="${firstY + index * lineHeight}" text-anchor="middle" direction="${hasArabic ? 'rtl' : 'ltr'}" unicode-bidi="plaintext" fill="#fff" font-family="Arial, sans-serif" font-size="${fontSize}" font-weight="800" paint-order="stroke" stroke="rgba(7,35,28,.34)" stroke-width="5" stroke-linejoin="round">${escapeHtml(line)}</text>`).join('');
-  const hue = Math.abs([...String(event.id || event.title)].reduce((sum, char) => sum + char.charCodeAt(0), 0)) % 360;
-  // The content-signature comment is not read back by the generator (the
-  // build always rewrites every generated-cover event from its current
-  // event.title/city \u2014 see buildEvents()), but it makes drift auditable: any
-  // cover whose baked signature no longer matches sha1(title|city) is stale
-  // by inspection, without decoding the title text out of the SVG glyphs.
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788" role="img" aria-label="${escapeHtml(event.title)}"><!-- eventlive-cover-signature: ${coverContentSignature(event)} --><title>${escapeHtml(event.title)}</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${hue} 48% 22%)"/><stop offset="1" stop-color="hsl(${(hue + 48) % 360} 54% 38%)"/></linearGradient><pattern id="p" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 36h72M36 0v72" stroke="rgba(255,255,255,.11)" stroke-width="2"/></pattern></defs><rect width="1400" height="788" fill="url(#g)"/><rect width="1400" height="788" fill="url(#p)"/><rect x="72" y="92" width="1256" height="604" rx="42" fill="rgba(7,35,28,.18)" stroke="rgba(255,255,255,.12)"/><circle cx="1160" cy="154" r="126" fill="rgba(229,72,77,.2)"/><text x="700" y="166" text-anchor="middle" fill="#f7df9a" font-family="Arial, sans-serif" font-size="38" font-weight="700">${platformName}</text>${titleText}<text x="700" y="650" text-anchor="middle" fill="rgba(255,255,255,.84)" font-family="Arial, sans-serif" font-size="32" font-weight="700">${escapeHtml(cityLabel(event.city || 'Saudi Arabia'))}</text></svg>`;
+  const svg = renderNeutralCover({
+    title: event.title, city: cityLabel(event.city || 'Saudi Arabia'),
+    categoryKey: event.category_slug, locale: 'ar', signature: coverContentSignature(event)
+  });
   writeText(fullPath, svg);
   return `/assets/event-covers/${file}`;
 }
@@ -1219,8 +1196,10 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   }, venueRegistry);
   const venueCoordinates = coordinatesQuery(venueLocation);
   const detailUrl = `./events/${fileSlug}.html`;
-  const originalImage = remoteImageCandidate(raw.original_image_url, raw.image_url, raw.image, previous.original_image_url, previous.image_url);
-  const imageUrl = localizeEventImage(raw.cached_image_url || previous.cached_image_url || raw.image_url || raw.image || previous.image_url || '');
+  const imageCandidate = raw.cached_image_url || previous.cached_image_url || raw.image_url || raw.image || previous.image_url || '';
+  const suppressReviewedCrop = isReviewedMismatchedCrop(raw.id || previous.id, imageCandidate);
+  const originalImage = suppressReviewedCrop ? '' : remoteImageCandidate(raw.original_image_url, raw.image_url, raw.image, previous.original_image_url, previous.image_url);
+  const imageUrl = suppressReviewedCrop ? '' : localizeEventImage(imageCandidate);
   const event = {
     ...previous,
     ...raw,
@@ -1293,6 +1272,11 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     catalog_group: sourceGroup,
     richness_score: Number(raw.richness_score ?? previous.richness_score ?? 3)
   };
+  if (suppressReviewedCrop) {
+    // The generated cover is a card illustration, not a source photograph.
+    delete event.cached_image_url;
+    event.image_source_url = event.source_url || '';
+  }
   if (isOnlineEvent(event)) {
     event.city = 'Online';
     event.city_label = cityLabel('Online');
@@ -1795,7 +1779,7 @@ function clockPrecisionRuntimeScript() {
   function runtimeDate(value) {
     var date = new Date(value);
     return Number.isFinite(date.getTime())
-      ? new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(date)
+      ? (runtimeDate.formatter ||= new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' })).format(date)
       : '';
   }`;
 }
@@ -2070,7 +2054,7 @@ function eventCard(event, prefix = './') {
   // first three positions `.facet-page .card-body .meta .chip:nth-child(n+4)`
   // keeps visible on mobile; a 4th chip would silently disappear at 360px.
   const dateChipClass = multiDay ? ' date-tab' : '';
-  return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}"><img class="cover" src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" /><div class="card-body"><h2 class="title"><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h2><p>${escapeHtml(event.summary)}</p><div class="meta"><span class="chip${statusClass}" data-runtime-status ${runtimeAttrs(event)}>${escapeHtml(event.status_label)}</span><span class="chip${dateChipClass}">${escapeHtml(dateChip)}</span><span class="chip" data-live-time ${runtimeAttrs(event)}>${escapeHtml(staticWhenText(event))}</span><span class="chip">${escapeHtml(cityLabel(event.city))}</span><span class="chip">${escapeHtml(event.category_label)}</span></div><a class="cta" href="${escapeHtml(detail)}">تفاصيل الحضور</a></div></article>`;
+  return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}"><img class="cover" src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" /><div class="card-body">${coverIllustrationNote(image)}<h2 class="title"><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h2><p>${escapeHtml(event.summary)}</p><div class="meta"><span class="chip${statusClass}" data-runtime-status ${runtimeAttrs(event)}>${escapeHtml(event.status_label)}</span><span class="chip${dateChipClass}">${escapeHtml(dateChip)}</span><span class="chip" data-live-time ${runtimeAttrs(event)}>${escapeHtml(staticWhenText(event))}</span><span class="chip">${escapeHtml(cityLabel(event.city))}</span><span class="chip">${escapeHtml(event.category_label)}</span></div><a class="cta" href="${escapeHtml(detail)}">تفاصيل الحضور</a></div></article>`;
 }
 
 function attendanceFacts(event) {
@@ -4202,6 +4186,7 @@ function writeCatalogFiles(events) {
     category_url: event.category_url,
     starts_at: event.starts_at,
     ends_at: event.ends_at,
+    time_precision: event.time_precision || 'unknown',
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -6427,7 +6412,7 @@ function homeEventCard(event) {
           <span class="chips">${chips}</span>
         </a>
         <div class="card-body">
-          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}</div>
+          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${coverIllustrationNote(image)}</div>
           <h3><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h3>
           <div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>
           <div class="card-foot">
@@ -7302,7 +7287,9 @@ function patchHomePage(events) {
   const indexPath = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexPath)) return false;
   const html = fs.readFileSync(indexPath, 'utf8');
-  const now = Date.now();
+  // One build snapshot for all home timeline windows and month day anchors.
+  // A build may cross midnight in Riyadh before rendering this page.
+  const now = Date.parse(buildAt);
   const upcoming = sortEventsByStart(events.filter((event) => event.status !== 'ended'));
   const todayKey = riyadhDateKey(now);
   const tomorrowKey = riyadhDateKey(now + (24 * 60 * 60 * 1000));
@@ -7592,6 +7579,7 @@ function patchEventsBrowsePage(events) {
 
   next = enhanceHomeRuntime(next, events);
   next = hideOwnerOnlyPublicLinks(next);
+  next = refineCatalogCards(next, clockPrecisionRuntimeScript());
   if (next !== html) fs.writeFileSync(eventsPath, next, 'utf8');
   return next !== html;
 }
@@ -8668,6 +8656,7 @@ function decorateBrandHtml(html, filePath) {
   // analytics comment that reached 4 copies, and as the Plausible tag that reached
   // 13: a strip that does not match everything the append wrote.
   next = next.replace(/<style id="eventlive-brand-pulse">[\s\S]*?<\/style>\s*/g, '');
+  next = next.replace(/<style id="eventlive-card-design">[\s\S]*?<\/style>\s*/g, '');
   next = next.replace(/<script defer(?:="")? data-domain="eventme\.live" src="https:\/\/plausible\.io\/js\/script\.tagged-events\.js"><\/script>\s*/g, '');
   // Provider-agnostic on purpose. The previous form spelled the vendor out
   // ("self-hosted Umami") while analyticsHeadSnippet emits ANALYTICS.provider
@@ -8695,7 +8684,8 @@ function decorateBrandHtml(html, filePath) {
   if (!/<(?:pre|textarea)\b/i.test(next)) {
     next = next.replace(/\n[ \t]*(?:\n[ \t]*)+/g, '\n');
   }
-  next = next.replace(/<\/head>/i, `  ${brandCss}\n</head>`);
+  const cardStyles = /<article\b[^>]*data-event-start=|id="eventGrid"/.test(next) ? eventCardDesignCss : '';
+  next = next.replace(/<\/head>/i, `  ${brandCss}${cardStyles}\n</head>`);
   if (!isOwnerOnlyPage(filePath)) {
     next = next.replace(/<\/head>/i, `  ${analyticsHeadSnippet()}\n</head>`);
     next = next.replace(/<\/body>/i, `${analyticsRuntimeScript()}\n</body>`);
