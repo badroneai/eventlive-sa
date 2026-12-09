@@ -30,7 +30,10 @@ assert.match(html, new RegExp(`<span><b>${cityCount}</b>مدينة</span>`), 'ho
 assert.match(html, new RegExp(`<span><b>${liveReadyCount}</b>فعالية بوقت رسمي</span>`), 'home board must reflect official schedule count');
 assert.match(html, new RegExp(`${events.length}\\s+فعالية من\\s+\\d+\\s+مصدرًا مسجلًا`), 'home trust band must reflect catalog size');
 
-const now = Date.now();
+// Assert the built snapshot, not the runner wall clock: a build/test pair
+// can cross a Riyadh midnight or a live-event boundary.
+const now = Date.parse(eventsIndex.generated_at || '');
+assert.ok(Number.isFinite(now), 'dist/events.json must report a valid build timestamp');
 const dateKey = (value) => new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Riyadh'
 }).format(new Date(value));

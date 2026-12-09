@@ -68,6 +68,14 @@ assert.equal(eventCountLabel(0), '0 فعالية', 'zero must not crash and must
   assert.deepEqual(decDays.map((day) => day.key), ['2026-12-30', '2026-12-31'], 'December reference must not roll into January');
   assert.equal(decDays[0].events.length + decDays[1].events.length, 0, 'the January-dated fixture event must never attach to a December day');
 
+  // CI95 crossed midnight between build and test (20:59Z -> 21:01Z).
+  // The artifact's expected calendar stays tied to its own build instant.
+  const beforeMidnight = Date.parse('2026-12-09T23:59:59+03:00');
+  const afterMidnight = Date.parse('2026-12-10T00:00:01+03:00');
+  assert.equal(remainingMonthDays([], beforeMidnight).length, 23);
+  assert.equal(remainingMonthDays([], afterMidnight).length, 22);
+  assert.equal(remainingMonthDays([], beforeMidnight)[0].key, '2026-12-09');
+
   // The last day of the month as the reference: still exactly 1 remaining day.
   const lastDayReference = Date.parse('2026-07-31T22:00:00+03:00');
   const lastDayDays = remainingMonthDays([], lastDayReference);
@@ -113,6 +121,7 @@ const distDir = path.join(root, 'dist');
 const indexPath = path.join(distDir, 'index.html');
 const enIndexPath = path.join(distDir, 'en', 'index.html');
 const thisMonthPath = path.join(distDir, 'this-month.html');
+const thisMonthJsonPath = path.join(distDir, 'this-month.json');
 const enThisMonthPath = path.join(distDir, 'en', 'this-month.html');
 const eventsPath = path.join(distDir, 'events.json');
 
@@ -120,6 +129,7 @@ for (const [label, p] of [
   ['dist/index.html', indexPath],
   ['dist/en/index.html', enIndexPath],
   ['dist/this-month.html', thisMonthPath],
+  ['dist/this-month.json', thisMonthJsonPath],
   ['dist/en/this-month.html', enThisMonthPath],
   ['dist/events.json', eventsPath]
 ]) {
@@ -151,10 +161,15 @@ assert.ok(
 // 4b. The month section's card list must follow the same usedIds-exclusion
 // chain as today/tomorrow/week (soon -> tomorrow -> week -> month), mirrored
 // here exactly as scripts/generate-site.mjs's patchHomePage computes it.
-const now = Date.now();
+// Assert the built snapshot, not the runner wall clock: a build/test pair
+// can cross a Riyadh midnight or a live-event boundary.
+const now = Date.parse(eventsIndex.generated_at || '');
+assert.ok(Number.isFinite(now), 'dist/events.json must report a valid build timestamp');
 const dateKey = (value) => new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Riyadh'
 }).format(new Date(value));
+const monthIndex = JSON.parse(fs.readFileSync(thisMonthJsonPath, 'utf8'));
+assert.equal(monthIndex.generated_at, eventsIndex.generated_at, 'month anchors and public catalog must come from the same build snapshot');
 const todayKey = dateKey(now);
 const tomorrowKey = dateKey(now + 86400000);
 const weekLimit = now + (7 * 86400000);
@@ -203,6 +218,8 @@ const stripMatch = indexHtml.match(/(<ul class="cal-strip" role="list"[^>]*>)([\
 assert.ok(stripMatch, 'dist/index.html must expose the calendar strip as a real <ul class="cal-strip" role="list"> immediately before the month section head');
 const stripCellCount = (stripMatch[2].match(/class="cal-day/g) || []).length;
 assert.equal(stripCellCount, expectedDays.length, 'calendar strip day count must equal the remaining days of the current Riyadh month');
+const actualDayKeys = [...stripMatch[2].matchAll(/class="cal-day(?: has-events)?" data-day="([^"]+)"/g)].map((match) => match[1]);
+assert.deepEqual(actualDayKeys, expectedDays.map(day => day.key), 'calendar cell keys must exactly match the built Riyadh day range');
 const expectedLinkedDays = expectedDays.filter((day) => day.events.length).map((day) => day.key);
 const actualLinkedDays = [...stripMatch[2].matchAll(/class="cal-day has-events" data-day="([^"]+)"/g)].map((match) => match[1]);
 assert.deepEqual(actualLinkedDays.sort(), expectedLinkedDays.sort(), 'exactly the days with events must be linked/dotted, no more, no less');
@@ -286,5 +303,7 @@ assert.doesNotMatch(enMonthChromeMatch[0], /[ء-ي]/u, 'English month section ch
 const enStripSplit = enMonthChromeMatch[0].match(/^(<ul class="cal-strip"[^>]*>)([\s\S]*?)<\/ul>/);
 assert.ok(enStripSplit, 'dist/en/index.html calendar strip must close its own </ul> inside the month section chrome block');
 assertStripAriaContract(enStripSplit[1], enStripSplit[2], 'dist/en/index.html');
+const enDayKeys = [...enStripSplit[2].matchAll(/class="cal-day(?: has-events)?" data-day="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(enDayKeys, expectedDays.map(day => day.key), 'English calendar cell keys must exactly match the same built snapshot');
 
 console.log(`home-month-calendar-regression-test: ok month_events=${expectedMonth.length} remaining_days=${expectedDays.length} linked_days=${expectedLinkedDays.length}`);

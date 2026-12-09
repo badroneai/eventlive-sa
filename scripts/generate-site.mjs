@@ -7279,7 +7279,9 @@ function patchHomePage(events) {
   const indexPath = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexPath)) return false;
   const html = fs.readFileSync(indexPath, 'utf8');
-  const now = Date.now();
+  // One build snapshot for all home timeline windows and month day anchors.
+  // A build may cross midnight in Riyadh before rendering this page.
+  const now = Date.parse(buildAt);
   const upcoming = sortEventsByStart(events.filter((event) => event.status !== 'ended'));
   const todayKey = riyadhDateKey(now);
   const tomorrowKey = riyadhDateKey(now + (24 * 60 * 60 * 1000));
