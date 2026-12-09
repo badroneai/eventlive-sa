@@ -119,14 +119,19 @@ function parseMiskDate(value = '', endOfDay = false) {
   const [, day, month, year] = match;
   const monthNumber = monthMap[month.toLowerCase()];
   if (!monthNumber) return '';
+  const y = Number(year), m = Number(monthNumber), d = Number(day);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return '';
   return `${year}-${monthNumber}-${String(day).padStart(2, '0')}T${endOfDay ? '18:00:00' : '09:00:00'}+03:00`;
 }
 
 function parseDateRange(text) {
-  const match = text.match(/Program Start\/End Date\s+(.+?)\s+-\s+(.+?)\s+Applications open/i);
+  // Actual source may give one shared year (e.g. 01 Apr - 31 Dec 2026)
+  // or two explicit years. Reject ambiguity if a missing year would reverse the range.
+  const match = text.match(/Program Start\/End Date\s+(\d{1,2}\s+[A-Za-z]{3})(?:\s+(\d{4}))?\s*[-–]\s*(\d{1,2}\s+[A-Za-z]{3})\s+(\d{4})/i);
   if (!match) return {};
-  const startsAt = parseMiskDate(match[1]);
-  const endsAt = parseMiskDate(match[2], true);
+  const startsAt = parseMiskDate(`${match[1]} ${match[2] || match[4]}`);
+  const endsAt = parseMiskDate(`${match[3]} ${match[4]}`, true);
   if (!startsAt || !endsAt || new Date(endsAt) < new Date(startsAt)) return {};
   return {
     starts_at: startsAt,
@@ -136,7 +141,8 @@ function parseDateRange(text) {
 
 function parseApplicationClose(text) {
   const match = text.match(/Application Close\s+(\d{1,2}\s+[A-Za-z]{3}\s+\d{4})/i);
-  return match ? parseMiskDate(match[1], true) : '';
+  // The source gives only a calendar date, not a closing clock.
+  return match ? parseMiskDate(match[1], true).slice(0, 10) : '';
 }
 
 function keepPlausibleRegistrationDeadline(deadline, startsAt) {
@@ -148,14 +154,10 @@ function keepPlausibleRegistrationDeadline(deadline, startsAt) {
 
 function parseCandidateDeadline(candidate = {}) {
   const summary = String(candidate.summary || '');
-  const startsAt = candidate.starts_at || '';
-  const startYear = startsAt.slice(0, 4);
-  if (!startYear) return '';
-  const match = summary.match(/Applications closing on\s+(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})/i);
+  // Do not borrow the program start year to manufacture an application date.
+  const match = summary.match(/Applications closing on\s+(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})\s+(\d{4})/i);
   if (!match) return '';
-  const month = monthMap[match[2].toLowerCase()];
-  if (!month) return '';
-  return `${startYear}-${month}-${String(match[1]).padStart(2, '0')}T18:00:00+03:00`;
+  return parseMiskDate(`${match[1]} ${match[2]} ${match[3]}`, true).slice(0, 10);
 }
 
 // Misk program pages prepend tab labels, a metadata grid, and UI chrome
@@ -238,13 +240,21 @@ function applyProgram(event, details, fallback = {}) {
   if (validRange(details.starts_at, details.ends_at)) {
     event.starts_at = details.starts_at;
     event.ends_at = details.ends_at;
+    event.time_precision = 'date-only-defaulted';
   } else if (validRange(fallback.starts_at, fallback.ends_at)) {
     event.starts_at = fallback.starts_at;
     event.ends_at = fallback.ends_at;
   }
   const fallbackDeadline = parseCandidateDeadline(fallback);
   const registrationDeadline = details.registration_deadline || fallbackDeadline;
-  if (registrationDeadline) event.registration_deadline = registrationDeadline;
+  if (registrationDeadline) {
+    event.registration_deadline = registrationDeadline;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(registrationDeadline)) {
+      const today = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Riyadh' }).format(new Date());
+      if (registrationDeadline < today) event.registration_status = 'closed';
+      else if (event.registration_status === 'closed') delete event.registration_status;
+    }
+  }
   // `event.summary` is a value THIS writer generated on a previous run. It is only
   // safe as a fallback once the attribution sentence is stripped back off, otherwise
   // the suffix is re-appended to itself every run (see source-attribution-utils.mjs).

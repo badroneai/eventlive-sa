@@ -5446,9 +5446,9 @@
       "source": "Hayy Cinema | Aflam Sudan x Hayy Cinema",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "حي سينما | أفلام السودان × حي سينما",
-      "method": "llm-agent",
-      "translated_at": "2026-07-27T20:14:10.045Z"
+      "text": "سينما حي جميل | أفلام السودان",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "28c5cd39f7ae3ad881f493c9fdebb443ef98130d": {
       "source": "The FEI Endurance World Championship for Seniors 2026 arrives in AlUla for a spectacular celebration of elite equestrian sport, culture and community. Across a demanding 160km desert course, 200 world-class riders and horses from more than 45 nations will compete through AlUla’s extraordinary landscapes, while visitors enjoy immersive cultural experiences, live entertainment, family activities and authentic Arabian equestrian heritage.",
@@ -5598,9 +5598,9 @@
       "source": "Hayy Cinema | Victory of Youth \"Intisar Al Shabab\" (1941)",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "سينما حي | انتصار الشباب (1941)",
-      "method": "llm-agent",
-      "translated_at": "2026-07-27T20:14:10.037Z"
+      "text": "سينما حي جميل | انتصار الشباب (1941)",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "b231522d6c1bb799ea748ed3faabee238842c6bf": {
       "source": "Title : Victory of Youth “Intisar Al Shabab” (انتصار الشباب) Running time: 2h5m Director: Ahmad Badrakhan Country: Egypt Year: 1941 Language: Arabic Subtitles: English Synopsis : The young composer Wahid is struggling with his sister, singer Nadia, to make a living. Nadia falls in love with wealthy Mohy, but his mother opposes while Wahid also loves a wealthy girl and agrees with her brother to marry her. Back to what's on -->",
@@ -49718,9 +49718,9 @@
       "source": "Free",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "مجانا",
-      "method": "argos-mt",
-      "translated_at": "2026-07-31T19:51:20.906Z"
+      "text": "مجاني",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
     },
     "d96986b0db9d11e1cc99d18a4d2f94f1f4fe32cd": {
       "source": "منطقة عسير",
@@ -50238,9 +50238,9 @@
       "source": "Ithra - Children's Museum",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "متحف الأطفال",
-      "method": "argos-mt",
-      "translated_at": "2026-07-31T19:51:20.906Z"
+      "text": "إثراء – متحف الطفل",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "23bfce5454a78a447326d022e9a2cfc9fde6a0a7": {
       "source": "Children's Museum",
@@ -72646,9 +72646,9 @@
       "source": "Hop on our Trolley Show for an engaging journey through various objects! Explore the wonders of science, history and discover fascinating facts that will ignite your curiosity!",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "اقفزوا في برنامجنا للترولي لرحلة مشبوهة عبر أشياء مختلفة استكشاف عجائب العلم والتاريخ واكتشاف الحقائق المذهلة التي ستشعل فضولك",
-      "method": "argos-mt",
-      "translated_at": "2026-09-01T21:46:25.669Z"
+      "text": "جولة تفاعلية ممتعة للتعرف على أشياء متنوعة واستكشاف العلوم والتاريخ واكتشاف حقائق تنمّي الفضول.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
     },
     "f9ff6308848fb82e16e23c3c6f4d0e159dd135e8": {
       "source": "٢ سبتمبر ٢٠٢٦ في ٠٦:٠٠ م إلى ٣١ أكتوبر ٢٠٢٦ في ٠٦:١٥ م",
@@ -75350,9 +75350,9 @@
       "source": "Museum - Gallery 3",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "المتحف - المعرض 3",
-      "method": "argos-mt",
-      "translated_at": "2026-09-15T16:29:20.546Z"
+      "text": "المتحف – القاعة الثالثة",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "1e70e6669736cfbe84c303d604b772e43a50a63a": {
       "source": "Trivia Night - Energy Memory",
@@ -75406,9 +75406,9 @@
       "source": "Imagination Oasis",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "التخصيب",
-      "method": "argos-mt",
-      "translated_at": "2026-09-15T16:29:20.546Z"
+      "text": "واحة الخيال",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "08f2a996f2407f2e4e77fe60d44a679f43950ee3": {
       "source": "In the Children's Oasis, where imagination takes flight, children will create unique shapes and structures using a variety of play pieces. This experience offers them a space to be creative, collaborate with others and develop their physical and social skills.",
@@ -75422,9 +75422,9 @@
       "source": "Ithra - Children Museum - Children's Oasis",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "متحف الأطفال",
-      "method": "argos-mt",
-      "translated_at": "2026-09-15T16:29:20.546Z"
+      "text": "إثراء – متحف الطفل – واحة الأطفال",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "1bf8e2bbfc9930137ae7666e31de25434dc9a73f": {
       "source": "١٥ سبتمبر ٢٠٢٦ في ٠٥:٠٠ م إلى ٣١ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
@@ -75470,9 +75470,9 @@
       "source": "Children Museum - Children's Oasis",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "متحف الأطفال",
-      "method": "argos-mt",
-      "translated_at": "2026-09-15T16:29:20.546Z"
+      "text": "متحف الطفل – واحة الأطفال",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "c9d19511a826effe6bd6be69b91496cf0cb3fa35": {
       "source": "١٥ سبتمبر ٢٠٢٦ في ٠٧:٣٠ م إلى ٣٠ سبتمبر ٢٠٢٦ في ٠٩:٠٠ م",
@@ -78742,9 +78742,9 @@
       "source": "Ithra - Museum - Gallery 3",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "إيهرا - متحف - معرض 3",
-      "method": "argos-mt",
-      "translated_at": "2026-09-17T08:20:49.790Z"
+      "text": "إثراء – المتحف – القاعة الثالثة",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "609cbed8bb39b41ebb2424823b8162953a1bc99a": {
       "source": "غلاف EventLive لفعالية BioBooths 2026 – Discover KAUST Biodiversity",
@@ -81190,9 +81190,9 @@
       "source": "Hayy Arts | Made With Your Magic - Jeddah",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "(هاي آرتس) صنعت مع سحرك",
-      "method": "argos-mt",
-      "translated_at": "2026-09-25T23:36:45.427Z"
+      "text": "حي الفنون | صُنع بسحرك – جدة",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "2a2afbc1e0aceaaba9b0b5e5f21984d35607c75b": {
       "source": "Hayy Jameel - Grounf Floor, First Floor Hayy Arts",
@@ -82094,9 +82094,9 @@
       "source": "Hayy Matsuri: Saudi Celebrates Japan",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "هاي ماتسوري: سيليبارات السعودية اليابان",
-      "method": "argos-mt",
-      "translated_at": "2026-09-29T09:06:05.448Z"
+      "text": "ماتسوري حي: السعودية تحتفي باليابان",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
     },
     "0a4875369c4191b8ed2c42cd14172e00db3e3010": {
       "source": "HAYY MATSURI Art Jameel presents the second edition of Hayy Matsuri , a large cultural festival promoting and celebrating Japanese and Saudi tradition, culture and arts in a contemporary and interactive way! This year, Hayy Matsuri is back bigger and better with exclusive performances by Japanese music project Electronicos Fantasticos! and sound artist Daisuke Tanabe , both making their debut in Saudi Arabia.",
@@ -82990,9 +82990,9 @@
       "source": "IN ACT - ACT XII - NEW YEAR'S EVE",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "في ACT - ACT XII -",
-      "method": "argos-mt",
-      "translated_at": "2026-10-02T09:19:32.968Z"
+      "text": "IN ACT – ACT XII | ليلة رأس السنة",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "796be17d69dffd917c6d6e074acc397e7ff8f5eb": {
       "source": "٣١ ديسمبر ٢٠٢٦ في ٠٥:٠٠ م إلى ١ يناير ٢٠٢٧ في ٠٣:٠٠ ص",
@@ -92726,9 +92726,9 @@
       "source": "Hegra Children's Tour",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "جولة أطفال هيجرا",
-      "method": "argos-mt",
-      "translated_at": "2026-11-02T10:16:08.103Z"
+      "text": "جولة الأطفال في الحِجر",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
     },
     "9b454e0de02a895557394079cea6dd8538e40f7c": {
       "source": "Explore Hegra by Land Cruiser with a Rawi and ranger, as children uncover ancient tombs, spot hidden symbols and discover Nabataean life through interactive prompts. Visit Jabal Ithlib, Jabal Albanat and the Tomb of Lihyan.",
@@ -93574,9 +93574,9 @@
       "source": "Challenge for Change",
       "source_lang": "en",
       "target_lang": "ar",
-      "text": "التحدي من أجل التغيير",
-      "method": "argos-mt",
-      "translated_at": "2026-11-05T10:13:30.025Z"
+      "text": "تحدي التغيير",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
     },
     "7553ac74a58b38082590c3d7d79b15f32d95b577": {
       "source": "Program type: Experiential Learning Program Start/End Date 24 Apr - 31 Aug 2027",
@@ -102665,6 +102665,2038 @@
       "text": "Effectiveness of exhibit or conference in calendar of the Riyadh Front Exhibition Convention Center. Official source: the Riyadh Front Exhibition Convention Center. China Homelife Saudi Arabia 2026 in exhibitions and conferences at Riyadh. Effectiveness begins 20/12/2026 and ends 22/12/2026 according to available data. The page shall be presented at the time, location and source of effectiveness, calendar linkages and trends as they are available. Source: RFECC What's On.",
       "method": "argos-mt",
       "translated_at": "2026-11-30T12:35:32.076Z"
+    },
+    "b951b2d82dcb4688efe9ca12cd104aa91707297d": {
+      "source": "هيئة الأدب والنشر والترجمة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Literature, Publishing and Translation Commission",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "55bd8794db6661534a110554ba05ab1c69399d5a": {
+      "source": "حرم جامعة الملك سعود",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "King Saud University campus",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "f95ed6468a2870b6b0f9d6e87077fa156e5c58b2": {
+      "source": "حرم جامعة الملك سعود، الرياض",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "King Saud University campus, Riyadh",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "bbaa63872ab51370f4684229601c08e4efc041b0": {
+      "source": "معرض للكتاب والنشر تنظمه هيئة الأدب والنشر والترجمة في حرم جامعة الملك سعود بالرياض من 10 إلى 19 ديسمبر 2026.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "A book and publishing fair organized by the Literature, Publishing and Translation Commission at King Saud University in Riyadh from 10 to 19 December 2026.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "73a033d6fbcacbaccc6285e9c2dfa100678cac79": {
+      "source": "10–19 ديسمبر 2026؛ مواعيد الزيارة وفق صفحة التذاكر الرسمية.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "10–19 December 2026; check the official ticket page for visiting hours.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "e78ad8d66b95d8b3b94a153995e5fec08630cb77": {
+      "source": "الموقع: حرم جامعة الملك سعود، الرياض",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Location: King Saud University campus, Riyadh",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "07c6f2c8910feec25f94ef29b7b9e927135401df": {
+      "source": "الموعد: 10–19 ديسمبر 2026",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dates: 10–19 December 2026",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "cd62467e2e2b3e0a0d98df951fc5eb01a90903fd": {
+      "source": "سباق الشرقية الدولي 2026",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Eastern Province International Race 2026",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "2bf102abb6c96e168f84e1b83efcfe676a91af07": {
+      "source": "شركة سباق الجري المحدودة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Running Race Co. Ltd.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "d1a3292e19a5319ef150227779905b462323b078": {
+      "source": "كورنيش الخبر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Al Khobar Corniche",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "bbc7993b711ae72287ce6646401f5c3243cd28b0": {
+      "source": "كورنيش الخبر، الخبر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Al Khobar Corniche, Al Khobar",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "5b692819a64e6067837f9f12c7852287174bb8cc": {
+      "source": "النسخة الثامنة والعشرون من سباق الشرقية الدولي في كورنيش الخبر يوم 12 ديسمبر 2026. تشمل مسافة 5 كم ونصف الماراثون 21.1 كم وميل الأطفال لمن هم دون 13 عامًا.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The 28th Eastern Province International Race takes place on 12 December 2026 at Al Khobar Corniche, featuring a 5 km race, a 21.1 km half marathon and a mile for children under 13.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "6fcedea67317fcb1ddeca251bd5a10bf7e7064a9": {
+      "source": "12 ديسمبر 2026؛ افتتاح قرية السباق 05:00، سباق 5 كم 06:15، نصف الماراثون 07:45، وميل الأطفال 11:00. لم يُعلن وقت انتهاء مؤكد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "12 December 2026: race village opens at 05:00, 5 km race at 06:15, half marathon at 07:45, and children’s mile at 11:00. No confirmed finish time has been announced.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "4c1ad4c5b28e9a1f7dba462c2ab06391b9bb0c04": {
+      "source": "الموقع: كورنيش الخبر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Location: Al Khobar Corniche",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "0f4d0898d2c9a4f50410eeaa8fc93c2acd1535de": {
+      "source": "الموعد: 12 ديسمبر 2026",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Date: 12 December 2026",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "5ed04a7196d615d5b90ae203a7874513aa61248b": {
+      "source": "مسافات السباق: 5 كم، 21.1 كم، وميل الأطفال",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Race distances: 5 km, 21.1 km, and the children’s mile",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "c04f6693c885e32b5416a954bd530921ca64081a": {
+      "source": "افتتاح قرية السباق عند الساعة 05:00",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The race village opens at 05:00",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:05:59.588Z"
+    },
+    "ed2b82d2d865c4d2e054df724d4aab5519e21153": {
+      "source": "معارض الظهران إكسبو",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dhahran Expo",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "215155b6f85953038b26ee6be9fb72d52c7ce573": {
+      "source": "نهائيات PFL MENA لعام 2026 في معارض الظهران إكسبو بالخبر يوم 11 ديسمبر 2026.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "PFL MENA 2026 finals at Dhahran Expo, Al Khobar, on 11 December 2026.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "a009ef7c3dade0cff65480a61b075e3db0e4a96a": {
+      "source": "11 ديسمبر 2026؛ راجع المصدر لساعات المنافسات.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "11 December 2026; check the official source for competition times.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "0204421df69be933f228efbc12e893daf03d738a": {
+      "source": "معارض الظهران إكسبو، الخبر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dhahran Expo, Khobar",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "1db58965d01ae744a80801086421dde4b843903f": {
+      "source": "الموقع: معارض الظهران إكسبو",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Location: Dhahran Expo",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "7a0364eef527390eb7426c7a68729a89a98bf4cc": {
+      "source": "المدينة: الخبر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "City: Khobar",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "5def0ee878656bdc5b5a55322507e23b3b7bd55d": {
+      "source": "رابطة المقاتلين المحترفين",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Professional Fighters League",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "51fedde46f59da35da01acb16d93e29b1cdbd529": {
+      "source": "دكة نخل، الدرعية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dakkah Nakhl, Diriyah",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "323c443569f70ff6fad4f5c534e7b2e3a726f38d": {
+      "source": "وجهة شتوية للزيارة وسط النخيل في الدرعية، تضم مطاعم ومقاهي ومساحات لعب وأنشطة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "A winter destination amid Diriyah’s palm groves with cafés, restaurants, play areas and activities.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "39bea5fe55ed9e4079964b8533c6869f631521ac": {
+      "source": "1 نوفمبر 2026–30 يناير 2027؛ ساعات الزيارة بحسب صفحة الحجز.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "1 November 2026–30 January 2027; consult the ticket page for visiting hours.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "091bdbdc0410c23c06cb5fac589b71a0c971a96d": {
+      "source": "دكة نخل، الدرعية، الدرعية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dakkah Nakhl, Diriyah, Diriyah",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "032e2685f0e112718e93044ef2637dadd908a1a7": {
+      "source": "الموقع: دكة نخل، الدرعية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Location: Dakkah Nakhl, Diriyah",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "1a0dc39f0400b17279249b972592437ce886e61e": {
+      "source": "المدينة: الدرعية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "City: Diriyah",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "417d7caa1b4184d09401245199a2aa3ccaa646c4": {
+      "source": "15 January–6 February 2027; individual programme times are on the festival page.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "15 يناير–6 فبراير 2027؛ مواعيد البرامج الفردية على صفحة المهرجان.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "71596f27a8c9c2b17b57365839f313df993d876d": {
+      "source": "Location: AlUla",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: AlUla",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "814457909ecc12f07466bbc1a929251df6a54765": {
+      "source": "City: AlUla",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المدينة: العلا",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "bea62f7b314e5a64f3743c17f0e8d21f54853108": {
+      "source": "Category: Culture & Arts",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "التصنيف: الثقافة والفنون",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "b1f03f6653559b94666f795901c9324008163c33": {
+      "source": "The exhibition is open 18 May 2026–20 March 2027; Ithra publishes separate visit sessions.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "يفتح المعرض خلال الفترة 18 مايو 2026–20 مارس 2027؛ مواعيد الجلسات منشورة منفصلة لدى إثراء.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "cd4f0fd18af0f757f79b9bfc1c7c171f8186dd44": {
+      "source": "Location: Ithra - Museum - Gallery 0",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Ithra - Museum - Gallery 0",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "ceaaae9027427c6eec7f104092ddc400274f3420": {
+      "source": "City: Dhahran",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المدينة: الظهران",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "e20831c6e16473c73d3218b1cad05cd7f112b079": {
+      "source": "Organizers have rescheduled the 6th Asian Indoor and Martial Arts Games in Riyadh to 28 March–8 April 2027.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أعلنت الجهة المنظمة إقامة النسخة السادسة من دورة الألعاب الآسيوية داخل الصالات والفنون القتالية في الرياض من 28 مارس إلى 8 أبريل 2027.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "42ed74faa82127eed0ef6258dba64a30c3241807": {
+      "source": "28 March–8 April 2027, per the Olympic Council of Asia announcement on 26 October 2026; individual competition times unconfirmed.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "28 مارس–8 أبريل 2027، وفق إعلان المجلس الأولمبي الآسيوي في 26 أكتوبر 2026؛ ساعات المنافسات غير مؤكدة.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "bf41cf4469c46b6d906f5f469b00ab3d07afef1b": {
+      "source": "Location: Riyadh",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Riyadh",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "7537ca8750cf766e3db5fc6ad97fa28cc940d10e": {
+      "source": "City: Riyadh",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المدينة: الرياض",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "ba7f8c8bc358a8594bef0a7bd3ac094760b8f7ff": {
+      "source": "Category: Sports & Outdoors",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "التصنيف: الرياضة والمغامرات",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "ae8df87c2ad022eba94e851cae32f5b9217fe631": {
+      "source": "CPHI Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض CPHI الشرق الأوسط في مركز الرياض للمعارض والمؤتمرات بملهم من 26 إلى 28 أبريل 2027، بدلاً من موعد ديسمبر 2026 السابق.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "bccbdb996d9be76916bd99f52c39d35f2bd3f00f": {
+      "source": "26–28 April 2027; consult the official visitor hours.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "26–28 أبريل 2027؛ راجع ساعات الزيارة في الموقع الرسمي.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "8828f98a93876424e7840db884abbad122f5afe3": {
+      "source": "Location: Riyadh Exhibition and Convention Centre, Malham",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Riyadh Exhibition and Convention Centre, Malham",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "3c7da7c00fa0d462151413107e4293b1a66c6012": {
+      "source": "Category: Exhibitions & Conferences",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "التصنيف: المعارض والمؤتمرات",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "708c6032ec4f65d36c23cd9260d6d3ee1a28afa7": {
+      "source": "BIO Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض BIO الشرق الأوسط في مركز الرياض للمعارض والمؤتمرات بملهم من 26 إلى 28 أبريل 2027.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "c282b14d85e22f9be663d925a1ab4f7082e85d1d": {
+      "source": "Category: Health & Regulation",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "التصنيف: الصحة والتنظيم",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:14.650Z"
+    },
+    "27697175b821cbe15b35e5eda443e6f6001a84b9": {
+      "source": "Riyadh International Convention and Exhibition Center (RICEC)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مركز الرياض الدولي للمؤتمرات والمعارض",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "f7352bedde3e87b14417190c5bce71fdaa0883ae": {
+      "source": "Saudi Makes Future is an AI, technology and digital innovation exhibition at RICEC, Riyadh, on 14–16 November 2027.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض Saudi Makes Future للذكاء الاصطناعي والتقنية والابتكار الرقمي في مركز الرياض الدولي للمؤتمرات والمعارض، 14–16 نوفمبر 2027.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "582064028329673bbb1081c0a0ad1b60450e1cba": {
+      "source": "14–16 November 2027; check the official site for visiting hours.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "14–16 نوفمبر 2027؛ راجع مواعيد الزيارة في موقع الجهة الرسمي.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "6f7544229f56ee70e9e7c6b10b84d27ca4bbcf85": {
+      "source": "Riyadh International Convention and Exhibition Center (RICEC), Riyadh",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مركز الرياض الدولي للمؤتمرات والمعارض، الرياض",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "f7d92036c867286400696ea127ed24e8d296d961": {
+      "source": "Location: Riyadh International Convention and Exhibition Center (RICEC)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: مركز الرياض الدولي للمؤتمرات والمعارض",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "6550996177e4a5ca50c84d99aa729ffbc69c8777": {
+      "source": "Application deadline: 1 November 2026; no published time. The programme is self-paced and online, not a live event on that day.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "إغلاق التقديم: 1 نوفمبر 2026؛ لا ساعة معلنة. البرنامج ذاتي التعلّم عن بعد، وليس فعالية في ذلك اليوم.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "b2e413c7e8e3457a37d035d93d5f46b0ca35b763": {
+      "source": "A self-paced virtual work experience from Microsoft and Misk; application deadline 1 November 2026.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تجربة عمل افتراضية ذاتية التعلم عبر الإنترنت من Microsoft ومسـك؛ آخر موعد للتقديم 1 نوفمبر 2026.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:31:59.756Z"
+    },
+    "3a9ed25e54e5ac121b407ca9350b08f8dccd715e": {
+      "source": "مركز الملك سلمان الدولي للمؤتمرات",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "King Salman International Convention Center",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "2f98f6dc848c4d8b0337d6732a86e2e3fb049bce": {
+      "source": "مهرجان العمارة في المدينة المنورة خلال 9–12 ديسمبر 2026. التذكرة الأساسية للجمهور تغطي 10–12 ديسمبر في مركز الملك سلمان الدولي للمؤتمرات؛ عشاء 9 ديسمبر بالدعوة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Madinah’s architecture festival runs 9–12 December 2026. The general public base ticket covers 10–12 December at King Salman International Convention Center; the dinner on 9 December is invitation-only.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "42c16d9e9e728963f4d6ebff3dd7952bf6499d65": {
+      "source": "الحضور العام 10–12 ديسمبر 2026؛ المهرجان ككل 9–12 ديسمبر، وعشاء 9 ديسمبر بالدعوة. راجع تفاصيل التذاكر لكل برنامج.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Public access 10–12 December 2026; full festival 9–12 December, with 9 December dinner by invitation. Check individual programme ticket details.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "5f6ef92d6fafc01fd2b5e8687d90ee4515f37d17": {
+      "source": "مركز الملك سلمان الدولي للمؤتمرات، المدينة المنورة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "King Salman International Convention Center, Madinah",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "5980b7b594f1afa2496309ef7c26979273bf37a3": {
+      "source": "الموقع: مركز الملك سلمان الدولي للمؤتمرات",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Location: King Salman International Convention Center",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "da350e67b9245555556cb7aa3cea9894eea706a3": {
+      "source": "المدينة: المدينة المنورة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "City: Madinah",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "9e802d8a15143a16c61cf4e5da754b814e50de0b": {
+      "source": "Natural World Expo for natural and organic products takes place 4–6 April 2027 at Riyadh Front Exhibition & Conference Center.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المعرض السعودي للمنتجات العضوية والطبيعية في مركز واجهة الرياض للمعارض والمؤتمرات من 4 إلى 6 أبريل 2027.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "bfb9c87f4dc8b45aa3ea7dbc9afc7e0cac68b6cf": {
+      "source": "4–6 April 2027; check the organizer’s site for visiting hours.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "4–6 أبريل 2027؛ راجع ساعات الزيارة في موقع المنظم.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "4b600d5bf1af6282866cf701f9cbd71a36668d48": {
+      "source": "Riyadh Front Exhibition & Conference Center, Riyadh",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مركز واجهة الرياض للمعارض والمؤتمرات، الرياض",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "74313a785fd38c01e29a95c7b15109c5afa9c46d": {
+      "source": "Location: Riyadh Front Exhibition & Conference Center",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: مركز واجهة الرياض للمعارض والمؤتمرات",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "3b54defa7afc0d301e9c6b16eeab405503a28a1f": {
+      "source": "CIDEX construction and interior design exhibition takes place at Dhahran Expo on 14–17 December 2026, with daily visitor hours 16:00–22:00.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض CIDEX للبناء والتصميم الداخلي في الظهران إكسبو من 14 إلى 17 ديسمبر 2026، وتستقبل المعارض الزوار يوميًا بين 16:00 و22:00.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "6a7c844ae3a54ca5886934a97110520e838a8057": {
+      "source": "14–17 December 2026; open to visitors daily 16:00–22:00, not continuously.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "14–17 ديسمبر 2026؛ زيارة يومية 16:00–22:00، وليس حضورًا متصلًا.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "57a8d3dff5fffee9813520b3191de055acd13cb1": {
+      "source": "Dhahran Expo, Dhahran",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معارض الظهران إكسبو، الظهران",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "5d94514f7c3f5364cccbced310de9c3e739f35bd": {
+      "source": "Location: Dhahran Expo",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: معارض الظهران إكسبو",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:33:33.014Z"
+    },
+    "75d1b98e34f0e56c502cd3ebf293be9c6f18828d": {
+      "source": "Introductory Chinese language learning at Ithra Library, Level 3, across six scheduled sessions in November and December 2026.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "برنامج لتعلم أساسيات اللغة الصينية في مكتبة إثراء، المستوى الثالث، خلال ست جلسات محددة في نوفمبر وديسمبر 2026.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "2be5205de3cb834e0090974f28a348d4949372cd": {
+      "source": "Six sessions: 30 November and 2, 7, 9, 14 and 16 December 2026, from 18:30 to 20:00 Saudi time.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ست جلسات: 30 نوفمبر و2 و7 و9 و14 و16 ديسمبر 2026، من 18:30 إلى 20:00 بتوقيت السعودية.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "2bcb82a9f0d1f3c12f3fcd571188fb261898c4b6": {
+      "source": "Location: Ithra Library, Level 3, Dhahran",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: إثراء، المكتبة، المستوى الثالث، الظهران",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "f1e3130fde0c7b220af02fc66b92a93367d82906": {
+      "source": "معرض التجارة الاستهلاكية في الظهران إكسبو بالخبر، 2–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Consumer Trade Fair at Dhahran Expo in Khobar, 2–9 December 2026. Visitor hours are not confirmed by the source.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "3050b5960b2fcd2f26c2a3e57a9c761ef612bc85": {
+      "source": "2–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "2–9 December 2026; visitor hours unconfirmed.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "b1d136eaf809c2610d6e0405f7dbbea586d53123": {
+      "source": "الموقع: الظهران إكسبو، الخبر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Location: Dhahran Expo, Khobar",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "6fc1394b3e6196af23df44ecaf80206ed1e97d6b": {
+      "source": "معرض ومؤتمر EMTEC في الظهران إكسبو بالخبر، 7–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "EMTEC exhibition and conference at Dhahran Expo in Khobar, 7–9 December 2026. Visitor hours are not confirmed by the source.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "4bb91f9e26927667d6bbed865508139e99f641ac": {
+      "source": "7–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "7–9 December 2026; visitor hours unconfirmed.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T09:53:27.440Z"
+    },
+    "6a7e25d3495cebcda9d32f279d673884f5306b6a": {
+      "source": "أدرجت غرفة الشرقية معرض وظائف 2026 خلال 27–29 سبتمبر 2026 في الظهران إكسبو بالخبر؛ أصبحت فترة المعرض منتهية.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Asharqia Chamber listed the Jobs Exhibition 2026 for 27–29 September 2026 at Dhahran Expo, Khobar; the event date range has passed.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:29:55.019Z"
+    },
+    "a953cbf05fad33d94595f2db0fba0905dac061cd": {
+      "source": "27–29 سبتمبر 2026. تعرض صفحة الغرفة المنظمة 16:00–22:00، بينما يعرض شريكها «هدف» وقتًا مختلفًا؛ لا تعتمد ساعة موحدة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "27–29 September 2026. The organizer lists 16:00–22:00, while HRDF lists a different time; no single verified clock is asserted.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:29:55.019Z"
+    },
+    "118c3b18f11101329a61b8d828bcef13654bd314": {
+      "source": "المنظم: غرفة الشرقية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Organizer: Asharqia Chamber",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:29:55.019Z"
+    },
+    "f49ebe719c72673cfc07c848cfd5b4f0d6792ce4": {
+      "source": "Education Investment Saudi is scheduled for 28–29 September 2027 at The Arena in Riyadh, alongside GESS KSA. The organizer has not confirmed the 2027 session timetable.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "من المقرر إقامة ملتقى الاستثمار في التعليم بالسعودية يومي 28 و29 سبتمبر 2027 في ذا أرينا بالرياض بالتزامن مع GESS KSA. لم يؤكد المنظم جدول جلسات 2027.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:30:41.513Z"
+    },
+    "13aef14dd6f7cd386917c614a36c2b344b433544": {
+      "source": "28–29 September 2027; event hours and the 2027 agenda are not confirmed.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "28–29 سبتمبر 2027؛ ساعات الفعالية وجدول 2027 غير مؤكدة.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:30:41.513Z"
+    },
+    "c8574b3e60508c1ef047580397da91625c53a2d0": {
+      "source": "Venue: The Arena, Riyadh",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: ذا أرينا، الرياض",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:30:41.513Z"
+    },
+    "23a044a879448b414971e5d3a3dd55b91f5294c5": {
+      "source": "The organizer currently offers an expression-of-interest form; a confirmed attendance booking is not established.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "يوفر المنظم حاليًا نموذج إبداء الاهتمام؛ لم يثبت توفر حجز حضور مؤكد.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-09T10:30:41.513Z"
+    },
+    "faead02e87aa1dde7d334a6a03fcfbdd33385d5c": {
+      "source": "الموقع: Hayy Jameel",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: Hayy Jameel",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "098ff9e8495679766018f3fd2d2f3ae5e38c7b6e": {
+      "source": "Venue: Hayy Jameel",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Hayy Jameel",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "928e3aab749c4524817803b2d08956efd74ec9ed": {
+      "source": "City: Jeddah",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المدينة: Jeddah",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "fe51dcab330bab71350d7c88fa72a81808d16543": {
+      "source": "المصدر الرسمي: https://hayyjameel.org/whats-on/open-call-be-a-part-of-hayy-matsuri/",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://hayyjameel.org/whats-on/open-call-be-a-part-of-hayy-matsuri/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "52ce204df202ffc1992fdd7bc19519470e9d4a7b": {
+      "source": "Official source: https://hayyjameel.org/whats-on/open-call-be-a-part-of-hayy-matsuri/",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://hayyjameel.org/whats-on/open-call-be-a-part-of-hayy-matsuri/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "72adad271019b807a1649dbbdea5afc1a51f1b27": {
+      "source": "سباق درب العلا خلال 21 و22 يناير 2027، وموقع التجمع بين البلدة القديمة وونتر بارك. توقيت استلام الحقيبة ليس توقيت السباق الكامل.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "AlUla Trail Race takes place on 21 and 22 January 2027, with meeting locations at Old Town and Winter Park. Race-pack collection times are not whole-event race hours.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "17ab1e2ae19b7971acd0cdd64d4db072352a54f4": {
+      "source": "AlUla Trail Race takes place on 21 and 22 January 2027, with meeting locations at Old Town and Winter Park. Race-pack collection times are not whole-event race hours.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "سباق درب العلا خلال 21 و22 يناير 2027، وموقع التجمع بين البلدة القديمة وونتر بارك. توقيت استلام الحقيبة ليس توقيت السباق الكامل.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "b75a5e9be45b90e8354baa6f0cf62f4516a0a0c9": {
+      "source": "الموقع: Both Old Town and Winter Park",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: Both Old Town and Winter Park",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "6fec3142e9061e47e2255bf40e99e61a117d2edb": {
+      "source": "Venue: Both Old Town and Winter Park",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Both Old Town and Winter Park",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "c975736b8677ec264e8e98546c768e93395ed13b": {
+      "source": "المصدر الرسمي: https://www.experiencealula.com/en/whats-on/events/alula-trail-race",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://www.experiencealula.com/en/whats-on/events/alula-trail-race",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "3a38bfe033e8b2e7a0c7c682a08fee757c93f620": {
+      "source": "Official source: https://www.experiencealula.com/en/whats-on/events/alula-trail-race",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://www.experiencealula.com/en/whats-on/events/alula-trail-race",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "eb358118026da0fa980637803417ac36cd5179b9": {
+      "source": "مؤتمر SuperReturn السعودية في 19 و20 أبريل 2027 في فندق فيرمونت الرياض. لا تُعتمد ساعات الجدول السابق.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "SuperReturn Saudi Arabia is scheduled for 19 and 20 April 2027 at the Fairmont Hotel, Riyadh. The prior agenda hours are not carried forward.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "4f609358a89284ca74ada5e83dc72427b3efcfc0": {
+      "source": "SuperReturn Saudi Arabia is scheduled for 19 and 20 April 2027 at the Fairmont Hotel, Riyadh. The prior agenda hours are not carried forward.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مؤتمر SuperReturn السعودية في 19 و20 أبريل 2027 في فندق فيرمونت الرياض. لا تُعتمد ساعات الجدول السابق.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "ff899359c3474c70ff3af96813e36922e623c935": {
+      "source": "الموقع: The Fairmont Hotel",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: The Fairmont Hotel",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "72b308c6b16e020e76e974e469c7f9a78e454a4c": {
+      "source": "Venue: The Fairmont Hotel",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: The Fairmont Hotel",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "546347bf3a91d336113fe97acea69f0e1fd8ce71": {
+      "source": "المصدر الرسمي: https://informaconnect.com/superreturn-saudi-arabia/",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://informaconnect.com/superreturn-saudi-arabia/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "f871a402fa53333e56e7c4a26a8a26339e54aa83": {
+      "source": "Official source: https://informaconnect.com/superreturn-saudi-arabia/",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://informaconnect.com/superreturn-saudi-arabia/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "6bfe46f96d5087c8dc5bde10570be004248036c1": {
+      "source": "عروض هاي كلاسيكس في جدة التي يصفها المصدر أُقيمت من 29 يناير إلى 2 فبراير 2025. هذه نسخة تاريخية منتهية وليست فعالية 2027.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The Hayy Classics screenings described by the source ran in Jeddah from 29 January to 2 February 2025. This is a historical edition, not a 2027 event.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "d540676f1128a5fa15f334f383376e6a69a8fc21": {
+      "source": "The Hayy Classics screenings described by the source ran in Jeddah from 29 January to 2 February 2025. This is a historical edition, not a 2027 event.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "عروض هاي كلاسيكس في جدة التي يصفها المصدر أُقيمت من 29 يناير إلى 2 فبراير 2025. هذه نسخة تاريخية منتهية وليست فعالية 2027.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "b84daca61be472437bffbaed1996c2570cf22742": {
+      "source": "الموقع: Hayy Cinema, Saha",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: Hayy Cinema, Saha",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "86f9d001e2f79179e5c5ac55940e64ec040d2004": {
+      "source": "Venue: Hayy Cinema, Saha",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Hayy Cinema, Saha",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "456630f2d1d5c4d3bc32717542963d652ac0b68b": {
+      "source": "المصدر الرسمي: https://hayyjameel.org/whats-on/hayy-classics-outdoor-screening/",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://hayyjameel.org/whats-on/hayy-classics-outdoor-screening/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "f17c4a60aab66a843bcaaa0803c41c63b44d6d96": {
+      "source": "Official source: https://hayyjameel.org/whats-on/hayy-classics-outdoor-screening/",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://hayyjameel.org/whats-on/hayy-classics-outdoor-screening/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "9a85768b849f8a53a37d7c817db6dae7a6dfeaae": {
+      "source": "أعلنت جامعة القصيم استضافة مؤتمر IEEE MECOM 2027 في 1 نوفمبر 2027 من 09:00 إلى 15:00. لم تحدد صفحة الجامعة القاعة أو رابط الحضور.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Qassim University lists the IEEE MECOM 2027 conference on 1 November 2027 from 09:00 to 15:00. The university page does not specify a hall or attendance link.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "31692644f53a42a306387003aaad37ea66d159dc": {
+      "source": "Qassim University lists the IEEE MECOM 2027 conference on 1 November 2027 from 09:00 to 15:00. The university page does not specify a hall or attendance link.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أعلنت جامعة القصيم استضافة مؤتمر IEEE MECOM 2027 في 1 نوفمبر 2027 من 09:00 إلى 15:00. لم تحدد صفحة الجامعة القاعة أو رابط الحضور.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "b9d2a372eca747f0e90b84e4d9fcaf7906a72a56": {
+      "source": "الموقع: Qassim University",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: Qassim University",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "f9d643db62f38ce765f43f2bcc00b298e9793e41": {
+      "source": "Venue: Qassim University",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: Qassim University",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "d382ce25a1167f4b586f1f2fa0210802cfaea4ee": {
+      "source": "المدينة: Buraydah",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "City: Buraydah",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "2ef987ca3d4b1b763e8eda783b0ac7dc1408a88b": {
+      "source": "City: Buraydah",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المدينة: Buraydah",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "f323cad079b900cbed9e173001e7e21601cdb592": {
+      "source": "المصدر الرسمي: https://www.qu.edu.sa/events/%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-ieee-mecom-2027/",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://www.qu.edu.sa/events/%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-ieee-mecom-2027/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "0ea83237742f07df36018d0e1e330a83000a2d15": {
+      "source": "Official source: https://www.qu.edu.sa/events/%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-ieee-mecom-2027/",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://www.qu.edu.sa/events/%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-ieee-mecom-2027/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "b6252a03408b3c162edfcf89c634e1c8ab22a1db": {
+      "source": "كأس السعودية للفروسية في 5 و6 فبراير 2027 بميدان الملك عبدالعزيز للفروسية في الرياض. لا وقت انتهاء موحد مؤكد للفعالية كاملة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Saudi Cup Weekend is scheduled for 5 and 6 February 2027 at King Abdulaziz Racecourse in Riyadh. No single confirmed closing time applies to the whole event.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "86c006d784a36c17c7cb8a3e33fa8d5d4e9fba1c": {
+      "source": "Saudi Cup Weekend is scheduled for 5 and 6 February 2027 at King Abdulaziz Racecourse in Riyadh. No single confirmed closing time applies to the whole event.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "كأس السعودية للفروسية في 5 و6 فبراير 2027 بميدان الملك عبدالعزيز للفروسية في الرياض. لا وقت انتهاء موحد مؤكد للفعالية كاملة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "98810f9eb948595e8592a005d8ef4c3edaf72e22": {
+      "source": "الموقع: King Abdulaziz Racecourse",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: King Abdulaziz Racecourse",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "1acacb6d0ccf4a1cd9df79b8325b13767dcf5bcb": {
+      "source": "Venue: King Abdulaziz Racecourse",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: King Abdulaziz Racecourse",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "db19dab7dee1f281a27617e63ce4011b223b0c8f": {
+      "source": "المصدر الرسمي: https://jcsa.sa/en/saudi-cup/",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://jcsa.sa/en/saudi-cup/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "a2d113ac19a273351631530cb1bea886366408b2": {
+      "source": "Official source: https://jcsa.sa/en/saudi-cup/",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://jcsa.sa/en/saudi-cup/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "95c0d0d3032d6504080e848bce9d13031eb01bf8": {
+      "source": "قمة ومعرض الموارد البشرية HRSE KSA في 15 و16 يونيو 2027، في الحلبة بالرياض. الأجندة السابقة لعام 2026 ليست جدول 2027.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "HRSE KSA is scheduled for 15 and 16 June 2027 at The Arena, Riyadh. The previous 2026 agenda is not the 2027 schedule.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "472074543111a1e12de8f55190471e121d9879fd": {
+      "source": "HRSE KSA is scheduled for 15 and 16 June 2027 at The Arena, Riyadh. The previous 2026 agenda is not the 2027 schedule.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "قمة ومعرض الموارد البشرية HRSE KSA في 15 و16 يونيو 2027، في الحلبة بالرياض. الأجندة السابقة لعام 2026 ليست جدول 2027.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "ca53be066e954e66b5b187a639694798bd4158bd": {
+      "source": "الموقع: The Arena",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: The Arena",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "d673f8e30188b5c6b75eeb822bff2136e8349a94": {
+      "source": "Venue: The Arena",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الموقع: The Arena",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "2a500812662abc7b11ebdd42f6dcba7e87c8a5e9": {
+      "source": "المصدر الرسمي: https://informaconnect.com/hrse-saudi/",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Official source: https://informaconnect.com/hrse-saudi/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "fcaa7f05d4feece8212b9d8805bd79148340225f": {
+      "source": "Official source: https://informaconnect.com/hrse-saudi/",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المصدر الرسمي: https://informaconnect.com/hrse-saudi/",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T11:56:00.000Z"
+    },
+    "bc3bf3726d678bea7e631f4af8351f24235cb5d2": {
+      "source": "تختتم جلسات نادي قراء إثراء المعلنة لعام 2026 في 8 ديسمبر من 18:30 إلى 20:00 في مكتبة إثراء، المستوى الثاني. لم يعد المصدر يعرض جلسات متاحة لهذه النسخة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The last announced 2026 Ithra Readers Club meeting was on 8 December, 18:30–20:00, in the Ithra Library, Level 2. The source no longer lists bookable sessions for this edition.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
+    },
+    "3e1fc657a83ff41e6cc3c2646aa58a74cc46e00c": {
+      "source": "The last announced 2026 Ithra Readers Club meeting was on 8 December, 18:30–20:00, in the Ithra Library, Level 2. The source no longer lists bookable sessions for this edition.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تختتم جلسات نادي قراء إثراء المعلنة لعام 2026 في 8 ديسمبر من 18:30 إلى 20:00 في مكتبة إثراء، المستوى الثاني. لم يعد المصدر يعرض جلسات متاحة لهذه النسخة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
+    },
+    "05b545623500fcbf11ef61122b809fbe4ba81427": {
+      "source": "هذه نسخة تاريخية؛ راجع المصدر الرسمي لإعلانات الجلسات المقبلة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "This is a historical edition; consult the official source for future meeting announcements.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
+    },
+    "e18df54893279ce8632251eaac7e1a5cfdab3290": {
+      "source": "This is a historical edition; consult the official source for future meeting announcements.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "هذه نسخة تاريخية؛ راجع المصدر الرسمي لإعلانات الجلسات المقبلة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
+    },
+    "575ab6d960974387fc778e65a23edba78ed9a321": {
+      "source": "تبدأ نافذة الجلسات الحالية المعلنة في مكتبة إثراء يوم 19 ديسمبر وتمتد حتى 26 ديسمبر. الجلسة الإنجليزية 17:00–17:45 والعربية 19:00–19:45 بحسب المصدر الرسمي. راجع المصدر لقائمة الأيام الدقيقة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The current announced Ithra Library workshop window is 19–26 December. The official source lists English sessions from 17:00 to 17:45 and Arabic sessions from 19:00 to 19:45. Consult the source for exact dates.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
+    },
+    "c508bd60a2fda680fbde97da9ecf565877c13ae9": {
+      "source": "The current announced Ithra Library workshop window is 19–26 December. The official source lists English sessions from 17:00 to 17:45 and Arabic sessions from 19:00 to 19:45. Consult the source for exact dates.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تبدأ نافذة الجلسات الحالية المعلنة في مكتبة إثراء يوم 19 ديسمبر وتمتد حتى 26 ديسمبر. الجلسة الإنجليزية 17:00–17:45 والعربية 19:00–19:45 بحسب المصدر الرسمي. راجع المصدر لقائمة الأيام الدقيقة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:32:21.648Z"
+    },
+    "46a34c01eb5b23d17221df0f20be7ea55c691b2b": {
+      "source": "Requires a prerequisite admission ticket",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "يتطلب تذكرة دخول مسبقة",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:35:40.602Z"
+    },
+    "1af74ae08a746a53b14fea0e0f1010f82bebaa2a": {
+      "source": "يتطلب تذكرة دخول مسبقة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Requires a prerequisite admission ticket",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T12:35:40.602Z"
+    },
+    "db0c5b5517558a268ab6a75048464680af49304c": {
+      "source": "الفترة المعلنة للبرنامج: ١ أبريل – ٣١ ديسمبر ٢٠٢٦. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-11-23، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Announced programme window: 1 April–31 December 2026. Applications for this cohort closed on 2026-11-23; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "95cb39d96f5aa6b0f03117d819424905d72c9ecb": {
+      "source": "Announced programme window: 1 April–31 December 2026. Applications for this cohort closed on 2026-11-23; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الفترة المعلنة للبرنامج: ١ أبريل – ٣١ ديسمبر ٢٠٢٦. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-11-23، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "e954e7b3e5cae32ee82440207df2e2a34808b6bc": {
+      "source": "الفترة المعلنة للبرنامج: ١ سبتمبر ٢٠٢٦ – ١ مارس ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-07-23، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Announced programme window: 1 September 2026–1 March 2027. Applications for this cohort closed on 2026-07-23; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "6ea64d8eb12876712f4a1e908577cb073b63022c": {
+      "source": "Announced programme window: 1 September 2026–1 March 2027. Applications for this cohort closed on 2026-07-23; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الفترة المعلنة للبرنامج: ١ سبتمبر ٢٠٢٦ – ١ مارس ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-07-23، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "a68c03b306350eb7b7da06020b68294b0f95ae08": {
+      "source": "الفترة المعلنة للبرنامج: ١ سبتمبر ٢٠٢٦ – ٣١ أغسطس ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-07-28، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Announced programme window: 1 September 2026–31 August 2027. Applications for this cohort closed on 2026-07-28; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "8778a6d05aab3e1a495f2fc735ebee35dd91a8d1": {
+      "source": "Announced programme window: 1 September 2026–31 August 2027. Applications for this cohort closed on 2026-07-28; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الفترة المعلنة للبرنامج: ١ سبتمبر ٢٠٢٦ – ٣١ أغسطس ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-07-28، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "b8f4f48eb6848e04a699577021d1f898be7a93fb": {
+      "source": "الفترة المعلنة للبرنامج: ١ سبتمبر ٢٠٢٦ – ١ سبتمبر ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-07-28، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Announced programme window: 1 September 2026–1 September 2027. Applications for this cohort closed on 2026-07-28; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "7b995c8af86e5c0e512a6ed9b4e49214585b8fc9": {
+      "source": "Announced programme window: 1 September 2026–1 September 2027. Applications for this cohort closed on 2026-07-28; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الفترة المعلنة للبرنامج: ١ سبتمبر ٢٠٢٦ – ١ سبتمبر ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-07-28، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "c7757756190ad46a34cd16b601e92aa12c75ce06": {
+      "source": "الفترة المعلنة للبرنامج: ٥ سبتمبر ٢٠٢٦ – ٣١ يناير ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-09-16، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Announced programme window: 5 September 2026–31 January 2027. Applications for this cohort closed on 2026-09-16; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "ea1884966601949f30ac6f54cc2e6fde2a9d2949": {
+      "source": "Announced programme window: 5 September 2026–31 January 2027. Applications for this cohort closed on 2026-09-16; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الفترة المعلنة للبرنامج: ٥ سبتمبر ٢٠٢٦ – ٣١ يناير ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-09-16، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "26849d0d93a7f97fdaf1f140fc03938fab88c742": {
+      "source": "الفترة المعلنة للبرنامج: ٦ سبتمبر ٢٠٢٦ – ٢ يناير ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-08-08، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Announced programme window: 6 September 2026–2 January 2027. Applications for this cohort closed on 2026-08-08; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "fd89c048d492a4cb05f528665c41a4226845aedf": {
+      "source": "Announced programme window: 6 September 2026–2 January 2027. Applications for this cohort closed on 2026-08-08; no closing hour was published. The programme is for admitted participants, not an open attendance invitation.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الفترة المعلنة للبرنامج: ٦ سبتمبر ٢٠٢٦ – ٢ يناير ٢٠٢٧. التقديم لهذه الدفعة مغلق؛ آخر يوم للتقديم 2026-08-08، ولم يعلن المصدر ساعة الإغلاق. البرنامج للمقبولين، وليس دعوة حضور مفتوحة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "164711ae04181d8619ee40350a36039a6165598d": {
+      "source": "أُقيمت النسخة الثانية من عروض سينما الساحة في حي جميل بجدة من 21 إلى 25 يناير 2026. ويذكر المصدر عروضًا داخلية منفصلة امتدت حتى 7 فبراير 2026. هذه نسخة تاريخية، وليست موعدًا في 2027.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The second outdoor Cinema at Saha edition in Jeddah took place 21–25 January 2026. The organizer also lists separate indoor encore screenings through 7 February 2026. This is a historical edition, not a 2027 event.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "705614568a65b97af868de0f32c05d4ba421f388": {
+      "source": "The second outdoor Cinema at Saha edition in Jeddah took place 21–25 January 2026. The organizer also lists separate indoor encore screenings through 7 February 2026. This is a historical edition, not a 2027 event.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أُقيمت النسخة الثانية من عروض سينما الساحة في حي جميل بجدة من 21 إلى 25 يناير 2026. ويذكر المصدر عروضًا داخلية منفصلة امتدت حتى 7 فبراير 2026. هذه نسخة تاريخية، وليست موعدًا في 2027.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "073242cfd0fc339311d04c376c3551da5ced2353": {
+      "source": "راجع المصدر الرسمي للتحقق من التحديثات أو توافر التذاكر قبل الحضور.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Check the official source for updates or ticket availability before attending.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "abb00d29119001e6c50bfaff27e7dd95ca37504e": {
+      "source": "Check the official source for updates or ticket availability before attending.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "راجع المصدر الرسمي للتحقق من التحديثات أو توافر التذاكر قبل الحضور.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "535508f954835f16fc2db8e5ad874b5a7d5015a1": {
+      "source": "يستمر معرض «على حافة التجدد» في مكتبة جميل بجدة من 8 أكتوبر 2026 إلى 10 أبريل 2027. أما فعاليات الافتتاح المصاحبة فكانت 8–10 أكتوبر فقط. ساعات الزيارة المعلنة: الأربعاء 11:00–19:00، والخميس إلى السبت 14:00–22:00.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "At the Edge of Renewal exhibition runs at Jameel Library in Jeddah from 8 October 2026 to 10 April 2027. The accompanying opening events were on 8–10 October only. Listed visitor hours: Wednesday 11:00–19:00, Thursday–Saturday 14:00–22:00.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "d32f1f4c40643e520d4f931a085e9b073d3f61f6": {
+      "source": "At the Edge of Renewal exhibition runs at Jameel Library in Jeddah from 8 October 2026 to 10 April 2027. The accompanying opening events were on 8–10 October only. Listed visitor hours: Wednesday 11:00–19:00, Thursday–Saturday 14:00–22:00.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "يستمر معرض «على حافة التجدد» في مكتبة جميل بجدة من 8 أكتوبر 2026 إلى 10 أبريل 2027. أما فعاليات الافتتاح المصاحبة فكانت 8–10 أكتوبر فقط. ساعات الزيارة المعلنة: الأربعاء 11:00–19:00، والخميس إلى السبت 14:00–22:00.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "b634eeb61b0415ef70acf44f30022ed68a1321cf": {
+      "source": "موسم سباقات الرياض 2026–2027 في ميدان الملك عبدالعزيز للفروسية، من 16 أكتوبر إلى 17 أبريل. يتضمن 50 يوم سباق في أيام الجمعة والسبت بحسب جدول النادي؛ راجع المواعيد التفصيلية قبل الحضور.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The 2026–2027 Riyadh Racing Season runs at King Abdulaziz Racecourse from 16 October to 17 April, with 50 Friday/Saturday race days in the club programme. Check individual meeting dates before attending.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "60a5d0351b44930a82dac53db2895dfef015275e": {
+      "source": "The 2026–2027 Riyadh Racing Season runs at King Abdulaziz Racecourse from 16 October to 17 April, with 50 Friday/Saturday race days in the club programme. Check individual meeting dates before attending.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "موسم سباقات الرياض 2026–2027 في ميدان الملك عبدالعزيز للفروسية، من 16 أكتوبر إلى 17 أبريل. يتضمن 50 يوم سباق في أيام الجمعة والسبت بحسب جدول النادي؛ راجع المواعيد التفصيلية قبل الحضور.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "d539653338f839d06aa0adf2477181437218d878": {
+      "source": "بوليڤارد وورلد ضمن موسم الرياض: من 25 أكتوبر 2026 إلى 5 مايو 2027 بحسب منصة التذاكر؛ ساعات التشغيل المعلنة 16:00 إلى 01:00 من اليوم التالي. لا تُعد هذه الساعات حضورًا متصلًا طوال الموسم.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Boulevard World at Riyadh Season is listed by its ticketing platform from 25 October 2026 to 5 May 2027, with stated operating hours 16:00–01:00 next day. These are not continuous attendance hours for the entire season.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "774be8d0ce296d1c3cf00c1e1fc01a435520b6bc": {
+      "source": "Boulevard World at Riyadh Season is listed by its ticketing platform from 25 October 2026 to 5 May 2027, with stated operating hours 16:00–01:00 next day. These are not continuous attendance hours for the entire season.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "بوليڤارد وورلد ضمن موسم الرياض: من 25 أكتوبر 2026 إلى 5 مايو 2027 بحسب منصة التذاكر؛ ساعات التشغيل المعلنة 16:00 إلى 01:00 من اليوم التالي. لا تُعد هذه الساعات حضورًا متصلًا طوال الموسم.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "ad2cb7d2340c9d94ec33cba23cef61ae662ccaa6": {
+      "source": "تذكرة دخول مطلوبة؛ راجع المصدر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ticket required; see official page",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "cfe57339b8c331c622fd6f0d5a65a27236648d9e": {
+      "source": "Ticket required; see official page",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تذكرة دخول مطلوبة؛ راجع المصدر",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "1e05012268c5f7809f4ecb2e81a4dd00534d9926": {
+      "source": "تستمر النسخة الثالثة من قرية النخيل بالأحساء من 11 نوفمبر 2026 إلى 28 فبراير 2027. الجدول المعلن للفترة الحالية 16:00–23:59 يوميًا، وذكرت ليلة 12 نوفمبر استثناءً حتى 01:00. التذكرة العامة بحسب اليوم 10 أو 15 ريالًا، مع استثناءات للزوار المستحقين؛ راجع المنظم.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The third Palms Village in Al Ahsa runs from 11 November 2026 to 28 February 2027. Listed current daily hours are 16:00–23:59, with a separate 12 November late-closing exception. General admission is SAR 10 or 15 depending on date, with eligible visitor exemptions; check the organizer.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "bb05087951740eb9fde4c882061f6d8fb28744cc": {
+      "source": "The third Palms Village in Al Ahsa runs from 11 November 2026 to 28 February 2027. Listed current daily hours are 16:00–23:59, with a separate 12 November late-closing exception. General admission is SAR 10 or 15 depending on date, with eligible visitor exemptions; check the organizer.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تستمر النسخة الثالثة من قرية النخيل بالأحساء من 11 نوفمبر 2026 إلى 28 فبراير 2027. الجدول المعلن للفترة الحالية 16:00–23:59 يوميًا، وذكرت ليلة 12 نوفمبر استثناءً حتى 01:00. التذكرة العامة بحسب اليوم 10 أو 15 ريالًا، مع استثناءات للزوار المستحقين؛ راجع المنظم.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "4dcf7f93db558f6507b22f97485e8ff72a295ada": {
+      "source": "تذاكر دخول بأسعار حسب اليوم",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ticketed; see date-based prices",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "177ba8f2641cacef7348747db65cd8c34c550f4c": {
+      "source": "Ticketed; see date-based prices",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تذاكر دخول بأسعار حسب اليوم",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "4965f8ac5d280b3896453de79e8fa156fc20c925": {
+      "source": "جلسات قصة بقصة في هُنا، بلدة العلا القديمة، كل خميس من 24 سبتمبر إلى 31 ديسمبر 2026؛ الإنجليزية 17:00، والعربية 18:30، ومدة كل جلسة 60 دقيقة. الدخول بتذكرة مجانية، للعمر 18 عامًا فأكثر. الجدول المعلن لا يثبت توافر المقاعد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Qissa bi Qissa at Huna Space, AlUla Old Town, runs on Thursdays from 24 September to 31 December 2026: English 17:00, Arabic 18:30, each 60 minutes. Complimentary booking is required, ages 18+. The announced schedule does not guarantee seat availability.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "c549dea2dbcda03658967a2b771757f34bedac30": {
+      "source": "Qissa bi Qissa at Huna Space, AlUla Old Town, runs on Thursdays from 24 September to 31 December 2026: English 17:00, Arabic 18:30, each 60 minutes. Complimentary booking is required, ages 18+. The announced schedule does not guarantee seat availability.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جلسات قصة بقصة في هُنا، بلدة العلا القديمة، كل خميس من 24 سبتمبر إلى 31 ديسمبر 2026؛ الإنجليزية 17:00، والعربية 18:30، ومدة كل جلسة 60 دقيقة. الدخول بتذكرة مجانية، للعمر 18 عامًا فأكثر. الجدول المعلن لا يثبت توافر المقاعد.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "282ac26ffa544ed19609fcc98659f9690bb3ff19": {
+      "source": "تذكرة دخول مجانية بالحجز",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Complimentary ticketed admission",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "c19b0095e63dc86bf557fa06ab3ceed7ec3fabcf": {
+      "source": "Complimentary ticketed admission",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تذكرة دخول مجانية بالحجز",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "304e7bb680f9066ccbcbd768b98c42b9d7471f45": {
+      "source": "جلسة باللغة الإنجليزية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "English-language session",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "d08f602b4cd3d94706fb88742640899b4a870cd2": {
+      "source": "English-language session",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جلسة باللغة الإنجليزية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "6a39ea6062cccad0504aa50bd9a18e11b4260aaa": {
+      "source": "جلسة باللغة العربية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Arabic-language session",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "63139350029734a973d722b2b4ba307f7b5abe28": {
+      "source": "Arabic-language session",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جلسة باللغة العربية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "65c9b578f1663eae9667b80fc8c44a0f24137cf3": {
+      "source": "جولة الحِجر للأطفال من مركز زوار الحِجر كل جمعة وسبت من 27 نوفمبر 2026 إلى 16 يناير 2027. الإنجليزية 09:00 والعربية 11:00، والمدة 90 دقيقة وفق صفحتي التفاصيل. البالغ 95 ريالًا، الطفل 3–12 عامًا 45 ريالًا، ودون 3 مجانًا. الحجز مسبقًا؛ الجدول المعلن لا يضمن المقاعد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hegra Children’s Tour meets at Hegra Visitor Centre every Friday and Saturday from 27 November 2026 to 16 January 2027. English 09:00, Arabic 11:00, 90 minutes by both detail pages. Adult SAR 95, children aged 3–12 SAR 45, under 3 without charge. Advance booking required; announced slots do not guarantee availability.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "4d9b790c876650797f15b48253d671c26370b2c0": {
+      "source": "Hegra Children’s Tour meets at Hegra Visitor Centre every Friday and Saturday from 27 November 2026 to 16 January 2027. English 09:00, Arabic 11:00, 90 minutes by both detail pages. Adult SAR 95, children aged 3–12 SAR 45, under 3 without charge. Advance booking required; announced slots do not guarantee availability.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جولة الحِجر للأطفال من مركز زوار الحِجر كل جمعة وسبت من 27 نوفمبر 2026 إلى 16 يناير 2027. الإنجليزية 09:00 والعربية 11:00، والمدة 90 دقيقة وفق صفحتي التفاصيل. البالغ 95 ريالًا، الطفل 3–12 عامًا 45 ريالًا، ودون 3 مجانًا. الحجز مسبقًا؛ الجدول المعلن لا يضمن المقاعد.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "762fbae4a3f9aeed5eb677ec61508fb4c9f77412": {
+      "source": "تذاكر بأسعار حسب العمر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ticketed; see age-based prices",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "edf13d75c5897c519b05b1b3f326b34a2f79aecc": {
+      "source": "Ticketed; see age-based prices",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تذاكر بأسعار حسب العمر",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:02:51.453Z"
+    },
+    "db2c3adbda163da932a17469c4e1cd368e5d5e08": {
+      "source": "Huna Space, AlUla Old Town",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مساحة هُنا، البلدة القديمة في العلا",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "f8fb9655548d1b24a2980a608087b6aab747503e": {
+      "source": "مساحة هُنا، البلدة القديمة في العلا",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Huna Space, AlUla Old Town",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "3e27fcc151fa643d48e52c604e5f5d5ed47aa373": {
+      "source": "Hegra Visitor Centre",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مركز زوّار الحِجر",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "7564a3baae6b46193ee50605bc5285836bff4f85": {
+      "source": "مركز زوّار الحِجر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hegra Visitor Centre",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "60fd91b0895b0d8b88cc3b644bc12287c4a93df7": {
+      "source": "Arabic",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "العربية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "376bbca6b1819cee9929caa3a2a5efc0d67e2172": {
+      "source": "العربية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Arabic",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "1531bc79a1c0327f20d7f89e900576e34193e1f1": {
+      "source": "English",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الإنجليزية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "33015baeff5a0a3347887886c059a98681e52d2c": {
+      "source": "الإنجليزية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "English",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "6328aed7ce693140589f49ccc78724b616ed54e7": {
+      "source": "King Abdulaziz Racecourse",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ميدان الملك عبدالعزيز للفروسية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "38bd39edcb38453c03a4c7299aecc830f1669f3c": {
+      "source": "ميدان الملك عبدالعزيز للفروسية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "King Abdulaziz Racecourse",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "51c9d5f5bd8ec4b80792ef84f6cce119cac58bae": {
+      "source": "Jameel Library, Hayy Jameel",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مكتبة جميل، حي جميل",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "032b33eed5d2e09a18dc3a0f647071b636f89091": {
+      "source": "مكتبة جميل، حي جميل",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Jameel Library, Hayy Jameel",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "aea8de7cbed8b4f6e5eda55158eda2448a44970d": {
+      "source": "Palms Village, Al Ahsa",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "قرية النخيل، الأحساء",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "f403da25cf14dc0ae829ffab330868736b9626b7": {
+      "source": "قرية النخيل، الأحساء",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Palms Village, Al Ahsa",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "84a5a62f337b243ca5f30f2903e82a0c0ce3b0fc": {
+      "source": "Hayy Cinema, Saha",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "سينما حي، الساحة",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "b9dd9a3ccbce16477b9c987bfc129913e262c186": {
+      "source": "سينما حي، الساحة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Cinema, Saha",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "2c8a38270652fe621192476b82aedf97a7ebc26d": {
+      "source": "جولة الأطفال في الحِجر",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hegra Children's Tour",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "d11d24a74cacca9a0b45a4872ca3754d5624a0ef": {
+      "source": "Qissa bi Qissa (Swap a Story)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "قصة بقصة (تبادل الحكايات)",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "efda9407c5fba03e5398384ebd31262b7110a2fb": {
+      "source": "قصة بقصة (تبادل الحكايات)",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Qissa bi Qissa (Swap a Story)",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:08:50.130Z"
+    },
+    "9f4060e3e90b944c8b1d2047e9789718ab9811b0": {
+      "source": "راجع المصدر الرسمي للتحقق من تفاصيل الزيارة أو توافر التذاكر قبل الحضور.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Check the official source for visit details or ticket availability before attending.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "10a65b7484e4ef4338d37dac1ca0b3e4a1678af5": {
+      "source": "Check the official source for visit details or ticket availability before attending.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "راجع المصدر الرسمي للتحقق من تفاصيل الزيارة أو توافر التذاكر قبل الحضور.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "fb2977e0688299605a074d7c0643b90480181f2d": {
+      "source": "معرض في مديح الحرفي في القاعة الثالثة بمتحف إثراء بالظهران. يعلن المصدر مدة المعرض من نوفمبر 2024 إلى ديسمبر 2027 دون تحديد يومي البداية والنهاية؛ جلسات ديسمبر 2026 الحالية معروضة منفصلة. الدخول يتطلب تذكرة المتحف. راجع مواعيد الزيارة قبل الحضور.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "In Praise of the Artisan is an exhibition in Gallery 3 at Ithra Museum in Dhahran. The organizer gives November 2024 to December 2027 at month precision; the current December 2026 sessions are listed separately. Museum admission is required. Verify visiting hours before attending.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "352587095901431616b1c219cbe52ae4f864abcb": {
+      "source": "In Praise of the Artisan is an exhibition in Gallery 3 at Ithra Museum in Dhahran. The organizer gives November 2024 to December 2027 at month precision; the current December 2026 sessions are listed separately. Museum admission is required. Verify visiting hours before attending.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض في مديح الحرفي في القاعة الثالثة بمتحف إثراء بالظهران. يعلن المصدر مدة المعرض من نوفمبر 2024 إلى ديسمبر 2027 دون تحديد يومي البداية والنهاية؛ جلسات ديسمبر 2026 الحالية معروضة منفصلة. الدخول يتطلب تذكرة المتحف. راجع مواعيد الزيارة قبل الحضور.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "6ece6ca0ec41fd9cbd8daad7fc14079ac61673d9": {
+      "source": "واحة الخيال نشاط للأطفال من خمس سنوات في متحف الطفل بإثراء. يتطلب دخول المتحف: 20 ريالًا للبالغ، و45 ريالًا للطفل من سنة إلى 12 سنة، وتوجد مزايا دخول لأعضاء فئتي العائلة والبريميوم. النشاط ليس مجانيًا للجميع؛ يرجى التأكد من التذاكر والموعد من المصدر.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Imagination Oasis is a children’s activity at Ithra Children’s Museum for ages five and up. Museum admission is required: SAR 20 per adult, SAR 45 per child aged one to twelve, with access benefits for Family and Premium memberships. It is not universally free; check tickets and the schedule with the organizer.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "cd15a200492e5c66fdcac71c5b90ecb8859e81ab": {
+      "source": "Imagination Oasis is a children’s activity at Ithra Children’s Museum for ages five and up. Museum admission is required: SAR 20 per adult, SAR 45 per child aged one to twelve, with access benefits for Family and Premium memberships. It is not universally free; check tickets and the schedule with the organizer.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "واحة الخيال نشاط للأطفال من خمس سنوات في متحف الطفل بإثراء. يتطلب دخول المتحف: 20 ريالًا للبالغ، و45 ريالًا للطفل من سنة إلى 12 سنة، وتوجد مزايا دخول لأعضاء فئتي العائلة والبريميوم. النشاط ليس مجانيًا للجميع؛ يرجى التأكد من التذاكر والموعد من المصدر.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "1ca1243662d0d689bb198f052bc24c8d6e4365de": {
+      "source": "متحف الطفل في إثراء بالظهران مخصص للأطفال حتى 12 سنة ومرافقيهم. سعر دخول البالغ 20 ريالًا، والطفل من سنة إلى 12 سنة 45 ريالًا؛ الدخول مشمول لأعضاء فئتي العائلة والبريميوم. آخر دخول قبل الإغلاق بـ45 دقيقة. تحقق من مواعيد المتحف الفعلية وتوافر التذاكر.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ithra Children’s Museum in Dhahran serves children up to age twelve and their caregivers. Adult admission is SAR 20 and children aged one to twelve SAR 45; entry is included for Family and Premium members. Last admission is 45 minutes before closing. Check actual museum hours and ticket availability.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "41c9b8c7f7c15b57bd5e75ad20f8e01b673ffc97": {
+      "source": "Ithra Children’s Museum in Dhahran serves children up to age twelve and their caregivers. Adult admission is SAR 20 and children aged one to twelve SAR 45; entry is included for Family and Premium members. Last admission is 45 minutes before closing. Check actual museum hours and ticket availability.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "متحف الطفل في إثراء بالظهران مخصص للأطفال حتى 12 سنة ومرافقيهم. سعر دخول البالغ 20 ريالًا، والطفل من سنة إلى 12 سنة 45 ريالًا؛ الدخول مشمول لأعضاء فئتي العائلة والبريميوم. آخر دخول قبل الإغلاق بـ45 دقيقة. تحقق من مواعيد المتحف الفعلية وتوافر التذاكر.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "8f1d9126713e9efccafca7d6c08eba49066a9467": {
+      "source": "أسعار دخول حسب العمر والعضوية",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Admission varies by age and membership",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "c4543ebd1d98413f5fd448d1a67eebc890878885": {
+      "source": "Admission varies by age and membership",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أسعار دخول حسب العمر والعضوية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "204960cfb3f030b98d836648f95e0c114e94eadd": {
+      "source": "أقيم برنامج أفلام السودان وسينما حي جميل بجدة بين 28 نوفمبر و1 ديسمبر 2024. هذه نسخة تاريخية حسب أرشيف المنظم، وليست عروض ديسمبر 2026 الحالية.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The Aflam Sudan–Hayy Cinema programme in Jeddah took place from 28 November to 1 December 2024. It is an archived edition, separate from the current December 2026 screenings.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "4d752fdc62af8e725b0d4dffb6347c9fa30d1641": {
+      "source": "The Aflam Sudan–Hayy Cinema programme in Jeddah took place from 28 November to 1 December 2024. It is an archived edition, separate from the current December 2026 screenings.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أقيم برنامج أفلام السودان وسينما حي جميل بجدة بين 28 نوفمبر و1 ديسمبر 2024. هذه نسخة تاريخية حسب أرشيف المنظم، وليست عروض ديسمبر 2026 الحالية.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "b64455894851d48d546128cf873138845f5308a5": {
+      "source": "سينما حي جميل",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Cinema, Hayy Jameel",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "debc661b7a4c7bd192aecaa00f1b15b8d4363048": {
+      "source": "Hayy Cinema, Hayy Jameel",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "سينما حي جميل",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "16649589de1da5dbee490ebcfbe1195b6eafaa9a": {
+      "source": "عرضت سينما حي جميل فيلم انتصار الشباب (1941) في برنامج تاريخي من 3 ديسمبر 2023 إلى 19 يناير 2024 حسب أرشيفها. توجد سنة متعارضة في أحد تواريخ صفحة التفاصيل؛ لا نثبت مواعيد جلسات منفردة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Cinema screened Victory of Youth (1941) in an archived programme from 3 December 2023 to 19 January 2024 according to the organizer’s archive. One date on the detail page has a conflicting year, so individual session times are not asserted.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "622e9f56daf1450775b0a246ad5395421fd1743f": {
+      "source": "Hayy Cinema screened Victory of Youth (1941) in an archived programme from 3 December 2023 to 19 January 2024 according to the organizer’s archive. One date on the detail page has a conflicting year, so individual session times are not asserted.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "عرضت سينما حي جميل فيلم انتصار الشباب (1941) في برنامج تاريخي من 3 ديسمبر 2023 إلى 19 يناير 2024 حسب أرشيفها. توجد سنة متعارضة في أحد تواريخ صفحة التفاصيل؛ لا نثبت مواعيد جلسات منفردة.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "a9245b81cbcc758a81b1758e042533dba8caaa53": {
+      "source": "يبدأ معرض «صُنع بسحرك» في حي الفنون بجدة يوم 12 ديسمبر 2026. تذكر صفحة المعرض والبرنامج المرتبط نهاية 4 أبريل 2027، بينما تظهر في الصفحة الرئيسية 12 أبريل؛ يُرجى التأكد من تاريخ الإغلاق وساعات الزيارة من المنظم.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Made With Your Magic opens at Hayy Arts in Jeddah on 12 December 2026. The exhibition detail and related programme give 4 April 2027 as the end date; the homepage instead lists 12 April. Check the closing date and visiting hours with the organizer.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "bae67d81ea0060141137affdfba8e35c6e7e0744": {
+      "source": "Made With Your Magic opens at Hayy Arts in Jeddah on 12 December 2026. The exhibition detail and related programme give 4 April 2027 as the end date; the homepage instead lists 12 April. Check the closing date and visiting hours with the organizer.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "يبدأ معرض «صُنع بسحرك» في حي الفنون بجدة يوم 12 ديسمبر 2026. تذكر صفحة المعرض والبرنامج المرتبط نهاية 4 أبريل 2027، بينما تظهر في الصفحة الرئيسية 12 أبريل؛ يُرجى التأكد من تاريخ الإغلاق وساعات الزيارة من المنظم.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "95998f2347c61ee494bcfe40a23000cd40c559cc": {
+      "source": "حي الفنون، الدور الأرضي والأول في حي جميل",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Arts, ground and first floors",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "42a2022eef8a0d224fb9298a29c05ff70f831ae7": {
+      "source": "Hayy Arts, ground and first floors",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "حي الفنون، الدور الأرضي والأول في حي جميل",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "daff1dced99ab72807ebe5fc1f0eff4519cc8dba": {
+      "source": "فعالية ليلة رأس السنة في حي جاكس بالرياض، في موقع بلوت K. يعلن موقع التذاكر بدءها يوم 31 ديسمبر 2026 الساعة 17:00 وانتهاءها يوم 1 يناير 2027 الساعة 03:30، وإغلاق الدخول الساعة 23:00. مخصصة لمن أعمارهم 18 سنة فأكثر. يرجى مراجعة التذاكر من المصدر.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The New Year’s Eve event at Plot K in JAX District, Riyadh, is listed by the ticketing platform from 17:00 on 31 December 2026 to 03:30 on 1 January 2027. Doors close at 23:00 and attendance is restricted to ages 18 and over. Check the ticketing source.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "bba1f6afc508aaf64a93fb4aafb9ed776734e292": {
+      "source": "The New Year’s Eve event at Plot K in JAX District, Riyadh, is listed by the ticketing platform from 17:00 on 31 December 2026 to 03:30 on 1 January 2027. Doors close at 23:00 and attendance is restricted to ages 18 and over. Check the ticketing source.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "فعالية ليلة رأس السنة في حي جاكس بالرياض، في موقع بلوت K. يعلن موقع التذاكر بدءها يوم 31 ديسمبر 2026 الساعة 17:00 وانتهاءها يوم 1 يناير 2027 الساعة 03:30، وإغلاق الدخول الساعة 23:00. مخصصة لمن أعمارهم 18 سنة فأكثر. يرجى مراجعة التذاكر من المصدر.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "f50e99d9c3ba65d95eb879b4f4fa9617953cb22f": {
+      "source": "بلوت K، حي جاكس",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Plot K, JAX District",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "35d4e27325fe0cb57f7a2d884717359c88245f81": {
+      "source": "Plot K, JAX District",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "بلوت K، حي جاكس",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "619060f47a52d444b2cc1320859c1fdfb657e8c5": {
+      "source": "برنامج تحدي التغيير، الدفعة الثالثة، في مؤسسة مسك بنمط هجين ولغة عربية. التقديم مفتوح وقت التحقق من 26 نوفمبر 2026 إلى 24 أبريل 2027؛ لا توجد ساعة إغلاق معلنة. تمتد فترة البرنامج من 16 مايو إلى 31 أغسطس 2027، وتشمل سبعة أسابيع تدريب ثم تقييمًا. المشاركة للجهات المقبولة وليست حضورًا عامًا.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Challenge for Change, cohort three, is a hybrid Arabic-language Misk programme. Applications are open at the time of review, 26 November 2026 to 24 April 2027, with no published closing hour. The programme runs 16 May to 31 August 2027, including seven weeks of training followed by assessment. Participation is for admitted organizations, not walk-in attendance.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "cde55118471438406a025d319618ac59ce2fbab4": {
+      "source": "Challenge for Change, cohort three, is a hybrid Arabic-language Misk programme. Applications are open at the time of review, 26 November 2026 to 24 April 2027, with no published closing hour. The programme runs 16 May to 31 August 2027, including seven weeks of training followed by assessment. Participation is for admitted organizations, not walk-in attendance.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "برنامج تحدي التغيير، الدفعة الثالثة، في مؤسسة مسك بنمط هجين ولغة عربية. التقديم مفتوح وقت التحقق من 26 نوفمبر 2026 إلى 24 أبريل 2027؛ لا توجد ساعة إغلاق معلنة. تمتد فترة البرنامج من 16 مايو إلى 31 أغسطس 2027، وتشمل سبعة أسابيع تدريب ثم تقييمًا. المشاركة للجهات المقبولة وليست حضورًا عامًا.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "a7445f2d8def5ad566675c236067638312edce6f": {
+      "source": "حضوري وعن بعد",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hybrid",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T13:39:27.906Z"
+    },
+    "2783ef6caf59fd3265114940e38b7a10f480e457": {
+      "source": "واحة الخيال",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Imagination Oasis",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "5829b2c5a609145f1f56082df69fcde6fbc143f3": {
+      "source": "حي الفنون | صُنع بسحرك – جدة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Arts | Made With Your Magic - Jeddah",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "6620202eef8990690de844b56e2de45ca9a92f68": {
+      "source": "IN ACT – ACT XII | ليلة رأس السنة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "IN ACT - ACT XII - NEW YEAR'S EVE",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "7817478d5f4c7201116d0ec8e73bb7d8b336856d": {
+      "source": "تحدي التغيير",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Challenge for Change",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "59b7f68f36b24562970ce093b2b7f7088efe386c": {
+      "source": "سينما حي جميل | أفلام السودان",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Cinema | Aflam Sudan x Hayy Cinema",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "7d92ffe4d2c3367ca8a51f60ec034d32507eb87d": {
+      "source": "سينما حي جميل | انتصار الشباب (1941)",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Cinema | Victory of Youth \"Intisar Al Shabab\" (1941)",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "ac8ec87e69d7e82c54009594e9196a41f5ba365a": {
+      "source": "إثراء – المتحف – القاعة الثالثة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ithra - Museum - Gallery 3",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "2760b11f6feaddd516b38f8dd82d151820603c9d": {
+      "source": "المتحف – القاعة الثالثة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Museum - Gallery 3",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "5b3d4b87016d4a427b9e672c3de4d0748962e997": {
+      "source": "إثراء – متحف الطفل – واحة الأطفال",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ithra - Children Museum - Children's Oasis",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "61bd12288299b80df62bbeadce9197f68fe29492": {
+      "source": "متحف الطفل – واحة الأطفال",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Children Museum - Children's Oasis",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "4409b0105564e3767ac2cd51b5b2d6dd5d32397e": {
+      "source": "إثراء – متحف الطفل",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Ithra - Children's Museum",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-09T13:42:24.591Z"
+    },
+    "03d97421181450379a1bfbde0d1056af60f81390": {
+      "source": "أُقيمت النسخة الثانية من مهرجان ماتسوري حي في جدة من 9 إلى 11 يناير 2025، من الخامسة مساءً إلى العاشرة مساءً يوميًا، وكان الدخول مجانيًا ومتاحًا للجميع.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The second edition of Hayy Matsuri took place in Jeddah on January 9–11, 2025, from 5 pm to 10 pm daily, with free public admission.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "eb5d14ff37480f9c8a6905c04c6adbda9131afd9": {
+      "source": "The second edition of Hayy Matsuri took place in Jeddah on January 9–11, 2025, from 5 pm to 10 pm daily, with free public admission.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أُقيمت النسخة الثانية من مهرجان ماتسوري حي في جدة من 9 إلى 11 يناير 2025، من الخامسة مساءً إلى العاشرة مساءً يوميًا، وكان الدخول مجانيًا ومتاحًا للجميع.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "5d5cf2cc5a75262af2dd69ef07e329ffe73a0ef3": {
+      "source": "9–11 يناير 2025، من 5 إلى 10 مساءً يوميًا",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "January 9–11, 2025, 5–10 pm daily",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "0cdbc7e5f337032d62da152e36d7807409456977": {
+      "source": "January 9–11, 2025, 5–10 pm daily",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "9–11 يناير 2025، من 5 إلى 10 مساءً يوميًا",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "08fd82439f30cca066b7d6e16ad174359de52f11": {
+      "source": "ماتسوري حي: السعودية تحتفي باليابان",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hayy Matsuri: Saudi Celebrates Japan",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "f153afb12bac85385c2cd8904f1385a139525d48": {
+      "source": "احتفاء بالثقافة والفنون اليابانية والسعودية.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Celebration of Japanese and Saudi culture and arts.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "d152ca55627937aa004c53ca6d8526163c4466fa": {
+      "source": "Celebration of Japanese and Saudi culture and arts.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "احتفاء بالثقافة والفنون اليابانية والسعودية.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "c2228c7d0165f58d273641e7f9f29eb0e9d11efa": {
+      "source": "مجاني",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Free",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T16:44:00.000Z"
+    },
+    "a28f14548e8c3963b05a8310383f7adb1c9d332d": {
+      "source": "دخول مسائي حصري إلى دادان",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dadan Exclusive Evening Access",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "9a492468552e1825501b83472a196b05b0dccb42": {
+      "source": "Dadan Exclusive Evening Access",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "دخول مسائي حصري إلى دادان",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "d6186e134fafd7e13400f0a6e9bd7ce4e0fb0e6e": {
+      "source": "مركز زوار دادان",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Dadan Visitor Centre",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "ff4bb14329d1a2da9d6114947563607a31c39a28": {
+      "source": "Dadan Visitor Centre",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مركز زوار دادان",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "99bb4b7192e0208cb5d64fc02c8dc3e05c0f18d7": {
+      "source": "تجربة مسائية في دادان بالعلا؛ مركز زوار دادان، كل خميس من 26 نوفمبر إلى 10 ديسمبر 2026. الإنجليزية 19:00 والعربية 20:30، مدة كل جولة 60 دقيقة، والتذكرة 60 ريالًا. تحقق من الحجز والتحديثات في المصدر الرسمي؛ الجدول المعلن لا يضمن توفر مقعد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Evening experience in Dadan, AlUla, meeting at Dadan Visitor Centre on Thursdays from 26 November to 10 December 2026. English at 19:00 and Arabic at 20:30; each tour lasts 60 minutes and costs SAR 60. Check booking and updates on the official source; the announced schedule does not guarantee availability.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "34b1fdf286f284821eb8db3836119a06a830ecaf": {
+      "source": "Evening experience in Dadan, AlUla, meeting at Dadan Visitor Centre on Thursdays from 26 November to 10 December 2026. English at 19:00 and Arabic at 20:30; each tour lasts 60 minutes and costs SAR 60. Check booking and updates on the official source; the announced schedule does not guarantee availability.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تجربة مسائية في دادان بالعلا؛ مركز زوار دادان، كل خميس من 26 نوفمبر إلى 10 ديسمبر 2026. الإنجليزية 19:00 والعربية 20:30، مدة كل جولة 60 دقيقة، والتذكرة 60 ريالًا. تحقق من الحجز والتحديثات في المصدر الرسمي؛ الجدول المعلن لا يضمن توفر مقعد.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "ee2f65bb5e5a591802e9b8c0a137b94f4876325b": {
+      "source": "60 ريالًا",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "SAR 60",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "eaf77e5888eaf570b15a7ff81de24aa3d99eedcd": {
+      "source": "SAR 60",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "60 ريالًا",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "e32f4ca7caae47c346d3a6afeb15c7bb2332b32a": {
+      "source": "Qissa bi Qissa",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "قصة بقصة",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "fe2f0a1e6032f58a41bc2a638781d524b26de3c0": {
+      "source": "جلسات قصة بقصة في هُنا، بلدة العلا القديمة، كل خميس من 24 سبتمبر إلى 31 ديسمبر 2026. الإنجليزية 17:00 والعربية 18:30، مدة الجلسة 60 دقيقة. دخول بتذكرة مجانية لمن بلغ 18 عامًا؛ راجع الجدول الرسمي وتوفر المقاعد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Qissa bi Qissa at Huna Space in AlUla Old Town every Thursday from 24 September to 31 December 2026. English at 17:00 and Arabic at 18:30; each session takes 60 minutes. Complimentary ticketed admission for ages 18 and over; check the official schedule and availability.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "522a8b0fb1e606d3ca28fa7f22a507907e21f783": {
+      "source": "Qissa bi Qissa at Huna Space in AlUla Old Town every Thursday from 24 September to 31 December 2026. English at 17:00 and Arabic at 18:30; each session takes 60 minutes. Complimentary ticketed admission for ages 18 and over; check the official schedule and availability.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جلسات قصة بقصة في هُنا، بلدة العلا القديمة، كل خميس من 24 سبتمبر إلى 31 ديسمبر 2026. الإنجليزية 17:00 والعربية 18:30، مدة الجلسة 60 دقيقة. دخول بتذكرة مجانية لمن بلغ 18 عامًا؛ راجع الجدول الرسمي وتوفر المقاعد.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "0e91d16f3a959270eb35ba2cdae72b60f2d1b125": {
+      "source": "Hegra Children’s Tour",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جولة الأطفال في الحِجر",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "eb814a9a2b2a8472702a9cb01a1d828e2acacd07": {
+      "source": "جولة الأطفال في الحِجر بالعلا من مركز زوار الحِجر، الجمعة والسبت من 27 نوفمبر 2026 إلى 16 يناير 2027. الإنجليزية 09:00 والعربية 11:00، مدة 90 دقيقة وفق صفحة التفاصيل. البالغ 95 ريالًا، الطفل 3–12 عامًا 45 ريالًا، ودون 3 مجانًا. راجع المصدر والحجز قبل الحضور.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Hegra Children’s Tour from Hegra Visitor Centre in AlUla on Fridays and Saturdays from 27 November 2026 to 16 January 2027. English at 09:00 and Arabic at 11:00; the detail page gives 90 minutes. Adults SAR 95, children aged 3–12 SAR 45, free under 3. Check the official source and booking before attending.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
+    },
+    "5c720024d3937947844fbd6bc1f1451b3d2aa0dd": {
+      "source": "Hegra Children’s Tour from Hegra Visitor Centre in AlUla on Fridays and Saturdays from 27 November 2026 to 16 January 2027. English at 09:00 and Arabic at 11:00; the detail page gives 90 minutes. Adults SAR 95, children aged 3–12 SAR 45, free under 3. Check the official source and booking before attending.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "جولة الأطفال في الحِجر بالعلا من مركز زوار الحِجر، الجمعة والسبت من 27 نوفمبر 2026 إلى 16 يناير 2027. الإنجليزية 09:00 والعربية 11:00، مدة 90 دقيقة وفق صفحة التفاصيل. البالغ 95 ريالًا، الطفل 3–12 عامًا 45 ريالًا، ودون 3 مجانًا. راجع المصدر والحجز قبل الحضور.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-09T18:41:00Z"
     }
   }
 }

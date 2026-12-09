@@ -163,8 +163,29 @@ const targets = events.filter((event) => /Dhahran Expo Calendar/i.test(`${event.
 const enriched = [];
 const skipped = [];
 
+// An independently reviewed edition must not be rewritten as a generic
+// calendar extraction: the collector clock can be a placeholder, and the
+// official venue contact address resolves the administrative city. Keep the
+// exception exact; a different identity, date range or source is not covered.
+function isReviewedConsumerTradeFair(event) {
+  return event.id === 'event-consumer-trade-fair' &&
+    event.program_outline?.provider === 'Dhahran Expo Calendar' &&
+    event.program_outline?.source_method === 'primary-source-date-and-venue-review' &&
+    event.source_url === 'https://www.dhahranexpo.com.sa/exhibitor.aspx' &&
+    event.evidence_url === 'https://www.dhahranexpo.com.sa/contact.aspx' &&
+    event.city === 'Khobar' && event.venue === 'Dhahran Expo' &&
+    event.starts_at === '2026-12-02T00:00:00+03:00' &&
+    event.ends_at === '2026-12-09T23:59:00+03:00' &&
+    event.time_precision === 'date-only-defaulted' &&
+    event.date_precision === 'explicit-range';
+}
+
 for (const event of targets) {
   const candidate = findCandidate(event, candidatesByEventId, candidatesByKey);
+  if (isReviewedConsumerTradeFair(event)) {
+    skipped.push({ id: event.id, reason: 'preserved exact primary-source date/venue review; conflicting later evidence requires re-review' });
+    continue;
+  }
   if (!candidate?.title && !event.title) {
     skipped.push({ id: event.id, reason: 'missing title' });
     continue;

@@ -77,7 +77,13 @@ export async function readFreshnessSnapshot({ github, owner, repo, branch, now, 
       }
     }
   }
-  return { publication, delivery, activeRuns, recentDispatches };
+  // Bound automatic retries for an unchanged revision between confirmed refreshes.
+  // Manual dispatch and the scheduled daily sync remain independent of this budget.
+  const completedAutomaticDispatches = publication ? runs.filter((run) =>
+    run.event === 'workflow_dispatch' && run.actor?.login === 'github-actions[bot]' &&
+    run.status === 'completed' && run.startedTime > publication.time
+  ) : [];
+  return { publication, delivery, activeRuns, recentDispatches, completedAutomaticDispatches };
 }
 
 export async function checkSyncFreshness({
@@ -125,6 +131,22 @@ export async function checkSyncFreshness({
 
   if (decision.dispatch) {
     try {
+      const { data } = await github.rest.repos.getBranch({ ...context.repo, branch });
+      const headSha = data?.commit?.sha;
+      if (!/^[a-f0-9]{40}$/i.test(headSha || '')) throw new Error('current branch revision unavailable');
+      const prior = snapshot.completedAutomaticDispatches.find((run) => run.head_sha === headSha);
+      if (prior) {
+        decision = { ...decision, state: 'retry-budget', dispatch: false };
+        core.warning(`SYNC_FRESHNESS_RETRY_BUDGET automatic attempt ${prior.id} already completed for ${headSha} since last confirmed refresh; daily and manual triggers unchanged`);
+      }
+    } catch (error) {
+      decision = { ...decision, state: 'verification-unavailable', dispatch: false };
+      core.warning(`SYNC_FRESHNESS_RETRY_BUDGET_UNKNOWN ${error.message}; no automatic dispatch`);
+    }
+  }
+
+  if (decision.dispatch) {
+    try {
       await github.rest.actions.createWorkflowDispatch({
         ...context.repo, workflow_id: SOURCE_SYNC_WORKFLOW, ref: branch
       });
@@ -137,7 +159,7 @@ export async function checkSyncFreshness({
     core.info('SYNC_FRESHNESS_WAITING a Source Sync run is active; no duplicate catch-up dispatched');
   } else if (decision.state === 'cooldown') {
     core.info(`SYNC_FRESHNESS_COOLDOWN a manual/catch-up Source Sync attempt started within ${cooldownHours}h; no duplicate dispatched`);
-  } else {
+  } else if (!['retry-budget', 'verification-unavailable'].includes(decision.state)) {
     core.info('SYNC_FRESHNESS_OK a successful refresh-and-publish is within the freshness threshold');
   }
   if (decision.alarm) {

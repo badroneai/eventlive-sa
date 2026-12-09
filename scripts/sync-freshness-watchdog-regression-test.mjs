@@ -12,6 +12,7 @@ const watchdog = fs.readFileSync(path.join(root, '.github/workflows/sync-freshne
 const sync = fs.readFileSync(path.join(root, '.github/workflows/source-sync.yml'), 'utf8');
 const helper = fs.readFileSync(path.join(root, 'scripts/sync-freshness-watchdog.mjs'), 'utf8');
 const NOW = Date.parse('2026-09-30T12:00:00Z');
+const HEAD = 'a'.repeat(40);
 const ago = (hours) => new Date(NOW - hours * 3600000).toISOString();
 
 function assertWorkflow(text) {
@@ -57,7 +58,7 @@ assert.match(sync, /jobs:\n\s+sync-build-deploy:/);
 
 function run(id, publishAge, overrides = {}) {
   return {
-    id, head_branch: 'main', event: 'schedule', status: 'completed', conclusion: 'success',
+    id, head_branch: 'main', head_sha: HEAD, actor: { login: 'manual-user' }, event: 'schedule', status: 'completed', conclusion: 'success',
     created_at: ago(publishAge + 1), run_started_at: ago(publishAge + 1),
     updated_at: ago(Math.max(0, publishAge - 0.1)), html_url: `https://github.com/fixture/eventlive/actions/runs/${id}`,
     ...overrides
@@ -78,8 +79,8 @@ function snapshot(runs, jobs) { return { runs, jobs }; }
 const old = run(1, 30);
 const stale = snapshot([old], { 1: [job(30)] });
 
-async function execute(impl, rounds, { listError, jobsError, dispatchError, branch = 'main', config = {} } = {}) {
-  const calls = { history: [], jobs: [], dispatches: [], info: [], warnings: [], failures: [] };
+async function execute(impl, rounds, { listError, jobsError, dispatchError, branchError, headSha = HEAD, branch = 'main', config = {} } = {}) {
+  const calls = { branch: [], history: [], jobs: [], dispatches: [], info: [], warnings: [], failures: [] };
   let round = -1;
   const actions = {
     listWorkflowRuns: Symbol('runs'), listJobsForWorkflowRun: Symbol('jobs'),
@@ -89,7 +90,12 @@ async function execute(impl, rounds, { listError, jobsError, dispatchError, bran
     }
   };
   const github = {
-    rest: { actions },
+    rest: { actions, repos: { getBranch: async (args) => {
+      assert.deepEqual(args, { owner: 'fixture', repo: 'eventlive', branch });
+      calls.branch.push(args);
+      if (branchError) throw new Error(branchError);
+      return { data: { commit: { sha: headSha } } };
+    } } },
     paginate: async (method, args) => {
       assert.equal(args.owner, 'fixture');
       assert.equal(args.repo, 'eventlive');
@@ -161,6 +167,27 @@ async function verifyCriticalInvariants(impl) {
   const waitingAlarm = await execute(impl, [snapshot([active, veryOld], { 6: [job(45)] })]);
   assert.equal(waitingAlarm.result.alarm, true);
   assert.equal(waitingAlarm.calls.failures.length, 1, 'an active run must not hide an already-stale alarm');
+  const automatic = run(15, 10, { event: 'workflow_dispatch', actor: { login: 'github-actions[bot]' }, conclusion: 'failure' });
+  const failedAuto = snapshot([automatic, veryOld], { 15: [job(10, { deploy: 'skipped' })], 6: [job(45)] });
+  const budget = await execute(impl, [failedAuto]);
+  assert.equal(budget.result.state, 'retry-budget');
+  assert.equal(budget.calls.dispatches.length, 0);
+  assert.equal(budget.calls.failures.length, 1, 'an exhausted budget must keep the stale alarm red');
+  assert.ok(!budget.calls.info.some((message) => message.includes('FRESHNESS_OK')));
+  const advanced = await execute(impl, [failedAuto], { headSha: 'b'.repeat(40) });
+  assert.equal(advanced.result.state, 'catchup');
+  assert.equal(advanced.calls.dispatches.length, 1);
+  const beforePublish = { ...automatic, run_started_at: ago(46), created_at: ago(46) };
+  const reset = await execute(impl, [snapshot([beforePublish, veryOld], { 15: [job(10, { deploy: 'skipped' })], 6: [job(45)] })]);
+  assert.equal(reset.result.state, 'catchup');
+  const manualOlder = { ...automatic, actor: { login: 'manual-user' } };
+  assert.equal((await execute(impl, [snapshot([manualOlder, veryOld], { 15: [job(10, { deploy: 'skipped' })], 6: [job(45)] })])).result.state, 'catchup');
+  for (const failure of [{ branchError: 'unavailable' }, { headSha: 'invalid' }]) {
+    const denied = await execute(impl, [failedAuto], failure);
+    assert.equal(denied.result.state, 'verification-unavailable');
+    assert.equal(denied.calls.dispatches.length, 0);
+    assert.equal(denied.calls.failures.length, 1);
+  }
   const otherBranch = run(7, 1, { head_branch: 'experiment' });
   const branchScoped = await execute(impl, [snapshot([otherBranch, old], { 7: [job(1)], 1: [job(30)] })]);
   assert.equal(branchScoped.result.state, 'catchup', 'non-production deploys cannot reset the production clock');
@@ -249,6 +276,7 @@ const mutations = [
   ['forget queued syncs', "run.status !== 'completed'", "run.status === 'in_progress'"],
   ['suppress stale alarm while waiting', 'if (decision.alarm) {', 'if (decision.alarm && decision.dispatch) {'],
   ['omit final race check', 'if (decision.dispatch) {', 'if (false) {'],
+  ['ignore retry budget', 'if (prior) {', 'if (false) {'],
   ['include non-production runs', 'run.head_branch === branch &&', ''],
   ['return to whole-run success', ".filter((run) => run.head_branch", ".filter((run) => run.conclusion === 'success').filter((run) => run.head_branch"]
 ];

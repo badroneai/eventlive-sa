@@ -5,6 +5,7 @@ import { parse } from 'acorn';
 import { DURATION_LABEL_RUNTIME_JS } from './duration-label.mjs';
 import { classifyEventKind, getEventRuntime, hasSourcedClock, LIVE_CLAIM_MAX_WINDOW_HOURS, SOURCED_TIME_PRECISION } from './event-kind-utils.mjs';
 import { riyadhDateKey } from './riyadh-date-utils.mjs';
+import { normalizeEventCategoryMetadata } from './category-taxonomy.mjs';
 
 // Execute the actual emitted clock, without importing the executable builder
 // (which would rebuild dist) or depending on the changing external catalog.
@@ -23,6 +24,47 @@ const builders = vm.runInNewContext(`${functionNames.map((name) => functionSourc
   compactEventUrl: (event) => `./events/${event.id}.html`
 });
 const sourceRuntime = builders.liveRuntimeScript().replace(/^<script>|<\/script>$/g, '');
+
+// Actual source corrections must never inherit stale public-original prose,
+// invalid booking links, or navigation to an obsolete venue from dist.
+const previousForReviewed = vm.runInNewContext(`(${functionSource(generator, ast, 'previousForReviewedEvent')})`);
+const stale = { id: 'review-fixture', registration_url: 'https://example.invalid/old',
+  ticket_url: 'https://example.invalid/ticket', registration_deadline: '2026-01-01',
+  highlights_original: ['old date'], summary_original: 'old date',
+  venue_original: 'old venue', description_original: 'old data',
+  description: 'old prose', maps_url: 'https://example.invalid/old-map',
+  directions_url: 'https://example.invalid/old-directions', image_url: 'https://example.invalid/stable-image' };
+const staleBefore = JSON.stringify(stale);
+for (const method of ['primary-source-review','primary-source-date-and-venue-review','primary-source-reschedule-review']) {
+  const raw = { program_outline: { source_method: method }, summary: 'new date',
+    highlights: ['new date'], registration_url: 'https://example.invalid/verified' };
+  const reviewed = previousForReviewed(raw, stale);
+  const merged = { ...reviewed, ...raw };
+  assert.equal(merged.registration_url, raw.registration_url);
+  for (const field of ['ticket_url','registration_deadline','highlights_original','summary_original','venue_original','description_original','description','maps_url','directions_url']) {
+    assert.equal(Object.hasOwn(merged, field), false, `reviewed data must not resurrect ${field}`);
+  }
+  assert.equal(merged.image_url, stale.image_url, 'unchanged asset fallback must survive');
+  assert.equal(JSON.stringify(stale), staleBefore, 'previous snapshot must stay unchanged');
+}
+assert.equal(previousForReviewed({ program_outline: { source_method: 'ordinary-source' } }, stale), stale, 'ordinary source fallback unchanged');
+assert.match(generator, /const previous = previousForReviewedEvent\(raw,/, 'reviewed fallback must run in real normalization');
+const reviewedCatalog = JSON.parse(fs.readFileSync('data/events_catalog.json', 'utf8')).events || [];
+const reviewedOutput = JSON.parse(fs.readFileSync('dist/events.json', 'utf8')).events || [];
+const outputById = new Map(reviewedOutput.map(row => [row.id, row]));
+for (const row of reviewedCatalog.filter(item => ['primary-source-review','primary-source-date-and-venue-review','primary-source-reschedule-review'].includes(item.program_outline?.source_method))) {
+  const actual = outputById.get(row.id);
+  if (!actual) continue; // separate curated-alias gate owns excluded IDs
+  for (const field of ['registration_url','ticket_url','registration_deadline']) {
+    if (!Object.hasOwn(row, field)) assert.ok(!actual[field], `${row.id}: stale inherited ${field}`);
+  }
+  if (Array.isArray(row.highlights) && Array.isArray(actual.highlights_original)) {
+    // The generator canonicalizes taxonomy statements before translation.
+    const normalized = normalizeEventCategoryMetadata(structuredClone(row));
+    assert.equal(JSON.stringify(actual.highlights_original), JSON.stringify(normalized.highlights), `${row.id}: stale original highlights`);
+  }
+}
+
 const normalizeNode = ast.body.find((node) => node.type === 'FunctionDeclaration' && node.id.name === 'normalizeEvent');
 const statusNode = normalizeNode.body.body.flatMap((node) => node.declarations || []).find((node) => node.id.name === 'status').init;
 const normalizeStatusExpression = generator.slice(statusNode.start, statusNode.end);
@@ -72,7 +114,8 @@ for (const name of ['englishEventFaq', 'englishEventDescription']) {
   assert.match(code, /formatEnglishEventDate\(event,\s*event\.(?:starts_at|ends_at)\)/, `${name} must pass source precision to its formatter`);
   assert.doesNotMatch(code, /formatEnglishEventDate\(event\.(?:starts_at|ends_at)\)/);
 }
-const publicJson = vm.runInNewContext(`(${functionSource(generator, ast, 'eventPublicJson')})`, {
+const publicJson = vm.runInNewContext(`${['dateValue', 'isInferredAttendanceWindow', 'officialSessionRows', 'eventSchemaDate', 'eventPublicJson'].map((name) => functionSource(generator, ast, name)).join('\n')}; eventPublicJson`, {
+  hasSourcedClock, riyadhDateKey,
   isOnlineEvent: () => false, cityLabel: (value) => value, publicAssetUrl: (value) => value, eventKeywords: () => [],
   eventLocationJsonLd: () => ({}), organizerJsonLdForEvent: () => ({}), eventPerformerJsonLd: () => undefined,
   eventSchemaDescription: () => '', eventAccessIsFree: () => false, eventAudienceJsonLd: () => [],
@@ -84,6 +127,13 @@ const exactJson = publicJson({ ...dateFixture, time_precision: 'exact', date_pre
 assert.equal(exactJson.time_precision, 'exact');
 assert.equal(exactJson.date_precision, 'day');
 assert.equal(exactJson.starts_at, dateFixture.starts_at, 'display repair must not rewrite source timestamps');
+assert.equal(exactJson.schema_org.startDate, dateFixture.starts_at);
+assert.equal(exactJson.schema_org.endDate, dateFixture.ends_at);
+const uncertainJson = publicJson({ ...dateFixture, time_precision: 'exact-start-estimated-end' });
+assert.equal(uncertainJson.schema_org.startDate, dateFixture.starts_at);
+assert.equal(uncertainJson.schema_org.endDate, '2026-10-03');
+assert.equal(publicJson(dateFixture).schema_org.startDate, '2026-10-01');
+assert.equal(publicJson(dateFixture).schema_org.endDate, '2026-10-03');
 
 function element(dataset = {}) {
   const classes = new Set();

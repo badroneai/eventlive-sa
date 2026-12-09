@@ -1,0 +1,24 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {parse} from 'acorn';
+function functions(source,names){const tree=parse(source,{ecmaVersion:'latest',sourceType:'module'});return names.map(name=>{const x=tree.body.find(n=>n.type==='FunctionDeclaration'&&n.id?.name===name);assert.ok(x,name);return source.slice(x.start,x.end)}).join('\n')}
+const src=fs.readFileSync('scripts/enrich-misk-program-details.mjs','utf8');
+const tree=parse(src,{ecmaVersion:'latest',sourceType:'module'});const map=tree.body.find(n=>n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='monthMap'));assert.ok(map);
+const context=vm.createContext({Date});
+vm.runInContext(src.slice(map.start,map.end)+'\n'+functions(src,['parseMiskDate','parseDateRange','parseApplicationClose','keepPlausibleRegistrationDeadline','parseCandidateDeadline']),context);
+const known=[['23 Nov 2026','2026-11-23'],['23 Jul 2026','2026-07-23'],['28 Jul 2026','2026-07-28'],['16 Sep 2026','2026-09-16'],['08 Aug 2026','2026-08-08'],['29 Feb 2028','2028-02-29']];
+for(const [source,want] of known)assert.equal(context.parseApplicationClose('Application Close '+source),want);
+for(const source of ['29 Feb 2026','30 Feb 2026','31 Apr 2026','00 Dec 2026','32 Dec 2026','01 Xyz 2026','missing date']) assert.equal(context.parseApplicationClose('Application Close '+source),'');
+const first=context.parseDateRange('Applications open 11 Jun 2026 Application Close 23 Nov 2026 Program Start/End Date 01 Apr - 31 Dec 2026 Program Details');
+assert.equal(first.starts_at.slice(0,10),'2026-04-01');assert.equal(first.ends_at.slice(0,10),'2026-12-31');
+const second=context.parseDateRange('Program Start/End Date 01 Sep 2026 - 01 Mar 2027 Applications open 08 Jul 2026');assert.equal(second.starts_at.slice(0,10),'2026-09-01');assert.equal(second.ends_at.slice(0,10),'2027-03-01');
+assert.equal(Object.keys(context.parseDateRange('Program Start/End Date 01 Dec - 01 Mar 2027')).length,0);
+assert.equal(Object.keys(context.parseDateRange('Program Start/End Date 30 Feb - 30 Mar 2026')).length,0);
+assert.equal(context.parseCandidateDeadline({starts_at:'2026-09-01T09:00:00+03:00',summary:'Applications closing on 28th Jul 2026'}),'2026-07-28');
+assert.equal(context.parseCandidateDeadline({starts_at:'2026-09-01T09:00:00+03:00',summary:'Applications closing on 30th Feb 2026'}),'');
+assert.equal(context.parseCandidateDeadline({starts_at:'2026-09-01T09:00:00+03:00',summary:'Applications closing on 28th Jul'}),'');
+const gen=fs.readFileSync('scripts/generate-site.mjs','utf8');
+const renderer=vm.createContext({Date,Intl,escapeHtml:x=>String(x),hasSourcedClock:e=>e.time_precision==='exact'});
+vm.runInContext(functions(gen,['dateValue','formatDate','formatEventDate','eventPracticalOutlineFactsHtml']),renderer);
+const dateOnly=renderer.eventPracticalOutlineFactsHtml({},'2026-11-23');
+assert.ok(!dateOnly.includes('٠٠:')&&!dateOnly.includes('00:')&&!dateOnly.match(/(?:ص|م)<\/dd>/),dateOnly);
+const exact=renderer.eventPracticalOutlineFactsHtml({},'2026-11-23T18:00:00+03:00');assert.notEqual(exact,dateOnly);
+console.log('MISK_DATE_PRECISION_OK 6 source/leap dates+7 invalids+2 valid/2 invalid ranges+3 candidate deadlines+2 rendering cases');

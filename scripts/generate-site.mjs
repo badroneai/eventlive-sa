@@ -1,5 +1,6 @@
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import crypto from 'node:crypto';
+import { sessionCalendarInfo, writeSessionCalendarFolder } from './session-calendar-pilot.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import QRCode from 'qrcode';
@@ -1142,9 +1143,35 @@ function decodeEventText(raw = {}) {
   return decoded;
 }
 
+// A newly sourced correction is authoritative, not a patch to stale generated
+// output. In particular, absent booking links mean not confirmed, and an old
+// translated original can reintroduce a superseded date in the English page.
+// Leave ordinary feeds' existing previous-output fallback untouched.
+function previousForReviewedEvent(raw, previous) {
+  const method = raw?.program_outline?.source_method;
+  if (!['primary-source-review', 'primary-source-date-and-venue-review', 'primary-source-reschedule-review', 'primary-source-duplicate-identity-review', 'primary-source-factual-review'].includes(method)) return previous;
+  const revised = { ...previous };
+  // A reviewed PDF alias has no independently sourced agenda. Its earlier
+  // normalized compatibility projection must never become fresh source evidence.
+  // If raw later provides its own agenda, normalizeEvent still uses those raw rows.
+  if (method === 'primary-source-duplicate-identity-review') {
+    for (const key of ['sessions','sessions_count','tracks_count','rooms_count',
+      'official_sessions_count','live_schedule_ready','agenda_ready','schedule_quality','schedule_depth']) delete revised[key];
+  }
+  for (const key of Object.keys(revised)) {
+    if (key.endsWith('_original')) delete revised[key];
+  }
+  for (const key of ['registration_url', 'ticket_url', 'registration_deadline',
+    'maps_url', 'directions_url', 'summary', 'description', 'rich_summary',
+    'highlights', 'price_label']) {
+    if (!Object.hasOwn(raw, key)) delete revised[key];
+  }
+  return revised;
+}
+
 function normalizeEvent(raw, sourceGroup, previousLookup) {
   raw = decodeEventText(raw);
-  const previous = previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {};
+  const previous = previousForReviewedEvent(raw, previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {});
   raw = normalizeEventCategoryMetadata(normalizeEventCategoryWithFallback({
     ...raw,
     id: raw.id || previous.id,
@@ -1979,6 +2006,8 @@ function sessionAgendaScript() {
       var start = time(item.getAttribute('data-start'));
       var end = time(item.getAttribute('data-end')) || start;
       var status = item.querySelector('[data-session-status]');
+      var calendarLink = item.querySelector('[data-session-calendar]');
+      if (calendarLink) calendarLink.hidden = start === null || now > start;
       item.classList.remove('is-live', 'is-ended');
       if (start !== null && end !== null && now >= start && now <= end) {
         item.classList.add('is-live');
@@ -2143,6 +2172,18 @@ function eventSchemaDescription(event = {}) {
   return structuredPlainText(value).slice(0, 1_500);
 }
 
+// Search consumers must not mistake collector bounds for verified clock times.
+// Google Event structured-data guidelines accept a date when its hour is unknown.
+// Keep the real end of an extending official session, but not a defaulted hour.
+function eventSchemaDate(event, value, boundary) {
+  if (!value || !dateValue(value)) return undefined;
+  if (hasSourcedClock(event) || (boundary === 'start' && event.time_precision === 'exact-start-estimated-end')) return value;
+  if (boundary === 'end' && officialSessionRows(event).some((session) =>
+    dateValue(session.ends_at || session.end_at)?.getTime() === dateValue(value).getTime()
+  )) return value;
+  return riyadhDateKey(value) || undefined;
+}
+
 function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
   const online = isOnlineEvent(event);
   return {
@@ -2205,8 +2246,8 @@ function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: event.title,
-      startDate: event.starts_at,
-      endDate: event.ends_at,
+      startDate: eventSchemaDate(event, event.starts_at, 'start'),
+      endDate: eventSchemaDate(event, event.ends_at, 'end'),
       eventStatus: event.status === 'ended' ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
       eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
       location: eventLocationJsonLd(event, canonical),
@@ -2384,6 +2425,20 @@ function sessionSchemaDescription(session = {}, event = {}) {
   return structuredPlainText(value).slice(0, 1_500);
 }
 
+// Preserve the public cap and original session anchors, but use upcoming
+// availability before historical agenda rows. A long recurring schedule must
+// not spend its entire structured-data allowance on past sessions.
+function structuredSessionRows(sessions = [], referenceMs, limit = 20) {
+  const rows = sessions.map((session, index) => ({ session, index }));
+  const future = [], history = [];
+  for (const row of rows) {
+    const end = Date.parse(row.session.ends_at || row.session.end_at || '');
+    if (Number.isFinite(end) && end >= referenceMs) future.push(row);
+    else history.push(row);
+  }
+  return [...future, ...history].slice(0, limit);
+}
+
 function sessionJsonLd(session = {}, event = {}, index = 0, canonical = '', schemaImage = '') {
   const sessionTitle = session.title || session.session_title || 'جلسة';
   const room = session.room || session.track || event.venue || '';
@@ -2395,7 +2450,8 @@ function sessionJsonLd(session = {}, event = {}, index = 0, canonical = '', sche
     startDate: session.starts_at || session.start_at || event.starts_at,
     endDate: session.ends_at || session.end_at || event.ends_at,
     eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
-    eventStatus: event.status === 'ended' ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
+    eventStatus: event.status === 'ended' || Date.parse(session.ends_at || session.end_at || '') < Date.parse(buildAt)
+      ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
     location: online
       ? eventLocationJsonLd(event, canonical)
       : { ...physicalLocation, name: room || event.venue },
@@ -2512,7 +2568,10 @@ function renderEventSessions(event, sessionsTitle, sessionsNote) {
     const day = String(start).slice(0, 10);
     const search = normalizeArabicSearch([session.title, session.session_title, session.speaker, session.room, session.track].filter(Boolean).join(' '));
     const sourceLink = session.source_url ? `<a class="session-source" href="${escapeHtml(safeHref(session.source_url))}" rel="noopener noreferrer">المصدر الرسمي</a>` : '';
-    return `<article class="session" id="${escapeHtml(sessionAnchor(session, index))}" data-session-item data-day="${escapeHtml(day)}" data-room="${escapeHtml(session.room || '')}" data-search="${escapeHtml(search)}" data-start="${escapeHtml(start)}" data-end="${escapeHtml(end)}"><div class="session-top"><div><b>${escapeHtml(session.title || session.session_title || 'جلسة')}</b>${session.speaker ? `<p class="session-speaker">${escapeHtml(session.speaker)}</p>` : ''}</div><time class="session-time" datetime="${escapeHtml(start)}">من ${escapeHtml(formatSessionTime(start))} إلى ${escapeHtml(formatSessionTime(end))}</time></div><div class="meta">${session.room ? `<span class="chip">${escapeHtml(session.room)}</span>` : ''}${session.track ? `<span class="chip">${escapeHtml(session.track)}</span>` : ''}<span class="session-status" data-session-status>${escapeHtml(staticSessionStatus(start, end))}</span>${sourceLink}</div></article>`;
+    const calendar = sessionCalendarInfo(event, session);
+    const calendarLink = calendar && Date.parse(calendar.start) >= Date.parse(buildAt)
+      ? `<a class="session-source" data-session-calendar href="./session-calendars/${calendar.key}.ics">أضف هذه الجلسة للتقويم (ليس حجزًا)</a>` : '';
+    return `<article class="session" id="${escapeHtml(sessionAnchor(session, index))}" data-session-item data-day="${escapeHtml(day)}" data-room="${escapeHtml(session.room || '')}" data-search="${escapeHtml(search)}" data-start="${escapeHtml(start)}" data-end="${escapeHtml(end)}"><div class="session-top"><div><b>${escapeHtml(session.title || session.session_title || 'جلسة')}</b>${session.speaker ? `<p class="session-speaker">${escapeHtml(session.speaker)}</p>` : ''}</div><time class="session-time" datetime="${escapeHtml(start)}">من ${escapeHtml(formatSessionTime(start))} إلى ${escapeHtml(formatSessionTime(end))}</time></div><div class="meta">${session.room ? `<span class="chip">${escapeHtml(session.room)}</span>` : ''}${session.track ? `<span class="chip">${escapeHtml(session.track)}</span>` : ''}<span class="session-status" data-session-status>${escapeHtml(staticSessionStatus(start, end))}</span>${sourceLink}${calendarLink}</div></article>`;
   }).join('');
   return `<section class="section" data-event-agenda data-section="schedule"><div class="wrap"><div class="agenda-head"><div><span class="eyebrow">برنامج موثق</span><h2>${sessionsTitle}</h2></div>${detailed ? `<p>${agendaSummary}</p>` : ''}</div>${sessionsNote}${toolbar}<div class="timeline">${timeline}</div></div></section>`;
 }
@@ -2535,7 +2594,9 @@ function eventNowStripHtml(event) {
 function eventPracticalOutlineFactsHtml(outline = {}, registrationDeadline = '') {
   const facts = [
     outline.duration_text ? ['المدة', outline.duration_text] : null,
-    registrationDeadline ? ['إغلاق التسجيل', formatDate(registrationDeadline)] : null,
+    registrationDeadline ? ['إغلاق التسجيل', /^\d{4}-\d{2}-\d{2}$/.test(registrationDeadline)
+      ? formatEventDate({ time_precision: 'date-only-defaulted' }, registrationDeadline + 'T00:00:00+03:00')
+      : formatDate(registrationDeadline)] : null,
     outline.provider ? ['المزود', outline.provider] : null
   ].filter(Boolean);
   if (!facts.length) return '';
@@ -2631,7 +2692,13 @@ function relatedEventsHtml(event, allEvents, relative) {
       return `<li><a href="${escapeHtml(`${relative}events/${row.file_slug}.html`)}"><b dir="auto">${escapeHtml(row.title)}</b><span class="muted">${when ? ` — ${escapeHtml(when)}` : ''}</span></a></li>`;
     }).join('')}</ul>`
     : '';
-  if (!picked.length && !editions.length) return '';
+  // A sparse archive may have no matching open event or other edition. Keep
+  // the navigation route honest instead of omitting the whole related section
+  // or advertising expired/unrelated events as recommendations.
+  if (!picked.length && !editions.length) {
+    return `
+  <section class="section" data-section="related"><div class="wrap"><article class="readiness" aria-label="فعاليات ذات صلة"><h2>فعاليات ذات صلة</h2><p>لا توجد فعاليات ذات صلة ضمن النتائج الحالية.</p><div class="meta"><a class="cta" href="${escapeHtml(`${relative}events.html`)}">تصفح كل الفعاليات</a></div></article></div></section>`;
+  }
   const items = picked.map((row) => {
     const when = formatEventDate(row, row.starts_at);
     const where = cityLabel(row.city);
@@ -2801,13 +2868,13 @@ function renderEventDetail(event) {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: event.title,
-    startDate: event.starts_at,
+    startDate: eventSchemaDate(event, event.starts_at, 'start'),
     // The event runs until its LAST SESSION, not until a parent window that can be
     // months behind its own schedule. on-this-carpet declared endDate 2026-07-25
     // to Google while the page listed sessions through 2026-09-29, and stamped
     // itself EventCompleted alongside them. Structured data that contradicts the
     // page it describes is worse than none: it is what Google reads first.
-    endDate: effectiveEventEndIso(event),
+    endDate: eventSchemaDate(event, effectiveEventEndIso(event), 'end'),
     eventStatus: ended ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
     location: eventLocationJsonLd(event, canonical),
@@ -2822,7 +2889,7 @@ function renderEventDetail(event) {
     audience: eventAudienceJsonLd(event),
     sameAs: unique([event.source_url, event.evidence_url]).filter(Boolean),
     offers: eventOfferJsonLd(event),
-    subEvent: officialSessions.length ? officialSessions.slice(0, 20).map((session, index) => sessionJsonLd(session, event, index, canonical, schemaImage)) : undefined
+    subEvent: officialSessions.length ? structuredSessionRows(officialSessions, Date.parse(buildAt)).map(({ session, index }) => sessionJsonLd(session, event, index, canonical, schemaImage)) : undefined
   })}
   ${jsonLd(eventBreadcrumbJsonLd(event, canonical))}
   ${jsonLd(faqJsonLd(eventFaq))}
@@ -2865,13 +2932,34 @@ function icsText(value = '') {
     .replace(/;/g, '\\;');
 }
 
+// RFC 5545: DATE-valued DTSTART requires a DATE-valued, exclusive DTEND.
+// The catalog's end-of-day sentinel is a runtime bound, not a sourced hour.
+function icsEventBoundaries(event) {
+  const start = dateValue(event.starts_at);
+  if (!start) return [];
+  const end = dateValue(event.ends_at);
+  if (hasSourcedClock(event)) {
+    return [`DTSTART:${icsDate(start)}`, ...(end ? [`DTEND:${icsDate(end)}`] : [])];
+  }
+  if (event.time_precision === 'exact-start-estimated-end') {
+    return [`DTSTART:${icsDate(start)}`];
+  }
+  const startDay = riyadhDateKey(start);
+  const endDay = end ? riyadhDateKey(end) : startDay;
+  // Date arithmetic in UTC on calendar-only keys avoids timezone/hour drift.
+  const exclusiveEnd = new Date(Date.parse(`${endDay}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  return [`DTSTART;VALUE=DATE:${startDay.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${exclusiveEnd.replace(/-/g, '')}`];
+}
+
 function renderIcsEvent(event) {
+  const boundaries = icsEventBoundaries(event);
+  if (!boundaries.length) return '';
+
   return [
     'BEGIN:VEVENT',
     `UID:${icsText(event.id)}@${platformDomain}`,
     `DTSTAMP:${icsDate(buildAt)}`,
-    `DTSTART:${icsDate(event.starts_at)}`,
-    `DTEND:${icsDate(event.ends_at || event.starts_at)}`,
+    ...boundaries,
     `SUMMARY:${icsText(event.title)}`,
     `DESCRIPTION:${icsText(event.summary)}`,
     `LOCATION:${icsText(event.venue_address || event.venue || event.city)}`,
@@ -2890,7 +2978,7 @@ function calendarText(name, events) {
     `PRODID:-//${platformName}//Saudi Events//AR`,
     `X-WR-CALNAME:${safeName}`,
     'X-WR-TIMEZONE:Asia/Riyadh',
-    ...events.map(renderIcsEvent),
+    ...events.map(renderIcsEvent).filter(Boolean),
     'END:VCALENDAR'
   ].join('\n');
 }
@@ -2989,6 +3077,8 @@ function writeIcs(events, eventDetails = events) {
   for (const event of eventDetails) {
     writeCalendar(path.join(eventsDir, `${event.file_slug}.ics`), `${event.title} | ${platformName}`, [event]);
   }
+  writeSessionCalendarFolder(path.join(eventsDir, 'session-calendars'), events, buildAt,
+    (event, session, index) => `${absoluteUrl(event.detail_url)}#${sessionAnchor(session, index)}`);
 }
 
 function writeSubscriptionFeeds(events) {
@@ -5948,7 +6038,7 @@ function searchIntentPageConfigs(events) {
   const cityMatches = (cityKey) => active.filter((event) => citySlug(event.city || '') === cityKey || event.city_slug === cityKey);
   const categoryMatches = (pattern) => active.filter((event) => pattern.test(`${event.category || ''} ${event.category_label || ''} ${event.title || ''} ${event.summary || ''}`));
   const ticketedMatches = active.filter((event) => event.ticket_url || event.registration_url || /تذاكر|احجز|سجل|ticket|register|registration/i.test(`${event.title || ''} ${event.summary || ''} ${event.price_label || ''}`));
-  const freeMatches = active.filter((event) => /مجاني|مجاناً|بدون رسوم|free/i.test(`${event.title || ''} ${event.summary || ''} ${event.price_label || ''}`));
+  const freeMatches = active.filter((event) => eventAccessIsFree(event) === true);
   return [
     {
       file: 'saudi-events-today.html',
@@ -6096,7 +6186,7 @@ function searchIntentPageConfigs(events) {
       eyebrow: 'مجاني',
       h1: 'فعاليات مجانية في السعودية',
       description: 'صفحة للفعاليات والدورات والبرامج التي تظهر كمجانية أو بدون رسوم في بيانات EventLive، مع رابط المصدر والتوقيت.',
-      events: freeMatches.length ? freeMatches.slice(0, 48) : active.slice(0, 24),
+      events: freeMatches.slice(0, 48), // no unrelated paid/unknown fallback to a free-events list
       faq: [
         ['هل كل الفعاليات هنا مجانية تمامًا؟', 'تعرض الصفحة الفعاليات التي تحتوي بياناتها على إشارة مجانية أو بدون رسوم، ويجب تأكيد التفاصيل من المصدر.'],
         ['هل تحتاج بعض الفعاليات المجانية إلى تسجيل؟', 'نعم، قد تكون مجانية لكنها تتطلب تسجيلًا مسبقًا لدى الجهة المنظمة.'],
@@ -6276,7 +6366,7 @@ function homeEventCard(event) {
   const audienceName = audience?.label || audience?.label_ar || audience?.slug || event.audience_label || event.category_label || 'فعاليات';
   const trustSource = event.source_label || 'مصدر موثوق';
   const trustLabel = event.trust_label || 'مصدر موثوق';
-  const isFree = /\bfree\b|مجاني|مجاناً|بدون رسوم/i.test(`${event.price_label || ''} ${event.summary || ''}`);
+  const isFree = eventAccessIsFree(event) === true;
   const chips = isFree ? '<span class="chip chip-free">مجاني</span>' : '';
   const cityText = event.city_label || cityLabel(event.city);
   const eventDay = start.day || '—';

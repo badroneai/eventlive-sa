@@ -61,7 +61,7 @@ export function assertEventSeoStatus(html, ended, locale, label, source = {}) {
 const root = process.cwd();
 const frozenNow = '2026-10-01T20:59:59.000Z'; // Last second of the Riyadh day, still Oct 1 in UTC.
 const at = (day, time = '18:00:00') => `2026-${day}T${time}+03:00`;
-const precisions = [undefined, 'unknown', 'date-only', 'date-only-defaulted', 'exact-start-estimated-end', 'unrecognized', 'exact', 'official-session-times'];
+const precisions = [undefined, 'unknown', 'date-only', 'date-only-defaulted', 'day-range', 'exact-start-estimated-end', 'unrecognized', 'exact', 'official-session-times'];
 const sourced = new Set(['exact', 'official-session-times']);
 const fixtures = [];
 function fixture(id, overrides, ended) {
@@ -94,6 +94,11 @@ fixture('extended-uncertain-session', {
 }, false);
 fixture('short-padded-description', {
   title: 'A', title_en: 'A', venue: '', time_precision: 'unknown',
+  starts_at: at('09-30', '09:00:00'), ends_at: at('09-30')
+}, true);
+// A reverse-cache original may itself start with a bilingual source label.
+fixture('mixed-language-reverse-cache', {
+  title: 'عنوان اختبار ترجمة عكسية', title_en: undefined, time_precision: 'unknown',
   starts_at: at('09-30', '09:00:00'), ends_at: at('09-30')
 }, true);
 const sourceCollisions = [
@@ -153,6 +158,13 @@ const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'eventlive-seo-clock-'
 try {
   fs.cpSync(path.join(root, 'data'), path.join(fixtureRoot, 'data'), { recursive: true });
   fs.cpSync(path.join(root, 'locales'), path.join(fixtureRoot, 'locales'), { recursive: true });
+  const translationsPath = path.join(fixtureRoot, 'data', 'content_translations.json');
+  const translations = JSON.parse(fs.readFileSync(translationsPath, 'utf8'));
+  translations.entries['mixed-language-reverse-cache-fixture'] = {
+    source: 'الفعالية: Reverse cache fixture', source_lang: 'en', target_lang: 'ar',
+    text: 'عنوان اختبار ترجمة عكسية', method: 'fixture'
+  };
+  fs.writeFileSync(translationsPath, JSON.stringify(translations));
   fs.writeFileSync(path.join(fixtureRoot, 'data', 'events_catalog.json'), JSON.stringify({ events: fixtures.map(({ event }) => event) }));
   fs.writeFileSync(path.join(fixtureRoot, 'data', 'source_ended_events.json'), JSON.stringify({ ended_events: [] }));
   // A fixture has never published production URLs and must not inherit their retirement ledger.
@@ -172,7 +184,18 @@ try {
     for (const locale of ['ar', 'en']) {
       const html = fs.readFileSync(path.join(fixtureRoot, 'dist', ...(locale === 'en' ? ['en'] : []), 'events', `${event.id}.html`), 'utf8');
       const { $, schema } = assertEventSeoStatus(html, ended, locale, `${locale}/${event.id}`, event);
+      const sourceClock = sourced.has(event.time_precision);
+      const startClock = sourceClock || event.time_precision === 'exact-start-estimated-end';
+      assert.equal(schema.startDate, startClock ? event.starts_at : event.starts_at.slice(0, 10), `${locale}/${event.id}: no invented start clock`);
       if (event.sessions) assert.equal(Date.parse(schema.endDate), Date.parse(officialSession.ends_at), 'the latest official session still extends structured data');
+      else assert.equal(schema.endDate, sourceClock ? event.ends_at : event.ends_at.slice(0, 10), `${locale}/${event.id}: no invented end clock`);
+      if (locale === 'ar') {
+        const publicJson = JSON.parse(fs.readFileSync(path.join(fixtureRoot, 'dist', 'events', `${event.id}.json`), 'utf8'));
+        assert.equal(publicJson.schema_org.startDate, schema.startDate);
+        if (!event.sessions) assert.equal(publicJson.schema_org.endDate, schema.endDate);
+        assert.equal(publicJson.starts_at, event.starts_at, 'retain source runtime boundary');
+        assert.equal(publicJson.ends_at, event.sessions ? officialSession.ends_at : event.ends_at, 'retain existing normalized runtime boundary');
+      }
       checked += 1;
       // Corrupt actual output, not a source-text matcher: both false archives
       // and silent completed events must turn this same assertion red.

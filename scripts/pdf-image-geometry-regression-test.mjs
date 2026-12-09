@@ -19,6 +19,10 @@
 // for WO-8 - see the PR description) for the collision fixture.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { baseCandidate, mergeCandidates } from './collect-source-candidates.mjs';
+// This gate is run by both source-sync and PR verification. Keep the dated-card
+// data-quality matrix reachable there without adding an independent workflow.
+import './visit-saudi-summer-pdf-regression-test.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -256,6 +260,83 @@ const identityCatalog = JSON.parse(fs.readFileSync(identityCatalogPath, 'utf8'))
 assert.equal(identityCatalog.events.length, 1, 'the corrected title must NOT mint a second, orphaning event');
 assert.equal(identityCatalog.events[0].id, 'event-حفلة-أحام', 'the id must stay stable once minted, even though the title text changed');
 assert.equal(identityCatalog.events[0].title, 'حفلة أحلام', 'the existing event must be updated IN PLACE to the corrected title');
+
+
+// A page hint and an unexamined ticket link must never overwrite a reviewed
+// catalog record or create a new public event. Use the actual parser,
+// collection merge and publisher, with the previous sticky gate still set.
+const evidenceWorkdir = fs.mkdtempSync(path.join(process.cwd(), 'workspaces/_pdf-location-evidence-'));
+const evidenceRelative = path.relative(process.cwd(), evidenceWorkdir);
+try {
+  const evidenceSource = {
+    id: 'fixture-calendar-pdf',
+    name: 'Visit Saudi Summer Calendar PDF',
+    owner: 'Example Source',
+    url: 'https://example.org/calendar.pdf',
+    source_type: 'government-calendar',
+    trust_level: 'official',
+    candidate_gate: 'duplicate-review',
+    evidence_required: 'Fixture source evidence'
+  };
+  function parsedCandidate(title) {
+    const rawTitle = Array.from(title).reverse().join('');
+    const row = parseVisitSaudiSummerPdfXml(`<eventlive-pdf-meta year="2026"/><pdf2xml><page number="7">
+      <fontspec id="title" size="41"/><fontspec id="date" size="32"/>
+      <text top="321" left="87" font="title"><b>${rawTitle}</b></text>
+      <text top="760" left="538" font="date">ربمسيد 19 - ربمسيد 15</text>
+      </page></pdf2xml>`, evidenceSource)[0];
+    assert.ok(row);
+    // Pure synthetic test only: preserve valid schema/dates but move the
+    // fixture beyond the current clock so expiration never masks the gate.
+    return baseCandidate(evidenceSource, {
+      ...row,
+      starts_at: row.starts_at.replace('2026', '2099'),
+      ends_at: row.ends_at.replace('2026', '2099')
+    }, 'data/raw/source-snapshots/fixture.xml');
+  }
+  const linked = parsedCandidate('معرض الرياض الدولي للكتاب التجريبي');
+  const fresh = parsedCandidate('حفل اختباري جديد في الرياض');
+  const previous = {
+    ...linked, confidence: 'official', review_status: 'approved-for-catalog',
+    publication_gate: 'catalog-review', matched_catalog_event_id: 'known-event'
+  };
+  const merged = mergeCandidates([previous], [linked, fresh], new Set([evidenceSource.name]));
+  assert.equal(merged.length, 2);
+  const refreshed = merged.find(row => row.id === linked.id);
+  assert.equal(refreshed.publication_gate, 'catalog-review', 'simulate existing sticky gate');
+  assert.equal(refreshed.confidence, 'unverified', 'fresh field-level uncertainty overrides legacy official label');
+  const reviewed = {
+    ...identityCatalog.events[0],
+    id: 'known-event', title: linked.title, slug: 'known-event',
+    city: 'Riyadh', venue: 'Verified university venue', venue_address: 'Verified university venue',
+    category: 'exhibitions-conferences', raw_category: 'exhibition',
+    source_url: 'https://example.org/organizer/book-fair', evidence_url: 'https://example.org/organizer/book-fair',
+    source_label: 'Official organizer fixture',
+    starts_at: linked.starts_at, ends_at: linked.ends_at
+  };
+  const cpath = path.join(evidenceRelative, 'candidates.json'), epath = path.join(evidenceRelative, 'catalog.json');
+  const report = path.join(evidenceRelative, 'result.json');
+  fs.writeFileSync(cpath, JSON.stringify({ candidates: merged }), 'utf8');
+  fs.writeFileSync(epath, JSON.stringify({ events: [reviewed] }), 'utf8');
+  const result = spawnSync(process.execPath, ['scripts/auto-publish-source-candidates.mjs'], {
+    encoding: 'utf8',
+    env: { ...process.env, EVENTLIVE_SOURCE_CANDIDATES_FILE: cpath, EVENTLIVE_EVENTS_CATALOG_FILE: epath,
+      EVENTLIVE_AUTO_PUBLISH_REPORT_JSON: report, EVENTLIVE_AUTO_PUBLISH_REPORT_MD: path.join(evidenceRelative, 'result.md') }
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const after = JSON.parse(fs.readFileSync(epath, 'utf8')).events;
+  const evidenceReport = JSON.parse(fs.readFileSync(report, 'utf8'));
+  assert.equal(after.length, 1, 'unverified page-only candidate must not mint an event');
+  assert.equal(after[0].id, reviewed.id);
+  for (const field of ['title','city','venue','category','source_url','evidence_url','starts_at','ends_at']) {
+    assert.equal(after[0][field], reviewed[field], 'unverified refresh must preserve reviewed ' + field);
+  }
+  assert.equal(evidenceReport.published.length, 0, 'no automatic publication from unidentified PDF cards');
+  assert.equal(evidenceReport.blocked.length, 2, 'both unverified cases must be held');
+  console.log('pdf-location-evidence: linked legacy gate + new candidate => 2 held, 0 published, reviewed event unchanged');
+} finally {
+  fs.rmSync(evidenceWorkdir, { recursive: true, force: true });
+}
 
 fs.rmSync(workDir, { recursive: true, force: true });
 console.log('pdf-image-geometry-regression-test: p060 collision fixture ok (bottom-left keeps its OWN poster)');
