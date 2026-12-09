@@ -309,6 +309,7 @@ const runtimeLiteralMap = {
   'الإنجليزية': 'English',
   '" target="_blank" rel="noopener noreferrer">الاتجاهات</a>': '" target="_blank" rel="noopener noreferrer">Directions</a>',
   ' جلسة</span><span>': ' sessions</span><span>',
+  ' جلسة</span>': ' sessions</span>',
   ' مسارات</span><span>': ' tracks</span><span>',
   ' قاعات</span><span>': ' rooms</span><span>',
   ' تحديثات</span><span>': ' updates</span><span>',

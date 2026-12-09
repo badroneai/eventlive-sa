@@ -29,6 +29,7 @@ const templateInputs = [
   'scripts/incremental-build-utils.mjs',
   'scripts/generate-site.mjs',
   'scripts/session-calendar-pilot.mjs',
+  'scripts/event-card-design.mjs',
   'scripts/generate-localized-site.mjs',
   'scripts/arabic-normalize.mjs',
   'scripts/audience-utils.mjs',

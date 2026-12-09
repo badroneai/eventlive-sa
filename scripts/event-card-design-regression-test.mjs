@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { load } from 'cheerio';
+import { getEventRuntime } from './event-kind-utils.mjs';
+import { refineCatalogCards, isReviewedMismatchedCrop } from './event-card-design.mjs';
+const read=p=>fs.readFileSync('dist/'+p,'utf8');
+const marker='eventlive-card-design';
+const ar=read('events.html'),en=read('en/events.html');
+assert.equal(refineCatalogCards(ar),ar,'idempotent catalog structure');
+const corrupt=ar.replace("Number(event.official_sessions_count) + ' جلسة</span>'","Number(event.official_sessions_count) + ' fake</span>'");
+assert.notEqual(corrupt,ar,'negative fixture must mutate the expected card structure');
+assert.throws(()=>refineCatalogCards(corrupt),/catalog card shell changed/,'fail closed when catalog structure is unexpectedly changed');
+for(const page of ['index.html','en/index.html','events.html','en/events.html','this-week.html','en/this-week.html','cities/riyadh.html','en/cities/riyadh.html']){
+ const h=read(page),$=load(h);
+ assert.equal($('style#'+marker).length,1,page+' exactly one scoped card stylesheet');
+}
+for(const h of [ar,en]){
+ assert.match(h,/eventlive-card-status-v1 BEGIN/);
+ assert.doesNotMatch(h,/event\.richness_score\s*\?/, 'no visitor-facing internal quality score');
+ assert.doesNotMatch(h,/event\.sessions_count\s*\+[^\n]+event\.tracks_count/, 'no inferred count/zero operational noise');
+ assert.match(h,/Number\(event\.official_sessions_count\s*\|\|\s*0\)\s*>\s*0/);
+ assert.match(h,/data-save-event=/);assert.match(h,/calendarAction\s*\+/);assert.match(h,/directionsAction\s*\+/);
+}
+const status=ar.match(/\/\* eventlive-card-status-v1 BEGIN \*\/([\s\S]*?)\/\* eventlive-card-status-v1 END \*\//)[1];
+const begin=Date.parse('2026-12-09T20:00:00+03:00');
+let cases=0;
+for(const precision of ['exact','official-session-times','date-only-defaulted','unknown','exact-start-estimated-end',undefined]){
+ for(const event_kind of ['moment','program',undefined]){
+  for(const duration of [2,24,25,72,360]){
+   for(const diff of [-1,0,1,duration+1]){
+    const event={starts_at:new Date(begin).toISOString(),ends_at:new Date(begin+duration*3600000).toISOString(),time_precision:precision,event_kind};
+    const now=begin+diff*3600000;
+    const ctx={Date:class extends Date{static now(){return now}},Intl,formatRemaining:()=> 'clock'};
+    vm.createContext(ctx);vm.runInContext(status,ctx);
+    const d=ctx.computeStatus(event),expected=getEventRuntime(event,now).status;
+    assert.equal(d.key,expected.key,JSON.stringify(event));
+    assert.equal(d.label,expected.label,JSON.stringify(event));
+    if(!['exact','official-session-times'].includes(precision))assert.match(d.note,/وقت غير مؤكد/);
+    cases++;
+   }
+  }
+ }
+}
+const catalog=JSON.parse(read('events-catalog.json')).events;
+const english=JSON.parse(read('en/events-catalog.json')).events;
+const publicEvents=JSON.parse(read('events.json')).events;
+const byId=new Map(publicEvents.map(e=>[e.id,e]));
+assert.equal(catalog.length,english.length);
+assert.ok(catalog.length>=20);
+for(let i=0;i<catalog.length;i++){
+ const a=catalog[i],e=english[i],o=byId.get(a.id);assert.ok(o,a.id);
+ assert.equal(a.time_precision,o.time_precision||'unknown',a.id);
+ assert.equal(e.id,a.id);assert.equal(e.time_precision,a.time_precision,a.id);
+}
+const suppressed=[
+ ['event-معرض-الرياض-الدولي-للكتاب','/assets/event-images/visit-saudi-summer-2026-p007-top-left.jpg'],
+ ['event-سباق-ماراثون-الشرقية-الدولي','/assets/event-images/visit-saudi-summer-2026-p054-top-right.jpg']
+];
+for(const [id,bad] of suppressed){
+ assert.equal(isReviewedMismatchedCrop(id,bad),true);
+ assert.equal(isReviewedMismatchedCrop(id,'https://eventme.live'+bad),true);
+ assert.equal(isReviewedMismatchedCrop(id,'/assets/event-images/verified-new.jpg'),false);
+ assert.equal(isReviewedMismatchedCrop('different-event',bad),false);
+ const result=catalog.find(e=>e.id===id),enResult=english.find(e=>e.id===id);
+ assert.ok(result.image_url.startsWith('/assets/event-covers/'),id+' fallback');
+ assert.ok(enResult.image_url.includes('/assets/event-covers/'),id+' EN fallback');
+ assert.doesNotMatch(result.image_url,/visit-saudi-summer-2026/);
+ assert.match(result.image_alt,/غلاف EventLive/);
+ const h=read('events/'+id+'.html');
+ const $=load(h);assert.ok($('meta[property="og:image"]').attr('content').includes('/assets/event-covers/'));
+}
+console.log(JSON.stringify({status:'PASS',surfaceStyles:8,clockCases:cases,arEnPrecision:cataloGSize(catalog,english),reviewedMismatchedCrops:suppressed.length}));
+function cataloGSize(a,b){return a.length+b.length;}

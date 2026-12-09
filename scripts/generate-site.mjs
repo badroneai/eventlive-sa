@@ -140,6 +140,7 @@ fs.mkdirSync(coversDir, { recursive: true });
 const cityPlacesData = loadCityPlacesFile();
 const cityPlacesMap = cityPlacesBySlug(cityPlacesData);
 
+const { eventCardDesignCss, refineCatalogCards, isReviewedMismatchedCrop } = await import('./event-card-design.mjs');
 const brandVisual = '<span class="brand-word" aria-label="EventLive"><span class="brand-sr">EventLive</span><span aria-hidden="true">EventL<span class="live-i">ı</span>ve</span></span>';
 const brandCss = `<style id="eventlive-brand-pulse">
 @keyframes eventliveLiveDotPulse {
@@ -1219,8 +1220,10 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   }, venueRegistry);
   const venueCoordinates = coordinatesQuery(venueLocation);
   const detailUrl = `./events/${fileSlug}.html`;
-  const originalImage = remoteImageCandidate(raw.original_image_url, raw.image_url, raw.image, previous.original_image_url, previous.image_url);
-  const imageUrl = localizeEventImage(raw.cached_image_url || previous.cached_image_url || raw.image_url || raw.image || previous.image_url || '');
+  const imageCandidate = raw.cached_image_url || previous.cached_image_url || raw.image_url || raw.image || previous.image_url || '';
+  const suppressReviewedCrop = isReviewedMismatchedCrop(raw.id || previous.id, imageCandidate);
+  const originalImage = suppressReviewedCrop ? '' : remoteImageCandidate(raw.original_image_url, raw.image_url, raw.image, previous.original_image_url, previous.image_url);
+  const imageUrl = suppressReviewedCrop ? '' : localizeEventImage(imageCandidate);
   const event = {
     ...previous,
     ...raw,
@@ -1293,6 +1296,11 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     catalog_group: sourceGroup,
     richness_score: Number(raw.richness_score ?? previous.richness_score ?? 3)
   };
+  if (suppressReviewedCrop) {
+    // The generated cover is a card illustration, not a source photograph.
+    delete event.cached_image_url;
+    event.image_source_url = event.source_url || '';
+  }
   if (isOnlineEvent(event)) {
     event.city = 'Online';
     event.city_label = cityLabel('Online');
@@ -4202,6 +4210,7 @@ function writeCatalogFiles(events) {
     category_url: event.category_url,
     starts_at: event.starts_at,
     ends_at: event.ends_at,
+    time_precision: event.time_precision || 'unknown',
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -7592,6 +7601,7 @@ function patchEventsBrowsePage(events) {
 
   next = enhanceHomeRuntime(next, events);
   next = hideOwnerOnlyPublicLinks(next);
+  next = refineCatalogCards(next, clockPrecisionRuntimeScript());
   if (next !== html) fs.writeFileSync(eventsPath, next, 'utf8');
   return next !== html;
 }
@@ -8668,6 +8678,7 @@ function decorateBrandHtml(html, filePath) {
   // analytics comment that reached 4 copies, and as the Plausible tag that reached
   // 13: a strip that does not match everything the append wrote.
   next = next.replace(/<style id="eventlive-brand-pulse">[\s\S]*?<\/style>\s*/g, '');
+  next = next.replace(/<style id="eventlive-card-design">[\s\S]*?<\/style>\s*/g, '');
   next = next.replace(/<script defer(?:="")? data-domain="eventme\.live" src="https:\/\/plausible\.io\/js\/script\.tagged-events\.js"><\/script>\s*/g, '');
   // Provider-agnostic on purpose. The previous form spelled the vendor out
   // ("self-hosted Umami") while analyticsHeadSnippet emits ANALYTICS.provider
@@ -8695,7 +8706,8 @@ function decorateBrandHtml(html, filePath) {
   if (!/<(?:pre|textarea)\b/i.test(next)) {
     next = next.replace(/\n[ \t]*(?:\n[ \t]*)+/g, '\n');
   }
-  next = next.replace(/<\/head>/i, `  ${brandCss}\n</head>`);
+  const cardStyles = /<article\b[^>]*data-event-start=|id="eventGrid"/.test(next) ? eventCardDesignCss : '';
+  next = next.replace(/<\/head>/i, `  ${brandCss}${cardStyles}\n</head>`);
   if (!isOwnerOnlyPage(filePath)) {
     next = next.replace(/<\/head>/i, `  ${analyticsHeadSnippet()}\n</head>`);
     next = next.replace(/<\/body>/i, `${analyticsRuntimeScript()}\n</body>`);
