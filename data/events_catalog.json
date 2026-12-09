@@ -21166,9 +21166,9 @@
       "age_policy": "All Ages",
       "richness_score": 8,
       "original_image_url": "https://www.ithra.com/application/files/cache/thumbnails/a6bc331fa4832c1c4dc775cb733f77fa.jpg",
-      "starts_at": "2026-07-10T09:00:00+03:00",
-      "ends_at": "2027-03-20T22:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2026-05-18T00:00:00+03:00",
+      "ends_at": "2027-03-20T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions": [
         {
           "id": "ithra-17883-202611300900-tafasahu-make-room",
@@ -21482,19 +21482,18 @@
       "image_discovered_at": "2026-07-10T09:38:56.979Z",
       "image_discovery_method": "meta",
       "highlights": [
-        "الموعد: ١٠ يوليو ٢٠٢٦ في ٠٩:٠٠ ص إلى ٢٠ مارس ٢٠٢٧ في ١٠:٠٠ م",
-        "المدينة: Dhahran",
-        "الموقع: Museum - Gallery 0",
-        "التصنيف: الثقافة والفنون",
-        "المصدر: Ithra Events"
+        "Location: Ithra - Museum - Gallery 0",
+        "City: Dhahran",
+        "Category: Culture & Arts",
+        "The exhibition is open 18 May 2026–20 March 2027; Ithra publishes separate visit sessions."
       ],
       "program_outline": {
         "provider": "Ithra Events",
-        "source_method": "official-public-algolia-index",
+        "source_method": "primary-source-review",
         "source_url": "https://www.ithra.com/en/programme/2026/ithra-museum/tafasahu-make-room",
-        "collected_at": "2026-07-10T09:38:56.979Z",
+        "collected_at": "2026-12-09T09:31:14.650Z",
         "official_description": "Tafasahu: Make Room is an exhibition that showcases a commissioned installation by Saudi architect and artist, Nada AlMulla, which invites you to enter as a guest&mdash;to pause, gather and reflect on the conditions of belonging within the context of the traditional Majlis, Arabic for \"gathering space.\" Beyond being a place to receive and host guests, the Majlis has been a vessel for the transmission of knowledge and heritage. The installation deconstructs this space into its essential elements while centering stories, memories and subtle traces of everyday life that animated it: conversations shared over coffee, the lingering scent of incense, the rhythms of gathering and departure. Hospita",
-        "duration_text": "١٠ يوليو ٢٠٢٦ في ٠٩:٠٠ ص إلى ٢٠ مارس ٢٠٢٧ في ١٠:٠٠ م",
+        "duration_text": "The exhibition is open 18 May 2026–20 March 2027; Ithra publishes separate visit sessions.",
         "registration_deadline": "",
         "goals": [
           "تقديم معرض أو فعالية قطاعية موثقة من مصدرها الرسمي.",
@@ -21502,30 +21501,26 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: Tafasahu: Make Room",
-          "النافذة الزمنية: ١٠ يوليو ٢٠٢٦ في ٠٩:٠٠ ص إلى ٢٠ مارس ٢٠٢٧ في ١٠:٠٠ م",
-          "المدينة: Dhahran",
-          "الموقع: Museum - Gallery 0",
-          "التصنيف: الثقافة والفنون",
-          "المنظم: King Abdulaziz Center for World Culture / Ithra",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-museum/tafasahu-make-room"
+          "Location: Ithra - Museum - Gallery 0",
+          "City: Dhahran",
+          "Category: Culture & Arts",
+          "The exhibition is open 18 May 2026–20 March 2027; Ithra publishes separate visit sessions."
         ],
         "requirements": [
           "راجع مواعيد الدخول والقاعة ورابط التسجيل من صفحة المصدر الرسمية.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
           "provider": "Ithra Events",
           "city": "Dhahran",
-          "venue": "Museum - Gallery 0",
+          "venue": "Ithra - Museum - Gallery 0",
           "category": "الثقافة والفنون",
-          "live_schedule_status": "264 official timed sessions were extracted from the official source."
+          "live_schedule_status": "Existing official sessions retained."
         }
       },
       "raw_category": "exhibition",
-      "time_precision": "exact",
+      "time_precision": "date-only-defaulted",
       "date_precision": "explicit-range"
     },
     {
@@ -137274,43 +137269,40 @@
       "slug": "دكة-نخل",
       "title": "دكة نخل",
       "organizer": "Saudi Tourism Authority",
-      "city": "Aseer",
-      "venue": "منطقة عسير",
-      "venue_address": "منطقة عسير",
+      "city": "Diriyah",
+      "venue": "دكة نخل، الدرعية",
+      "venue_address": "دكة نخل، الدرعية، الدرعية",
       "category": "tourism-experiences",
       "raw_category": "tourism experience",
-      "summary": "موقع يضم العديد من المطاعم والمقاهي، وألعاب األطفال، وبعض الفعاليات، وسط واحة من النخيل تتوسطها جلسات شتوية دافئة بإضاءة ساحرة وخيام، لتجربة شتوية ممتعة.",
+      "summary": "وجهة شتوية للزيارة وسط النخيل في الدرعية، تضم مطاعم ومقاهي ومساحات لعب وأنشطة.",
       "image_url": "/assets/event-images/visit-saudi-summer-2026-p004-bottom-right.jpg",
       "image_alt": "دكة نخل",
       "image_source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "registration_url": "https://webook.com/ar/SA/drh/experience/events/dakkah-nakhl-shai-cafe-1",
-      "ticket_url": "https://webook.com/ar/SA/drh/experience/events/dakkah-nakhl-shai-cafe-1",
+      "registration_url": "https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1",
+      "ticket_url": "https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1",
       "attendance_mode": "in-person",
       "language": "ar",
-      "rich_summary": "موقع يضم العديد من المطاعم والمقاهي، وألعاب األطفال، وبعض الفعاليات، وسط واحة من النخيل تتوسطها جلسات شتوية دافئة بإضاءة ساحرة وخيام، لتجربة شتوية ممتعة.",
+      "rich_summary": "وجهة شتوية للزيارة وسط النخيل في الدرعية، تضم مطاعم ومقاهي ومساحات لعب وأنشطة.",
       "richness_score": 8,
       "highlights": [
-        "مدرج في تقويم صيف السعودية 2026",
-        "الوجهة: منطقة عسير",
-        "الموعد: ١ نوفمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ٣٠ يناير ٢٠٢٧ في ١١:٥٩ م",
-        "المدينة: Aseer",
-        "الموقع: منطقة عسير",
+        "الموقع: دكة نخل، الدرعية",
+        "المدينة: الدرعية",
         "التصنيف: السياحة والتجارب",
-        "المصدر: Visit Saudi Summer Calendar PDF"
+        "1 نوفمبر 2026–30 يناير 2027؛ ساعات الزيارة بحسب صفحة الحجز."
       ],
       "original_image_url": "/assets/event-images/visit-saudi-summer-2026-p004-bottom-right.jpg",
       "starts_at": "2026-11-01T00:00:00+03:00",
       "ends_at": "2027-01-30T23:59:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "evidence_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "source_label": "webook — Dakkah Nakhl",
+      "source_url": "https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1",
+      "evidence_url": "https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/visit-saudi-calendar-pdf-2026-11-24T12-49-30-984Z.xml",
@@ -137318,25 +137310,21 @@
       "date_precision": "explicit-range",
       "tags": [
         "tourism",
-        "seasons",
-        "culture",
-        "entertainment",
-        "sports",
-        "tourism experience"
+        "winter-experience"
       ],
       "audiences": [
-        "general"
+        "families"
       ],
-      "description": "موقع يضم العديد من المطاعم والمقاهي، وألعاب األطفال، وبعض الفعاليات، وسط واحة من النخيل تتوسطها جلسات شتوية دافئة بإضاءة ساحرة وخيام، لتجربة شتوية ممتعة.",
+      "description": "وجهة شتوية للزيارة وسط النخيل في الدرعية، تضم مطاعم ومقاهي ومساحات لعب وأنشطة.",
       "image_discovered_at": "2026-11-24T13:04:20.820Z",
       "image_discovery_method": "catalog-candidate",
       "program_outline": {
-        "provider": "Visit Saudi Summer Calendar PDF",
-        "source_method": "official-page-meta",
-        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-        "collected_at": "2026-11-24T13:04:20.820Z",
-        "official_description": "موقع يضم العديد من المطاعم والمقاهي، وألعاب األطفال، وبعض الفعاليات، وسط واحة من النخيل تتوسطها جلسات شتوية دافئة بإضاءة ساحرة وخيام، لتجربة شتوية ممتعة.",
-        "duration_text": "١ نوفمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ٣٠ يناير ٢٠٢٧ في ١١:٥٩ م",
+        "provider": "webook — Dakkah Nakhl",
+        "source_method": "primary-source-review",
+        "source_url": "https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1",
+        "collected_at": "2026-12-09T09:31:14.650Z",
+        "official_description": "وجهة شتوية للزيارة وسط النخيل في الدرعية، تضم مطاعم ومقاهي ومساحات لعب وأنشطة.",
+        "duration_text": "1 نوفمبر 2026–30 يناير 2027؛ ساعات الزيارة بحسب صفحة الحجز.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -137344,26 +137332,22 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: دكة نخل",
-          "النافذة الزمنية: ١ نوفمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ٣٠ يناير ٢٠٢٧ في ١١:٥٩ م",
-          "المدينة: Aseer",
-          "الموقع: منطقة عسير",
+          "الموقع: دكة نخل، الدرعية",
+          "المدينة: الدرعية",
           "التصنيف: السياحة والتجارب",
-          "المنظم: Saudi Tourism Authority",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+          "1 نوفمبر 2026–30 يناير 2027؛ ساعات الزيارة بحسب صفحة الحجز."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
-          "provider": "Visit Saudi Summer Calendar PDF",
-          "city": "Aseer",
-          "venue": "منطقة عسير",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "webook — Dakkah Nakhl",
+          "city": "Diriyah",
+          "venue": "دكة نخل، الدرعية",
           "category": "السياحة والتجارب",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       }
     },
@@ -166832,51 +166816,41 @@
       "venue_address": "Ithra - Library - Level 3",
       "category": "education-training",
       "raw_category": "learning",
-      "summary": "The program offers a comprehensive learning experience based on the HSK1 curriculum, the first level of the official Chinese proficiency test. Participants learn basic pronunciation, Chinese characters, and everyday conversations, along with cultural insights. The program also includes travel-related content about China, with level assessment to ensure instruction matches participants&rsquo; proficiency. Classes are held on Monday and Wednesday.",
+      "summary": "Introductory Chinese language learning at Ithra Library, Level 3, across six scheduled sessions in November and December 2026.",
       "image_url": "https://www.ithra.com/application/files/cache/thumbnails/4a24eceeef876cef96bdee8dcd0b841e.jpg",
       "image_alt": "Bridge to the Chinese Language",
       "image_source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language",
-      "registration_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language",
+      "registration_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true",
       "attendance_mode": "in-person",
       "price_label": "free",
       "language": "English",
-      "rich_summary": "The program offers a comprehensive learning experience based on the HSK1 curriculum, the first level of the official Chinese proficiency test. Participants learn basic pronunciation, Chinese characters, and everyday conversations, along with cultural insights. The program also includes travel-related content about China, with level assessment to ensure instruction matches participants&rsquo; proficiency. Classes are held on Monday and Wednesday.",
+      "rich_summary": "Introductory Chinese language learning at Ithra Library, Level 3, across six scheduled sessions in November and December 2026.",
       "age_policy": "+15 Years",
       "richness_score": 8,
       "original_image_url": "https://www.ithra.com/application/files/cache/thumbnails/4a24eceeef876cef96bdee8dcd0b841e.jpg",
       "starts_at": "2026-11-30T18:30:00+03:00",
       "ends_at": "2026-12-16T20:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "updated_at": "2026-12-09T09:53:27.440Z",
       "sessions": [
         {
           "id": "ithra-15576-202611301800-bridge-to-the-chinese-language",
           "title": "Bridge to the Chinese Language",
-          "starts_at": "2026-11-30T18:00:00+03:00",
+          "starts_at": "2026-11-30T18:30:00+03:00",
           "ends_at": "2026-11-30T20:00:00+03:00",
           "session_type": "official-program-session",
           "track": "Ithra",
           "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
-        },
-        {
-          "id": "ithra-15576-202612011830-bridge-to-the-chinese-language",
-          "title": "Bridge to the Chinese Language",
-          "starts_at": "2026-12-01T18:30:00+03:00",
-          "ends_at": "2026-12-01T20:00:00+03:00",
-          "session_type": "official-program-session",
-          "track": "Ithra",
-          "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true"
         },
         {
           "id": "ithra-15576-202612021800-bridge-to-the-chinese-language",
           "title": "Bridge to the Chinese Language",
-          "starts_at": "2026-12-02T18:00:00+03:00",
+          "starts_at": "2026-12-02T18:30:00+03:00",
           "ends_at": "2026-12-02T20:00:00+03:00",
           "session_type": "official-program-session",
           "track": "Ithra",
           "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true"
         },
         {
           "id": "ithra-15576-202612071830-bridge-to-the-chinese-language",
@@ -166886,7 +166860,7 @@
           "session_type": "official-program-session",
           "track": "Ithra",
           "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true"
         },
         {
           "id": "ithra-15576-202612091830-bridge-to-the-chinese-language",
@@ -166896,7 +166870,7 @@
           "session_type": "official-program-session",
           "track": "Ithra",
           "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true"
         },
         {
           "id": "ithra-15576-202612141830-bridge-to-the-chinese-language",
@@ -166906,7 +166880,7 @@
           "session_type": "official-program-session",
           "track": "Ithra",
           "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true"
         },
         {
           "id": "ithra-15576-202612161830-bridge-to-the-chinese-language",
@@ -166916,23 +166890,23 @@
           "session_type": "official-program-session",
           "track": "Ithra",
           "room": "Library - Level 3",
-          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true"
         }
       ],
-      "sessions_count": 7,
+      "sessions_count": 6,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
       "source_label": "Ithra Events",
-      "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language",
-      "evidence_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language",
+      "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true",
+      "evidence_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true",
       "source_confidence": "approved-source",
       "live_schedule_ready": true,
-      "url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language",
+      "url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true",
       "source_file": "data/raw/source-snapshots/ithra-events-2026-09-17T07-59-26-046Z.json",
-      "time_precision": "exact",
+      "time_precision": "official-session-times",
       "date_precision": "explicit-range",
       "tags": [
         "culture",
@@ -166949,23 +166923,20 @@
         "entrepreneurs",
         "creatives"
       ],
-      "description": "The program offers a comprehensive learning experience based on the HSK1 curriculum, the first level of the official Chinese proficiency test. Participants learn basic pronunciation, Chinese characters, and everyday conversations, along with cultural insights. The program also includes travel-related content about China, with level assessment to ensure instruction matches participants&rsquo; proficiency. Classes are held on Monday and Wednesday.",
+      "description": "Introductory Chinese language learning at Ithra Library, Level 3, across six scheduled sessions in November and December 2026.",
       "image_discovered_at": "2026-09-17T08:13:59.828Z",
       "image_discovery_method": "meta",
       "highlights": [
-        "الموعد: ٣٠ نوفمبر ٢٠٢٦ في ٠٦:٣٠ م إلى ١٦ ديسمبر ٢٠٢٦ في ٠٨:٠٠ م",
-        "المدينة: Dhahran",
-        "الموقع: Ithra - Library - Level 3",
-        "التصنيف: التعليم والتدريب",
-        "المصدر: Ithra Events"
+        "Six sessions: 30 November and 2, 7, 9, 14 and 16 December 2026, from 18:30 to 20:00 Saudi time.",
+        "Location: Ithra Library, Level 3, Dhahran"
       ],
       "program_outline": {
         "provider": "Ithra Events",
-        "source_method": "official-public-algolia-index",
-        "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language",
-        "collected_at": "2026-09-17T08:13:59.828Z",
-        "official_description": "The program offers a comprehensive learning experience based on the HSK1 curriculum, the first level of the official Chinese proficiency test. Participants learn basic pronunciation, Chinese characters, and everyday conversations, along with cultural insights. The program also includes travel-related content about China, with level assessment to ensure instruction matches participants&rsquo; proficiency. Classes are held on Monday and Wednesday.",
-        "duration_text": "٣٠ نوفمبر ٢٠٢٦ في ٠٦:٣٠ م إلى ١٦ ديسمبر ٢٠٢٦ في ٠٨:٠٠ م",
+        "source_method": "official-page-session-list",
+        "source_url": "https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true",
+        "collected_at": "2026-12-09T09:53:27.440Z",
+        "official_description": "Introductory Chinese language learning at Ithra Library, Level 3, across six scheduled sessions in November and December 2026.",
+        "duration_text": "Six sessions: 30 November and 2, 7, 9, 14 and 16 December 2026, from 18:30 to 20:00 Saudi time.",
         "registration_deadline": "",
         "goals": [
           "تقديم برنامج تدريبي موثقة من مصدرها الرسمي.",
@@ -166973,26 +166944,20 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: Bridge to the Chinese Language",
-          "النافذة الزمنية: ٣٠ نوفمبر ٢٠٢٦ في ٠٦:٣٠ م إلى ١٦ ديسمبر ٢٠٢٦ في ٠٨:٠٠ م",
-          "المدينة: Dhahran",
-          "الموقع: Ithra - Library - Level 3",
-          "التصنيف: التعليم والتدريب",
-          "المنظم: King Abdulaziz Center for World Culture / Ithra",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language"
+          "Six sessions: 30 November and 2, 7, 9, 14 and 16 December 2026, from 18:30 to 20:00 Saudi time.",
+          "Location: Ithra Library, Level 3, Dhahran"
         ],
         "requirements": [
           "تحقق من متطلبات التسجيل والحضور من صفحة المصدر قبل بدء البرنامج.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
+          "source_scope": "Official edition-specific program schedule, verified from complete cached schedule and current page",
           "provider": "Ithra Events",
           "city": "Dhahran",
           "venue": "Ithra - Library - Level 3",
           "category": "التعليم والتدريب",
-          "live_schedule_status": "6 official timed sessions were extracted from the official source."
+          "live_schedule_status": "Six specific official timed sessions; no continuous attendance window."
         }
       }
     },
@@ -168147,14 +168112,14 @@
       "slug": "consumer-trade-fair",
       "title": "Consumer Trade Fair",
       "organizer": "Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences",
-      "city": "Dhahran",
+      "city": "Khobar",
       "venue": "Dhahran Expo",
-      "venue_address": "Dhahran Expo",
+      "venue_address": "Dhahran Expo, Khobar",
       "category": "exhibitions-conferences",
-      "summary": "فعالية مدرجة في التقويم الرسمي لـ Dhahran Expo. الموعد: ٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. المنظم: Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences.",
-      "starts_at": "2026-12-02T09:00:00+03:00",
-      "ends_at": "2026-12-09T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:22:11.255Z",
+      "summary": "معرض التجارة الاستهلاكية في الظهران إكسبو بالخبر، 2–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
+      "starts_at": "2026-12-02T00:00:00+03:00",
+      "ends_at": "2026-12-09T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:53:27.440Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -168162,8 +168127,8 @@
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
       "source_label": "Dhahran Expo Calendar",
-      "source_url": "https://dhahranexpo.com.sa",
-      "evidence_url": "https://dhahranexpo.com.sa",
+      "source_url": "https://www.dhahranexpo.com.sa/exhibitor.aspx",
+      "evidence_url": "https://www.dhahranexpo.com.sa/contact.aspx",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/dhahran-expo-calendar-2026-07-10T02-28-17-576Z.html",
@@ -168186,21 +168151,19 @@
       "image_source_url": "https://dhahranexpo.com.sa/",
       "image_discovered_at": "2026-07-06T02:08:59.019Z",
       "image_discovery_method": "img",
-      "description": "Consumer Trade Fair مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
-      "rich_summary": "Consumer Trade Fair مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
+      "description": "معرض التجارة الاستهلاكية في الظهران إكسبو بالخبر، 2–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
+      "rich_summary": "معرض التجارة الاستهلاكية في الظهران إكسبو بالخبر، 2–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
       "highlights": [
-        "الموعد الرسمي: ٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-        "الموقع: Dhahran Expo، Dhahran",
-        "المنظم: Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences",
-        "مصدر البيانات: التقويم الرسمي لـ Dhahran Expo"
+        "2–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
+        "الموقع: الظهران إكسبو، الخبر"
       ],
       "program_outline": {
         "provider": "Dhahran Expo Calendar",
-        "source_method": "official-calendar-html",
-        "source_url": "https://dhahranexpo.com.sa",
-        "collected_at": "2026-11-30T12:22:11.255Z",
-        "official_description": "Consumer Trade Fair مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
-        "duration_text": "٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.dhahranexpo.com.sa/exhibitor.aspx",
+        "collected_at": "2026-12-09T09:53:27.440Z",
+        "official_description": "معرض التجارة الاستهلاكية في الظهران إكسبو بالخبر، 2–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
+        "duration_text": "2–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
         "registration_deadline": "",
         "goals": [
           "تقديم بطاقة حضور موثقة اعتمادا على التقويم الرسمي للفعالية.",
@@ -168208,28 +168171,26 @@
           "تمييز فعاليات المعارض والمؤتمرات في المنطقة الشرقية ضمن كتالوج EventLive."
         ],
         "features": [
-          "الفعالية: Consumer Trade Fair",
-          "النافذة الزمنية: ٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-          "الموقع: Dhahran Expo، Dhahran",
-          "المنظم: Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences",
-          "التصنيف: المعارض والمؤتمرات",
-          "المصدر: تقويم Dhahran Expo الرسمي"
+          "2–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
+          "الموقع: الظهران إكسبو، الخبر"
         ],
         "requirements": [
           "راجع رابط المصدر الرسمي قبل الحضور لاحتمال تحديث القاعات أو ساعات الدخول.",
           "استخدم صفحة الفعالية في EventLive لمتابعة العد التنازلي وحالة الموعد."
         ],
         "faqs": {
-          "source_scope": "Official Dhahran Expo yearly calendar row",
+          "source_scope": "Event-specific date and venue; venue contact address confirms Khobar; hours not provided.",
           "organizer": "Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences",
           "venue": "Dhahran Expo",
-          "city": "Dhahran",
+          "city": "Khobar",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Calendar-level listing only; no timed sessions were published in the source row."
+          "live_schedule_status": "No source event-level clock or session timetable verified.",
+          "provider": "Dhahran Expo Calendar"
         }
       },
       "raw_category": "exhibition",
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-بأمان-نختبر-الإسعافات-الأولية-وخدمات-العيادة-الطبية-الجامعية-خلال-الاختب",
@@ -170415,23 +170376,23 @@
       "slug": "emtec-the-environmental-management-technology-exhibitions-conference",
       "title": "EMTEC – The Environmental Management & Technology Exhibitions & Conference",
       "organizer": "AYM Events",
-      "city": "Dhahran",
+      "city": "Khobar",
       "venue": "Dhahran Expo",
-      "venue_address": "Dhahran Expo",
+      "venue_address": "Dhahran Expo, Khobar",
       "category": "exhibitions-conferences",
-      "summary": "فعالية مدرجة في التقويم الرسمي لـ Dhahran Expo. الموعد: ٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. المنظم: AYM Events.",
-      "starts_at": "2026-12-07T09:00:00+03:00",
-      "ends_at": "2026-12-09T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:22:11.255Z",
+      "summary": "معرض ومؤتمر EMTEC في الظهران إكسبو بالخبر، 7–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
+      "starts_at": "2026-12-07T00:00:00+03:00",
+      "ends_at": "2026-12-09T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:53:27.440Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Dhahran Expo Calendar",
-      "source_url": "https://dhahranexpo.com.sa",
-      "evidence_url": "https://dhahranexpo.com.sa",
+      "source_label": "EMTEC official event",
+      "source_url": "https://www.emtec-ksa.com/venue-information",
+      "evidence_url": "https://www.dhahranexpo.com.sa/contact.aspx",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/dhahran-expo-calendar-2026-07-10T02-28-17-576Z.html",
@@ -170454,21 +170415,19 @@
       "image_source_url": "https://dhahranexpo.com.sa/",
       "image_discovered_at": "2026-07-06T02:08:59.019Z",
       "image_discovery_method": "img",
-      "description": "EMTEC – The Environmental Management & Technology Exhibitions & Conference مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: AYM Events. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
-      "rich_summary": "EMTEC – The Environmental Management & Technology Exhibitions & Conference مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: AYM Events. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
+      "description": "معرض ومؤتمر EMTEC في الظهران إكسبو بالخبر، 7–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
+      "rich_summary": "معرض ومؤتمر EMTEC في الظهران إكسبو بالخبر، 7–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
       "highlights": [
-        "الموعد الرسمي: ٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-        "الموقع: Dhahran Expo، Dhahran",
-        "المنظم: AYM Events",
-        "مصدر البيانات: التقويم الرسمي لـ Dhahran Expo"
+        "7–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
+        "الموقع: الظهران إكسبو، الخبر"
       ],
       "program_outline": {
-        "provider": "Dhahran Expo Calendar",
-        "source_method": "official-calendar-html",
-        "source_url": "https://dhahranexpo.com.sa",
-        "collected_at": "2026-11-30T12:22:11.255Z",
-        "official_description": "EMTEC – The Environmental Management & Technology Exhibitions & Conference مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: AYM Events. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
-        "duration_text": "٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
+        "provider": "EMTEC official event",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.emtec-ksa.com/venue-information",
+        "collected_at": "2026-12-09T09:53:27.440Z",
+        "official_description": "معرض ومؤتمر EMTEC في الظهران إكسبو بالخبر، 7–9 ديسمبر 2026. لم تثبت ساعات الزيارة من المصدر. ",
+        "duration_text": "7–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
         "registration_deadline": "",
         "goals": [
           "تقديم بطاقة حضور موثقة اعتمادا على التقويم الرسمي للفعالية.",
@@ -170476,28 +170435,26 @@
           "تمييز فعاليات المعارض والمؤتمرات في المنطقة الشرقية ضمن كتالوج EventLive."
         ],
         "features": [
-          "الفعالية: EMTEC – The Environmental Management & Technology Exhibitions & Conference",
-          "النافذة الزمنية: ٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-          "الموقع: Dhahran Expo، Dhahran",
-          "المنظم: AYM Events",
-          "التصنيف: المعارض والمؤتمرات",
-          "المصدر: تقويم Dhahran Expo الرسمي"
+          "7–9 ديسمبر 2026؛ لا ساعات زيارة مؤكدة.",
+          "الموقع: الظهران إكسبو، الخبر"
         ],
         "requirements": [
           "راجع رابط المصدر الرسمي قبل الحضور لاحتمال تحديث القاعات أو ساعات الدخول.",
           "استخدم صفحة الفعالية في EventLive لمتابعة العد التنازلي وحالة الموعد."
         ],
         "faqs": {
-          "source_scope": "Official Dhahran Expo yearly calendar row",
+          "source_scope": "Event-specific date and venue; venue contact address confirms Khobar; hours not provided.",
           "organizer": "AYM Events",
           "venue": "Dhahran Expo",
-          "city": "Dhahran",
+          "city": "Khobar",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Calendar-level listing only; no timed sessions were published in the source row."
+          "live_schedule_status": "No source event-level clock or session timetable verified.",
+          "provider": "EMTEC official event"
         }
       },
       "raw_category": "conference",
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-future-projects-forum",
@@ -170967,69 +170924,62 @@
       "id": "event-معرض-الرياض-الدولي-للكتاب",
       "slug": "معرض-الرياض-الدولي-للكتاب",
       "title": "معرض الرياض الدولي للكتاب",
-      "organizer": "Saudi Tourism Authority",
-      "city": "Aseer",
-      "venue": "منطقة عسير",
-      "venue_address": "منطقة عسير",
-      "category": "sports-outdoors",
-      "raw_category": "sports",
-      "summary": "من أكبر المهرجانات الثقافية يف المملكة، يضم دور نشر دولية ودولة ضيف شرف، مع ندوات وورش وأمسيات شعرية وعروض فنية.",
+      "organizer": "هيئة الأدب والنشر والترجمة",
+      "city": "Riyadh",
+      "venue": "حرم جامعة الملك سعود",
+      "venue_address": "حرم جامعة الملك سعود، الرياض",
+      "category": "exhibitions-conferences",
+      "raw_category": "exhibition",
+      "summary": "معرض للكتاب والنشر تنظمه هيئة الأدب والنشر والترجمة في حرم جامعة الملك سعود بالرياض من 10 إلى 19 ديسمبر 2026.",
       "image_url": "/assets/event-images/visit-saudi-summer-2026-p007-top-left.jpg",
       "image_alt": "معرض الرياض الدولي للكتاب",
       "image_source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "attendance_mode": "in-person",
       "language": "ar",
-      "rich_summary": "من أكبر المهرجانات الثقافية يف المملكة، يضم دور نشر دولية ودولة ضيف شرف، مع ندوات وورش وأمسيات شعرية وعروض فنية.",
+      "rich_summary": "معرض للكتاب والنشر تنظمه هيئة الأدب والنشر والترجمة في حرم جامعة الملك سعود بالرياض من 10 إلى 19 ديسمبر 2026.",
       "richness_score": 8,
       "highlights": [
-        "مدرج في تقويم صيف السعودية 2026",
-        "الوجهة: منطقة عسير",
-        "الموعد: ١٠ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٩ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
-        "المدينة: Aseer",
-        "الموقع: منطقة عسير",
-        "التصنيف: الرياضة والمغامرات",
-        "المصدر: Visit Saudi Summer Calendar PDF"
+        "الموقع: حرم جامعة الملك سعود، الرياض",
+        "الموعد: 10–19 ديسمبر 2026",
+        "التصنيف: المعارض والمؤتمرات"
       ],
       "original_image_url": "/assets/event-images/visit-saudi-summer-2026-p007-top-left.jpg",
       "starts_at": "2026-12-10T00:00:00+03:00",
       "ends_at": "2026-12-19T23:59:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "updated_at": "2026-12-09T09:05:59.588Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "evidence_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "source_confidence": "approved-source",
+      "source_label": "Saudi Press Agency — Literature, Publishing and Translation Commission",
+      "source_url": "https://spa.gov.sa/N2740271",
+      "evidence_url": "https://rs.ksu.edu.sa/sites/default/files/1573.pdf#page=6",
+      "source_confidence": "corroborated-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/visit-saudi-calendar-pdf-2026-11-24T12-49-30-984Z.xml",
       "time_precision": "date-only-defaulted",
       "date_precision": "explicit-range",
       "tags": [
-        "tourism",
-        "seasons",
+        "books",
         "culture",
-        "entertainment",
-        "sports"
+        "exhibition"
       ],
       "audiences": [
         "families",
-        "creatives",
-        "sports"
+        "creatives"
       ],
-      "description": "من أكبر المهرجانات الثقافية يف المملكة، يضم دور نشر دولية ودولة ضيف شرف، مع ندوات وورش وأمسيات شعرية وعروض فنية.",
+      "description": "معرض للكتاب والنشر تنظمه هيئة الأدب والنشر والترجمة في حرم جامعة الملك سعود بالرياض من 10 إلى 19 ديسمبر 2026.",
       "image_discovered_at": "2026-11-24T13:04:20.820Z",
       "image_discovery_method": "catalog-candidate",
       "program_outline": {
-        "provider": "Visit Saudi Summer Calendar PDF",
-        "source_method": "official-page-meta",
-        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-        "collected_at": "2026-11-24T13:04:20.820Z",
-        "official_description": "من أكبر المهرجانات الثقافية يف المملكة، يضم دور نشر دولية ودولة ضيف شرف، مع ندوات وورش وأمسيات شعرية وعروض فنية.",
-        "duration_text": "١٠ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٩ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
+        "provider": "Saudi Press Agency — Literature, Publishing and Translation Commission",
+        "source_method": "primary-source-review",
+        "source_url": "https://spa.gov.sa/N2740271",
+        "collected_at": "2026-12-09T09:05:59.588Z",
+        "official_description": "معرض للكتاب والنشر تنظمه هيئة الأدب والنشر والترجمة في حرم جامعة الملك سعود بالرياض من 10 إلى 19 ديسمبر 2026.",
+        "duration_text": "10–19 ديسمبر 2026؛ مواعيد الزيارة وفق صفحة التذاكر الرسمية.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -171037,28 +170987,25 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: معرض الرياض الدولي للكتاب",
-          "النافذة الزمنية: ١٠ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٩ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
-          "المدينة: Aseer",
-          "الموقع: منطقة عسير",
-          "التصنيف: الرياضة والمغامرات",
-          "المنظم: Saudi Tourism Authority",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+          "الموقع: حرم جامعة الملك سعود، الرياض",
+          "الموعد: 10–19 ديسمبر 2026",
+          "التصنيف: المعارض والمؤتمرات"
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
-          "provider": "Visit Saudi Summer Calendar PDF",
-          "city": "Aseer",
-          "venue": "منطقة عسير",
-          "category": "الرياضة والمغامرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "source_scope": "Primary source verification; original PDF retained as discovery evidence",
+          "provider": "Saudi Press Agency — Literature, Publishing and Translation Commission",
+          "city": "Riyadh",
+          "venue": "حرم جامعة الملك سعود",
+          "category": "المعارض والمؤتمرات",
+          "live_schedule_status": "Event-level source only; no complete timed session agenda was extracted."
         }
-      }
+      },
+      "ticket_url": "https://webook.com/ar/sa/riyadh/experience/events/riyadh-88internationa-moc5498l-book-fair-2026",
+      "registration_url": "https://webook.com/ar/sa/riyadh/experience/events/riyadh-88internationa-moc5498l-book-fair-2026"
     },
     {
       "id": "event-معرض-وِرث-الختامي",
@@ -171352,68 +171299,64 @@
     {
       "id": "event-سباق-ماراثون-الشرقية-الدولي",
       "slug": "سباق-ماراثون-الشرقية-الدولي",
-      "title": "سباق ماراثون الشرقية الدولي",
-      "organizer": "Saudi Tourism Authority",
-      "city": "Riyadh",
-      "venue": "الرياض",
-      "venue_address": "الرياض",
+      "title": "سباق الشرقية الدولي 2026",
+      "organizer": "شركة سباق الجري المحدودة",
+      "city": "Khobar",
+      "venue": "كورنيش الخبر",
+      "venue_address": "كورنيش الخبر، الخبر",
       "category": "sports-outdoors",
       "raw_category": "sports",
-      "summary": "احتفال بالصحة والتحمل وروح المجتمع، يضم الماراثون الكامل ونصف الماراثون وسباقات 10 و5 كيلومترات وسباقاً لألطفال، ليرحب بالرياضيين المحترفين والمبتدئين.",
+      "summary": "النسخة الثامنة والعشرون من سباق الشرقية الدولي في كورنيش الخبر يوم 12 ديسمبر 2026. تشمل مسافة 5 كم ونصف الماراثون 21.1 كم وميل الأطفال لمن هم دون 13 عامًا.",
       "image_url": "/assets/event-images/visit-saudi-summer-2026-p054-top-right.jpg",
-      "image_alt": "سباق ماراثون الشرقية الدولي",
+      "image_alt": "سباق الشرقية الدولي 2026",
       "image_source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "attendance_mode": "in-person",
       "language": "ar",
-      "rich_summary": "احتفال بالصحة والتحمل وروح المجتمع، يضم الماراثون الكامل ونصف الماراثون وسباقات 10 و5 كيلومترات وسباقاً لألطفال، ليرحب بالرياضيين المحترفين والمبتدئين.",
+      "rich_summary": "النسخة الثامنة والعشرون من سباق الشرقية الدولي في كورنيش الخبر يوم 12 ديسمبر 2026. تشمل مسافة 5 كم ونصف الماراثون 21.1 كم وميل الأطفال لمن هم دون 13 عامًا.",
       "richness_score": 8,
       "highlights": [
-        "مدرج في تقويم صيف السعودية 2026",
-        "الوجهة: الرياض",
-        "الموعد: ١٠ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٢ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
-        "المدينة: Riyadh",
-        "الموقع: الرياض",
-        "التصنيف: الرياضة والمغامرات",
-        "المصدر: Visit Saudi Summer Calendar PDF"
+        "الموقع: كورنيش الخبر",
+        "الموعد: 12 ديسمبر 2026",
+        "مسافات السباق: 5 كم، 21.1 كم، وميل الأطفال",
+        "افتتاح قرية السباق عند الساعة 05:00"
       ],
       "original_image_url": "/assets/event-images/visit-saudi-summer-2026-p054-top-right.jpg",
-      "starts_at": "2026-12-10T00:00:00+03:00",
+      "starts_at": "2026-12-12T05:00:00+03:00",
       "ends_at": "2026-12-12T23:59:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "updated_at": "2026-12-09T09:05:59.588Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "evidence_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "source_confidence": "approved-source",
+      "source_label": "Eastern Province International Race — Running Race",
+      "source_url": "https://runningrace.com.sa/ar/race-info/",
+      "evidence_url": "https://runningrace.com.sa/ar/race-info/",
+      "source_confidence": "organizer-confirmed",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/visit-saudi-calendar-pdf-2026-11-24T12-49-30-984Z.xml",
-      "time_precision": "date-only-defaulted",
-      "date_precision": "explicit-range",
+      "time_precision": "exact-start-estimated-end",
+      "date_precision": "explicit-date",
       "tags": [
-        "tourism",
-        "seasons",
-        "culture",
-        "entertainment",
-        "sports"
+        "sports",
+        "running",
+        "half-marathon"
       ],
       "audiences": [
+        "families",
         "sports"
       ],
-      "description": "احتفال بالصحة والتحمل وروح المجتمع، يضم الماراثون الكامل ونصف الماراثون وسباقات 10 و5 كيلومترات وسباقاً لألطفال، ليرحب بالرياضيين المحترفين والمبتدئين.",
+      "description": "النسخة الثامنة والعشرون من سباق الشرقية الدولي في كورنيش الخبر يوم 12 ديسمبر 2026. تشمل مسافة 5 كم ونصف الماراثون 21.1 كم وميل الأطفال لمن هم دون 13 عامًا.",
       "image_discovered_at": "2026-11-24T13:04:20.820Z",
       "image_discovery_method": "catalog-candidate",
       "program_outline": {
-        "provider": "Visit Saudi Summer Calendar PDF",
-        "source_method": "official-page-meta",
-        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-        "collected_at": "2026-11-24T13:04:20.820Z",
-        "official_description": "احتفال بالصحة والتحمل وروح المجتمع، يضم الماراثون الكامل ونصف الماراثون وسباقات 10 و5 كيلومترات وسباقاً لألطفال، ليرحب بالرياضيين المحترفين والمبتدئين.",
-        "duration_text": "١٠ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٢ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
+        "provider": "Eastern Province International Race — Running Race",
+        "source_method": "primary-source-review",
+        "source_url": "https://runningrace.com.sa/ar/race-info/",
+        "collected_at": "2026-12-09T09:05:59.588Z",
+        "official_description": "النسخة الثامنة والعشرون من سباق الشرقية الدولي في كورنيش الخبر يوم 12 ديسمبر 2026. تشمل مسافة 5 كم ونصف الماراثون 21.1 كم وميل الأطفال لمن هم دون 13 عامًا.",
+        "duration_text": "12 ديسمبر 2026؛ افتتاح قرية السباق 05:00، سباق 5 كم 06:15، نصف الماراثون 07:45، وميل الأطفال 11:00. لم يُعلن وقت انتهاء مؤكد.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -171421,26 +171364,22 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: سباق ماراثون الشرقية الدولي",
-          "النافذة الزمنية: ١٠ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٢ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
-          "المدينة: Riyadh",
-          "الموقع: الرياض",
-          "التصنيف: الرياضة والمغامرات",
-          "المنظم: Saudi Tourism Authority",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+          "الموقع: كورنيش الخبر",
+          "الموعد: 12 ديسمبر 2026",
+          "مسافات السباق: 5 كم، 21.1 كم، وميل الأطفال",
+          "افتتاح قرية السباق عند الساعة 05:00"
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
-          "provider": "Visit Saudi Summer Calendar PDF",
-          "city": "Riyadh",
-          "venue": "الرياض",
+          "source_scope": "Primary source verification; original PDF retained as discovery evidence",
+          "provider": "Eastern Province International Race — Running Race",
+          "city": "Khobar",
+          "venue": "كورنيش الخبر",
           "category": "الرياضة والمغامرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source only; no complete timed session agenda was extracted."
         }
       }
     },
@@ -171450,10 +171389,10 @@
       "title": "مهرجان المدينة المنورة الدولي للعمارة 2026",
       "organizer": "Al-Madinah Region Development Authority",
       "city": "Madinah",
-      "venue": "Madinah",
-      "venue_address": "Madinah",
+      "venue": "مركز الملك سلمان الدولي للمؤتمرات",
+      "venue_address": "مركز الملك سلمان الدولي للمؤتمرات، المدينة المنورة",
       "category": "culture-arts",
-      "summary": "مهرجان ومعرض نهائي رسمي تنظمه هيئة تطوير منطقة المدينة المنورة، تعرض خلاله الفرق المختارة أعمالها ويُعلن الفائزون في المسابقة الدولية للتصميم.",
+      "summary": "مهرجان العمارة في المدينة المنورة خلال 9–12 ديسمبر 2026. التذكرة الأساسية للجمهور تغطي 10–12 ديسمبر في مركز الملك سلمان الدولي للمؤتمرات؛ عشاء 9 ديسمبر بالدعوة.",
       "image_url": "https://mdc.almunawarah.sa/_app/immutable/assets/competition-1.DsOvnh1b.jpg",
       "image_alt": "مهرجان المدينة المنورة الدولي للعمارة 2026",
       "image_source_url": "https://mdc.almunawarah.sa/",
@@ -171461,18 +171400,18 @@
       "language": "ar",
       "richness_score": 8,
       "original_image_url": "https://mdc.almunawarah.sa/_app/immutable/assets/competition-1.DsOvnh1b.jpg",
-      "starts_at": "2026-12-10T09:00:00+03:00",
-      "ends_at": "2026-12-10T21:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2026-12-10T00:00:00+03:00",
+      "ends_at": "2026-12-12T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:33:33.014Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Madinah International Architecture Festival",
-      "source_url": "https://mdc.almunawarah.sa/",
-      "evidence_url": "https://mdc.almunawarah.sa/",
+      "source_label": "Madinah International Architecture Festival — official tickets",
+      "source_url": "https://miaf.bokaticket.com/",
+      "evidence_url": "https://www.spa.gov.sa/N2746614",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/madinah-architecture-festival-2026-07-10T11-06-14-632Z.html",
@@ -171488,24 +171427,23 @@
         "families",
         "creatives"
       ],
-      "description": "Madinah International Architecture Festival 2026 Al-Madinah Region Development Authority · International Design Competition Madinah International Architecture Festival مهرجان المدينة المنورة الدولي للعمارة Jabal Umm Nuthaylah International Site Design Ideas Competition المسابقة الدولية لأفكار تصميم موقع جبل أم نثيلة Site Jabal Umm Nuthaylah Festival Date 10 December 2026 Total Prize Pool USD 430,000 Teams Selected 8 Global Teams Apply Now Explore the Competition Download Brief About the Competition A Vision for Mad",
-      "rich_summary": "Madinah International Architecture Festival 2026 Al-Madinah Region Development Authority · International Design Competition Madinah International Architecture Festival مهرجان المدينة المنورة الدولي للعمارة Jabal Umm Nuthaylah International Site Design Ideas Competition المسابقة الدولية لأفكار تصميم موقع جبل أم نثيلة Site Jabal Umm Nuthaylah Festival Date 10 December 2026 Total Prize Pool USD 430,000 Teams Selected 8 Global Teams Apply Now Explore the Competition Download Brief About the Competition A Vision for Mad",
+      "description": "مهرجان العمارة في المدينة المنورة خلال 9–12 ديسمبر 2026. التذكرة الأساسية للجمهور تغطي 10–12 ديسمبر في مركز الملك سلمان الدولي للمؤتمرات؛ عشاء 9 ديسمبر بالدعوة.",
+      "rich_summary": "مهرجان العمارة في المدينة المنورة خلال 9–12 ديسمبر 2026. التذكرة الأساسية للجمهور تغطي 10–12 ديسمبر في مركز الملك سلمان الدولي للمؤتمرات؛ عشاء 9 ديسمبر بالدعوة.",
       "image_discovered_at": "2026-07-10T11:13:50.287Z",
       "image_discovery_method": "catalog-candidate",
       "highlights": [
-        "الموعد: ١٠ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٠ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
-        "المدينة: Madinah",
-        "الموقع: Madinah",
+        "الموقع: مركز الملك سلمان الدولي للمؤتمرات",
+        "المدينة: المدينة المنورة",
         "التصنيف: الثقافة والفنون",
-        "المصدر: Madinah International Architecture Festival"
+        "الحضور العام 10–12 ديسمبر 2026؛ المهرجان ككل 9–12 ديسمبر، وعشاء 9 ديسمبر بالدعوة. راجع تفاصيل التذاكر لكل برنامج."
       ],
       "program_outline": {
-        "provider": "Madinah International Architecture Festival",
-        "source_method": "official-page-meta",
-        "source_url": "https://mdc.almunawarah.sa/",
-        "collected_at": "2026-11-29T11:05:23.621Z",
-        "official_description": "Madinah International Architecture Festival 2026 Al-Madinah Region Development Authority · International Design Competition Madinah International Architecture Festival مهرجان المدينة المنورة الدولي للعمارة Jabal Umm Nuthaylah International Site Design Ideas Competition المسابقة الدولية لأفكار تصميم موقع جبل أم نثيلة Site Jabal Umm Nuthaylah Festival Date 10 December 2026 Total Prize Pool USD 430,000 Teams Selected 8 Global Teams Apply Now Explore the Competition Download Brief About the Competition A Vision for Mad",
-        "duration_text": "١٠ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٠ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
+        "provider": "Madinah International Architecture Festival — official tickets",
+        "source_method": "primary-source-review",
+        "source_url": "https://miaf.bokaticket.com/",
+        "collected_at": "2026-12-09T09:33:33.014Z",
+        "official_description": "مهرجان العمارة في المدينة المنورة خلال 9–12 ديسمبر 2026. التذكرة الأساسية للجمهور تغطي 10–12 ديسمبر في مركز الملك سلمان الدولي للمؤتمرات؛ عشاء 9 ديسمبر بالدعوة.",
+        "duration_text": "الحضور العام 10–12 ديسمبر 2026؛ المهرجان ككل 9–12 ديسمبر، وعشاء 9 ديسمبر بالدعوة. راجع تفاصيل التذاكر لكل برنامج.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -171513,31 +171451,29 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: مهرجان المدينة المنورة الدولي للعمارة 2026",
-          "النافذة الزمنية: ١٠ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٠ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
-          "المدينة: Madinah",
-          "الموقع: Madinah",
+          "الموقع: مركز الملك سلمان الدولي للمؤتمرات",
+          "المدينة: المدينة المنورة",
           "التصنيف: الثقافة والفنون",
-          "المنظم: Al-Madinah Region Development Authority",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://mdc.almunawarah.sa/"
+          "الحضور العام 10–12 ديسمبر 2026؛ المهرجان ككل 9–12 ديسمبر، وعشاء 9 ديسمبر بالدعوة. راجع تفاصيل التذاكر لكل برنامج."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
-          "provider": "Madinah International Architecture Festival",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "Madinah International Architecture Festival — official tickets",
           "city": "Madinah",
-          "venue": "Madinah",
+          "venue": "مركز الملك سلمان الدولي للمؤتمرات",
           "category": "الثقافة والفنون",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
       "raw_category": "architecture design festival",
-      "time_precision": "date-only",
-      "date_precision": "explicit-date"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range",
+      "ticket_url": "https://miaf.bokaticket.com/",
+      "registration_url": "https://miaf.bokaticket.com/"
     },
     {
       "id": "event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي",
@@ -171749,67 +171685,58 @@
       "id": "event-بطولة-الفنون-القتالية",
       "slug": "بطولة-الفنون-القتالية",
       "title": "بطولة الفنون القتالية",
-      "organizer": "Saudi Tourism Authority",
-      "city": "Saudi Arabia",
-      "venue": "الرياض",
-      "venue_address": "الرياض",
-      "category": "culture-arts",
-      "raw_category": "culture and arts",
-      "summary": "بطولة عالمية للفنون القتالية تعود في نسختها الثانية، تجمع نخبة المقاتلين في منافسات احترافية عالية المستوى على مسرح الظهران إكسبو.",
+      "organizer": "رابطة المقاتلين المحترفين",
+      "city": "Khobar",
+      "venue": "معارض الظهران إكسبو",
+      "venue_address": "معارض الظهران إكسبو، الخبر",
+      "category": "sports-outdoors",
+      "raw_category": "sports",
+      "summary": "نهائيات PFL MENA لعام 2026 في معارض الظهران إكسبو بالخبر يوم 11 ديسمبر 2026.",
       "image_url": "/assets/event-images/visit-saudi-summer-2026-p054-top-left.jpg",
       "registration_url": "https://khobar.platinumlist.net/event-tickets/108804/pfl-mena-12-2026-finals",
       "ticket_url": "https://khobar.platinumlist.net/event-tickets/108804/pfl-mena-12-2026-finals",
       "attendance_mode": "in-person",
       "language": "ar",
-      "rich_summary": "بطولة عالمية للفنون القتالية تعود في نسختها الثانية، تجمع نخبة المقاتلين في منافسات احترافية عالية المستوى على مسرح الظهران إكسبو.",
+      "rich_summary": "نهائيات PFL MENA لعام 2026 في معارض الظهران إكسبو بالخبر يوم 11 ديسمبر 2026.",
       "richness_score": 8,
       "highlights": [
-        "مدرج في تقويم صيف السعودية 2026",
-        "الوجهة: وجهة البحر الأحمر",
-        "الموعد: ١١ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١١ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
-        "المدينة: Saudi Arabia",
-        "الموقع: وجهة البحر الأحمر",
-        "التصنيف: الثقافة والفنون",
-        "المصدر: Visit Saudi Summer Calendar PDF",
-        "الموقع: جدة"
+        "الموقع: معارض الظهران إكسبو",
+        "المدينة: الخبر",
+        "التصنيف: الرياضة والمغامرات",
+        "11 ديسمبر 2026؛ راجع المصدر لساعات المنافسات."
       ],
       "starts_at": "2026-12-11T00:00:00+03:00",
       "ends_at": "2026-12-11T23:59:00+03:00",
-      "updated_at": "2026-11-30T12:24:40.740Z",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "evidence_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "source_label": "Professional Fighters League",
+      "source_url": "https://pflmma.com/mena-season/2026",
+      "evidence_url": "https://www.spa.gov.sa/en/w2740139",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/visit-saudi-calendar-pdf-2026-10-12T09-39-17-573Z.xml",
       "time_precision": "date-only-defaulted",
-      "date_precision": "explicit-range",
+      "date_precision": "explicit-date",
       "tags": [
-        "tourism",
-        "seasons",
-        "culture",
-        "entertainment",
         "sports",
-        "culture and arts"
+        "mixed-martial-arts"
       ],
       "audiences": [
-        "creatives",
         "sports"
       ],
-      "description": "بطولة عالمية للفنون القتالية تعود في نسختها الثانية، تجمع نخبة المقاتلين في منافسات احترافية عالية المستوى على مسرح الظهران إكسبو.",
+      "description": "نهائيات PFL MENA لعام 2026 في معارض الظهران إكسبو بالخبر يوم 11 ديسمبر 2026.",
       "program_outline": {
-        "provider": "Visit Saudi Summer Calendar PDF",
-        "source_method": "official-page-meta",
-        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-        "collected_at": "2026-11-30T12:24:40.740Z",
-        "official_description": "بطولة عالمية للفنون القتالية تعود في نسختها الثانية، تجمع نخبة المقاتلين في منافسات احترافية عالية المستوى على مسرح الظهران إكسبو.",
-        "duration_text": "١١ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١١ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
+        "provider": "Professional Fighters League",
+        "source_method": "primary-source-review",
+        "source_url": "https://pflmma.com/mena-season/2026",
+        "collected_at": "2026-12-09T09:31:14.650Z",
+        "official_description": "نهائيات PFL MENA لعام 2026 في معارض الظهران إكسبو بالخبر يوم 11 ديسمبر 2026.",
+        "duration_text": "11 ديسمبر 2026؛ راجع المصدر لساعات المنافسات.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -171817,26 +171744,22 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: بطولة الفنون القتالية",
-          "النافذة الزمنية: ١١ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١١ ديسمبر ٢٠٢٦ في ١١:٥٩ م",
-          "المدينة: Saudi Arabia",
-          "الموقع: الرياض",
-          "التصنيف: الثقافة والفنون",
-          "المنظم: Saudi Tourism Authority",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+          "الموقع: معارض الظهران إكسبو",
+          "المدينة: الخبر",
+          "التصنيف: الرياضة والمغامرات",
+          "11 ديسمبر 2026؛ راجع المصدر لساعات المنافسات."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
-          "provider": "Visit Saudi Summer Calendar PDF",
-          "city": "Saudi Arabia",
-          "venue": "الرياض",
-          "category": "الثقافة والفنون",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "Professional Fighters League",
+          "city": "Khobar",
+          "venue": "معارض الظهران إكسبو",
+          "category": "الرياضة والمغامرات",
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
       "image_identity_struck_at": "2026-11-24T12:57:54.655Z",
@@ -172041,23 +171964,23 @@
       "organizer": "Riyadh Front Exhibition & Conference Center",
       "city": "Riyadh",
       "venue": "Riyadh Front Exhibition & Conference Center",
-      "venue_address": "Riyadh Front Exhibition & Conference Center",
+      "venue_address": "Riyadh Front Exhibition & Conference Center, Riyadh",
       "category": "exhibitions-conferences",
       "raw_category": "exhibition",
-      "summary": "فعالية معرض أو مؤتمر منشورة في تقويم واجهة الرياض للمعارض والمؤتمرات. المصدر الرسمي: واجهة الرياض للمعارض والمؤتمرات.",
+      "summary": "Natural World Expo for natural and organic products takes place 4–6 April 2027 at Riyadh Front Exhibition & Conference Center.",
       "richness_score": 9,
-      "starts_at": "2026-12-12T09:00:00+03:00",
-      "ends_at": "2026-12-17T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:23:31.348Z",
+      "starts_at": "2027-04-04T00:00:00+03:00",
+      "ends_at": "2027-04-06T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:33:33.014Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "RFECC What's On",
-      "source_url": "https://rfecc.sa/events/natural-world-expo/",
-      "evidence_url": "https://rfecc.sa/events/natural-world-expo/",
+      "source_label": "Natural World Expo — organizer",
+      "source_url": "https://naturalworldexpo.com/",
+      "evidence_url": "https://naturalworldexpo.com/",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/rfecc-whats-on-natural-world-expo-2026-08-19T13-27-16-989Z.html",
@@ -172072,26 +171995,26 @@
         "professionals"
       ],
       "image_url": "https://cdn.rfecc.sa/wp-content/uploads/2026/08/19122905/images.jpg",
-      "description": "فعالية معرض أو مؤتمر منشورة في تقويم واجهة الرياض للمعارض والمؤتمرات.",
-      "rich_summary": "فعالية معرض أو مؤتمر منشورة في تقويم واجهة الرياض للمعارض والمؤتمرات.",
+      "description": "Natural World Expo for natural and organic products takes place 4–6 April 2027 at Riyadh Front Exhibition & Conference Center.",
+      "rich_summary": "Natural World Expo for natural and organic products takes place 4–6 April 2027 at Riyadh Front Exhibition & Conference Center.",
       "original_image_url": "https://cdn.rfecc.sa/wp-content/uploads/2026/08/19122905/images.jpg",
       "image_alt": "Natural World Expo - RFECC",
       "image_source_url": "https://rfecc.sa/events/natural-world-expo/",
       "image_discovered_at": "2026-11-30T12:23:31.348Z",
       "image_discovery_method": "meta",
       "highlights": [
-        "الموعد الرسمي: ١٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-        "الموقع: Riyadh Front Exhibition & Conference Center",
-        "المنظم: Riyadh Front Exhibition & Conference Center",
-        "الصورة الرسمية محفوظة من CDN واجهة الرياض."
+        "Location: Riyadh Front Exhibition & Conference Center",
+        "City: Riyadh",
+        "Category: Exhibitions & Conferences",
+        "4–6 April 2027; check the organizer’s site for visiting hours."
       ],
       "program_outline": {
-        "provider": "RFECC What’s On",
-        "source_method": "official-page-html-jsonld",
-        "source_url": "https://rfecc.sa/events/natural-world-expo/",
-        "collected_at": "2026-11-30T12:23:31.348Z",
-        "official_description": "فعالية معرض أو مؤتمر منشورة في تقويم واجهة الرياض للمعارض والمؤتمرات.",
-        "duration_text": "١٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
+        "provider": "Natural World Expo — organizer",
+        "source_method": "primary-source-review",
+        "source_url": "https://naturalworldexpo.com/",
+        "collected_at": "2026-12-09T09:33:33.014Z",
+        "official_description": "Natural World Expo for natural and organic products takes place 4–6 April 2027 at Riyadh Front Exhibition & Conference Center.",
+        "duration_text": "4–6 April 2027; check the organizer’s site for visiting hours.",
         "registration_deadline": "",
         "goals": [
           "تقديم بطاقة حضور موثقة من صفحة واجهة الرياض الرسمية.",
@@ -172099,29 +172022,26 @@
           "توسيع تغطية EventLive للمعارض التجارية والقطاعية في الرياض."
         ],
         "features": [
-          "الفعالية: Natural World Expo",
-          "النافذة الزمنية: ١٢ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-          "الموقع: Riyadh Front Exhibition & Conference Center",
-          "المدينة: Riyadh",
-          "التصنيف: المعارض والمؤتمرات",
-          "الصورة الرسمية: https://cdn.rfecc.sa/wp-content/uploads/2026/08/19122905/images.jpg",
-          "Schema status: EventScheduled"
+          "Location: Riyadh Front Exhibition & Conference Center",
+          "City: Riyadh",
+          "Category: Exhibitions & Conferences",
+          "4–6 April 2027; check the organizer’s site for visiting hours."
         ],
         "requirements": [
           "راجع صفحة RFECC الرسمية قبل الحضور لاحتمال تحديث ساعات الدخول أو القاعة.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "RFECC official event page with WordPress event metadata",
-          "organizer": "Riyadh Front Exhibition & Conference Center",
-          "venue": "Riyadh Front Exhibition & Conference Center",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "Natural World Expo — organizer",
           "city": "Riyadh",
+          "venue": "Riyadh Front Exhibition & Conference Center",
           "category": "المعارض والمؤتمرات",
-          "attendance_mode": "OfflineEventAttendanceMode",
-          "live_schedule_status": "Event-level official page only; no timed session agenda was published in the extracted page."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-1-2-3-lets-rhyme-3",
@@ -172279,25 +172199,25 @@
       "venue": "Riyadh",
       "venue_address": "Riyadh",
       "category": "sports-outdoors",
-      "summary": "Riyadh is hosting the 6th Asian Indoor and Martial Arts Games, welcoming athletes from 45 Asian countries in one of the continent’s most prestigious multi-sport events. The Games will feature 18 sports across three categories. Combat Sports (8) Boxing Jiu-Jitsu Judo Karate Mixed Martial Arts Muay Thai Taekwondo Wrestling Individual Sports (5) Billiards Chess Squash Weightlifting Teqball Team Sports (5) 3x3 Basketball Futsal Handball Kabaddi Padel Riyadh 2026 marks the sixth edition, reinforcing the Kingdom’s growing role as a global destination for major international sporting events and its capacity to host competitions according to the highest international standards. ​​​​​​​",
+      "summary": "Organizers have rescheduled the 6th Asian Indoor and Martial Arts Games in Riyadh to 28 March–8 April 2027.",
       "image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-05/_17853000324651174_3292621591780340508_n.jpg?itok=hfR_zSF3",
       "image_alt": "Asian Indoor and Martial Arts Games",
       "image_source_url": "https://riyadh.sa/en/moment/events/item/event/30990",
       "attendance_mode": "in-person",
       "richness_score": 8,
       "original_image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-05/_17853000324651174_3292621591780340508_n.jpg?itok=hfR_zSF3",
-      "starts_at": "2026-12-13T10:00:00+03:00",
-      "ends_at": "2026-12-21T22:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2027-03-28T00:00:00+03:00",
+      "ends_at": "2027-04-08T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Riyadh City Events",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30990",
-      "evidence_url": "https://riyadh.sa/en/moment/events/item/event/30990",
+      "source_label": "Olympic Council of Asia (OCA)",
+      "source_url": "https://oca.asia/news/8224-oca-press-release-the-6th-asian-indoor-and-martial-arts-games-to-take-place-in-march-2027-in-riyadh.html",
+      "evidence_url": "https://oca.asia/news/8224-oca-press-release-the-6th-asian-indoor-and-martial-arts-games-to-take-place-in-march-2027-in-riyadh.html",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/riyadh-city-events-2026-07-11T01-11-39-757Z.html",
@@ -172318,24 +172238,23 @@
         "creatives",
         "sports"
       ],
-      "description": "Riyadh is hosting the 6th Asian Indoor and Martial Arts Games, welcoming athletes from 45 Asian countries in one of the continent’s most prestigious multi-sport events. The Games will feature 18 sports across three categories. Combat Sports (8) Boxing Jiu-Jitsu Judo Karate Mixed Martial Arts Muay Thai Taekwondo Wrestling Individual Sports (5) Billiards Chess Squash Weightlifting Teqball Team Sports (5) 3x3 Basketball Futsal Handball Kabaddi Padel Riyadh 2026 marks the sixth edition, reinforcing the Kingdom’s growing role as a global destination for major international sporting events and its capacity to host competitions according to the highest international standards. ​​​​​​​",
-      "rich_summary": "Riyadh is hosting the 6th Asian Indoor and Martial Arts Games, welcoming athletes from 45 Asian countries in one of the continent’s most prestigious multi-sport events. The Games will feature 18 sports across three categories. Combat Sports (8) Boxing Jiu-Jitsu Judo Karate Mixed Martial Arts Muay Thai Taekwondo Wrestling Individual Sports (5) Billiards Chess Squash Weightlifting Teqball Team Sports (5) 3x3 Basketball Futsal Handball Kabaddi Padel Riyadh 2026 marks the sixth edition, reinforcing the Kingdom’s growing role as a global destination for major international sporting events and its capacity to host competitions according to the highest international standards. ​​​​​​​",
+      "description": "Organizers have rescheduled the 6th Asian Indoor and Martial Arts Games in Riyadh to 28 March–8 April 2027.",
+      "rich_summary": "Organizers have rescheduled the 6th Asian Indoor and Martial Arts Games in Riyadh to 28 March–8 April 2027.",
       "image_discovered_at": "2026-07-11T01:19:09.088Z",
       "image_discovery_method": "catalog-candidate",
       "highlights": [
-        "الموعد: ١٣ ديسمبر ٢٠٢٦ في ١٠:٠٠ ص إلى ٢١ ديسمبر ٢٠٢٦ في ١٠:٠٠ م",
-        "المدينة: Riyadh",
-        "الموقع: Riyadh",
-        "التصنيف: الرياضة والمغامرات",
-        "المصدر: Riyadh City Events"
+        "Location: Riyadh",
+        "City: Riyadh",
+        "Category: Sports & Outdoors",
+        "28 March–8 April 2027, per the Olympic Council of Asia announcement on 26 October 2026; individual competition times unconfirmed."
       ],
       "program_outline": {
-        "provider": "Riyadh City Events",
-        "source_method": "approved-source-row",
-        "source_url": "https://riyadh.sa/en/moment/events/item/event/30990",
-        "collected_at": "2026-11-26T11:12:11.489Z",
-        "official_description": "Riyadh is hosting the 6th Asian Indoor and Martial Arts Games, welcoming athletes from 45 Asian countries in one of the continent’s most prestigious multi-sport events. The Games will feature 18 sports across three categories. Combat Sports (8) Boxing Jiu-Jitsu Judo Karate Mixed Martial Arts Muay Thai Taekwondo Wrestling Individual Sports (5) Billiards Chess Squash Weightlifting Teqball Team Sports (5) 3x3 Basketball Futsal Handball Kabaddi Padel Riyadh 2026 marks the sixth edition, reinforcing the Kingdom’s growing role as a global destination for major international sporting events and its capacity to host competitions according to the highest international standards. ​​​​​​​",
-        "duration_text": "١٣ ديسمبر ٢٠٢٦ في ١٠:٠٠ ص إلى ٢١ ديسمبر ٢٠٢٦ في ١٠:٠٠ م",
+        "provider": "Olympic Council of Asia (OCA)",
+        "source_method": "primary-source-review",
+        "source_url": "https://oca.asia/news/8224-oca-press-release-the-6th-asian-indoor-and-martial-arts-games-to-take-place-in-march-2027-in-riyadh.html",
+        "collected_at": "2026-12-09T09:31:14.650Z",
+        "official_description": "Organizers have rescheduled the 6th Asian Indoor and Martial Arts Games in Riyadh to 28 March–8 April 2027.",
+        "duration_text": "28 March–8 April 2027, per the Olympic Council of Asia announcement on 26 October 2026; individual competition times unconfirmed.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -172343,30 +172262,27 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: Asian Indoor and Martial Arts Games",
-          "النافذة الزمنية: ١٣ ديسمبر ٢٠٢٦ في ١٠:٠٠ ص إلى ٢١ ديسمبر ٢٠٢٦ في ١٠:٠٠ م",
-          "المدينة: Riyadh",
-          "الموقع: Riyadh",
-          "التصنيف: الرياضة والمغامرات",
-          "المنظم: Organising Committee of AIMAG || Olympic Council of Asia",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://riyadh.sa/en/moment/events/item/event/30990"
+          "Location: Riyadh",
+          "City: Riyadh",
+          "Category: Sports & Outdoors",
+          "28 March–8 April 2027, per the Olympic Council of Asia announcement on 26 October 2026; individual competition times unconfirmed."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Approved catalog row",
-          "provider": "Riyadh City Events",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "Olympic Council of Asia (OCA)",
           "city": "Riyadh",
           "venue": "Riyadh",
           "category": "الرياضة والمغامرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
-      "raw_category": "Entertainment & Sports",
-      "time_precision": "unknown"
+      "raw_category": "sports",
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-saudi-intl-construction-interior-design-cidex-2026",
@@ -172375,21 +172291,21 @@
       "organizer": "Creative XP",
       "city": "Dhahran",
       "venue": "Dhahran Expo",
-      "venue_address": "Dhahran Expo",
+      "venue_address": "Dhahran Expo, Dhahran",
       "category": "exhibitions-conferences",
-      "summary": "فعالية مدرجة في التقويم الرسمي لـ Dhahran Expo. الموعد: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. المنظم: Creative XP.",
-      "starts_at": "2026-12-14T09:00:00+03:00",
-      "ends_at": "2026-12-17T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:22:11.255Z",
+      "summary": "CIDEX construction and interior design exhibition takes place at Dhahran Expo on 14–17 December 2026, with daily visitor hours 16:00–22:00.",
+      "starts_at": "2026-12-14T00:00:00+03:00",
+      "ends_at": "2026-12-17T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:33:33.014Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Dhahran Expo Calendar",
-      "source_url": "https://dhahranexpo.com.sa",
-      "evidence_url": "https://dhahranexpo.com.sa",
+      "source_label": "CIDEX 2026 — organizer",
+      "source_url": "https://cidex-sa.com/en/",
+      "evidence_url": "https://cidex-sa.com/en/",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/dhahran-expo-calendar-2026-07-10T02-28-17-576Z.html",
@@ -172413,21 +172329,21 @@
       "image_source_url": "https://dhahranexpo.com.sa/",
       "image_discovered_at": "2026-07-06T02:08:59.019Z",
       "image_discovery_method": "img",
-      "description": "Saudi Int’l Construction & Interior Design “CIDEX 2026” مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: Creative XP. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
-      "rich_summary": "Saudi Int’l Construction & Interior Design “CIDEX 2026” مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: Creative XP. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
+      "description": "CIDEX construction and interior design exhibition takes place at Dhahran Expo on 14–17 December 2026, with daily visitor hours 16:00–22:00.",
+      "rich_summary": "CIDEX construction and interior design exhibition takes place at Dhahran Expo on 14–17 December 2026, with daily visitor hours 16:00–22:00.",
       "highlights": [
-        "الموعد الرسمي: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-        "الموقع: Dhahran Expo، Dhahran",
-        "المنظم: Creative XP",
-        "مصدر البيانات: التقويم الرسمي لـ Dhahran Expo"
+        "Location: Dhahran Expo",
+        "City: Dhahran",
+        "Category: Exhibitions & Conferences",
+        "14–17 December 2026; open to visitors daily 16:00–22:00, not continuously."
       ],
       "program_outline": {
-        "provider": "Dhahran Expo Calendar",
-        "source_method": "official-calendar-html",
-        "source_url": "https://dhahranexpo.com.sa",
-        "collected_at": "2026-11-30T12:22:11.255Z",
-        "official_description": "Saudi Int’l Construction & Interior Design “CIDEX 2026” مدرجة في التقويم الرسمي لـ Dhahran Expo لعام 2026. النافذة الزمنية المعلنة: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م. الموقع: Dhahran Expo، Dhahran. الجهة المنظمة: Creative XP. تصنيف الفعالية في EventLive: المعارض والمؤتمرات.",
-        "duration_text": "١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
+        "provider": "CIDEX 2026 — organizer",
+        "source_method": "primary-source-review",
+        "source_url": "https://cidex-sa.com/en/",
+        "collected_at": "2026-12-09T09:33:33.014Z",
+        "official_description": "CIDEX construction and interior design exhibition takes place at Dhahran Expo on 14–17 December 2026, with daily visitor hours 16:00–22:00.",
+        "duration_text": "14–17 December 2026; open to visitors daily 16:00–22:00, not continuously.",
         "registration_deadline": "",
         "goals": [
           "تقديم بطاقة حضور موثقة اعتمادا على التقويم الرسمي للفعالية.",
@@ -172435,28 +172351,27 @@
           "تمييز فعاليات المعارض والمؤتمرات في المنطقة الشرقية ضمن كتالوج EventLive."
         ],
         "features": [
-          "الفعالية: Saudi Int’l Construction & Interior Design “CIDEX 2026”",
-          "النافذة الزمنية: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٧ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-          "الموقع: Dhahran Expo، Dhahran",
-          "المنظم: Creative XP",
-          "التصنيف: المعارض والمؤتمرات",
-          "المصدر: تقويم Dhahran Expo الرسمي"
+          "Location: Dhahran Expo",
+          "City: Dhahran",
+          "Category: Exhibitions & Conferences",
+          "14–17 December 2026; open to visitors daily 16:00–22:00, not continuously."
         ],
         "requirements": [
           "راجع رابط المصدر الرسمي قبل الحضور لاحتمال تحديث القاعات أو ساعات الدخول.",
           "استخدم صفحة الفعالية في EventLive لمتابعة العد التنازلي وحالة الموعد."
         ],
         "faqs": {
-          "source_scope": "Official Dhahran Expo yearly calendar row",
-          "organizer": "Creative XP",
-          "venue": "Dhahran Expo",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "CIDEX 2026 — organizer",
           "city": "Dhahran",
+          "venue": "Dhahran Expo",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Calendar-level listing only; no timed sessions were published in the source row."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
       "raw_category": "exhibition",
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-ctw-global-ksa-gulf-4p-mach-tools",
@@ -172556,25 +172471,25 @@
       "venue": "Riyadh Exhibition and Convention Centre, Malham",
       "venue_address": "Riyadh Exhibition and Convention Centre, Malham",
       "category": "health-regulation",
-      "summary": "Taking place alongside CPHI Middle East 2026, BIO Middle East serves as a specialized biotechnology platform that complements the region’s largest pharmaceutical gathering. While CPHI brings together the full pharmaceutical value chain, BIO Middle East focuses on advanced biotechnology, strategic partnerships, and life sciences innovation. As the region’s pioneering platform for strategic networking and high-impact public-private collaboration, the event connects global and regional leaders through the partneringONE platform, enabling curated meetings that foster partnerships, licensing opportunities, and investment deals. Co-located with CPHI Middle East, BIO Middle East features a focused agenda covering cell and gene therapies, mRNA technologies, next-generation vaccines, and biomanufacturing — offering a unique blend of scientific insight and commercial opportunity that drives biotech growth across Saudi Arabia and the wider region. Register Now Together, the two events create a comprehensive industry ecosystem — uniting pharma manufacturing, biotech innovation, investment, and research — and reinforcing Saudi Arabia’s growing role as a regional and global hub for healthcare and life sciences.",
+      "summary": "BIO Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
       "image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-05/iddle%2520East_Website%2520Header_2115x1227_72ppi.jpg%5B1%5D.jpg?itok=fWqFM8mk",
       "image_alt": "BIO Middle East (BIOME)",
       "image_source_url": "https://riyadh.sa/en/moment/events/item/event/31002",
       "attendance_mode": "in-person",
       "richness_score": 8,
       "original_image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-05/iddle%2520East_Website%2520Header_2115x1227_72ppi.jpg%5B1%5D.jpg?itok=fWqFM8mk",
-      "starts_at": "2026-12-14T09:00:00+03:00",
-      "ends_at": "2026-12-16T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2027-04-26T00:00:00+03:00",
+      "ends_at": "2027-04-28T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Riyadh City Events",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31002",
-      "evidence_url": "https://riyadh.sa/en/moment/events/item/event/31002",
+      "source_label": "BIO Middle East",
+      "source_url": "https://biomiddleeast.com/",
+      "evidence_url": "https://www.cphi.com/middle-east/resources/faqs/",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/riyadh-city-events-2026-07-11T01-11-39-757Z.html",
@@ -172596,24 +172511,23 @@
         "researchers",
         "families"
       ],
-      "description": "Taking place alongside CPHI Middle East 2026, BIO Middle East serves as a specialized biotechnology platform that complements the region’s largest pharmaceutical gathering. While CPHI brings together the full pharmaceutical value chain, BIO Middle East focuses on advanced biotechnology, strategic partnerships, and life sciences innovation. As the region’s pioneering platform for strategic networking and high-impact public-private collaboration, the event connects global and regional leaders through the partneringONE platform, enabling curated meetings that foster partnerships, licensing opportunities, and investment deals. Co-located with CPHI Middle East, BIO Middle East features a focused agenda covering cell and gene therapies, mRNA technologies, next-generation vaccines, and biomanufacturing — offering a unique blend of scientific insight and commercial opportunity that drives biotech growth across Saudi Arabia and the wider region. Register Now Together, the two events create a comprehensive industry ecosystem — uniting pharma manufacturing, biotech innovation, investment, and research — and reinforcing Saudi Arabia’s growing role as a regional and global hub for healthcare and life sciences.",
-      "rich_summary": "Taking place alongside CPHI Middle East 2026, BIO Middle East serves as a specialized biotechnology platform that complements the region’s largest pharmaceutical gathering. While CPHI brings together the full pharmaceutical value chain, BIO Middle East focuses on advanced biotechnology, strategic partnerships, and life sciences innovation. As the region’s pioneering platform for strategic networking and high-impact public-private collaboration, the event connects global and regional leaders through the partneringONE platform, enabling curated meetings that foster partnerships, licensing opportunities, and investment deals. Co-located with CPHI Middle East, BIO Middle East features a focused agenda covering cell and gene therapies, mRNA technologies, next-generation vaccines, and biomanufacturing — offering a unique blend of scientific insight and commercial opportunity that drives biotech growth across Saudi Arabia and the wider region. Register Now Together, the two events create a comprehensive industry ecosystem — uniting pharma manufacturing, biotech innovation, investment, and research — and reinforcing Saudi Arabia’s growing role as a regional and global hub for healthcare and life sciences.",
+      "description": "BIO Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
+      "rich_summary": "BIO Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
       "image_discovered_at": "2026-07-11T01:19:09.088Z",
       "image_discovery_method": "catalog-candidate",
       "highlights": [
-        "الموعد: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٦ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-        "المدينة: Riyadh",
-        "الموقع: Riyadh Exhibition and Convention Centre, Malham",
-        "التصنيف: الصحة والتنظيم",
-        "المصدر: Riyadh City Events"
+        "Location: Riyadh Exhibition and Convention Centre, Malham",
+        "City: Riyadh",
+        "Category: Health & Regulation",
+        "26–28 April 2027; consult the official visitor hours."
       ],
       "program_outline": {
-        "provider": "Riyadh City Events",
-        "source_method": "approved-source-row",
-        "source_url": "https://riyadh.sa/en/moment/events/item/event/31002",
-        "collected_at": "2026-11-27T11:31:42.739Z",
-        "official_description": "Taking place alongside CPHI Middle East 2026, BIO Middle East serves as a specialized biotechnology platform that complements the region’s largest pharmaceutical gathering. While CPHI brings together the full pharmaceutical value chain, BIO Middle East focuses on advanced biotechnology, strategic partnerships, and life sciences innovation. As the region’s pioneering platform for strategic networking and high-impact public-private collaboration, the event connects global and regional leaders through the partneringONE platform, enabling curated meetings that foster partnerships, licensing opportunities, and investment deals. Co-located with CPHI Middle East, BIO Middle East features a focused agenda covering cell and gene therapies, mRNA technologies, next-generation vaccines, and biomanufacturing — offering a unique blend of scientific insight and commercial opportunity that drives biotech growth across Saudi Arabia and the wider region. Register Now Together, the two events create a comprehensive industry ecosystem — uniting pharma manufacturing, biotech innovation, investment, and research — and reinforcing Saudi Arabia’s growing role as a regional and global hub for healthcare and life sciences.",
-        "duration_text": "١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٦ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
+        "provider": "BIO Middle East",
+        "source_method": "primary-source-review",
+        "source_url": "https://biomiddleeast.com/",
+        "collected_at": "2026-12-09T09:31:14.650Z",
+        "official_description": "BIO Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
+        "duration_text": "26–28 April 2027; consult the official visitor hours.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -172621,30 +172535,27 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: BIO Middle East (BIOME)",
-          "النافذة الزمنية: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٦ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-          "المدينة: Riyadh",
-          "الموقع: Riyadh Exhibition and Convention Centre, Malham",
-          "التصنيف: الصحة والتنظيم",
-          "المنظم: Tahaluf Co.",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://riyadh.sa/en/moment/events/item/event/31002"
+          "Location: Riyadh Exhibition and Convention Centre, Malham",
+          "City: Riyadh",
+          "Category: Health & Regulation",
+          "26–28 April 2027; consult the official visitor hours."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Approved catalog row",
-          "provider": "Riyadh City Events",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "BIO Middle East",
           "city": "Riyadh",
           "venue": "Riyadh Exhibition and Convention Centre, Malham",
           "category": "الصحة والتنظيم",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
       "raw_category": "Festivals & Celebrations",
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-cphi-middle-east",
@@ -172655,25 +172566,25 @@
       "venue": "Riyadh Exhibition and Convention Centre, Malham",
       "venue_address": "Riyadh Exhibition and Convention Centre, Malham",
       "category": "exhibitions-conferences",
-      "summary": "CPHI Middle East returns in 2026 as the region’s most comprehensive pharmaceutical gathering, building on the success of its 2024 edition that welcomed over 30,000 visitors from more than 100 countries. With Saudi Arabia’s pharmaceutical market projected to reach USD 15 billion by 2028, the event positions itself at the forefront of Middle East and Africa’s growth, creating unmatched opportunities for global suppliers, regional drug manufacturers, and industry leaders to forge partnerships, exchange expertise, and drive innovation across the entire pharma value chain. Register Now",
+      "summary": "CPHI Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
       "image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-09/GeghZxCWEAAbkY__0.jpeg?itok=BU3TT-GX",
       "image_alt": "CPHI Middle East",
       "image_source_url": "https://riyadh.sa/en/moment/events/item/event/29305",
       "attendance_mode": "in-person",
       "richness_score": 8,
       "original_image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-09/GeghZxCWEAAbkY__0.jpeg?itok=BU3TT-GX",
-      "starts_at": "2026-12-14T09:00:00+03:00",
-      "ends_at": "2026-12-16T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2027-04-26T00:00:00+03:00",
+      "ends_at": "2027-04-28T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Riyadh City Events",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29305",
-      "evidence_url": "https://riyadh.sa/en/moment/events/item/event/29305",
+      "source_label": "CPHI Middle East",
+      "source_url": "https://www.cphi.com/middle-east/",
+      "evidence_url": "https://www.cphi.com/middle-east/resources/faqs/",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/riyadh-city-events-2026-07-11T01-11-39-757Z.html",
@@ -172692,24 +172603,23 @@
       "audiences": [
         "professionals"
       ],
-      "description": "CPHI Middle East returns in 2026 as the region’s most comprehensive pharmaceutical gathering, building on the success of its 2024 edition that welcomed over 30,000 visitors from more than 100 countries. With Saudi Arabia’s pharmaceutical market projected to reach USD 15 billion by 2028, the event positions itself at the forefront of Middle East and Africa’s growth, creating unmatched opportunities for global suppliers, regional drug manufacturers, and industry leaders to forge partnerships, exchange expertise, and drive innovation across the entire pharma value chain. Register Now",
-      "rich_summary": "CPHI Middle East returns in 2026 as the region’s most comprehensive pharmaceutical gathering, building on the success of its 2024 edition that welcomed over 30,000 visitors from more than 100 countries. With Saudi Arabia’s pharmaceutical market projected to reach USD 15 billion by 2028, the event positions itself at the forefront of Middle East and Africa’s growth, creating unmatched opportunities for global suppliers, regional drug manufacturers, and industry leaders to forge partnerships, exchange expertise, and drive innovation across the entire pharma value chain. Register Now",
+      "description": "CPHI Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
+      "rich_summary": "CPHI Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
       "image_discovered_at": "2026-07-11T01:19:09.088Z",
       "image_discovery_method": "catalog-candidate",
       "highlights": [
-        "الموعد: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٦ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-        "المدينة: Riyadh",
-        "الموقع: Riyadh Exhibition and Convention Centre, Malham",
-        "التصنيف: المعارض والمؤتمرات",
-        "المصدر: Riyadh City Events"
+        "Location: Riyadh Exhibition and Convention Centre, Malham",
+        "City: Riyadh",
+        "Category: Exhibitions & Conferences",
+        "26–28 April 2027; consult the official visitor hours."
       ],
       "program_outline": {
-        "provider": "Riyadh City Events",
-        "source_method": "approved-source-row",
-        "source_url": "https://riyadh.sa/en/moment/events/item/event/29305",
-        "collected_at": "2026-11-27T11:31:42.739Z",
-        "official_description": "CPHI Middle East returns in 2026 as the region’s most comprehensive pharmaceutical gathering, building on the success of its 2024 edition that welcomed over 30,000 visitors from more than 100 countries. With Saudi Arabia’s pharmaceutical market projected to reach USD 15 billion by 2028, the event positions itself at the forefront of Middle East and Africa’s growth, creating unmatched opportunities for global suppliers, regional drug manufacturers, and industry leaders to forge partnerships, exchange expertise, and drive innovation across the entire pharma value chain. Register Now",
-        "duration_text": "١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٦ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
+        "provider": "CPHI Middle East",
+        "source_method": "primary-source-review",
+        "source_url": "https://www.cphi.com/middle-east/",
+        "collected_at": "2026-12-09T09:31:14.650Z",
+        "official_description": "CPHI Middle East is rescheduled to 26–28 April 2027 at the Riyadh Exhibition and Convention Centre, Malham.",
+        "duration_text": "26–28 April 2027; consult the official visitor hours.",
         "registration_deadline": "",
         "goals": [
           "تقديم ملتقى أو مؤتمر موثقة من مصدرها الرسمي.",
@@ -172717,30 +172627,27 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: CPHI Middle East",
-          "النافذة الزمنية: ١٤ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ١٦ ديسمبر ٢٠٢٦ في ٠٦:٠٠ م",
-          "المدينة: Riyadh",
-          "الموقع: Riyadh Exhibition and Convention Centre, Malham",
-          "التصنيف: المعارض والمؤتمرات",
-          "المنظم: Tahaluf Co.",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://riyadh.sa/en/moment/events/item/event/29305"
+          "Location: Riyadh Exhibition and Convention Centre, Malham",
+          "City: Riyadh",
+          "Category: Exhibitions & Conferences",
+          "26–28 April 2027; consult the official visitor hours."
         ],
         "requirements": [
           "راجع جدول الجلسات النهائي وتحديثات التسجيل من الجهة المنظمة قبل الحضور.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Approved catalog row",
-          "provider": "Riyadh City Events",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "CPHI Middle East",
           "city": "Riyadh",
           "venue": "Riyadh Exhibition and Convention Centre, Malham",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
       "raw_category": "Exhibitions & Conferences",
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-the-innovation-driven-water-sustainability-conference",
@@ -172839,28 +172746,28 @@
       "title": "Saudi Makes Future AI Expo",
       "organizer": "PNG KSA  ||  Search On Media Group",
       "city": "Riyadh",
-      "venue": "Riyadh International Exhibition & Convention Center",
-      "venue_address": "Riyadh International Exhibition & Convention Center",
+      "venue": "Riyadh International Convention and Exhibition Center (RICEC)",
+      "venue_address": "Riyadh International Convention and Exhibition Center (RICEC), Riyadh",
       "category": "exhibitions-conferences",
-      "summary": "From 14 to 16 December 2026, Riyadh will host Saudi Makes Future, the Kingdom’s premier innovation, culture, and education expo, inspired by the global We Make Future, the International Trade Fair on AI, Tech and Digital Innovation. Organized by PNG KSA in partnership with Search On Media Group, this landmark event will bring together entrepreneurs, innovators, educators, policymakers, and cultural leaders from across the world to explore the future of artificial intelligence, digital innovation, sustainability, and creative industries. With a rich program of talks, panels, startup competitions, and exhibitions, the event will serve as a catalyst for creativity, collaboration, and investment, aligning with Saudi Vision 2030 and reinforcing Riyadh’s role as a regional and global hub for technology and the knowledge economy.",
+      "summary": "Saudi Makes Future is an AI, technology and digital innovation exhibition at RICEC, Riyadh, on 14–16 November 2027.",
       "image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-09/We%20Saudi%20Make%20Future.jpg?itok=MjPb2P76",
       "image_alt": "Saudi Makes Future AI Expo",
       "image_source_url": "https://riyadh.sa/en/moment/events/item/event/29176",
       "attendance_mode": "in-person",
       "richness_score": 8,
       "original_image_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-09/We%20Saudi%20Make%20Future.jpg?itok=MjPb2P76",
-      "starts_at": "2026-12-14T14:00:00+03:00",
-      "ends_at": "2026-12-16T21:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2027-11-14T00:00:00+03:00",
+      "ends_at": "2027-11-16T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:59.756Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Riyadh City Events",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29176",
-      "evidence_url": "https://riyadh.sa/en/moment/events/item/event/29176",
+      "source_label": "Saudi Makes Future",
+      "source_url": "https://www.saudimakesfuture.com/",
+      "evidence_url": "https://www.saudimakesfuture.com/",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/riyadh-city-events-2026-07-11T01-11-39-757Z.html",
@@ -172882,24 +172789,23 @@
         "entrepreneurs",
         "creatives"
       ],
-      "description": "From 14 to 16 December 2026, Riyadh will host Saudi Makes Future, the Kingdom’s premier innovation, culture, and education expo, inspired by the global We Make Future, the International Trade Fair on AI, Tech and Digital Innovation. Organized by PNG KSA in partnership with Search On Media Group, this landmark event will bring together entrepreneurs, innovators, educators, policymakers, and cultural leaders from across the world to explore the future of artificial intelligence, digital innovation, sustainability, and creative industries. With a rich program of talks, panels, startup competitions, and exhibitions, the event will serve as a catalyst for creativity, collaboration, and investment, aligning with Saudi Vision 2030 and reinforcing Riyadh’s role as a regional and global hub for technology and the knowledge economy.",
-      "rich_summary": "From 14 to 16 December 2026, Riyadh will host Saudi Makes Future, the Kingdom’s premier innovation, culture, and education expo, inspired by the global We Make Future, the International Trade Fair on AI, Tech and Digital Innovation. Organized by PNG KSA in partnership with Search On Media Group, this landmark event will bring together entrepreneurs, innovators, educators, policymakers, and cultural leaders from across the world to explore the future of artificial intelligence, digital innovation, sustainability, and creative industries. With a rich program of talks, panels, startup competitions, and exhibitions, the event will serve as a catalyst for creativity, collaboration, and investment, aligning with Saudi Vision 2030 and reinforcing Riyadh’s role as a regional and global hub for technology and the knowledge economy.",
+      "description": "Saudi Makes Future is an AI, technology and digital innovation exhibition at RICEC, Riyadh, on 14–16 November 2027.",
+      "rich_summary": "Saudi Makes Future is an AI, technology and digital innovation exhibition at RICEC, Riyadh, on 14–16 November 2027.",
       "image_discovered_at": "2026-07-11T01:19:09.088Z",
       "image_discovery_method": "catalog-candidate",
       "highlights": [
-        "الموعد: ١٤ ديسمبر ٢٠٢٦ في ٠٢:٠٠ م إلى ١٦ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
-        "المدينة: Riyadh",
-        "الموقع: Riyadh International Exhibition & Convention Center",
-        "التصنيف: المعارض والمؤتمرات",
-        "المصدر: Riyadh City Events"
+        "Location: Riyadh International Convention and Exhibition Center (RICEC)",
+        "City: Riyadh",
+        "Category: Exhibitions & Conferences",
+        "14–16 November 2027; check the official site for visiting hours."
       ],
       "program_outline": {
-        "provider": "Riyadh City Events",
-        "source_method": "approved-source-row",
-        "source_url": "https://riyadh.sa/en/moment/events/item/event/29176",
-        "collected_at": "2026-11-24T21:43:35.557Z",
-        "official_description": "From 14 to 16 December 2026, Riyadh will host Saudi Makes Future, the Kingdom’s premier innovation, culture, and education expo, inspired by the global We Make Future, the International Trade Fair on AI, Tech and Digital Innovation. Organized by PNG KSA in partnership with Search On Media Group, this landmark event will bring together entrepreneurs, innovators, educators, policymakers, and cultural leaders from across the world to explore the future of artificial intelligence, digital innovation, sustainability, and creative industries. With a rich program of talks, panels, startup competitions, and exhibitions, the event will serve as a catalyst for creativity, collaboration, and investment, aligning with Saudi Vision 2030 and reinforcing Riyadh’s role as a regional and global hub for technology and the knowledge economy.",
-        "duration_text": "١٤ ديسمبر ٢٠٢٦ في ٠٢:٠٠ م إلى ١٦ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
+        "provider": "Saudi Makes Future",
+        "source_method": "primary-source-review",
+        "source_url": "https://www.saudimakesfuture.com/",
+        "collected_at": "2026-12-09T09:31:59.756Z",
+        "official_description": "Saudi Makes Future is an AI, technology and digital innovation exhibition at RICEC, Riyadh, on 14–16 November 2027.",
+        "duration_text": "14–16 November 2027; check the official site for visiting hours.",
         "registration_deadline": "",
         "goals": [
           "تقديم ملتقى أو مؤتمر موثقة من مصدرها الرسمي.",
@@ -172907,30 +172813,27 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: Saudi Makes Future AI Expo",
-          "النافذة الزمنية: ١٤ ديسمبر ٢٠٢٦ في ٠٢:٠٠ م إلى ١٦ ديسمبر ٢٠٢٦ في ٠٩:٠٠ م",
-          "المدينة: Riyadh",
-          "الموقع: Riyadh International Exhibition & Convention Center",
-          "التصنيف: المعارض والمؤتمرات",
-          "المنظم: PNG KSA || Search On Media Group",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://riyadh.sa/en/moment/events/item/event/29176"
+          "Location: Riyadh International Convention and Exhibition Center (RICEC)",
+          "City: Riyadh",
+          "Category: Exhibitions & Conferences",
+          "14–16 November 2027; check the official site for visiting hours."
         ],
         "requirements": [
           "راجع جدول الجلسات النهائي وتحديثات التسجيل من الجهة المنظمة قبل الحضور.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Approved catalog row",
-          "provider": "Riyadh City Events",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
+          "provider": "Saudi Makes Future",
           "city": "Riyadh",
-          "venue": "Riyadh International Exhibition & Convention Center",
+          "venue": "Riyadh International Convention and Exhibition Center (RICEC)",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
       "raw_category": "Exhibitions & Conferences",
-      "time_precision": "unknown"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-هندسة-الراحة-النفسية",
@@ -173270,11 +173173,11 @@
       "venue_address": "Online",
       "category": "education-training",
       "raw_category": "application deadline",
-      "summary": "A simulated virtual work experience on the data science and artificial intelligence provided by Microsoft. المصدر الرسمي: Misk Hub.",
+      "summary": "A self-paced virtual work experience from Microsoft and Misk; application deadline 1 November 2026.",
       "richness_score": 10,
-      "starts_at": "2026-12-15T09:00:00+03:00",
-      "ends_at": "2026-12-15T23:59:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2026-11-01T00:00:00+03:00",
+      "ends_at": "2026-11-01T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:59.756Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -173287,7 +173190,7 @@
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/misk-hub-programs-virtual-work-experience-software-developer-artificial-intelligence-at-mi-2026-09-15T15-56-46-259Z.html",
-      "time_precision": "unknown",
+      "time_precision": "date-only-defaulted",
       "tags": [
         "skills",
         "training",
@@ -173305,17 +173208,17 @@
         "skilled-trades",
         "entrepreneurs"
       ],
-      "registration_deadline": "2026-12-15T18:00:00+03:00",
-      "description": "A simulated virtual work experience on the data science and artificial intelligence provided by Microsoft.",
-      "rich_summary": "A simulated virtual work experience on the data science and artificial intelligence provided by Microsoft.",
+      "registration_deadline": "2026-11-01",
+      "description": "A self-paced virtual work experience from Microsoft and Misk; application deadline 1 November 2026.",
+      "rich_summary": "A self-paced virtual work experience from Microsoft and Misk; application deadline 1 November 2026.",
       "program_outline": {
         "provider": "Misk Hub",
-        "source_method": "official-html",
+        "source_method": "primary-source-review",
         "source_url": "https://hub.misk.org.sa/programs/skills/microsoft-x-misk-virtual-work-experience-artificial-intelligence/",
-        "collected_at": "2026-11-18T10:25:14.103Z",
-        "official_description": "A simulated virtual work experience on the data science and artificial intelligence provided by Microsoft.",
-        "duration_text": "",
-        "registration_deadline": "2026-12-15T18:00:00+03:00",
+        "collected_at": "2026-12-09T09:31:59.756Z",
+        "official_description": "A self-paced virtual work experience from Microsoft and Misk; application deadline 1 November 2026.",
+        "duration_text": "Application deadline: 1 November 2026; no published time. The programme is self-paced and online, not a live event on that day.",
+        "registration_deadline": "2026-11-01",
         "goals": [
           "A simulated virtual work experience on the data science and artificial intelligence provided by Microsoft."
         ],
@@ -173323,16 +173226,17 @@
           "Program format: Online",
           "Program type: Self-paced",
           "Language: Arabic",
-          "Application close: 2026-12-15T18:00:00+03:00"
+          "Application close: 2026-11-01 (time not published)"
         ],
         "requirements": [],
         "faqs": {
           "program_format": "Online",
           "program_type": "Self-paced",
           "language": "Arabic",
-          "application_close": "2026-12-15T18:00:00+03:00"
+          "application_close": "2026-11-01"
         }
-      }
+      },
+      "date_precision": "explicit-date"
     },
     {
       "id": "event-سك-عىل-والدك",
@@ -175919,14 +175823,14 @@
       "slug": "معرض-وظائف-2026",
       "title": "معرض وظائف 2026",
       "organizer": "Asharqia Chamber",
-      "city": "Dhahran",
-      "venue": "شركة معارض الظهران الدولية",
-      "venue_address": "شركة معارض الظهران الدولية",
+      "city": "Khobar",
+      "venue": "Dhahran Expo",
+      "venue_address": "Dhahran Expo, Khobar",
       "category": "exhibitions-conferences",
-      "summary": "فعالية رسمية من غرفة الشرقية. الموقع: شركة معارض الظهران الدولي. التاريخ المعلن: خلال الفترة مــــــــن (1-4 سبتمبر 2026م )في مقر شركة معارض الظهران الدولي وحيث تتطلع غرفة الشرقية لحضوركم ومشاركتكم فإننا نؤكد لكم تقديرنا الكبير لهذه المشاركة واعتزازنا .",
-      "starts_at": "2026-12-27T16:00:00+03:00",
-      "ends_at": "2026-12-29T16:00:00+03:00",
-      "updated_at": "2026-11-26T11:12:11.489Z",
+      "summary": "أدرجت غرفة الشرقية معرض وظائف 2026 خلال 27–29 سبتمبر 2026 في الظهران إكسبو بالخبر؛ أصبحت فترة المعرض منتهية.",
+      "starts_at": "2026-09-27T00:00:00+03:00",
+      "ends_at": "2026-09-29T23:59:00+03:00",
+      "updated_at": "2026-12-09T10:29:55.019Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -175934,8 +175838,8 @@
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
       "source_label": "Asharqia Chamber Events",
-      "source_url": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/ChamberEventDetails.aspx?ItemID=344",
-      "evidence_url": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/ChamberEventDetails.aspx?ItemID=344",
+      "source_url": "https://www.chamber.org.sa/events/events-news/event-344/",
+      "evidence_url": "https://www.hrdf.org.sa/media-center/events/jobs-exhibition-2026/",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/asharqia-chamber-events-2026-07-10T02-28-17-576Z.html",
@@ -175952,25 +175856,20 @@
         "professionals"
       ],
       "richness_score": 6,
-      "description": "تفاصيل الفعاليه متابعة English Toggle navigation English غرفة الشرقية المناسبات غرفة الأحداث تفاصيل الفعاليه تفاصيل الفعاليه معرض الحرف والأعمال اليدوية 2026 عام تاريخ البدء : 09/01/2029 تاريخ الانتهاء : 09/04/2026 شركة معارض الظهران الدولي ​تحت رعاية كريمة من صاحب السمو الملكي الأميـر / سعود بن نايف بن عبد العزيز أميـر المنطقة الشرقية تنظم غرفة الشرقية (معرض الحرف والأعمال اليدوية 2026) الذي يهدف إلى تنمية مهارات الأسر المنتجة من خلال دعم العمل والإنتاج والتحول من المساعدة الى المشاركــــــــة الفاعلة وتنمية روح ا",
-      "rich_summary": "تفاصيل الفعاليه متابعة English Toggle navigation English غرفة الشرقية المناسبات غرفة الأحداث تفاصيل الفعاليه تفاصيل الفعاليه معرض الحرف والأعمال اليدوية 2026 عام تاريخ البدء : 09/01/2029 تاريخ الانتهاء : 09/04/2026 شركة معارض الظهران الدولي ​تحت رعاية كريمة من صاحب السمو الملكي الأميـر / سعود بن نايف بن عبد العزيز أميـر المنطقة الشرقية تنظم غرفة الشرقية (معرض الحرف والأعمال اليدوية 2026) الذي يهدف إلى تنمية مهارات الأسر المنتجة من خلال دعم العمل والإنتاج والتحول من المساعدة الى المشاركــــــــة الفاعلة وتنمية روح ا",
+      "description": "أدرجت غرفة الشرقية معرض وظائف 2026 خلال 27–29 سبتمبر 2026 في الظهران إكسبو بالخبر؛ أصبحت فترة المعرض منتهية.",
+      "rich_summary": "أدرجت غرفة الشرقية معرض وظائف 2026 خلال 27–29 سبتمبر 2026 في الظهران إكسبو بالخبر؛ أصبحت فترة المعرض منتهية.",
       "highlights": [
-        "الموعد: ١ سبتمبر ٢٠٢٦ في ٠٤:٠٠ م إلى ٤ سبتمبر ٢٠٢٦ في ٠٤:٠٠ م",
-        "المدينة: Dhahran",
-        "الموقع: شركة معارض الظهران الدولي",
-        "التصنيف: المعارض والمؤتمرات",
-        "المصدر: Asharqia Chamber Events",
-        "الموعد: ٢٧ ديسمبر ٢٠٢٦ في ٠٤:٠٠ م إلى ٢٩ ديسمبر ٢٠٢٦ في ٠٤:٠٠ م",
-        "الموقع: شركة معارض الظهران الدولية ( كسبو)",
-        "الموقع: شركة معارض الظهران الدولية"
+        "27–29 سبتمبر 2026. تعرض صفحة الغرفة المنظمة 16:00–22:00، بينما يعرض شريكها «هدف» وقتًا مختلفًا؛ لا تعتمد ساعة موحدة.",
+        "الموقع: الظهران إكسبو، الخبر",
+        "المنظم: غرفة الشرقية"
       ],
       "program_outline": {
         "provider": "Asharqia Chamber Events",
-        "source_method": "approved-source-row",
-        "source_url": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/ChamberEventDetails.aspx?ItemID=344",
-        "collected_at": "2026-11-26T11:12:11.489Z",
-        "official_description": "تفاصيل الفعاليه متابعة English Toggle navigation English غرفة الشرقية المناسبات غرفة الأحداث تفاصيل الفعاليه تفاصيل الفعاليه معرض الحرف والأعمال اليدوية 2026 عام تاريخ البدء : 09/01/2029 تاريخ الانتهاء : 09/04/2026 شركة معارض الظهران الدولي ​تحت رعاية كريمة من صاحب السمو الملكي الأميـر / سعود بن نايف بن عبد العزيز أميـر المنطقة الشرقية تنظم غرفة الشرقية (معرض الحرف والأعمال اليدوية 2026) الذي يهدف إلى تنمية مهارات الأسر المنتجة من خلال دعم العمل والإنتاج والتحول من المساعدة الى المشاركــــــــة الفاعلة وتنمية روح ا",
-        "duration_text": "٢٧ ديسمبر ٢٠٢٦ في ٠٤:٠٠ م إلى ٢٩ ديسمبر ٢٠٢٦ في ٠٤:٠٠ م",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.chamber.org.sa/events/events-news/event-344/",
+        "collected_at": "2026-12-09T10:29:55.019Z",
+        "official_description": "أدرجت غرفة الشرقية معرض وظائف 2026 خلال 27–29 سبتمبر 2026 في الظهران إكسبو بالخبر؛ أصبحت فترة المعرض منتهية.",
+        "duration_text": "27–29 سبتمبر 2026. تعرض صفحة الغرفة المنظمة 16:00–22:00، بينما يعرض شريكها «هدف» وقتًا مختلفًا؛ لا تعتمد ساعة موحدة.",
         "registration_deadline": "",
         "goals": [
           "تقديم ملتقى أو مؤتمر موثقة من مصدرها الرسمي.",
@@ -175978,29 +175877,26 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: معرض وظائف 2026",
-          "النافذة الزمنية: ٢٧ ديسمبر ٢٠٢٦ في ٠٤:٠٠ م إلى ٢٩ ديسمبر ٢٠٢٦ في ٠٤:٠٠ م",
-          "المدينة: Dhahran",
-          "الموقع: شركة معارض الظهران الدولية",
-          "التصنيف: المعارض والمؤتمرات",
-          "المنظم: Asharqia Chamber",
-          "رابط المصدر: https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/ChamberEventDetails.aspx?ItemID=344"
+          "27–29 سبتمبر 2026. تعرض صفحة الغرفة المنظمة 16:00–22:00، بينما يعرض شريكها «هدف» وقتًا مختلفًا؛ لا تعتمد ساعة موحدة.",
+          "الموقع: الظهران إكسبو، الخبر",
+          "المنظم: غرفة الشرقية"
         ],
         "requirements": [
           "راجع جدول الجلسات النهائي وتحديثات التسجيل من الجهة المنظمة قبل الحضور.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Approved catalog row",
+          "source_scope": "Organizer event ID 344 and HRDF agree on 27–29 September; published clock hours differ",
           "provider": "Asharqia Chamber Events",
-          "city": "Dhahran",
-          "venue": "شركة معارض الظهران الدولية",
+          "city": "Khobar",
+          "venue": "Dhahran Expo",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Past event; no timed sessions entered; conflicting published event hours."
         }
       },
       "raw_category": "exhibition",
-      "time_precision": "unknown"
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-six-kings-slam-2",
@@ -177977,9 +177873,9 @@
       "rich_summary": "Experience creativity in motion, through art that inspires and connects.",
       "richness_score": 8,
       "original_image_url": "https://s7g10.scene7.com/is/image/rcu/Arts-Festival-01-Desktop-Hero-2880x1620?wid=1600&hei=900&fit=constrain&fmt=webp",
-      "starts_at": "2027-01-15T09:00:00+03:00",
-      "ends_at": "2027-02-16T18:00:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2027-01-15T00:00:00+03:00",
+      "ends_at": "2027-02-06T23:59:00+03:00",
+      "updated_at": "2026-12-09T09:31:14.650Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -177988,17 +177884,13 @@
       "published_by": "EventLive Auto Publisher",
       "source_label": "Experience AlUla Events",
       "source_url": "https://www.experiencealula.com/en/whats-on/festivals/alula-arts-festival",
-      "evidence_url": "https://www.experiencealula.com/en/whats-on/festivals/alula-arts-festival",
+      "evidence_url": "https://www.experiencealula.com/ar/whats-on/festivals/alula-arts-festival",
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/experience-alula-events-2026-07-10T04-54-29-721Z.html",
       "tags": [
-        "destination",
         "culture",
-        "heritage",
-        "music",
-        "sports",
-        "festivals",
+        "arts",
         "festival"
       ],
       "audiences": [
@@ -178009,19 +177901,18 @@
       "image_discovered_at": "2026-07-10T06:15:36.477Z",
       "image_discovery_method": "meta",
       "highlights": [
-        "الموعد: ١٥ يناير ٢٠٢٧ في ٠٩:٠٠ ص إلى ١٦ فبراير ٢٠٢٧ في ٠٦:٠٠ م",
-        "المدينة: AlUla",
-        "الموقع: AlUla",
-        "التصنيف: الثقافة والفنون",
-        "المصدر: Experience AlUla Events"
+        "Location: AlUla",
+        "City: AlUla",
+        "Category: Culture & Arts",
+        "15 January–6 February 2027; individual programme times are on the festival page."
       ],
       "program_outline": {
         "provider": "Experience AlUla Events",
-        "source_method": "official-page-meta",
+        "source_method": "primary-source-review",
         "source_url": "https://www.experiencealula.com/en/whats-on/festivals/alula-arts-festival",
-        "collected_at": "2026-11-26T11:12:11.489Z",
+        "collected_at": "2026-12-09T09:31:14.650Z",
         "official_description": "Experience AlUla Arts Festival - a celebration of contemporary art, creativity, culture and immersive experiences set across AlUla’s extraordinary landscapes",
-        "duration_text": "١٥ يناير ٢٠٢٧ في ٠٩:٠٠ ص إلى ١٦ فبراير ٢٠٢٧ في ٠٦:٠٠ م",
+        "duration_text": "15 January–6 February 2027; individual programme times are on the festival page.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -178029,30 +177920,27 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: AlUla Arts Festival",
-          "النافذة الزمنية: ١٥ يناير ٢٠٢٧ في ٠٩:٠٠ ص إلى ١٦ فبراير ٢٠٢٧ في ٠٦:٠٠ م",
-          "المدينة: AlUla",
-          "الموقع: AlUla",
-          "التصنيف: الثقافة والفنون",
-          "المنظم: Royal Commission for AlUla / Experience AlUla",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.experiencealula.com/en/whats-on/festivals/alula-arts-festival"
+          "Location: AlUla",
+          "City: AlUla",
+          "Category: Culture & Arts",
+          "15 January–6 February 2027; individual programme times are on the festival page."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
           "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
+          "source_scope": "Verified factual fields only; original discovery preserved; date/schedule HOLD where noted",
           "provider": "Experience AlUla Events",
           "city": "AlUla",
           "venue": "AlUla",
           "category": "الثقافة والفنون",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Event-level source; check the official schedule."
         }
       },
-      "raw_category": "festival",
-      "time_precision": "date-only-defaulted"
+      "raw_category": "culture and arts",
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range"
     },
     {
       "id": "event-alula-trail-race",
@@ -179742,20 +179630,19 @@
       "venue_address": "The Arena",
       "category": "exhibitions-conferences",
       "raw_category": "conference",
-      "summary": "Connect with Saudi Arabia's education business leaders",
+      "summary": "Education Investment Saudi is scheduled for 28–29 September 2027 at The Arena in Riyadh, alongside GESS KSA. The organizer has not confirmed the 2027 session timetable.",
       "image_url": "https://knect365.imgix.net/uploads/DSC0127-1-optimized-5000-f982280defab14d48ce018d28d6bd871.jpg?auto=format&fit=max&w=400",
       "image_alt": "Education Investment Saudi",
       "image_source_url": "https://informaconnect.com/education-investment-saudi.com/",
-      "registration_url": "https://informaconnect.com/education-investment-saudi.com/en#contact-us",
       "organizer_url": "https://www.informa.com/",
       "attendance_mode": "in-person",
       "language": "en",
-      "rich_summary": "The Education Investment Saudi Forum is hosted by Invest Saudi and brings together investors, school owners, operators and regulators, to facilitate partnerships and discuss business ideas that will achieve the Kingdom's education outcomes.",
+      "rich_summary": "Education Investment Saudi is scheduled for 28–29 September 2027 at The Arena in Riyadh, alongside GESS KSA. The organizer has not confirmed the 2027 session timetable.",
       "richness_score": 8,
       "original_image_url": "https://knect365.imgix.net/uploads/DSC0127-1-optimized-5000-f982280defab14d48ce018d28d6bd871.jpg?auto=format&fit=max&w=400",
-      "starts_at": "2027-09-28T08:00:00+03:00",
-      "ends_at": "2027-09-29T16:30:00+03:00",
-      "updated_at": "2026-11-30T12:18:11.947Z",
+      "starts_at": "2027-09-28T00:00:00+03:00",
+      "ends_at": "2027-09-29T23:59:00+03:00",
+      "updated_at": "2026-12-09T10:30:41.513Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -179768,7 +179655,7 @@
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/informa-connect-saudi-events-education-investment-saudi-2026-11-20T10-08-37-957Z.html",
-      "time_precision": "exact",
+      "time_precision": "date-only-defaulted",
       "date_precision": "explicit-range",
       "tags": [
         "conferences",
@@ -179785,23 +179672,21 @@
         "professionals",
         "entrepreneurs"
       ],
-      "description": "The Education Investment Saudi Forum is hosted by Invest Saudi and brings together investors, school owners, operators and regulators, to facilitate partnerships and discuss business ideas that will achieve the Kingdom's education outcomes.",
+      "description": "Education Investment Saudi is scheduled for 28–29 September 2027 at The Arena in Riyadh, alongside GESS KSA. The organizer has not confirmed the 2027 session timetable.",
       "image_discovered_at": "2026-11-20T10:21:40.542Z",
       "image_discovery_method": "meta",
       "highlights": [
-        "الموعد: ٢٨ سبتمبر ٢٠٢٧ في ٠٨:٠٠ ص إلى ٢٩ سبتمبر ٢٠٢٧ في ٠٤:٣٠ م",
-        "المدينة: Riyadh",
-        "الموقع: The Arena",
-        "التصنيف: المعارض والمؤتمرات",
-        "المصدر: Informa Connect Saudi Event Portfolio"
+        "28–29 September 2027; event hours and the 2027 agenda are not confirmed.",
+        "Venue: The Arena, Riyadh",
+        "The organizer currently offers an expression-of-interest form; a confirmed attendance booking is not established."
       ],
       "program_outline": {
         "provider": "Informa Connect Saudi Event Portfolio",
-        "source_method": "official-page-meta",
+        "source_method": "primary-source-reschedule-review",
         "source_url": "https://informaconnect.com/education-investment-saudi.com/",
-        "collected_at": "2026-11-28T10:45:12.666Z",
-        "official_description": "The Education Investment Saudi Forum is hosted by Invest Saudi and brings together investors, school owners, operators and regulators, to facilitate partnerships and discuss business ideas that will achieve the Kingdom's education outcomes.",
-        "duration_text": "٢٨ سبتمبر ٢٠٢٧ في ٠٨:٠٠ ص إلى ٢٩ سبتمبر ٢٠٢٧ في ٠٤:٣٠ م",
+        "collected_at": "2026-12-09T10:30:41.513Z",
+        "official_description": "Education Investment Saudi is scheduled for 28–29 September 2027 at The Arena in Riyadh, alongside GESS KSA. The organizer has not confirmed the 2027 session timetable.",
+        "duration_text": "28–29 September 2027; event hours and the 2027 agenda are not confirmed.",
         "registration_deadline": "",
         "goals": [
           "تقديم ملتقى أو مؤتمر موثقة من مصدرها الرسمي.",
@@ -179809,26 +179694,20 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: Education Investment Saudi",
-          "النافذة الزمنية: ٢٨ سبتمبر ٢٠٢٧ في ٠٨:٠٠ ص إلى ٢٩ سبتمبر ٢٠٢٧ في ٠٤:٣٠ م",
-          "المدينة: Riyadh",
-          "الموقع: The Arena",
-          "التصنيف: المعارض والمؤتمرات",
-          "المنظم: Informa Group PLC",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://informaconnect.com/education-investment-saudi.com/"
+          "28–29 September 2027; event hours and the 2027 agenda are not confirmed.",
+          "Venue: The Arena, Riyadh",
+          "The organizer currently offers an expression-of-interest form; a confirmed attendance booking is not established."
         ],
         "requirements": [
-          "راجع جدول الجلسات النهائي وتحديثات التسجيل من الجهة المنظمة قبل الحضور.",
-          "استخدم EventLive لمتابعة العد التنازلي وحالة الفعالية عند اقتراب الموعد."
+          "The organizer currently offers an expression-of-interest form; a confirmed attendance booking is not established."
         ],
         "faqs": {
-          "source_scope": "Official page metadata and approved catalog row",
+          "source_scope": "Official organizer new date announcement, current venue and interest form; no 2027 event clock or agenda confirmed",
           "provider": "Informa Connect Saudi Event Portfolio",
           "city": "Riyadh",
           "venue": "The Arena",
           "category": "المعارض والمؤتمرات",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "No confirmed timed 2027 schedule."
         }
       }
     },

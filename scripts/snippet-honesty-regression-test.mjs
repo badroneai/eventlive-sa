@@ -22,6 +22,28 @@ import { assertEventSeoStatus } from './seo-time-precision-regression-test.mjs';
 
 const root = process.cwd();
 const now = Date.now();
+// JSON-LD uses calendar-only bounds when the source does not publish the
+// clock. Interpret those bounds as Riyadh calendar days in this output gate;
+// a mixed exact start and date-only end on the same day is not an invalid
+// or backwards event. These synthetic boundaries never leave the test.
+function schemaRuntimeBoundary(value, end = false) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value || '')
+    ? `${value}T${end ? '23:59:59.999' : '00:00:00'}+03:00`
+    : value;
+}
+function schemaRuntimeIsPast(startDate, endDate, precision, at) {
+  return getEventRuntime({
+    starts_at: schemaRuntimeBoundary(startDate),
+    ends_at: schemaRuntimeBoundary(endDate, true),
+    time_precision: precision
+  }, at).status.key === 'ended';
+}
+const mixedStart = '2024-10-01T21:00:00+03:00';
+const mixedEnd = '2024-10-01';
+assert.equal(schemaRuntimeIsPast(mixedStart, mixedEnd, 'exact-start-estimated-end', Date.parse('2024-10-01T23:59:59.999+03:00')), false);
+assert.equal(schemaRuntimeIsPast(mixedStart, mixedEnd, 'exact-start-estimated-end', Date.parse('2024-10-02T00:00:00+03:00')), true);
+assert.equal(schemaRuntimeIsPast('2024-10-01', mixedEnd, 'date-only', Date.parse('2024-10-02T00:00:00+03:00')), true);
+assert.equal(schemaRuntimeIsPast(mixedStart, '2024-10-01T22:00:00+03:00', 'exact', Date.parse('2024-10-01T22:00:01+03:00')), true);
 const sourceByFile = new Map(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events-catalog.json'), 'utf8')).events
   .map((event) => [path.basename(event.detail_url || '').normalize('NFC'), event]));
 
@@ -45,7 +67,7 @@ for (const locale of LOCALES) {
     checked += 1;
     const startDate = html.match(/"startDate":\s*"([^"]+)"/)?.[1];
     const precision = html.match(/data-time-precision="([^"]*)"/)?.[1];
-    const isPast = getEventRuntime({ starts_at: startDate, ends_at: endDate, time_precision: precision }, now).status.key === 'ended';
+    const isPast = schemaRuntimeIsPast(startDate, endDate, precision, now);
     const { authoredTitle } = assertEventSeoStatus(html, isPast, locale.label, `${locale.label}/${name}`, sourceByFile.get(name.normalize('NFC')));
     // The TITLE specifically, not merely the description. The title is what a
     // searcher reads first, and an out-of-date title is the exact condition

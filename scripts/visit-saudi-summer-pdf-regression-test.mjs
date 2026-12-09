@@ -35,16 +35,80 @@ assert.equal(items.length, 2);
 assert.equal(items[0].title, 'عيشوا المونديال مع بنش مارك - عبادي الجوهر أرينا');
 assert.equal(items[0].starts_at, '2026-06-11T00:00:00+03:00');
 assert.equal(items[0].ends_at, '2026-07-19T23:59:00+03:00');
-assert.equal(items[0].city, 'Jeddah');
+assert.equal(items[0].city, 'Saudi Arabia');
+assert.match(items[0].discovery_notes, /PDF page 30; card: [^;]*; section hint: جدة/);
+assert.equal(items[0].category, 'sports');
 assert.equal(items[0].ticket_url, 'https://webook.com/event');
 assert.equal(items[0].image_url, '/assets/event-images/visit-saudi-summer-2026-p030-top-left.jpg');
 assert.equal(items[0].image_discovery_method, 'official-pdf-embedded-image');
 assert.equal(items[1].title, 'قرية الموسى التراثية');
-assert.equal(items[1].city, 'Al Baha');
+assert.equal(items[1].city, 'Saudi Arabia');
+assert.match(items[1].discovery_notes, /PDF page 65; card: [^;]*; section hint: الباحة/);
 assert.equal(items[1].ticket_url, undefined);
 
 const unsupportedYear = fixture.replace('year="2026"', 'year="2027"');
 assert.equal(parseVisitSaudiSummerPdfXml(unsupportedYear, {}).length, 0, 'unknown annual layouts must fail closed');
 assert.equal(parseVisitSaudiSummerPdfXml(fixture.replace('سطسغا 31 - ويلوي 1', 'فيصلا ةياهن ىتح'), {}).length, 1, 'imprecise summer windows must not publish');
 
-console.log(`VISIT_SAUDI_SUMMER_PDF_OK items=${items.length}`);
+for (const item of items) {
+  assert.equal(item.review_status, 'ready-for-review');
+  assert.equal(item.publication_gate, 'source-evidence');
+  assert.equal(item.confidence, 'unverified');
+  assert.match(item.venue, /الموقع غير مؤكد/);
+  assert.ok(!item.highlights.some(highlight => /^الوجهة:/.test(highlight)));
+}
+
+// Actual parser entrypoint: move the exact same card across page ranges,
+// including pages without a section hint, and vary title/category. Dates,
+// links and extracted title must stay intact; no page or linked destination
+// may be treated as verified without an event-specific confirmation.
+const reverseArabic = (value) => Array.from(value).reverse().join('');
+const titles = [
+  ['معرض الرياض الدولي للكتاب', 'culture and arts'],
+  ['حفل موسيقي في الرياض', 'entertainment'],
+  ['متحف الرياض', 'culture and arts'],
+  ['سوق الرياض', 'festival'],
+  ['سباق الشرقية الدولي', 'sports'],
+  ['ماراثون الرياض', 'sports'],
+  ['مباراة في الرياض', 'sports'],
+  ['رياضة جماعية في الرياض', 'sports'],
+  ['جولة مغامرات في الرياض', 'outdoor experience'],
+  ['جولة في الرياض', 'tourism experience']
+];
+let matrix = 0;
+for (const page of [4,7,19,20,21,28,29,30,45,46,47,54,63,64,65,70,71,72,79,80,81,84,85,99]) {
+  for (const [title, category] of titles) {
+    const xml = `<eventlive-pdf-meta year="2026"/><pdf2xml><page number="${page}">
+      <fontspec id="title" size="41"/><fontspec id="date" size="32"/>
+      <text top="321" left="87" font="title"><a href="https://webook.com/event"><b>${reverseArabic(title)}</b></a></text>
+      <text top="760" left="538" font="date"><a href="https://webook.com/event"><b>ويلوي 19 - وينوي 11</b></a></text>
+      </page></pdf2xml>`;
+    const [event, ...rest] = parseVisitSaudiSummerPdfXml(xml, { url: 'https://example.org/calendar.pdf', owner: 'Example Organizer' });
+    assert.ok(event, `retain dated card even if section is unknown: ${page} ${title}`);
+    assert.equal(rest.length, 0);
+    assert.equal(event.title, title);
+    assert.equal(event.category, category, title);
+    assert.equal(event.city, 'Saudi Arabia');
+    assert.match(event.venue, /الموقع غير مؤكد/);
+    assert.equal(event.publication_gate, 'source-evidence');
+    assert.equal(event.review_status, 'ready-for-review');
+    assert.equal(event.confidence, 'unverified');
+    assert.equal(event.ticket_url, 'https://webook.com/event');
+    assert.equal(event.starts_at, '2026-06-11T00:00:00+03:00');
+    assert.equal(event.ends_at, '2026-07-19T23:59:00+03:00');
+    assert.match(event.discovery_notes, new RegExp(`PDF page ${page};`));
+    matrix++;
+  }
+}
+const repeatedTitle = reverseArabic('معرض الكتاب');
+const repeatedCard = page => `<page number="${page}">
+  <fontspec id="title" size="41"/><fontspec id="date" size="32"/>
+  <text top="321" left="87" font="title"><b>${repeatedTitle}</b></text>
+  <text top="760" left="538" font="date"><b>ويلوي 19 - وينوي 11</b></text>
+  </page>`;
+const repeated = parseVisitSaudiSummerPdfXml(
+  `<eventlive-pdf-meta year="2026"/><pdf2xml>${repeatedCard(4)}${repeatedCard(20)}</pdf2xml>`,
+  { url: 'https://example.org/calendar.pdf', owner: 'Example Organizer' }
+);
+assert.equal(repeated.length, 2, 'distinct card observations must not collapse on country placeholder');
+console.log(`VISIT_SAUDI_SUMMER_PDF_OK items=${items.length} matrix=${matrix}`);

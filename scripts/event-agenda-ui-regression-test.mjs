@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { load } from 'cheerio';
 
 // Mirrors escapeHtml() in scripts/generate-site.mjs / scripts/home-board-
 // live.mjs, so a structural "does this session title render verbatim"
@@ -34,6 +35,19 @@ function escapeTextForTest(value = '') {
 
 function rendersTitle(html, title) {
   return html.includes(escapeHtmlForTest(title)) || html.includes(escapeTextForTest(title));
+}
+
+// The related-events section intentionally recommends other editions/current
+// events. Their dated links do not describe this page's agenda. Keep the
+// check on every other section and metadata, not just the schedule, and
+// exercise the rule with a deliberate conflicting date in the schedule.
+function editionClaimSurface(html) {
+  const $ = load(html);
+  $('main section[data-section="related"]').remove();
+  return $.html();
+}
+function assertEditionDates(html, forbidden, message) {
+  assert.doesNotMatch(editionClaimSurface(html), forbidden, message);
 }
 
 const events = JSON.parse(fs.readFileSync('dist/events.json', 'utf8')).events || [];
@@ -141,7 +155,19 @@ assert.ok(
   rff2026.sessions.length > 0 && rff2026.sessions.every((session) => rendersTitle(rffHtml, session.title)),
   'RFF 2026 must render every official session title verbatim'
 );
-assert.doesNotMatch(rffHtml, /25.*27.*2027|٢٠٢٧/, 'RFF 2027 dates must not leak into the RFF 2026 agenda page');
+const rffForeignEdition = /25.*27.*2027|٢٠٢٧/;
+assertEditionDates(rffHtml, rffForeignEdition, 'RFF 2027 dates must not leak into the RFF 2026 agenda page');
+// A related event on another date is legitimate; a date injected into the
+// same edition's schedule or source section must still trip this gate.
+const rffRelatedControl = load(rffHtml);
+rffRelatedControl('main section[data-section="related"]').append('<p>٢٥ يناير ٢٠٢٧</p>');
+assertEditionDates(rffRelatedControl.html(), rffForeignEdition, 'unrelated recommendation dates are not the archive agenda');
+for (const section of ['schedule', 'source']) {
+  const conflict = load(rffHtml);
+  assert.equal(conflict(`main section[data-section="${section}"]`).length, 1);
+  conflict(`main section[data-section="${section}"]`).append('<p>٢٥ يناير ٢٠٢٧</p>');
+  assert.throws(() => assertEditionDates(conflict.html(), rffForeignEdition, 'foreign edition date'), /foreign edition date/);
+}
 
 const proptech2025 = events.find((event) => event.id === 'ended-global-proptech-summit-2025');
 assert.ok(proptech2025, 'Global PropTech Summit 2025 must be preserved as a normal ended event');
@@ -156,6 +182,6 @@ assert.ok(
   proptech2025.sessions.length > 0 && proptech2025.sessions.every((session) => rendersTitle(proptechHtml, session.title)),
   'Global PropTech 2025 must render every official session title verbatim'
 );
-assert.doesNotMatch(proptechHtml, /25\s*(?:-|–)\s*26\s+(?:October|Oct)\s+2026|٢٥\s*(?:-|–)\s*٢٦[^\n]{0,30}٢٠٢٦/i, 'Global PropTech 2026 dates must not leak into the 2025 agenda page');
+assertEditionDates(proptechHtml, /25\s*(?:-|–)\s*26\s+(?:October|Oct)\s+2026|٢٥\s*(?:-|–)\s*٢٦[^\n]{0,30}٢٠٢٦/i, 'Global PropTech 2026 dates must not leak into the 2025 agenda page');
 
 console.log(`EVENT_AGENDA_UI_OK leap_sessions=${sessionItems.length} money2020_sessions=${money.sessions.length} hrse_sessions=${hrse.sessions.length} smart_data_sessions=${smartData.sessions.length} rff2026_sessions=${rff2026.sessions.length} proptech2025_sessions=${proptech2025.sessions.length} day_controls=${dayButtons.length}`);

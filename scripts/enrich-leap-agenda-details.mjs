@@ -2,14 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { assignEventCategory, normalizeEventCategoryMetadata } from './category-taxonomy.mjs';
-import { parseLeapAgendaHtml } from './leap-agenda-utils.mjs';
+import { LEAP_2026_AGENDA_URL, assertLeapAgendaEvidence, parseLeapAgendaHtml } from './leap-agenda-utils.mjs';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
 const candidatesPath = path.join(root, 'data', 'source_candidates.json');
 const reportJsonPath = path.join(root, 'reports', 'leap-agenda-enrichment-report.json');
 const reportMdPath = path.join(root, 'reports', 'leap-agenda-enrichment-report.md');
-const agendaUrl = 'https://onegiantleap.com/our-2026-agenda?field_swapcard_session_day_value=all';
+const agendaUrl = LEAP_2026_AGENDA_URL;
 const eventUrl = 'https://onegiantleap.com/';
 const faqUrl = 'https://onegiantleap.com/faq';
 const generatedAt = new Date().toISOString();
@@ -152,7 +152,7 @@ let snapshotPath = '';
 try {
   const html = await renderedAgendaHtml();
   sessions = parseLeapAgendaHtml(html);
-  if (sessions.length < 3) throw new Error(`official agenda yielded only ${sessions.length} valid sessions`);
+  assertLeapAgendaEvidence(sessions);
   snapshotPath = path.join('data', 'raw', 'source-snapshots', 'leap-2026-agenda-latest.html');
   fs.mkdirSync(path.dirname(path.join(root, snapshotPath)), { recursive: true });
   fs.writeFileSync(path.join(root, snapshotPath), html, 'utf8');
@@ -172,6 +172,7 @@ const report = {
     catalog_targets: catalogRows.length,
     candidate_targets: candidateRows.length,
     sessions: sessions.length,
+    unlinked_sessions: sessions.filter((session) => !session.source_url).length,
     rooms: unique(sessions.map((session) => session.room)).length,
     tracks: unique(sessions.map((session) => session.track)).length
   },
@@ -185,6 +186,7 @@ fs.writeFileSync(reportMdPath, [
   `- catalog_targets: ${report.totals.catalog_targets}`,
   `- candidate_targets: ${report.totals.candidate_targets}`,
   `- official_sessions: ${report.totals.sessions}`,
+  `- unlinked_sessions: ${report.totals.unlinked_sessions}`,
   `- rooms: ${report.totals.rooms}`,
   `- tracks: ${report.totals.tracks}`,
   `- fetch_error: ${fetchError || 'none'}`,

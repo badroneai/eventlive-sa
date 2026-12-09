@@ -1,3 +1,8 @@
+// The same official page the collector actually loads. Relative links are
+// resolved against this page, never guessed from the session title or ID.
+export const LEAP_2026_AGENDA_URL = 'https://onegiantleap.com/our-2026-agenda?field_swapcard_session_day_value=all';
+const LEAP_AGENDA_ORIGIN = new URL(LEAP_2026_AGENDA_URL).origin;
+
 const LEAP_AGENDA_START = Date.parse('2026-08-31T00:00:00+03:00');
 const LEAP_AGENDA_END = Date.parse('2026-09-04T00:00:00+03:00');
 
@@ -24,13 +29,24 @@ function saudiWallClock(value = '') {
   return Number.isFinite(Date.parse(normalized)) ? normalized : '';
 }
 
-function sessionUrl(value = '') {
+export function canonicalLeapSessionUrl(value = '') {
   try {
-    const url = new URL(decodeHtml(value));
+    const href = decodeHtml(value).trim();
+    if (!href || /[\\\u0000-\u001f\u007f]/u.test(href)) return '';
+    const url = new URL(href, LEAP_2026_AGENDA_URL);
+    if (url.origin !== LEAP_AGENDA_ORIGIN || url.username || url.password ||
+        !/^\/session\/[A-Za-z0-9][A-Za-z0-9_-]*\/?$/.test(url.pathname)) return '';
     return `${url.origin}${url.pathname}`;
   } catch {
     return '';
   }
+}
+
+// A partial evidence refresh must not erase the known-good linked agenda.
+export function assertLeapAgendaEvidence(sessions = []) {
+  if (sessions.length < 3) throw new Error(`official agenda yielded only ${sessions.length} valid sessions`);
+  const unlinked = sessions.filter((session) => !session.source_url || canonicalLeapSessionUrl(session.source_url) !== session.source_url).length;
+  if (unlinked) throw new Error(`LEAP_AGENDA_EVIDENCE_HOLD ${unlinked}/${sessions.length} sessions lack verified official session links; prior agenda retained`);
 }
 
 function slug(value = '') {
@@ -99,7 +115,7 @@ export function parseLeapAgendaHtml(html = '') {
     const room = roomFrom(segment);
     const track = trackFrom(segment);
     const speakers = speakersFrom(segment);
-    const sourceUrl = sessionUrl(heading?.[1] || String(event.description || '').match(/https?:\/\/[^\s<]+/)?.[0] || '');
+    const sourceUrl = canonicalLeapSessionUrl(heading?.[1] || String(event.description || '').match(/https?:\/\/[^\s<]+/)?.[0] || '');
     const identityTitle = title.toLowerCase().replace(/\s+copy$/i, '').trim();
     const identity = `${startsAt}|${endsAt}|${identityTitle}|${room.toLowerCase()}`;
     if (seen.has(identity)) continue;

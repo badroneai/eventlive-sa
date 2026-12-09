@@ -161,7 +161,7 @@
     "test:url-attribute-xss": "node scripts/url-attribute-xss-regression-test.mjs",
     "test:lightweight-utility-pages": "node scripts/lightweight-utility-pages-regression-test.mjs",
     "test:operator-console-security": "node scripts/operator-console-security-regression-test.mjs",
-    "test:feeds": "node scripts/feeds-regression-test.mjs",
+    "test:feeds": "node scripts/feeds-regression-test.mjs && node scripts/calendar-time-precision-regression-test.mjs",
     "test:live-runtime-clock": "node scripts/live-runtime-clock-regression-test.mjs",
     "test:duration-label": "node scripts/duration-label-regression-test.mjs",
     "test:prelaunch-data-quality": "node scripts/prelaunch-data-quality-regression-test.mjs",

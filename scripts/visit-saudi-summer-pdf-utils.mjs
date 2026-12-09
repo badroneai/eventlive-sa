@@ -154,14 +154,21 @@ function parseDateRange(value = '', year) {
   };
 }
 
-function inferCategory(title = '', summary = '') {
-  const text = `${title} ${summary}`.toLowerCase();
-  if (/كأس العالم|مباراة|fan zone|pfl|رياض/.test(text)) return 'sports';
-  if (/حفل|موسيق|غنائي|concert|كوميدي/.test(text)) return 'entertainment';
+// Riyadh (الرياض) is a place, not a sports keyword. Classify the event's
+// own title first, then its description; do not let an incidental city or
+// sports reference in the description override an explicit title category.
+function explicitCategory(value = '') {
+  const text = String(value).toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g, '');
+  if (/كأس العالم|المونديال|مبارا(?:ة|يات)|(?:^|[^\p{L}\p{N}])(?:ال)?رياض(?:ة|ي|ية|يون|يين|يات|يا)(?=$|[^\p{L}\p{N}])|سباق|ماراثون|ملاكم[ةه]|كرة القدم|\b(?:fan zone|pfl|sports?|marathon|football|boxing)\b/u.test(text)) return 'sports';
+  if (/حفل|موسيق|غنائي|كوميدي|ترفيه|\bconcert\b/.test(text)) return 'entertainment';
   if (/معرض|متحف|فنون|ثقاف|كتاب/.test(text)) return 'culture and arts';
   if (/مهرجان|سوق|تسوق/.test(text)) return 'festival';
   if (/مغامر|تسلق|هايكنج|غوص|كاياك/.test(text)) return 'outdoor experience';
-  return 'tourism experience';
+  return null;
+}
+
+function inferCategory(title = '', summary = '') {
+  return explicitCategory(title) || explicitCategory(summary) || 'tourism experience';
 }
 
 function linesForLink(nodes) {
@@ -352,7 +359,7 @@ export function attachDatedCardImages(xml = '', year, options = {}) {
 
 export function parseVisitSaudiSummerPdfXml(xml = '', source = {}) {
   const year = Number(xml.match(/<eventlive-pdf-meta\s+year="(20\d{2})"/)?.[1] || 0);
-  if (!year) return [];
+  if (year !== 2026) return [];
   const items = [];
   const globalFontSizes = new Map([...xml.matchAll(/<fontspec\s+([^>]*)\/>/g)].map((match) => {
     const attributes = parseAttributes(match[1]);
@@ -361,8 +368,12 @@ export function parseVisitSaudiSummerPdfXml(xml = '', source = {}) {
   for (const pageMatch of xml.matchAll(/<page\s+([^>]*)>([\s\S]*?)<\/page>/g)) {
     const pageAttributes = parseAttributes(pageMatch[1]);
     const pageNumber = Number(pageAttributes.number || 0);
-    const destination = destinationForPage(pageNumber, year);
-    if (!destination) continue;
+    if (!Number.isInteger(pageNumber) || pageNumber < 1) continue;
+    // The section map is a layout hint, not proof of an event's location:
+    // the 2026 PDF contains cards belonging to other cities. Preserve it
+    // as review evidence only. A ticket hyperlink is not a verified detail
+    // response, either. The candidate remains held until independently reviewed.
+    const pageHint = destinationForPage(pageNumber, year);
     const cards = new Map();
     const cardImages = new Map([...pageMatch[2].matchAll(/<eventlive-card-image\s+([^>]*)\/>/g)].map((match) => {
       const attributes = parseAttributes(match[1]);
@@ -414,20 +425,24 @@ export function parseVisitSaudiSummerPdfXml(xml = '', source = {}) {
         organizer: source.owner,
         summary: summary || `فعالية مدرجة في تقويم صيف السعودية ${year}.`,
         rich_summary: summary || undefined,
-        city: destination.city,
-        venue: destination.venue,
+        city: 'Saudi Arabia',
+        venue: 'الموقع غير مؤكد — يحتاج تحققًا من مصدر الفعالية',
         category: inferCategory(title, summary),
         ticket_url: bookingUrl || undefined,
         registration_url: bookingUrl || undefined,
         attendance_mode: 'in-person',
         language: 'ar',
-        confidence: 'official',
+        // Both required: collection keeps some previous review/gate fields
+        // when refreshing a candidate. Unverified confidence also prevents
+        // automatic updates to an already-linked catalog entry.
+        confidence: 'unverified',
         review_status: 'ready-for-review',
-        publication_gate: 'duplicate-review',
+        publication_gate: 'source-evidence',
+        discovery_notes: `PDF page ${pageNumber}; card: ${cardKey}; section hint: ${pageHint?.venue || 'unknown'}; city, venue and event identity require event-specific source evidence`,
         verification_method: href ? 'official-pdf-linked-row' : 'official-pdf-row',
         date_precision: 'explicit-range',
         time_precision: 'date-only-defaulted',
-        highlights: [`مدرج في تقويم صيف السعودية ${year}`, `الوجهة: ${destination.venue}`],
+        highlights: [`مدرج في تقويم صيف السعودية ${year}`, 'الموقع والمدينة يحتاجان التحقق من مصدر الفعالية'],
         ...(cardImages.get(cardKey) ? {
           image_url: cardImages.get(cardKey).src,
           image_alt: title,
@@ -450,7 +465,9 @@ export function parseVisitSaudiSummerPdfXml(xml = '', source = {}) {
   }
   const seen = new Set();
   return items.filter((item) => {
-    const key = `${item.title}|${item.starts_at}|${item.city}`.toLowerCase();
+    // Keep distinct observations while locations are unknown. Never dedupe
+    // by the country placeholder: separate cards may be different events.
+    const key = `${item.title}|${item.starts_at}|${item.discovery_notes}`.toLowerCase();
     if (seen.has(key)) return false;
     seen.add(key);
     return true;

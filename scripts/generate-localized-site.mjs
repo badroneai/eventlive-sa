@@ -1316,7 +1316,9 @@ function englishPlacePhrase(city = '') {
 // is a duplicate-content signal on half the site and leaves Google nothing
 // event-specific to use as a snippet.
 function englishEventDescription(event, ended = eventHasEnded(event)) {
-  const title = event.title_en || event.title || '';
+  // Match the visible heading's second-pass normalization of mixed-language
+  // reverse-cache titles (e.g. an Arabic source label before an English name).
+  const title = translateText(event.title_en || event.title || '').trim();
   const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
   const rawVenue = event.venue ? (exact[event.venue] || event.venue) : '';
   const venue = rawVenue ? (stripEmbeddedLabel(rawVenue) || rawVenue) : '';
@@ -1452,7 +1454,7 @@ function englishMeta($, relativePath) {
     // EventLive\u2026") that no dictionary entry can match. Rebuild the chrome in
     // English; the title text follows the autonomous content pipeline.
     const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
-    const fragment = `${event.title_en || event.title} ${englishPlacePhrase(city)}`.replace(/\s+/g, ' ').trim();
+    const fragment = `${translateText(event.title_en || event.title || '').trim()} ${englishPlacePhrase(city)}`.replace(/\s+/g, ' ').trim();
     $('title').text(`${withTitleQualifier(fragment, enTitleQualifiers.get(eventQualifierKey(event)) || '')} | EventLive Saudi Arabia`);
   } else {
     const authoredTitle = englishSeoTitle(originalTitle, translateMetaText);

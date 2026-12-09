@@ -1142,9 +1142,28 @@ function decodeEventText(raw = {}) {
   return decoded;
 }
 
+// A newly sourced correction is authoritative, not a patch to stale generated
+// output. In particular, absent booking links mean not confirmed, and an old
+// translated original can reintroduce a superseded date in the English page.
+// Leave ordinary feeds' existing previous-output fallback untouched.
+function previousForReviewedEvent(raw, previous) {
+  const method = raw?.program_outline?.source_method;
+  if (!['primary-source-review', 'primary-source-date-and-venue-review', 'primary-source-reschedule-review'].includes(method)) return previous;
+  const revised = { ...previous };
+  for (const key of Object.keys(revised)) {
+    if (key.endsWith('_original')) delete revised[key];
+  }
+  for (const key of ['registration_url', 'ticket_url', 'registration_deadline',
+    'maps_url', 'directions_url', 'summary', 'description', 'rich_summary',
+    'highlights', 'price_label']) {
+    if (!Object.hasOwn(raw, key)) delete revised[key];
+  }
+  return revised;
+}
+
 function normalizeEvent(raw, sourceGroup, previousLookup) {
   raw = decodeEventText(raw);
-  const previous = previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {};
+  const previous = previousForReviewedEvent(raw, previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {});
   raw = normalizeEventCategoryMetadata(normalizeEventCategoryWithFallback({
     ...raw,
     id: raw.id || previous.id,
@@ -2143,6 +2162,18 @@ function eventSchemaDescription(event = {}) {
   return structuredPlainText(value).slice(0, 1_500);
 }
 
+// Search consumers must not mistake collector bounds for verified clock times.
+// Google Event structured-data guidelines accept a date when its hour is unknown.
+// Keep the real end of an extending official session, but not a defaulted hour.
+function eventSchemaDate(event, value, boundary) {
+  if (!value || !dateValue(value)) return undefined;
+  if (hasSourcedClock(event) || (boundary === 'start' && event.time_precision === 'exact-start-estimated-end')) return value;
+  if (boundary === 'end' && officialSessionRows(event).some((session) =>
+    dateValue(session.ends_at || session.end_at)?.getTime() === dateValue(value).getTime()
+  )) return value;
+  return riyadhDateKey(value) || undefined;
+}
+
 function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
   const online = isOnlineEvent(event);
   return {
@@ -2205,8 +2236,8 @@ function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: event.title,
-      startDate: event.starts_at,
-      endDate: event.ends_at,
+      startDate: eventSchemaDate(event, event.starts_at, 'start'),
+      endDate: eventSchemaDate(event, event.ends_at, 'end'),
       eventStatus: event.status === 'ended' ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
       eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
       location: eventLocationJsonLd(event, canonical),
@@ -2631,7 +2662,13 @@ function relatedEventsHtml(event, allEvents, relative) {
       return `<li><a href="${escapeHtml(`${relative}events/${row.file_slug}.html`)}"><b dir="auto">${escapeHtml(row.title)}</b><span class="muted">${when ? ` — ${escapeHtml(when)}` : ''}</span></a></li>`;
     }).join('')}</ul>`
     : '';
-  if (!picked.length && !editions.length) return '';
+  // A sparse archive may have no matching open event or other edition. Keep
+  // the navigation route honest instead of omitting the whole related section
+  // or advertising expired/unrelated events as recommendations.
+  if (!picked.length && !editions.length) {
+    return `
+  <section class="section" data-section="related"><div class="wrap"><article class="readiness" aria-label="فعاليات ذات صلة"><h2>فعاليات ذات صلة</h2><p>لا توجد فعاليات ذات صلة ضمن النتائج الحالية.</p><div class="meta"><a class="cta" href="${escapeHtml(`${relative}events.html`)}">تصفح كل الفعاليات</a></div></article></div></section>`;
+  }
   const items = picked.map((row) => {
     const when = formatEventDate(row, row.starts_at);
     const where = cityLabel(row.city);
@@ -2801,13 +2838,13 @@ function renderEventDetail(event) {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: event.title,
-    startDate: event.starts_at,
+    startDate: eventSchemaDate(event, event.starts_at, 'start'),
     // The event runs until its LAST SESSION, not until a parent window that can be
     // months behind its own schedule. on-this-carpet declared endDate 2026-07-25
     // to Google while the page listed sessions through 2026-09-29, and stamped
     // itself EventCompleted alongside them. Structured data that contradicts the
     // page it describes is worse than none: it is what Google reads first.
-    endDate: effectiveEventEndIso(event),
+    endDate: eventSchemaDate(event, effectiveEventEndIso(event), 'end'),
     eventStatus: ended ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
     location: eventLocationJsonLd(event, canonical),
@@ -2865,13 +2902,34 @@ function icsText(value = '') {
     .replace(/;/g, '\\;');
 }
 
+// RFC 5545: DATE-valued DTSTART requires a DATE-valued, exclusive DTEND.
+// The catalog's end-of-day sentinel is a runtime bound, not a sourced hour.
+function icsEventBoundaries(event) {
+  const start = dateValue(event.starts_at);
+  if (!start) return [];
+  const end = dateValue(event.ends_at);
+  if (hasSourcedClock(event)) {
+    return [`DTSTART:${icsDate(start)}`, ...(end ? [`DTEND:${icsDate(end)}`] : [])];
+  }
+  if (event.time_precision === 'exact-start-estimated-end') {
+    return [`DTSTART:${icsDate(start)}`];
+  }
+  const startDay = riyadhDateKey(start);
+  const endDay = end ? riyadhDateKey(end) : startDay;
+  // Date arithmetic in UTC on calendar-only keys avoids timezone/hour drift.
+  const exclusiveEnd = new Date(Date.parse(`${endDay}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  return [`DTSTART;VALUE=DATE:${startDay.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${exclusiveEnd.replace(/-/g, '')}`];
+}
+
 function renderIcsEvent(event) {
+  const boundaries = icsEventBoundaries(event);
+  if (!boundaries.length) return '';
+
   return [
     'BEGIN:VEVENT',
     `UID:${icsText(event.id)}@${platformDomain}`,
     `DTSTAMP:${icsDate(buildAt)}`,
-    `DTSTART:${icsDate(event.starts_at)}`,
-    `DTEND:${icsDate(event.ends_at || event.starts_at)}`,
+    ...boundaries,
     `SUMMARY:${icsText(event.title)}`,
     `DESCRIPTION:${icsText(event.summary)}`,
     `LOCATION:${icsText(event.venue_address || event.venue || event.city)}`,
@@ -2890,7 +2948,7 @@ function calendarText(name, events) {
     `PRODID:-//${platformName}//Saudi Events//AR`,
     `X-WR-CALNAME:${safeName}`,
     'X-WR-TIMEZONE:Asia/Riyadh',
-    ...events.map(renderIcsEvent),
+    ...events.map(renderIcsEvent).filter(Boolean),
     'END:VCALENDAR'
   ].join('\n');
 }

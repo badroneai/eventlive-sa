@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { assignEventCategory, categoryLabels, normalizeEventCategoryMetadata } from './category-taxonomy.mjs';
-import { stripSourceAttribution, withSourceAttribution } from './source-attribution-utils.mjs';
+import { stripSourceAttribution } from './source-attribution-utils.mjs';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -48,13 +49,6 @@ function compactItems(items, limit = 8, maxLength = 320) {
       return true;
     })
     .slice(0, limit);
-}
-
-function firstSentence(text = '') {
-  const cleaned = cleanText(text);
-  if (!cleaned) return '';
-  const sentence = cleaned.split(/(?<=[.!؟])\s+/)[0] || cleaned;
-  return sentence.length > 260 ? `${sentence.slice(0, 257)}...` : sentence;
 }
 
 function decodeHtml(value = '') {
@@ -113,18 +107,6 @@ function durationText(event = {}) {
   return start || end || '';
 }
 
-function isSwaSourceUrl(value = '') {
-  return /https?:\/\/(?:www\.)?swa\.gov\.sa\//i.test(cleanText(value));
-}
-
-function preferOfficialSwaUrl(event = {}, candidate = {}) {
-  const eventCandidateUrl = cleanText(candidate.source_url || candidate.evidence_url || '');
-  if (isSwaSourceUrl(eventCandidateUrl)) return eventCandidateUrl;
-  const eventSourceUrl = cleanText(event.source_url || event.evidence_url || '');
-  if (isSwaSourceUrl(eventSourceUrl)) return eventSourceUrl;
-  return eventCandidateUrl || eventSourceUrl;
-}
-
 function hasOfficialSwaImage(value = '') {
   return /swa-cdn\.swa\.gov\.sa\/Events\//i.test(cleanText(value));
 }
@@ -141,6 +123,7 @@ async function fetchSwaPage(url) {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const html = await response.text();
   return {
+    sourceUrl: response.url,
     title: extractMeta(html, 'og:title') || cleanText(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || ''),
     description: extractMeta(html, 'og:description') || extractMeta(html, 'description'),
     image: extractOfficialImage(html),
@@ -148,64 +131,99 @@ async function fetchSwaPage(url) {
   };
 }
 
-function findCandidate(event, candidatesByEventId, candidatesByKey) {
-  if (event.id && candidatesByEventId.has(event.id)) return candidatesByEventId.get(event.id);
-  const key = `${cleanText(event.title).toLowerCase()}|${event.starts_at || ''}`;
-  return candidatesByKey.get(key) || {};
+function officialEventUrl(value = '') {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || !['swa.gov.sa', 'www.swa.gov.sa'].includes(url.hostname)
+      || !/^\/(?:en|ar)\/events\/Event-\d+\/?$/.test(url.pathname)
+      || url.search || url.hash || url.username || url.password || url.port) return '';
+    return url.pathname.replace(/\/$/, '');
+  } catch {
+    return '';
+  }
 }
 
-function applySwaDetails(event, candidate = {}, page = {}) {
-  const calendar = page.calendar || {};
-  const title = cleanText(page.title || calendar.title || candidate.title || event.title);
-  const officialDescription = stripSourceAttribution(cleanText(page.description || calendar.details || candidate.summary || event.summary));
-  const organizer = cleanText(event.organizer || candidate.organizer || 'Saudi Water Authority');
-  const venue = cleanText(calendar.location || event.venue || candidate.venue || event.city || candidate.city);
-  const city = cleanText(event.city || candidate.city || venue);
-  const category = cleanText(event.raw_category || candidate.category || event.category || 'event');
-  const sourceUrl = preferOfficialSwaUrl(event, candidate);
-  const windowText = durationText(candidate.starts_at ? candidate : event);
-  const pageImage = cleanText(page.image || '');
-  const catalogImage = cleanText(event.image_url || '');
-  const candidateImage = cleanText(candidate.image_url || '');
-  const imageUrl = hasOfficialSwaImage(pageImage)
-    ? pageImage
-    : (hasOfficialSwaImage(catalogImage)
-      ? catalogImage
-      : (hasOfficialSwaImage(candidateImage) ? candidateImage : ''));
+function sameInstant(a, b) {
+  const left = Date.parse(a);
+  const right = Date.parse(b);
+  return Number.isFinite(left) && left === right;
+}
 
-  if (sourceUrl) {
-    event.source_url = sourceUrl;
-    event.evidence_url = event.evidence_url || sourceUrl;
-  }
-  if (imageUrl) {
-    event.original_image_url = event.original_image_url || imageUrl;
-    event.image_alt = event.image_alt || `${event.title} - Saudi Water Authority`;
-    event.image_discovery_method = page.image ? 'img' : 'catalog-candidate';
-    event.image_discovered_at = generatedAt;
-  }
+function googleInstant(value = '') {
+  // Only explicit UTC instants can be compared without guessing time zones.
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(value);
+  if (!m) return '';
+  const [, y, month, day, h, min, sec] = m;
+  const iso = `${y}-${month}-${day}T${h}:${min}:${sec}.000Z`;
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) && date.toISOString() === iso ? iso : '';
+}
 
-  if (title) event.title = title;
-  event.organizer = organizer;
-  event.venue = venue;
-  event.city = city;
+export function assessSwaCandidate(event, candidates) {
+  // No fuzzy fallback or last-write-wins: another edition or duplicate
+  // candidate may have the same title or even reuse a detail URL.
+  const linked = candidates.filter(candidate => event.id && candidate.matched_catalog_event_id === event.id);
+  if (linked.length !== 1) return { reason: linked.length ? 'ambiguous-linked-candidates' : 'no-linked-candidate' };
+  const candidate = linked[0];
+  if (candidate.source_label !== 'Saudi Water Authority Events' || candidate.review_status !== 'approved-for-catalog'
+    || candidate.confidence !== 'official' || candidate.publication_gate !== 'catalog-review') {
+    return { reason: 'candidate-not-approved' };
+  }
+  const source = officialEventUrl(event.source_url);
+  if (!source || source !== officialEventUrl(event.evidence_url) || source !== officialEventUrl(candidate.source_url)
+    || source !== officialEventUrl(candidate.evidence_url)) return { reason: 'source-identity-mismatch' };
+  if (candidates.some(other => other !== candidate && officialEventUrl(other.source_url) === source)) return { reason: 'ambiguous-source-identity' };
+  if (!sameInstant(event.starts_at, candidate.starts_at) || !sameInstant(event.ends_at, candidate.ends_at)
+    || Date.parse(event.ends_at) < Date.parse(event.starts_at)) return { reason: 'candidate-date-mismatch' };
+  if (!cleanText(event.description || event.rich_summary || event.summary)) return { reason: 'no-approved-description' };
+  return { candidate };
+}
+
+export async function enrichSwaEvent(event, candidates, fetchPage = fetchSwaPage) {
+  const assessed = assessSwaCandidate(event, candidates);
+  if (assessed.reason) return { held: true, reason: assessed.reason };
+  let page;
+  try {
+    page = await fetchPage(event.source_url);
+  } catch (error) {
+    return { held: true, reason: 'source-fetch-failed', fetchError: String(error.message || error) };
+  }
+  if (officialEventUrl(page?.sourceUrl) !== officialEventUrl(event.source_url)) return { held: true, reason: 'page-source-mismatch' };
+  const range = String(page?.calendar?.dates || '').split('/');
+  if (range.length !== 2 || !googleInstant(range[0]) || !googleInstant(range[1])) {
+    return { held: true, reason: 'page-date-evidence-missing' };
+  }
+  if (!sameInstant(event.starts_at, googleInstant(range[0])) || !sameInstant(event.ends_at, googleInstant(range[1]))) {
+    return { held: true, reason: 'page-date-mismatch' };
+  }
+  // The live page establishes only matching dates. New prose, images and
+  // venue metadata are not automatically reviewed for edition or rights.
+  return applySwaDetails(event);
+}
+
+function applySwaDetails(event) {
+  const officialDescription = stripSourceAttribution(cleanText(event.description || event.rich_summary || event.summary));
+  const organizer = cleanText(event.organizer);
+  const venue = cleanText(event.venue || event.city);
+  const city = cleanText(event.city);
+  const category = cleanText(event.raw_category || event.category || 'event');
+  const sourceUrl = event.source_url;
+  const windowText = durationText(event);
+  const imageUrl = event.image_url || '';
+
   assignEventCategory(event, category);
   const categoryLabel = categoryLabels(event.category, event)?.ar;
-  event.description = officialDescription;
-  event.rich_summary = officialDescription;
-  event.summary = withSourceAttribution(firstSentence(officialDescription), 'الهيئة السعودية للمياه');
-  event.image_url = imageUrl;
-  event.image_source_url = sourceUrl || event.image_source_url || '';
   event.highlights = compactItems([
-    ...(Array.isArray(event.highlights) ? event.highlights : []),
     `الموعد الرسمي: ${windowText}`,
+    ...(Array.isArray(event.highlights) ? event.highlights.filter(value => !/^الموعد الرسمي\s*:/u.test(value)) : []),
     `الموقع: ${venue}`,
     `المنظم: ${organizer}`,
     `التصنيف: ${categoryLabel}`,
-    imageUrl ? 'الصورة الرسمية محفوظة من CDN الهيئة السعودية للمياه.' : ''
+    hasOfficialSwaImage(imageUrl) ? 'الصورة الرسمية محفوظة من CDN الهيئة السعودية للمياه.' : ''
   ], 8, 240);
   event.program_outline = {
     provider: 'Saudi Water Authority',
-    source_method: page.title ? 'official-page-html' : 'approved-calendar-row',
+    source_method: 'approved-calendar-row',
     source_url: sourceUrl,
     collected_at: generatedAt,
     official_description: officialDescription,
@@ -223,8 +241,7 @@ function applySwaDetails(event, candidate = {}, page = {}) {
       `المدينة: ${city}`,
       `المنظم: ${organizer}`,
       `التصنيف: ${categoryLabel}`,
-      imageUrl ? `الصورة الرسمية: ${imageUrl}` : '',
-      calendar.dates ? `Google Calendar dates: ${calendar.dates}` : ''
+      hasOfficialSwaImage(imageUrl) ? `الصورة الرسمية: ${imageUrl}` : ''
     ], 8, 280),
     requirements: compactItems([
       'راجع صفحة الهيئة الرسمية قبل الحضور لاحتمال تحديث القاعة أو ساعات الدخول.',
@@ -236,93 +253,102 @@ function applySwaDetails(event, candidate = {}, page = {}) {
       venue,
       city,
       category: categoryLabel,
-      calendar_location: calendar.location || '',
       live_schedule_status: 'Event-level official page only; no timed session agenda was published in the extracted page.'
     }).filter(([, value]) => value))
   };
   event.richness_score = Math.max(Number(event.richness_score || 0), imageUrl ? 10 : 8);
   event.updated_at = generatedAt;
   normalizeEventCategoryMetadata(event);
-  return { imageUrl, fetched: Boolean(page.title), sourceMethod: event.program_outline.source_method };
+  return { imageUrl, fetched: true, sourceMethod: event.program_outline.source_method };
 }
 
-const catalog = readJson(catalogPath, { events: [] });
-const candidates = readJson(candidatesPath, { candidates: [] }).candidates || [];
-const events = Array.isArray(catalog.events) ? catalog.events : [];
-const swaCandidates = candidates.filter((candidate) => candidate.source_label === 'Saudi Water Authority Events');
-const candidatesByEventId = new Map(swaCandidates.map((candidate) => [candidate.matched_catalog_event_id, candidate]));
-const candidatesByKey = new Map(swaCandidates.map((candidate) => [`${cleanText(candidate.title).toLowerCase()}|${candidate.starts_at || ''}`, candidate]));
-const targets = events.filter((event) => event.source_label === 'Saudi Water Authority Events').slice(0, limit);
+export async function main() {
+  const catalog = readJson(catalogPath, { events: [] });
+  const candidates = readJson(candidatesPath, { candidates: [] }).candidates || [];
+  const events = Array.isArray(catalog.events) ? catalog.events : [];
+  const swaCandidates = candidates.filter((candidate) => candidate.source_label === 'Saudi Water Authority Events');
+  const targets = events.filter((event) => event.source_label === 'Saudi Water Authority Events').slice(0, limit);
 
-const enriched = [];
-const failed = [];
+  const enriched = [];
+  const failed = [];
+  const held = [];
 
-for (const event of targets) {
-  const candidate = findCandidate(event, candidatesByEventId, candidatesByKey);
-  const sourceUrl = preferOfficialSwaUrl(event, candidate);
-  let page = {};
-  try {
-    if (sourceUrl) page = await fetchSwaPage(sourceUrl);
-  } catch (error) {
-    failed.push({ id: event.id, title: event.title, source_url: event.source_url, reason: String(error.message || error) });
+  for (const event of targets) {
+    const result = await enrichSwaEvent(event, swaCandidates);
+    if (result.held) {
+      const row = { id: event.id, title: event.title, source_url: event.source_url, reason: result.reason };
+      held.push(row);
+      if (result.fetchError) failed.push({ ...row, reason: result.fetchError });
+      continue;
+    }
+    enriched.push({
+      id: event.id,
+      title: event.title,
+      source_method: result.sourceMethod,
+      image_url: result.imageUrl || '',
+      fetched: result.fetched,
+      features: event.program_outline.features.length
+    });
   }
-  const result = applySwaDetails(event, candidate, page);
-  enriched.push({
-    id: event.id,
-    title: event.title,
-    source_method: result.sourceMethod,
-    image_url: result.imageUrl || '',
-    fetched: result.fetched,
-    features: event.program_outline.features.length
-  });
+
+  catalog.generated_for = catalog.generated_for || 'EventLive Saudi events catalog';
+  catalog.notes = catalog.notes || 'Auto-published official and approved-source Saudi events.';
+  writeJson(catalogPath, catalog);
+
+  const report = {
+    generated_at: generatedAt,
+    catalog: path.relative(root, catalogPath),
+    source: 'Saudi Water Authority Events',
+    totals: {
+      targets: targets.length,
+      candidates: swaCandidates.length,
+      enriched: enriched.length,
+      fetched: enriched.filter((item) => item.fetched).length,
+      images: enriched.filter((item) => item.image_url).length,
+      fetch_failures: failed.length,
+      held: held.length
+    },
+    enriched,
+    failed,
+    held
+  };
+  writeJson(reportJsonPath, report);
+  fs.writeFileSync(reportMdPath, [
+    '# Saudi Water Authority Enrichment Report',
+    '',
+    `- generated_at: ${generatedAt}`,
+    `- targets: ${report.totals.targets}`,
+    `- candidates: ${report.totals.candidates}`,
+    `- enriched: ${report.totals.enriched}`,
+    `- fetched: ${report.totals.fetched}`,
+    `- images: ${report.totals.images}`,
+    `- fetch_failures: ${report.totals.fetch_failures}`,
+    `- held: ${report.totals.held}`,
+    '',
+    '## Enriched',
+    '',
+    ...(enriched.length
+      ? enriched.map((item) => `- ${item.title} - ${item.source_method} - image=${item.image_url ? 'yes' : 'no'} - features=${item.features}`)
+      : ['- none']),
+    '',
+    '## HOLD (unchanged catalog rows)',
+    '',
+    ...(held.length ? held.map(item => `- ${item.id} - ${item.reason}`) : ['- none']),
+    '',
+    '## Fetch Failures',
+    '',
+    ...(failed.length ? failed.map((item) => `- ${item.title} - ${item.reason}`) : ['- none'])
+  ].join('\n') + '\n', 'utf8');
+
+  console.log('# EventLive Saudi Water Authority Enrichment');
+  console.log(`- Targets: ${report.totals.targets}`);
+  console.log(`- Enriched: ${report.totals.enriched}`);
+  console.log(`- Fetched: ${report.totals.fetched}`);
+  console.log(`- Images: ${report.totals.images}`);
+  console.log(`- Fetch failures: ${report.totals.fetch_failures}`);
+  console.log(`- Report: ${path.relative(root, reportMdPath)}`);
+
+  console.log(`- HOLD: ${report.totals.held}`);
 }
 
-catalog.generated_for = catalog.generated_for || 'EventLive Saudi events catalog';
-catalog.notes = catalog.notes || 'Auto-published official and approved-source Saudi events.';
-writeJson(catalogPath, catalog);
-
-const report = {
-  generated_at: generatedAt,
-  catalog: path.relative(root, catalogPath),
-  source: 'Saudi Water Authority Events',
-  totals: {
-    targets: targets.length,
-    candidates: swaCandidates.length,
-    enriched: enriched.length,
-    fetched: enriched.filter((item) => item.fetched).length,
-    images: enriched.filter((item) => item.image_url).length,
-    fetch_failures: failed.length
-  },
-  enriched,
-  failed
-};
-writeJson(reportJsonPath, report);
-fs.writeFileSync(reportMdPath, [
-  '# Saudi Water Authority Enrichment Report',
-  '',
-  `- generated_at: ${generatedAt}`,
-  `- targets: ${report.totals.targets}`,
-  `- candidates: ${report.totals.candidates}`,
-  `- enriched: ${report.totals.enriched}`,
-  `- fetched: ${report.totals.fetched}`,
-  `- images: ${report.totals.images}`,
-  `- fetch_failures: ${report.totals.fetch_failures}`,
-  '',
-  '## Enriched',
-  '',
-  ...(enriched.length
-    ? enriched.map((item) => `- ${item.title} - ${item.source_method} - image=${item.image_url ? 'yes' : 'no'} - features=${item.features}`)
-    : ['- none']),
-  '',
-  '## Fetch Failures',
-  '',
-  ...(failed.length ? failed.map((item) => `- ${item.title} - ${item.reason}`) : ['- none'])
-].join('\n') + '\n', 'utf8');
-
-console.log('# EventLive Saudi Water Authority Enrichment');
-console.log(`- Targets: ${report.totals.targets}`);
-console.log(`- Enriched: ${report.totals.enriched}`);
-console.log(`- Fetched: ${report.totals.fetched}`);
-console.log(`- Images: ${report.totals.images}`);
-console.log(`- Fetch failures: ${report.totals.fetch_failures}`);
-console.log(`- Report: ${path.relative(root, reportMdPath)}`);
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main();
