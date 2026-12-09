@@ -9,10 +9,14 @@
 export function riyadhDateKey(value) {
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en-CA', {
+  // Reuse the formatter for catalog sorts and repeated runtime ticks; the
+  // function is also serialized into standalone browser scripts, so the
+  // cache must live on the named function itself.
+  riyadhDateKey.formatter ||= new Intl.DateTimeFormat('en-CA', {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
     timeZone: 'Asia/Riyadh'
-  }).format(date);
+  });
+  return riyadhDateKey.formatter.format(date);
 }

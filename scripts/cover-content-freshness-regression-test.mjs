@@ -123,7 +123,7 @@ function rebuildLocalizedSite() {
 }
 
 function bakedTitleText(svg) {
-  return [...svg.matchAll(/font-size="(?:44|52|60)"[^>]*>([^<]*)<\/text>/g)]
+  return [...svg.matchAll(/data-cover-title="true"[^>]*>([^<]*)<\/text>/g)]
     .map((match) => match[1])
     .join(' ');
 }

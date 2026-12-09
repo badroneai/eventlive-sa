@@ -108,8 +108,12 @@ export function refineCatalogCards(html, clockHelpers) {
   // The browse shell previously called a fallback collector clock "live".
   // Use the same published-clock helpers and 24 h bound as the site runtime.
   const statusCode = catalogStatusSource(clockHelpers);
-  const generated = /    \/\* eventlive-card-status-v1 BEGIN \*\/[\s\S]*?    \/\* eventlive-card-status-v1 END \*\//;
-  if (generated.test(next)) return next.replace(generated, () => statusCode);
+  const generated = /[ \t]*\/\* eventlive-card-status-v1 BEGIN \*\/[\s\S]*[ \t]*\/\* eventlive-card-status-v1 END \*\//;
+  if (generated.test(next)) {
+    const span = generated.exec(next)[0];
+    if (span.includes('</script>')) throw new Error('Catalog clock markers crossed script boundaries');
+    return next.replace(generated, () => statusCode);
+  }
   const original = /    function computeStatus\(event\) \{[\s\S]*?\n    \}/;
   const match = original.exec(next);
   if (!match || !match[0].includes("label:'مباشرة الآن'") || !match[0].includes("formatRemaining")) throw new Error('Unexpected catalog clock implementation');

@@ -16,7 +16,8 @@ for(const page of ['index.html','en/index.html','events.html','en/events.html','
  assert.equal($('style#'+marker).length,1,page+' exactly one scoped card stylesheet');
 }
 for(const h of [ar,en]){
- assert.match(h,/eventlive-card-status-v1 BEGIN/);
+ assert.equal((h.match(/eventlive-card-status-v1 BEGIN/g)||[]).length,1);
+ assert.equal((h.match(/eventlive-card-status-v1 END/g)||[]).length,1);
  assert.doesNotMatch(h,/event\.richness_score\s*\?/, 'no visitor-facing internal quality score');
  assert.doesNotMatch(h,/event\.sessions_count\s*\+[^\n]+event\.tracks_count/, 'no inferred count/zero operational noise');
  assert.match(h,/Number\(event\.official_sessions_count\s*\|\|\s*0\)\s*>\s*0/);
@@ -44,6 +45,15 @@ for(const precision of ['exact','official-session-times','date-only-defaulted','
 }
 const catalog=JSON.parse(read('events-catalog.json')).events;
 const english=JSON.parse(read('en/events-catalog.json')).events;
+let formatterConstructions=0;
+class CountingFormatter extends Intl.DateTimeFormat {constructor(...args){super(...args);formatterConstructions++;}}
+const sortContext={Date:class extends Date{static now(){return begin}},Intl:{DateTimeFormat:CountingFormatter},formatRemaining:()=> 'clock'};
+vm.createContext(sortContext);vm.runInContext(status,sortContext);
+const order={live:0,upcoming:1,ongoing:2,draft:3,ended:4};
+for(const event of catalog)assert.equal(sortContext.computeStatus(event).key,getEventRuntime(event,begin).status.key);
+catalog.slice().sort((a,b)=>order[sortContext.computeStatus(a).key]-order[sortContext.computeStatus(b).key]||Date.parse(a.starts_at)-Date.parse(b.starts_at));
+assert.ok(formatterConstructions<=2,'catalog must reuse Intl formatters, not construct them in sort comparisons: '+formatterConstructions);
+
 const publicEvents=JSON.parse(read('events.json')).events;
 const byId=new Map(publicEvents.map(e=>[e.id,e]));
 assert.equal(catalog.length,english.length);
