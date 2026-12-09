@@ -27,7 +27,7 @@ import { CITY_NAME_REGISTRY, cityNameBySlug } from './city-name-registry.mjs';
 import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
 import { renderCityPlacesJsonLd, renderCityPlacesSection } from './city-places-render.mjs';
 import { LEGACY_CATEGORY_REDIRECTS, LEGACY_REDIRECT_PAGES, LEGACY_TOP_LEVEL_REDIRECTS } from './legacy-redirect-pages.mjs';
-import { createContentTranslator } from './content-translation-cache.mjs';
+import { createContentTranslator, normalizeContentText } from './content-translation-cache.mjs';
 import { ARABIC_DAYS_LABEL_JS, DURATION_LABEL_RUNTIME_JS } from './duration-label.mjs';
 import { eventDateRangeLabel, isMultiDayEvent } from './event-date-range.mjs';
 import { canonicalEventSlug, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
@@ -116,6 +116,11 @@ function organizerJsonLdForEvent(event = {}) {
 }
 
 fs.mkdirSync(distDir, { recursive: true });
+// Copy the exact, licensed source fonts to the public tree on every build, including incremental ones.
+const cardFontNames = ['IBMPlexSansArabic-Regular.woff2','IBMPlexSansArabic-Bold.woff2','IBMPlexSans-Regular.woff2','IBMPlexSans-Bold.woff2','OFL-Arabic.txt'];
+const cardFontOutput = path.join(distDir, 'assets', 'fonts', 'eventlive');
+fs.mkdirSync(cardFontOutput, { recursive: true });
+for (const name of cardFontNames) fs.copyFileSync(new URL(`../assets/fonts/eventlive/${name}`, import.meta.url),path.join(cardFontOutput,name));
 fs.mkdirSync(reportsDir, { recursive: true });
 const initialArabicHtmlHashes = snapshotArabicHtmlHashes();
 const resetGeneratedDirs = incrementalBuild
@@ -141,7 +146,7 @@ fs.mkdirSync(coversDir, { recursive: true });
 const cityPlacesData = loadCityPlacesFile();
 const cityPlacesMap = cityPlacesBySlug(cityPlacesData);
 
-const { eventCardDesignCss, refineCatalogCards, isReviewedMismatchedCrop } = await import('./event-card-design.mjs');
+const { eventCardDesignCss, refineCatalogCards, isReviewedMismatchedCrop, coverIllustrationNote } = await import('./event-card-design.mjs');
 const brandVisual = '<span class="brand-word" aria-label="EventLive"><span class="brand-sr">EventLive</span><span aria-hidden="true">EventL<span class="live-i">ı</span>ve</span></span>';
 const brandCss = `<style id="eventlive-brand-pulse">
 @keyframes eventliveLiveDotPulse {
@@ -856,8 +861,11 @@ function enTitleExactMap() {
   for (const category of CATEGORY_TAXONOMY) map[category.label_ar] = category.label_en;
   for (const entry of Object.values(contentTranslator.cache.entries || {})) {
     if (!entry?.source || !entry?.text) continue;
-    if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !map[entry.text]) map[entry.text] = entry.source;
-    else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !map[entry.source]) map[entry.source] = entry.text;
+    const source = normalizeContentText(entry.source);
+    const translated = normalizeContentText(entry.text);
+    if (!source || !translated) continue;
+    if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !map[translated]) map[translated] = source;
+    else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !map[source]) map[source] = translated;
   }
   cachedEnTitleExactMap = map;
   return map;
@@ -867,8 +875,8 @@ function enTitleExactMap() {
 // settled event.title/event.title_original for this build (same ordering
 // requirement as fallbackCover() above — see buildEvents()).
 function resolveEventTitleEn(event) {
-  const trimmedTitle = String(event.title || '').trim();
-  return event.title_original || enTitleExactMap()[trimmedTitle] || event.title;
+  const trimmedTitle = normalizeContentText(event.title);
+  return normalizeContentText(event.title_original || enTitleExactMap()[trimmedTitle] || event.title);
 }
 
 function coverContentSignatureEn(titleEn, city) {
@@ -2046,7 +2054,7 @@ function eventCard(event, prefix = './') {
   // first three positions `.facet-page .card-body .meta .chip:nth-child(n+4)`
   // keeps visible on mobile; a 4th chip would silently disappear at 360px.
   const dateChipClass = multiDay ? ' date-tab' : '';
-  return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}"><img class="cover" src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" /><div class="card-body"><h2 class="title"><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h2><p>${escapeHtml(event.summary)}</p><div class="meta"><span class="chip${statusClass}" data-runtime-status ${runtimeAttrs(event)}>${escapeHtml(event.status_label)}</span><span class="chip${dateChipClass}">${escapeHtml(dateChip)}</span><span class="chip" data-live-time ${runtimeAttrs(event)}>${escapeHtml(staticWhenText(event))}</span><span class="chip">${escapeHtml(cityLabel(event.city))}</span><span class="chip">${escapeHtml(event.category_label)}</span></div><a class="cta" href="${escapeHtml(detail)}">تفاصيل الحضور</a></div></article>`;
+  return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}"><img class="cover" src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" /><div class="card-body">${coverIllustrationNote(image)}<h2 class="title"><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h2><p>${escapeHtml(event.summary)}</p><div class="meta"><span class="chip${statusClass}" data-runtime-status ${runtimeAttrs(event)}>${escapeHtml(event.status_label)}</span><span class="chip${dateChipClass}">${escapeHtml(dateChip)}</span><span class="chip" data-live-time ${runtimeAttrs(event)}>${escapeHtml(staticWhenText(event))}</span><span class="chip">${escapeHtml(cityLabel(event.city))}</span><span class="chip">${escapeHtml(event.category_label)}</span></div><a class="cta" href="${escapeHtml(detail)}">تفاصيل الحضور</a></div></article>`;
 }
 
 function attendanceFacts(event) {
@@ -6404,7 +6412,7 @@ function homeEventCard(event) {
           <span class="chips">${chips}</span>
         </a>
         <div class="card-body">
-          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}</div>
+          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${coverIllustrationNote(image)}</div>
           <h3><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h3>
           <div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>
           <div class="card-foot">

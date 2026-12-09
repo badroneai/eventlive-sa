@@ -1,13 +1,35 @@
 import { LIVE_CLAIM_MAX_WINDOW_HOURS, PROGRAM_WINDOW_DAYS } from './event-kind-utils.mjs';
 
-// Human-visible review, 2026-12-09: two page/quadrant crop paths were reused
-// with incompatible pixels in the live catalog and the local build. A known
+// Human-visible review, 2026-12-09–10: 24 page/quadrant crop bindings were reviewed
+// with unrelated pixels on the live catalog. Known live files show other event posters. A known
 // bad binding is not an official event photo, even when slot OCR passes.
 // Keep source catalog/manifest evidence intact; never substitute an invented
 // photo. Suppress only the reviewed event+path pair, not other events/crops.
 const reviewedMismatchedCrops = new Map([
-  ['event-معرض-الرياض-الدولي-للكتاب','/assets/event-images/visit-saudi-summer-2026-p007-top-left.jpg'],
-  ['event-سباق-ماراثون-الشرقية-الدولي','/assets/event-images/visit-saudi-summer-2026-p054-top-right.jpg']
+  ["event-دخول-مسائي-حصري-إىل-دادان","/assets/event-images/visit-saudi-summer-2026-p039-bottom-right.jpg"],
+  ["event-بطولة-الفنون-القتالية","/assets/event-images/visit-saudi-summer-2026-p054-top-left.jpg"],
+  ["event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوُجية","/assets/event-images/visit-saudi-summer-2026-p038-top-left.jpg"],
+  ["event-من-البلدة-القديمة-إىل-الواحة-تجربة-الكتشاف-التراث","/assets/event-images/visit-saudi-summer-2026-p038-bottom-right.jpg"],
+  ["event-سباق-ماراثون-الشرقية-الدولي","/assets/event-images/visit-saudi-summer-2026-p054-top-right.jpg"],
+  ["event-سك-عىل-والدك","/assets/event-images/visit-saudi-summer-2026-p007-bottom-left.jpg"],
+  ["event-معرض-ثقل-الذكريات","/assets/event-images/visit-saudi-summer-2026-p008-top-right.jpg"],
+  ["event-ترايثلون-وادي-عشار","/assets/event-images/visit-saudi-summer-2026-p041-bottom-right.jpg"],
+  ["event-معرض-الرياض-الدولي-للكتاب","/assets/event-images/visit-saudi-summer-2026-p007-top-left.jpg"],
+  ["event-فعالية-اليوم-العالمي-للغة-العربية","/assets/event-images/visit-saudi-summer-2026-p008-top-left.jpg"],
+  ["event-نصف-ماراثون-العال","/assets/event-images/visit-saudi-summer-2026-p041-bottom-left.jpg"],
+  ["event-كور-يونيتي-العال","/assets/event-images/visit-saudi-summer-2026-p040-bottom-left.jpg"],
+  ["event-الدويتو","/assets/event-images/visit-saudi-summer-2026-p008-bottom-right.jpg"],
+  ["event-العمدة","/assets/event-images/visit-saudi-summer-2026-p008-bottom-left.jpg"],
+  ["event-منتصف-النهار-يف-طنطورة","/assets/event-images/visit-saudi-summer-2026-p042-top-left.jpg"],
+  ["event-احتفالية-طنطورة-بالتعاون-مع-صُ-نع-يف-السعودية","/assets/event-images/visit-saudi-summer-2026-p040-top-right.jpg"],
+  ["event-الديفا","/assets/event-images/visit-saudi-summer-2026-p009-bottom-right.jpg"],
+  ["event-عىل-خطى-ابن-بطوطة","/assets/event-images/visit-saudi-summer-2026-p041-top-left.jpg"],
+  ["event-عىل-موج-الخبر","/assets/event-images/visit-saudi-summer-2026-p053-bottom-left.jpg"],
+  ["event-سمار-يف-الرياض","/assets/event-images/visit-saudi-summer-2026-p004-top-left.jpg"],
+  ["event-سوالف-الحي","/assets/event-images/visit-saudi-summer-2026-p053-top-right.jpg"],
+  ["event-مكونات-البخور","/assets/event-images/visit-saudi-summer-2026-p039-top-left.jpg"],
+  ["event-ُجولة-األطفال-يف-البلدة-القديمة","/assets/event-images/visit-saudi-summer-2026-p042-top-right.jpg"],
+  ["event-قاعة-عطور-اإلرث","/assets/event-images/visit-saudi-summer-2026-p042-bottom-right.jpg"]
 ]);
 export function isReviewedMismatchedCrop(id, value) {
   const expected=reviewedMismatchedCrops.get(id);
@@ -20,11 +42,25 @@ export function isReviewedMismatchedCrop(id, value) {
 
 // EventLive discovery cards: product tokens only; scoped to event records.
 // Preserve dates, actions, existing headings, images and linked evidence.
+export function coverIllustrationNote(image) {
+  return String(image || '').includes('/assets/event-covers/')
+    ? '<span class="evc-cover-note">غلاف توضيحي</span>' : '';
+}
+
 export const eventCardDesignCss = `<style id="eventlive-card-design">
+/* Exact official WOFF2 assets ship with the build; don't rely on a Google Fonts fetch or OS install. */
+@font-face{font-family:"EventLive Plex Arabic";src:url("/assets/fonts/eventlive/IBMPlexSansArabic-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EventLive Plex Arabic";src:url("/assets/fonts/eventlive/IBMPlexSansArabic-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"EventLive Plex";src:url("/assets/fonts/eventlive/IBMPlexSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EventLive Plex";src:url("/assets/fonts/eventlive/IBMPlexSans-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 article.card[data-event-start],.events-browse #eventGrid .event-card{
-  --evc-ink:#10231d;--evc-muted:#48635a;--evc-line:#d8e6df;--evc-surface:#fffdf8;--evc-soft:#eef7f2;--evc-green:#006f67;
+  font-family:"EventLive Plex Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;--evc-ink:#10231d;--evc-muted:#48635a;--evc-line:#d8e6df;--evc-surface:#fffdf8;--evc-soft:#eef7f2;--evc-green:#006f67;
   min-width:0;border:1px solid var(--evc-line);border-radius:16px;background:var(--evc-surface);overflow:hidden;box-shadow:0 3px 10px rgba(7,35,28,.035);
 }
+html[lang^="en"] article.card[data-event-start],html[lang^="en"] .events-browse #eventGrid .event-card{font-family:"EventLive Plex","EventLive Plex Arabic","IBM Plex Sans",Arial,sans-serif}
+article.card[data-event-start] button,.events-browse #eventGrid .event-card button{font-family:inherit}
+article.card[data-event-start] .evc-cover-note,.events-browse #eventGrid .evc-cover-note{display:inline-flex;align-items:center;align-self:flex-start;width:max-content;max-width:100%;border-radius:6px;background:#f6efcf;color:#55400b;font-size:12px;font-weight:700;line-height:1.4;padding:3px 7px;white-space:normal}
+article.card[data-event-start] .card-meta .evc-cover-note,.events-browse #eventGrid .meta .evc-cover-note{margin-inline-start:6px}
 article.card[data-event-start]:hover,.events-browse #eventGrid .event-card:hover{box-shadow:0 12px 26px rgba(7,35,28,.09);transform:none}
 article.card[data-event-start] > .cover,.events-browse #eventGrid .event-thumb-wrap{
   position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#edf4ef,#dce9e1);border-block-end:1px solid #d8e6df
@@ -39,14 +75,14 @@ article.card[data-event-start] .cover .date-tab,.events-browse #eventGrid .event
   color:#10231d;background:#fffdf8;border:1px solid #d8e6df;border-radius:10px;padding:7px 10px;box-shadow:0 3px 12px rgba(7,35,28,.13);line-height:1.15
 }
 article.card[data-event-start] .cover .date-tab b{font-size:18px;font-variant-numeric:tabular-nums}
-article.card[data-event-start] .cover .date-tab span{font-size:11px;color:#48635a}
-article.card[data-event-start] .cover .date-tab-range .date-tab-part b{font-size:14px}
-article.card[data-event-start] .cover .date-tab-range .date-tab-part span{font-size:10px}
+article.card[data-event-start] .cover .date-tab span,.events-browse #eventGrid .event-date-pill span{font-size:12px;color:#48635a}
+article.card[data-event-start] .cover .date-tab-range .date-tab-part b,.events-browse #eventGrid .event-date-pill.date-tab-range .date-tab-part b{font-size:15px}
+article.card[data-event-start] .cover .date-tab-range .date-tab-part span,.events-browse #eventGrid .event-date-pill.date-tab-range .date-tab-part span{font-size:12px}
 article.card[data-event-start] .cover-cat{background:#173f34;color:#fff;border-radius:7px;font-size:12px;font-weight:700;max-width:calc(100% - 24px);overflow-wrap:anywhere;white-space:normal}
 article.card[data-event-start] .chip-free{background:#73550b;color:#fff}
 article.card[data-event-start] .card-body{padding:16px 16px 14px;gap:9px;min-width:0}
 article.card[data-event-start] .card-meta{color:var(--evc-muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-article.card[data-event-start] h3{font-size:19px;line-height:1.48;font-weight:700;text-align:center;overflow-wrap:anywhere;min-height:0;-webkit-line-clamp:3}
+article.card[data-event-start] h3{font-size:19px;line-height:1.5;font-weight:700;text-align:center;overflow-wrap:anywhere;min-height:0;-webkit-line-clamp:3}
 article.card[data-event-start] .card-when{font-size:13px;line-height:1.55;color:var(--evc-muted);font-weight:700;background:var(--evc-soft);padding:7px 10px;border-radius:8px;overflow-wrap:anywhere}
 article.card[data-event-start] .card-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:auto;align-items:stretch;padding-top:4px}
 article.card[data-event-start] .card-foot>a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;font-size:13px;padding:7px 9px;line-height:1.35;border-radius:9px;overflow-wrap:anywhere}
@@ -79,12 +115,18 @@ article.card[data-event-start] a:focus-visible,.events-browse #eventGrid .event-
 @media(max-width:420px){
  article.card[data-event-start] > .cover,.events-browse #eventGrid .event-thumb-wrap{aspect-ratio:16/8.5}
  article.card[data-event-start] .card-body,.events-browse #eventGrid .event-card-body{padding:12px;gap:8px}
- article.card[data-event-start] h3,.events-browse #eventGrid .event-top h3{font-size:17px}
+ article.card[data-event-start] h3,.events-browse #eventGrid .event-top h3{font-size:clamp(17px,4.65vw,18px)}
  .events-browse #eventGrid .event-top{flex-wrap:wrap}
  .events-browse #eventGrid .event-top>div{flex-basis:100%}
  .events-browse #eventGrid .status{max-width:100%}
- article.card[data-event-start] .cover .date-tab-range .date-tab-part b{font-size:12.5px}
- article.card[data-event-start] .cover .date-tab-range .date-tab-part span{font-size:9.5px}
+ article.card[data-event-start] .cover .date-tab-range .date-tab-part b,.events-browse #eventGrid .event-date-pill.date-tab-range .date-tab-part b{font-size:14px}
+ article.card[data-event-start] .cover .date-tab-range .date-tab-part span,.events-browse #eventGrid .event-date-pill.date-tab-range .date-tab-part span{font-size:12px}
+}
+/* Narrow phones: keep complete action words on a two-column grid. */
+@media(max-width:360px){
+ .events-browse #eventGrid .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .events-browse #eventGrid .actions>a,.events-browse #eventGrid .actions>button{min-width:0;word-break:normal;overflow-wrap:normal;white-space:normal}
+ .events-browse #eventGrid .actions>a.primary,.events-browse #eventGrid .actions>button{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){article.card[data-event-start],.events-browse #eventGrid .event-card{transition:none}}
 </style>`;
@@ -104,6 +146,12 @@ export function refineCatalogCards(html, clockHelpers) {
     return input.replace(oldText,newText);
   }
   let next = replaceOnce(replaceOnce(html,beforeRich,afterRich,'visitor badges'),beforeMetrics,afterMetrics,'visitor metrics');
+  const beforeCover = "<div class=\"meta\">' + escapeHTML(cityAr(event.city)) + ' | ' + cardDateHtml + '</div>";
+  const afterCover = "<div class=\"meta\">' + escapeHTML(cityAr(event.city)) + ' | ' + cardDateHtml + (String(event.image_url || '').includes('/assets/event-covers/') ? '<span class=\"evc-cover-note\">' + 'غلاف توضيحي' + '</span>' : '') + '</div>";
+  next = replaceOnce(next,beforeCover,afterCover,'illustrative cover disclosure');
+  const beforeOrganizer = "(event.venue ? '<br /><span class=\"meta\">' + escapeHTML(event.venue) + '</span>' : '')";
+  const afterOrganizer = "(event.venue && String(event.venue).trim() !== String(event.organizer || event.source_label || '').trim() ? '<br /><span class=\"meta\">' + escapeHTML(event.venue) + '</span>' : '')";
+  next = replaceOnce(next,beforeOrganizer,afterOrganizer,'duplicate organizer venue');
   if (!clockHelpers) return next;
   // The browse shell previously called a fallback collector clock "live".
   // Use the same published-clock helpers and 24 h bound as the site runtime.

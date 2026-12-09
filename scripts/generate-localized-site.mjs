@@ -105,7 +105,7 @@ const catalogEnvelope = JSON.parse(fs.readFileSync(path.join(distDir, 'events-ca
 const catalogEvents = catalogEnvelope.events || [];
 const eventByPath = new Map(catalogEvents.map((event) => [String(event.detail_url || '').replace(/^\.\//, ''), event]));
 for (const event of catalogEvents) {
-  event.title_en = event.title_original || exact[String(event.title || '').trim()] || event.title;
+  event.title_en = normalizeContentText(event.title_original || exact[normalizeContentText(event.title)] || event.title);
 }
 // Same rule, same complete catalog as the Arabic build (see
 // event-title-qualifier.mjs): a recurring event must not ship two pages with
@@ -1638,19 +1638,30 @@ function translateCatalog() {
   const sourcePath = path.join(distDir, 'events-catalog.json');
   if (!fs.existsSync(sourcePath)) return;
   const envelope = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
-  const events = (envelope.events || []).map((event) => ({
+  const events = (envelope.events || []).map((event) => {
+    // Same already-resolved exact title used by the EN event page and cover.
+    // If a translation is not available, preserve the source title rather than inventing one.
+    const resolvedTitle = eventByPath.get(String(event.detail_url || '').replace(/^\.\//, ''))?.title_en || event.title;
+    const title = resolvedTitle && !/[؀-ۿ]/u.test(resolvedTitle) ? resolvedTitle : event.title;
+    return {
     ...event,
+    title,
     city: exact[event.city] || event.city,
     city_label: exact[event.city_label] || event.city || event.city_label,
     category_label: categoryDefinitionByKey(event.category_slug || event.category)?.label_en
       || event.category_label_en
       || exact[event.category_label]
       || event.category_label,
-    summary: `Official listing for ${event.title} in ${event.city || event.city_label || 'Saudi Arabia'}. Check the event page for verified timing, venue, directions, and source details.`,
+    summary: `Official listing for ${title} in ${event.city || event.city_label || 'Saudi Arabia'}. Check the event page for verified timing, venue, directions, and source details.`,
     audience_labels: (event.audience_labels || []).map((audience) => ({ ...audience, label: exact[audience.label] || audience.label })),
+    audience_urls: (event.audience_urls || []).map((audience) => ({ ...audience, label: exact[audience.label] || audience.label })),
+    organizer: translateFeedValue(event.organizer, 'organizer'),
+    venue: translateFeedValue(event.venue, 'venue'),
     ics_url: event.ics_url ? String(event.ics_url).replace(/^\.\//, '/') : event.ics_url,
-    image_url: rewriteCoverUrlForEnglish(event.image_url)
-  }));
+    image_url: rewriteCoverUrlForEnglish(event.image_url),
+    image_alt: String(event.image_url || '').includes('/assets/event-covers/') ? `EventLive illustrative cover for ${title}` : event.image_alt
+    };
+  });
   fs.writeFileSync(path.join(enDir, 'events-catalog.json'), `${JSON.stringify({ ...envelope, locale: 'en-SA', events }, null, 2)}\n`);
 }
 
