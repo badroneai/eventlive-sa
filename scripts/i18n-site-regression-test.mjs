@@ -11,6 +11,7 @@ const redirectTargetFor = (relativePath) => movedEventTargets.get(relativePath) 
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { spawnSync } from 'node:child_process';
 import { load } from 'cheerio';
 
 import { NOINDEX_PUBLIC_PAGES } from './noindex-public-pages.mjs';
@@ -245,7 +246,17 @@ for (const route of registry.routes) {
 }
 
 assert.ok(trustTooltipChecked, 'expected at least one built EN page with a trust tooltip to validate the "\u0622\u062e\u0631 \u062a\u062d\u0642\u0642:" -> "Last verified:" translation fix');
-assert.ok(venueLeakChecked, "expected to find the Dhahran/Children's Museum venue-leak reproduction case (reports/i18n-en-surface.json's top recurring-debt example) among the built EN event pages");
+// The branded Ithra venue now replaces the historical mislabeled value.
+// Keep the all-page negative assertion above, and when live data no longer
+// supplies the historical reproduction, run the real-generator fixture.
+if (!venueLeakChecked) {
+  const fixture = spawnSync(process.execPath,
+    [path.join(process.cwd(), 'scripts/i18n-embedded-venue-fixture-test.mjs')],
+    { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
+  assert.equal(fixture.status, 0, `Embedded venue-label fallback fixture failed:\n${fixture.stdout}\n${fixture.stderr}`);
+  assert.match(fixture.stdout, /I18N_EMBEDDED_VENUE_FIXTURE_OK 3\/3/);
+  console.log(fixture.stdout.trim());
+}
 
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const locCount = [...sitemap.matchAll(/<loc>/g)].length;

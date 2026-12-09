@@ -1131,7 +1131,7 @@ function translateAttributes($) {
 function translateVisibleText($) {
   $('script,style,noscript').removeAttr('lang');
   $('body').find('*').addBack('body').contents().filter((_, node) => node.type === 'text').each((_, node) => {
-    if ($(node).parent().is('script,style,noscript')) return;
+    if ($(node).parent().is('script,style,noscript,.language-switch')) return; // keep the target-language endonym despite cache entries
     const source = $(node).text();
     if (!/[\u0600-\u06ff]/.test(source)) return;
     const translated = translateText(source);

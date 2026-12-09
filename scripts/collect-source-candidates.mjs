@@ -2511,9 +2511,14 @@ function extractIthraAlgoliaEvents(payload, source) {
       hit.thumbnail
     ].find((value) => isUsefulImageUrl(value || '')) || '';
     const description = stripTags(hit.description || hit.short_description || hit.index_content || '');
-    const price = hit.ticket_price === 'free' || /free/i.test(String(hit.ticket_price || ''))
-      ? 'free'
-      : Number(hit.ticket_price) > 0 ? `${Number(hit.ticket_price)} SAR` : priceLabelFromText(website.button_text || '');
+    // A prerequisite admission ticket takes precedence over the activity's own
+    // price; a zero-cost add-on does not imply free public access.
+    const prerequisiteTicket = /\bprerequisite\s+ticket\b/i.test(stripTags(website.button_text || ''));
+    const price = prerequisiteTicket
+      ? 'Requires a prerequisite admission ticket'
+      : hit.ticket_price === 'free' || /free/i.test(String(hit.ticket_price || ''))
+        ? 'free'
+        : Number(hit.ticket_price) > 0 ? `${Number(hit.ticket_price)} SAR` : priceLabelFromText(website.button_text || '');
     const registrationUrl = resolveUrl(hit.ticket_link || hit.registration_link || '', url);
     const category = inferIthraCategory(title, `${description} ${(hit.tags || []).map((tag) => tag?.label || tag?.key || '').join(' ')}`);
     return {

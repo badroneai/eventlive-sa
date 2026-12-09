@@ -28,10 +28,21 @@ function normalizedDateTime(value = '') {
   return text;
 }
 
+// Price labels are an evidence field, not arbitrary marketing prose.
+function exactSinglePrice(label = '') {
+  const text = cleanText(label).replaceAll(',', '');
+  const trailing = text.match(/^(\d+(?:\.\d{1,2})?)\s*(?:sar|usd|ر\.?\s?س|ريال|\$)$/i);
+  const leading = text.match(/^(?:sar|usd|ر\.?\s?س|ريال|\$)\s*(\d+(?:\.\d{1,2})?)$/i);
+  return trailing?.[1] || leading?.[1];
+}
+
 function eventAccessIsFree(event = {}) {
   const label = cleanText(event.price_label);
-  if (/مجاني|free|بدون رسوم/i.test(label)) return true;
-  if (/مدفوع|paid|ريال|sar|ر\.س/i.test(label)) return false;
+  const single = exactSinglePrice(label);
+  if (single !== undefined) return Number(single) === 0;
+  // Conditional membership and prerequisite access are not universal free entry.
+  if (/^(?:free(?: entry| admission| tickets?| ticket - box office)?|complimentary(?: ticketed)? admission|مجاني|مجانية|مجاناً|مجانًا|مجانا|بدون رسوم|دخول مجاني|تذكرة مجانية|تذكرة دخول مجانية بالحجز)(?:\s*[·|]\s*0(?:\.00)?\s*(?:SAR|USD|ريال))?$/i.test(label)) return true;
+  if (/^(?:paid(?: admission)?|مدفوع|مدفوعة)$/i.test(label)) return false;
   return undefined;
 }
 
@@ -55,10 +66,8 @@ function offerValidFrom(event = {}) {
 
 function numericOfferPrice(event = {}) {
   if (eventAccessIsFree(event) === true) return '0';
-  const label = cleanText(event.price_label).replaceAll(',', '');
-  const trailing = label.match(/(\d+(?:\.\d{1,2})?)\s*(?:sar|usd|ر\.?\s?س|ريال|\$)/i);
-  const leading = label.match(/(?:sar|usd|ر\.?\s?س|ريال|\$)\s*(\d+(?:\.\d{1,2})?)/i);
-  return trailing?.[1] || leading?.[1];
+  // A range, starting price or tiered label cannot establish a single exact offer.
+  return exactSinglePrice(event.price_label);
 }
 
 function offerPriceCurrency(event = {}) {

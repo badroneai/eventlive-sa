@@ -87,6 +87,28 @@ assert.equal(ithraEvents[0].price_label, '35 SAR');
 assert.equal(ithraEvents[0].verification_method, 'official-public-algolia-index');
 assert.equal(ithraEvents[0].venue, 'Ithra - Ithra Tower - level 8, Art Studio');
 
+// Fact-only fixture based on the organizer's visible Prerequisite Ticket control;
+// not a captured raw response. Verify precedence without changing other pricing.
+for (const [button, price, expected] of [
+  ['Prerequisite Ticket', 'free', 'Requires a prerequisite admission ticket'],
+  ['Prerequisite Ticket', 20, 'Requires a prerequisite admission ticket'],
+  ['Prerequisite Ticket', 0, 'Requires a prerequisite admission ticket'],
+  ['<span>Prerequisite Ticket</span>', 'Free', 'Requires a prerequisite admission ticket'],
+  ['Free Entry', 'free', 'free'],
+  ['35.00 SAR', 35, '35 SAR']
+]) {
+  const fixtureOutput = extractIthraEvents(JSON.stringify({ hits: [{
+    id: 'test-ithra-price', locale: 'en', title: 'Admission prerequisite fixture',
+    url: 'https://www.ithra.com/en/programme/2026/test-prerequisite',
+    start_timestamp: [1784098800], end_timestamp: [1784106000],
+    website_json: { button_text: button, location: 'Children Museum' },
+    ticket_price: price
+  }] }), { id: 'ithra-events', url: 'https://www.ithra.com/en/programme/2026', owner: 'Ithra' });
+  assert.equal(fixtureOutput.length, 1);
+  assert.equal(fixtureOutput[0].price_label, expected);
+}
+
+
 const visitSaudiSource = {
   id: 'visit-saudi-calendar',
   name: 'Visit Saudi Calendar',

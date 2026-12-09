@@ -88,6 +88,74 @@ export const CURATED_PUBLIC_DUPLICATE_PAIRS = [
       source_confidence: 'approved-source',
       approval_status: 'published'
     }, 'https://informaconnect.com/education-investment-saudi.com/')
+  },
+  // Exact reviewed AlUla programme identities: preserve the PDF discovery records,
+  // but compatibility artifacts must use the more specific official programme.
+  {
+    "kind": "confirmed-same-event-authoritative-primary",
+    "alias": {
+      "id": "event-قصة-بقصة",
+      "title": "قصة بقصة",
+      "organizer": "Royal Commission for AlUla / Experience AlUla",
+      "city": "AlUla",
+      "venue": "Huna Space, AlUla Old Town",
+      "starts_at": "2026-09-24T00:00:00+03:00",
+      "ends_at": "2026-12-31T23:59:00+03:00",
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/events/qissa-bi-qissa",
+      "approval_status": "published"
+    },
+    "primary": {
+      "id": "event-qissa-bi-qissa-swap-a-story",
+      "title": "Qissa bi Qissa (Swap a Story)",
+      "organizer": "Royal Commission for AlUla / Experience AlUla",
+      "city": "AlUla",
+      "venue": "Huna Space, AlUla Old Town",
+      "starts_at": "2026-09-24T00:00:00+03:00",
+      "ends_at": "2026-12-31T23:59:00+03:00",
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range",
+      "source_label": "Experience AlUla Events",
+      "source_url": "https://www.experiencealula.com/en/whats-on/events/qissa-bi-qissa",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/events/qissa-bi-qissa",
+      "approval_status": "published"
+    }
+  },
+  {
+    "kind": "confirmed-same-event-authoritative-primary",
+    "alias": {
+      "id": "event-ُجولة-األطفال-يف-الحِ-جر",
+      "title": "جولة الأطفال في الحِجر",
+      "organizer": "Royal Commission for AlUla / Experience AlUla",
+      "city": "AlUla",
+      "venue": "Hegra Visitor Centre",
+      "starts_at": "2026-11-27T00:00:00+03:00",
+      "ends_at": "2027-01-16T23:59:00+03:00",
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/hegra-childrens-tour",
+      "approval_status": "published"
+    },
+    "primary": {
+      "id": "event-hegra-childrens-tour",
+      "title": "Hegra Children's Tour",
+      "organizer": "Royal Commission for AlUla / Experience AlUla",
+      "city": "AlUla",
+      "venue": "Hegra Visitor Centre",
+      "starts_at": "2026-11-27T00:00:00+03:00",
+      "ends_at": "2027-01-16T23:59:00+03:00",
+      "time_precision": "date-only-defaulted",
+      "date_precision": "explicit-range",
+      "source_label": "Experience AlUla Events",
+      "source_url": "https://www.experiencealula.com/en/whats-on/hegra-childrens-tour",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/hegra-childrens-tour",
+      "approval_status": "published"
+    }
   }
 ];
 
@@ -126,6 +194,12 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
     ));
     if (rawAlias.live_schedule_ready || Number(rawAlias.sessions_count || 0) > 0 || rawAlias.sessions?.length || hasNewAgenda) continue;
     const rescheduled = pair.kind === 'confirmed-reschedule';
+    const authoritativePrimary = pair.kind === 'confirmed-same-event-authoritative-primary';
+    if (authoritativePrimary) {
+      if (['starts_at', 'ends_at', 'time_precision', 'city', 'source_url', 'evidence_url']
+        .some(key => primary[key] !== pair.primary[key])) continue;
+      if (primary.venue !== pair.primary.venue && primary.venue_original !== pair.primary.venue) continue;
+    }
     // Do not collapse a newly enriched or changed public schedule merely
     // because the raw guard still matches a previous snapshot.
     if (rescheduled) {
@@ -148,7 +222,7 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
     // the established old UID and route for subscribers, but generate JSON
     // and ICS from the new normalized dates/venue/precision, not the stale
     // schedule. The original source record remains untouched in the catalog.
-    retainedAliases.push(rescheduled ? {
+    retainedAliases.push((rescheduled || authoritativePrimary) ? {
       ...primary,
       id: alias.id,
       file_slug: aliasSlug,
@@ -168,7 +242,9 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
       evidence_urls: [rawAlias.evidence_url, rawPrimary.evidence_url],
       note: rescheduled
         ? 'Organizer-confirmed reschedule (2026-12-09); historical source retained, legacy public artifacts use the new date-only schedule.'
-        : 'Reviewed same-event identity; both source records retained; primary schedule and precision unchanged.'
+        : authoritativePrimary
+          ? 'Reviewed same-event AlUla programme identity (2026-12-09); PDF discovery retained, legacy public artifacts use the authoritative primary schedule and venue.'
+          : 'Reviewed same-event identity; both source records retained; primary schedule and precision unchanged.'
     });
   }
   const events = publicEvents.filter((event) => !excludedIds.has(event.id));

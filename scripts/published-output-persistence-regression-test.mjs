@@ -183,16 +183,17 @@ if (fs.existsSync(exclusionsPath)) {
       const jsonPath = path.join(root, 'dist', 'events', `${row.slug}.json`);
       assert.ok(fs.existsSync(jsonPath), `${row.id}: original per-event JSON URL must remain available`);
       const retained = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-      const reschedule = CURATED_PUBLIC_DUPLICATE_PAIRS.find(pair => pair.kind === 'confirmed-reschedule'
+      const reviewedPrimary = CURATED_PUBLIC_DUPLICATE_PAIRS.find(pair =>
+        ['confirmed-reschedule', 'confirmed-same-event-authoritative-primary'].includes(pair.kind)
         && pair.alias.id === row.id && pair.primary.id === row.collapsed_onto);
-      if (reschedule) {
+      if (reviewedPrimary) {
         const primarySource = catalogById.get(row.collapsed_onto);
-        // A reschedule is an explicit reviewed exception, never a generic
-        // permission to discard the original date/evidence of other aliases.
-        for (const [record, guard] of [[original, reschedule.alias], [primarySource, reschedule.primary]]) {
-          assert.ok(record, `${row.id}: both reschedule source records must remain`);
+        // A specifically reviewed reschedule or authoritative programme
+        // primary is an exact exception; all other aliases preserve their source.
+        for (const [record, guard] of [[original, reviewedPrimary.alias], [primarySource, reviewedPrimary.primary]]) {
+          assert.ok(record, `${row.id}: both reviewed source records must remain`);
           for (const [field, expected] of Object.entries(guard)) {
-            assert.equal(record[field], expected, `${row.id}: exact reschedule guard ${field} must still match`);
+            assert.equal(record[field], expected, `${row.id}: exact reviewed-primary guard ${field} must still match`);
           }
         }
         assert.equal(retained.id, original.id, 'legacy JSON identity must remain stable');
@@ -200,10 +201,15 @@ if (fs.existsSync(exclusionsPath)) {
         assert.equal(retained.detail_url, `./events/${row.slug}.html`);
         assert.equal(retained.calendar_url, `./events/${row.slug}.ics`);
         for (const field of ['source_url', 'evidence_url', 'starts_at', 'ends_at', 'time_precision', 'date_precision', 'venue']) {
-          assert.equal(retained[field], primary[field], `${row.id}: rescheduled legacy JSON must use current primary ${field}`);
+          assert.equal(retained[field], primary[field], `${row.id}: reviewed legacy JSON must use current primary ${field}`);
         }
         for (const field of ['starts_at', 'ends_at', 'time_precision', 'date_precision']) {
-          assert.equal(primary[field], reschedule.primary[field], `${row.id}: current primary ${field} must be exact reviewed evidence`);
+          assert.equal(primary[field], reviewedPrimary.primary[field], `${row.id}: current primary ${field} must be exact reviewed evidence`);
+        }
+        if (reviewedPrimary.kind === 'confirmed-same-event-authoritative-primary') {
+          assert.ok([primary.city, primary.city_label].includes(retained.city), `${row.id}: current primary city must carry through legacy JSON`);
+          assert.equal(retained.official_sessions_count, primary.official_sessions_count);
+          assert.ok(!/(?:Jeddah|جدة)/.test(retained.venue_address || ''), 'stale city address must not survive');
         }
       } else {
         for (const field of ['id', 'source_url', 'evidence_url', 'starts_at', 'ends_at', 'time_precision']) {
@@ -214,9 +220,9 @@ if (fs.existsSync(exclusionsPath)) {
       assert.ok(fs.existsSync(icsPath), `${row.id}: original per-event calendar URL must remain available`);
       const calendar = fs.readFileSync(icsPath, 'utf8');
       assert.ok(calendar.includes('BEGIN:VCALENDAR') && calendar.includes(`UID:${row.id}@eventme.live`), `${row.id}: compatibility calendar must retain the original event identity`);
-      if (reschedule) {
-        const firstDay = reschedule.primary.starts_at.slice(0, 10).replace(/-/g, '');
-        const exclusiveEnd = new Date(Date.parse(reschedule.primary.ends_at.slice(0, 10) + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10).replace(/-/g, '');
+      if (reviewedPrimary) {
+        const firstDay = reviewedPrimary.primary.starts_at.slice(0, 10).replace(/-/g, '');
+        const exclusiveEnd = new Date(Date.parse(reviewedPrimary.primary.ends_at.slice(0, 10) + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10).replace(/-/g, '');
         assert.ok(calendar.includes(`DTSTART;VALUE=DATE:${firstDay}`), 'legacy ICS must carry the current date-only start');
         assert.ok(calendar.includes(`DTEND;VALUE=DATE:${exclusiveEnd}`), 'legacy ICS must carry the current exclusive day end');
         assert.doesNotMatch(calendar, /(?:^|\n)DT(?:START|END):/, 'legacy ICS must not claim unconfirmed hours');

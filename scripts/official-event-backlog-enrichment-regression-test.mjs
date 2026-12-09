@@ -89,6 +89,24 @@ const isReviewedIthraExhibition = (event) => event.id === 'event-tafasahu-make-r
   event.program_outline?.source_method === 'primary-source-review';
 const isReviewedIthraBridge = (event) => event.id === 'event-bridge-to-the-chinese-language' &&
   event.program_outline?.source_method === 'official-page-session-list';
+// Exact source-reviewed rows override the index only while their reviewed
+// method is present. Other Ithra rows retain the existing index contract.
+const REVIEWED_ITHRA = new Map([
+  ['event-workshop-at-the-library', ['primary-source-review', 'workshop-library',
+    'Two unsupported Dec 12 sessions removed; complete latest schedule still under review.', 'free']],
+  ['event-ithra-readers-club', ['primary-source-review', 'ithra-readers-club-arabic',
+    'Last listed historical session; no future schedule announced.', '230 SAR']],
+  ['event-in-praise-of-the-artisan', ['primary-source-factual-review', 'ithra-museum/praise-artisan',
+    'Existing official sessions retained; availability not verified.', 'Requires a prerequisite admission ticket']],
+  ['event-imagination-oasis', ['primary-source-factual-review', 'childrens-museum/imagination-oasis',
+    'Existing official sessions retained; availability not verified.', 'Requires a prerequisite admission ticket']],
+  ['event-childrens-museum', ['primary-source-factual-review', 'childrens-museum',
+    'Existing official sessions retained; availability not verified.', 'Admission varies by age and membership']]
+]);
+function reviewedIthra(event) {
+  const row=REVIEWED_ITHRA.get(event.id);
+  return row && event.program_outline?.source_method === row[0] ? row : null;
+}
 for (const event of ithraEvents) {
   if (isReviewedIthraBridge(event)) {
     const source = 'https://www.ithra.com/en/programme/2026/bridges-world/bridge-chinese-language?open-popup=true';
@@ -110,6 +128,18 @@ for (const event of ithraEvents) {
       assert.equal(session.ends_at, day + 'T20:00:00+03:00');
       assert.equal(session.source_url, source);
     }
+    continue;
+  }
+  const reviewed = reviewedIthra(event);
+  if (reviewed) {
+    const source = 'https://www.ithra.com/en/programme/2026/' + reviewed[1];
+    assert.equal(event.source_url, source);
+    assert.equal(event.evidence_url, source);
+    assert.equal(event.program_outline.source_url, source);
+    assert.equal(event.program_outline.provider, 'Ithra Events');
+    assert.equal(event.city, 'Dhahran');
+    assert.equal(event.price_label, reviewed[3]);
+    assert.equal(event.program_outline.faqs.live_schedule_status, reviewed[2]);
     continue;
   }
   if (!isReviewedIthraExhibition(event)) {
@@ -151,7 +181,9 @@ const describesSessionSchedule = (event) => isReviewedIthraExhibition(event)
   ? event.program_outline?.faqs?.live_schedule_status === 'Existing official sessions retained.'
   : isReviewedIthraBridge(event)
     ? event.program_outline?.faqs?.live_schedule_status === 'Six specific official timed sessions; no continuous attendance window.'
-    : SESSION_STATUS_SHAPES.some((shape) => shape.test(event.program_outline?.faqs?.live_schedule_status || ''));
+    : reviewedIthra(event)
+      ? event.program_outline?.faqs?.live_schedule_status === reviewedIthra(event)[2]
+      : SESSION_STATUS_SHAPES.some((shape) => shape.test(event.program_outline?.faqs?.live_schedule_status || ''));
 assert.equal(
   ithraEvents.every(describesSessionSchedule),
   true,

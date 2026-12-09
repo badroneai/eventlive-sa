@@ -28,6 +28,7 @@ const templateInputs = [
   'scripts/run-smart-build.mjs',
   'scripts/incremental-build-utils.mjs',
   'scripts/generate-site.mjs',
+  'scripts/session-calendar-pilot.mjs',
   'scripts/generate-localized-site.mjs',
   'scripts/arabic-normalize.mjs',
   'scripts/audience-utils.mjs',
