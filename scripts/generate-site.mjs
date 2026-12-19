@@ -1526,7 +1526,6 @@ function platformOrganizationJsonLd() {
     '@id': `${siteUrl}/#organization`,
     name: platformName,
     alternateName: 'إيفنت لايف',
-    legalName: 'مؤسسة سميرة محمد السلمان للاتصالات وتقنية المعلومات',
     url: `${siteUrl}/`,
     logo: {
       '@type': 'ImageObject',
@@ -5498,7 +5497,7 @@ ${header('./')}
     <article class="activation-card"><h2>القيمة التي نقدمها</h2><p>EventLive ليس سوق تذاكر ولا قائمة روابط. القيمة الأساسية هي حقيقة الحضور في الوقت المناسب: العد التنازلي، حالة الفعالية، الجلسات، المكان، الاتجاهات، ورابط المصدر.</p></article>
     <article class="activation-card"><h2>كيف نحافظ على الثقة</h2><p>كل فعالية عامة تحمل مصدرًا أو دليلًا قابلًا للفحص. مصادر الاكتشاف لا تتحول تلقائيًا إلى حقائق منشورة، والتفاصيل غير المعروفة لا تعرض على أنها مؤكدة.</p></article>
     <article class="activation-card"><h2>كيف تتجدد البيانات</h2><p>تعمل دورة آلية كل ست ساعات لجمع التغييرات، منع التكرار، التحقق من الوقت والمدينة، إعادة بناء العربية والإنجليزية، ثم نشر الموقع بعد عبور اختبارات الجودة.</p></article>
-    <article class="activation-card"><h2>الجهة المشغلة والتواصل</h2><p>تشغل المنصة مؤسسة سميرة محمد السلمان للاتصالات وتقنية المعلومات. للتواصل أو تزويدنا ببرنامج فعالية رسمي: <a href="mailto:hello@eventme.live">hello@eventme.live</a>.</p></article>
+    <article class="activation-card"><h2>الجهة المشغلة والتواصل</h2><p>تشغّل إلكسار منصة إيفنت لايف. للتواصل أو تزويدنا ببرنامج فعالية رسمي: <a href="mailto:hello@eventme.live">hello@eventme.live</a>.</p></article>
   </div></section>
   <section class="section"><div class="wrap"><article class="readiness"><h2>ابدأ من احتياجك</h2><p>تصفح الفعاليات، ابدأ من مدينتك، أو أرسل برنامج فعالية رسميًا ليظهر للحضور بصفحة وجدول حي.</p><div class="activation-actions"><a class="cta" href="./events.html">تصفح الفعاليات</a><a class="cta" href="./cities.html">اختر المدينة</a><a class="cta" href="./organizers.html">للمنظمين</a><a class="cta" href="./guides.html">الأدلة</a></div></article></div></section>
 </main>
