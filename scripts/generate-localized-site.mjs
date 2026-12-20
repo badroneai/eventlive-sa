@@ -111,6 +111,14 @@ for (const entry of Object.values(contentTranslations.entries || {})) {
   if (!source || !text) continue;
   if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !exact[text]) exact[text] = source;
   else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !exact[source]) exact[source] = text;
+  // The Arabic pages print Western digits ("1448هـ") while the source and the
+  // cache key keep Arabic-Indic ones ("١٤٤٨هـ"). Without this alias the visible
+  // heading missed the cache and stayed Arabic while <title>, JSON-LD and the
+  // meta description (looked up by the raw source) used the English text.
+  if (entry.source_lang === 'ar' && entry.target_lang === 'en') {
+    const western = source.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+    if (western !== source && !exact[western]) exact[western] = text;
+  }
 }
 // Single source of truth: scripts/owner-only-pages.mjs (see OWNER_ONLY_PAGES doc
 // comment there — do not reintroduce a locally hand-rolled list here).

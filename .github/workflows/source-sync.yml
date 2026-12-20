@@ -280,6 +280,9 @@ jobs:
           # impressions returned 444 clicks. A snippet may not claim a state the page
           # is not in. Reads dist/ only, <2s.
           npm run test:snippet-honesty
+          # 2026-12-20: Arabic-Indic digits in a title left the EN heading Arabic while
+          # the description used the English title. Real-generator fixture, ~20s.
+          npm run test:snippet-honesty-fixture
           # 2026-09-03: 1,175 finished event pages rendered a session chip reading
           # "قادمة", and 692 pages told the reader the page exists to serve search
           # engines. Reads dist/ only, <2s.
