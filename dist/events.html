@@ -1148,6 +1148,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       <details class="filter-drawer" id="catalogFilterDrawer" open="">
         <summary>تصفية وترتيب</summary>
         <div class="filter-grid">
+          <input id="eventSearchDate" type="date" aria-label="اليوم بتوقيت الرياض">
           <select id="cityFilter" aria-label="تصفية حسب المدينة"><option value="">كل المدن</option></select>
           <select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="">كل التصنيفات</option></select>
           <select id="audienceFilter" aria-label="تصفية حسب فئة الجمهور"><option value="">كل الفئات</option></select>
@@ -1216,6 +1217,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     const controls = {
       search: document.getElementById('eventSearch'),
       city: document.getElementById('cityFilter'),
+      day: document.getElementById('eventSearchDate'),
       category: document.getElementById('categoryFilter'),
       audience: document.getElementById('audienceFilter'),
       status: document.getElementById('statusFilter'),
@@ -1251,7 +1253,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     function updateFilterDrawerLabel() {
       if (!filterDrawer) return;
       const summary = filterDrawer.querySelector('summary');
-      const activeCount = [controls.city, controls.category, controls.audience, controls.status]
+      const activeCount = [controls.city, controls.day, controls.category, controls.audience, controls.status]
         .filter((control) => control && control.value).length + (controls.sort && controls.sort.value !== 'smart' ? 1 : 0);
       summary.textContent = activeCount ? 'تصفية وترتيب (' + activeCount + ')' : 'تصفية وترتيب';
     }
@@ -1454,7 +1456,13 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     }
 
     function downloadSavedCalendar(records) {
-      const rows = Object.values(records).sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime());
+      const rows = Object.values(records).map(saved => {
+        // Leave every other saved event unchanged. For this corrected legacy
+        // record require current verified recurrence rather than a stale copy.
+        if (saved.id !== 'event-منتصف-النهار-يف-طنطورة') return saved;
+        const current = events.find(event => event.id === saved.id);
+        return current?.calendar_recurrence ? { ...eventSaveRecord(current), calendar_recurrence: current.calendar_recurrence } : null;
+      }).filter(Boolean).sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
       if (!rows.length) return;
       const lines = [
         'BEGIN:VCALENDAR',
@@ -1469,8 +1477,9 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
           'BEGIN:VEVENT',
           'UID:' + escapeIcsClient(event.id) + '@eventme.live',
           'DTSTAMP:' + formatIcsDateClient(new Date().toISOString()),
-          'DTSTART:' + formatIcsDateClient(event.starts_at),
-          'DTEND:' + formatIcsDateClient(event.ends_at),
+          'DTSTART:' + formatIcsDateClient(event.calendar_recurrence?.start || event.starts_at),
+          'DTEND:' + formatIcsDateClient(event.calendar_recurrence?.end || event.ends_at),
+          ...(event.calendar_recurrence?.rule === 'FREQ=DAILY;COUNT=8' ? ['RRULE:' + event.calendar_recurrence.rule] : []),
           'SUMMARY:' + escapeIcsClient(event.title),
           'LOCATION:' + escapeIcsClient([event.venue, event.city].filter(Boolean).join(' - ')),
           'DESCRIPTION:' + escapeIcsClient([event.organizer, event.category, event.live_schedule_ready ? 'الجدول الحي جاهز' : 'الجدول الحي قيد التفعيل'].filter(Boolean).join(' | ')),
@@ -1674,6 +1683,12 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
         const haystack = normalizeSearchText([event.title, event.organizer, event.city, cityAr(event.city), event.venue, event.venue_address, event.category, audienceText, (event.tags || []).join(' ')].join(' '));
         if (targetCity ? event.city !== targetCity : (query && !haystack.includes(query))) return false;
         if (controls.city.value && event.city !== controls.city.value) return false;
+        if (controls.day.value) {
+          const day = Date.parse(controls.day.value + 'T00:00:00+03:00');
+          const start = Date.parse(event.starts_at);
+          const end = Date.parse(event.ends_at);
+          if (![day,start,end].every(Number.isFinite) || !(start < day + 86400000 && end > day)) return false;
+        }
         if (controls.category.value && categoryAr(event.category) !== controls.category.value) return false;
         if (controls.audience.value && !(event.audiences || []).includes(controls.audience.value)) return false;
         if (controls.status.value && status.key !== controls.status.value) return false;
@@ -1761,7 +1776,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       updateSaveButtons();
     }
 
-    [controls.search, controls.city, controls.category, controls.audience, controls.status, controls.sort].forEach((control) => control.addEventListener('input', () => {
+    [controls.search, controls.city, controls.day, controls.category, controls.audience, controls.status, controls.sort].forEach((control) => control.addEventListener('input', () => {
       resetVisibleCatalog();
       updateFilterDrawerLabel();
       renderEvents();
@@ -1769,6 +1784,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     controls.reset.addEventListener('click', () => {
       controls.search.value = '';
       controls.city.value = '';
+      controls.day.value = '';
       controls.category.value = '';
       controls.audience.value = '';
       controls.status.value = '';
@@ -2035,6 +2051,11 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     function applyInitialSearchQuery() {
       const params = new URLSearchParams(window.location.search);
       const query = (params.get('q') || params.get('search') || params.get('query') || '').trim();
+      const city = params.get('city');
+      const day = params.get('day');
+      if (city && [...controls.city.options].some(option => option.value === city)) controls.city.value = city;
+      if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) controls.day.value = day;
+      updateFilterDrawerLabel();
       if (!query || !controls.search) return;
       controls.search.value = query;
       controls.search.setAttribute('data-initial-query', query);

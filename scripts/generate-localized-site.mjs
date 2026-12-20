@@ -1,3 +1,4 @@
+import { tantoraEnglish } from './tantora-source-correction.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,6 +57,7 @@ const incrementalBuild = requestedIncrementalBuild
   && fs.existsSync(enDir)
   && storedFingerprint === translationFingerprint;
 const exact = JSON.parse(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json'), 'utf8'));
+exact['اليوم بتوقيت الرياض'] = 'Date in Riyadh';
 for (const category of CATEGORY_TAXONOMY) exact[category.label_ar] = category.label_en;
 // City-profiles place category chips (data/city_places.json) — same
 // registration idiom as CATEGORY_TAXONOMY above, feeding the generic
@@ -100,6 +102,7 @@ for (const entry of Object.values(contentTranslations.entries || {})) {
 }
 // Single source of truth: scripts/owner-only-pages.mjs (see OWNER_ONLY_PAGES doc
 // comment there — do not reintroduce a locally hand-rolled list here).
+Object.assign(exact, tantoraEnglish);
 const ownerOnly = OWNER_ONLY_PAGES;
 const catalogEnvelope = JSON.parse(fs.readFileSync(path.join(distDir, 'events-catalog.json'), 'utf8'));
 const catalogEvents = catalogEnvelope.events || [];

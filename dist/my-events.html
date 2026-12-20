@@ -765,6 +765,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
           </div>
           <div class="actions">
             <button type="button" id="downloadSaved">تنزيل تقويم السجل</button>
+            <p id="calendarExportStatus" role="status"></p>
             <button type="button" id="clearSaved">مسح السجل</button>
           </div>
         </div>
@@ -872,6 +873,31 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       return String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
     }
 
+    async function exportSavedCalendar() {
+      const rows = Object.values(readSavedEvents());
+      const status = document.getElementById('calendarExportStatus');
+      status.textContent = '';
+      const correctedId = 'event-منتصف-النهار-يف-طنطورة';
+      if (!rows.some(row => row.id === correctedId)) return downloadCalendar(rows);
+      controls.download.disabled = true;
+      try {
+        const response = await fetch('./events-catalog.json');
+        if (!response.ok) throw new Error('catalog unavailable');
+        const current = (await response.json()).events.find(event => event.id === correctedId);
+        const recurrence = current?.calendar_recurrence;
+        if (current?.city !== 'AlUla' || recurrence?.rule !== 'FREQ=DAILY;COUNT=8' ||
+            !formatIcsDate(recurrence.start) || !formatIcsDate(recurrence.end)) throw new Error('unverified schedule');
+        downloadCalendar(rows.map(row => row.id === correctedId
+          ? { ...row, title: current.title, city: current.city, venue: current.venue,
+              starts_at: recurrence.start, ends_at: recurrence.end, recurrence: recurrence.rule }
+          : row));
+      } catch {
+        status.textContent = document.documentElement.lang.startsWith('en')
+          ? 'The verified Tantora schedule could not be loaded. No calendar was downloaded.'
+          : 'تعذّر تحميل جدول طنطورة الموثّق. لم يُنزّل التقويم.';
+      } finally { controls.download.disabled = false; }
+    }
+
     function downloadCalendar(rows) {
       if (!rows.length) return;
       const lines = ['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','METHOD:PUBLISH','PRODID:-//EventLive//My Events//AR','X-WR-CALNAME:EventLive | فعالياتي'];
@@ -882,6 +908,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
           'DTSTAMP:' + formatIcsDate(new Date().toISOString()),
           'DTSTART:' + formatIcsDate(event.starts_at),
           'DTEND:' + formatIcsDate(event.ends_at),
+          ...(event.recurrence === 'FREQ=DAILY;COUNT=8' ? ['RRULE:' + event.recurrence] : []),
           'SUMMARY:' + escapeIcs(event.title),
           'LOCATION:' + escapeIcs([event.venue, event.city].filter(Boolean).join(' - ')),
           'DESCRIPTION:' + escapeIcs([event.organizer, event.category, event.live_schedule_ready ? 'الجدول الحي جاهز' : 'الجدول الحي قيد التفعيل'].filter(Boolean).join(' | ')),
@@ -953,7 +980,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       const button = event.target.closest('[data-remove]');
       if (button) removeSavedEvent(button.dataset.remove);
     });
-    controls.download.addEventListener('click', () => downloadCalendar(Object.values(readSavedEvents())));
+    controls.download.addEventListener('click', exportSavedCalendar);
     controls.clear.addEventListener('click', () => { writeSavedEvents({}); render(); });
     render();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

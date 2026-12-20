@@ -1,3 +1,4 @@
+import { correctLegacyTantora, tantoraRecurrence } from './tantora-source-correction.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import crypto from 'node:crypto';
 import { renderNeutralCover } from './neutral-event-cover.mjs';
@@ -1194,7 +1195,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     venue: raw.venue || previous.venue || normalizedCity,
     venue_address: raw.venue_address || previous.venue_address || raw.venue || normalizedCity
   }, venueRegistry);
-  const venueCoordinates = coordinatesQuery(venueLocation);
+  const venueCoordinates = tantoraRecurrence(raw) ? null : coordinatesQuery(venueLocation);
   const detailUrl = `./events/${fileSlug}.html`;
   const imageCandidate = raw.cached_image_url || previous.cached_image_url || raw.image_url || raw.image || previous.image_url || '';
   const suppressReviewedCrop = isReviewedMismatchedCrop(raw.id || previous.id, imageCandidate);
@@ -1338,7 +1339,7 @@ function buildEvents() {
   const ended = readJson('data/source_ended_events.json', { ended_events: [] }).ended_events || [];
   const demoEvent = includeDemoEvent ? makeDemoEvent(readJson('data/demo_program.json', {})) : null;
   const rawEvents = [
-    ...catalog.map((event) => [event, 'catalog']),
+    ...catalog.map((event) => [correctLegacyTantora(event), 'catalog']),
     ...ended.map((event) => [event, 'ended']),
     ...(demoEvent ? [[demoEvent, 'demo']] : [])
   ];
@@ -2935,7 +2936,12 @@ function icsEventBoundaries(event) {
 }
 
 function renderIcsEvent(event) {
-  const boundaries = icsEventBoundaries(event);
+  const recurrence = tantoraRecurrence(event);
+  // A reviewed recurrence must not degrade into one misleading multi-day event.
+  if (event.source_correction?.id === 'tantora-2026-12-20' && !recurrence) return '';
+  const boundaries = recurrence
+    ? [`DTSTART:${icsDate(recurrence.start)}`, `DTEND:${icsDate(recurrence.end)}`, `RRULE:${recurrence.rule}`]
+    : icsEventBoundaries(event);
   if (!boundaries.length) return '';
 
   return [
@@ -2944,7 +2950,7 @@ function renderIcsEvent(event) {
     `DTSTAMP:${icsDate(buildAt)}`,
     ...boundaries,
     `SUMMARY:${icsText(event.title)}`,
-    `DESCRIPTION:${icsText(event.summary)}`,
+    `DESCRIPTION:${icsText(recurrence ? event.summary + '\n' + recurrence.source : event.summary)}`,
     `LOCATION:${icsText(event.venue_address || event.venue || event.city)}`,
     `URL:${absoluteUrl(event.detail_url)}`,
     'END:VEVENT'
@@ -4186,6 +4192,7 @@ function writeCatalogFiles(events) {
     starts_at: event.starts_at,
     ends_at: event.ends_at,
     time_precision: event.time_precision || 'unknown',
+    ...(tantoraRecurrence(event) ? { calendar_recurrence: tantoraRecurrence(event) } : {}),
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -6305,13 +6312,23 @@ function homeTickerEvent(event) {
   };
 }
 
+function scopedSearchDay(value, endExclusive = false) {
+  const time = dateValue(value)?.getTime();
+  return Number.isFinite(time)
+    ? new Date(time + 10800000 - (endExclusive ? 1 : 0)).toISOString().slice(0, 10)
+    : '';
+}
+
 function homeSearchEvent(event) {
   return {
     t: event.title,
     c: event.city_label || cityLabel(event.city),
     k: event.city,
     d: formatShortDate(event.starts_at),
-    u: compactEventUrl(event)
+    from: scopedSearchDay(event.starts_at),
+    to: scopedSearchDay(event.ends_at, true),
+    u: compactEventUrl(event),
+    ...(event.source_correction?.id === 'tantora-2026-12-20' ? { a: [event.venue, event.title_original, ...(event.tags || [])].join(' ') } : {})
   };
 }
 
@@ -7420,6 +7437,8 @@ function patchHomePage(events) {
     .replace(/<p>[\d,]+\s+فعالية من\s+[\d,]+\s+مصدرًا مسجلًا · آخر مزامنة:[^<]*<\/p>/, `<p>${events.length} فعالية من ${sourceCount} مصدرًا مسجلًا · آخر مزامنة: ${formatDate(buildAt)} بتوقيت الرياض</p>`)
     .replace(/var ticker = [\s\S]*?;\n\s*var cdD =/, `var ticker = ${scriptValue(ticker)};\n      var cdD =`)
     .replace(/var searchData = [\s\S]*?;\n\s*var input =/, `var searchData = ${scriptValue(searchData)};\n      var input =`)
+    .replace('norm(row.c).indexOf(q) !== -1)) hits.push(row);', 'norm(row.c).indexOf(q) !== -1 || norm(row.a).indexOf(q) !== -1)) hits.push(row);')
+    .replace('var q = norm(input.value.trim());', "var q = norm(input.value.trim()).replace(/\\s+/g, ' ');")
     .replace(/<div class="board-single" id="boardSingle"[^>]*>/, boardSingleOpenTag)
     .replace(/<section class="board-live" id="boardLive"[^>]*>[\s\S]*?<\/section>/, homeBoardLiveSection(liveBoardCards))
     .replace(/<section class=\"h-section\" id=\"(?:tomorrow|week|month)\"[^>]*>[\s\S]*?<\/section>\s*/g, '')
@@ -7561,6 +7580,11 @@ function patchEventsBrowsePage(events) {
     function applyInitialSearchQuery() {
       const params = new URLSearchParams(window.location.search);
       const query = (params.get('q') || params.get('search') || params.get('query') || '').trim();
+      const city = params.get('city');
+      const day = params.get('day');
+      if (city && [...controls.city.options].some(option => option.value === city)) controls.city.value = city;
+      if (day && /^\\d{4}-\\d{2}-\\d{2}$/.test(day)) controls.day.value = day;
+      updateFilterDrawerLabel();
       if (!query || !controls.search) return;
       controls.search.value = query;
       controls.search.setAttribute('data-initial-query', query);
