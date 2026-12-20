@@ -6479,7 +6479,9 @@ function homeEventCard(event, shelfSlot = null) {
     ? `<time datetime="${escapeHtml(event.starts_at)}" dir="ltr">${escapeHtml(new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
       }).format(agendaStart))}</time><small>وقت البداية</small>`
-    : '<span class="city-agenda-unconfirmed">وقت غير مؤكد</span>';
+    // The card's own when-line already says «وقت غير مؤكد»; the clock column
+    // shows a neutral dash so the same words are not printed twice per card.
+    : '<span class="city-agenda-unconfirmed" aria-hidden="true">--:--</span><small>وقت البداية</small>';
   const agendaSource = safeHref(event.evidence_url || event.source_url);
 
   return `<article class="card" data-event-start="${escapeHtml(displayEvent.starts_at || '')}" data-event-end="${escapeHtml(displayEvent.ends_at || displayEvent.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
