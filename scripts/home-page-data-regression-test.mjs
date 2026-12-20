@@ -2,6 +2,9 @@ import './home-program-precision-regression-test.mjs';
 import { getEventRuntime } from './event-kind-utils.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
+import { chromium } from 'playwright';
 import path from 'node:path';
 import { compareAttendancePriority } from './event-priority.mjs';
 
@@ -85,7 +88,6 @@ assert.equal(ticker.length, Math.min(120, upcoming.length), 'home ticker must be
 assert.equal(searchData[0].t, events[0].title, 'home search order must follow events.json');
 assert.equal(searchData[0].k, events[0].city, 'home search rows must preserve the canonical city key');
 assert.match(html, /function cityIntent\(v\)/, 'home search must recognize exact city intent');
-assert.match(html, /events\.html\?q=' \+ encodeURIComponent\(input\.value\.trim\(\)\)/, 'home Enter search must preserve the query');
 if (ticker.length) {
   // WO-3: display order derives from the unified attendance-priority rule
   // in scripts/event-priority.mjs (generate-site.mjs's patchHomePage sorts
@@ -105,8 +107,6 @@ assert.ok(itemList, 'home page must include ItemList JSON-LD');
 assert.equal(itemList.numberOfItems, upcoming.length, 'home ItemList JSON-LD must reflect upcoming count');
 assert.ok(itemList.itemListElement.every((item) => String(item.url || '').startsWith('https://eventme.live/')), 'home ItemList URLs must be canonical');
 
-console.log('home-page-data-regression-test: ok');
-
 const ongoingStrip = html.match(/<section class="ongoing-strip"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
 assert.ok(ongoingStrip, 'home must keep an ongoing-program strip that can be refreshed');
 const ongoingLinks = [...ongoingStrip.matchAll(/href="\.\/events\/([^"#]+)\.html"/g)].map((match) => match[1]);
@@ -117,3 +117,79 @@ for (const slug of ongoingLinks) {
     `${slug}: ongoing-program strip must only offer current program windows`);
 }
 assert.equal(ongoingLinks.length, Math.min(5, upcoming.filter((event) => event.event_kind === 'program' && getEventRuntime(event, now).status.key === 'ongoing').length), 'ongoing strip must refresh its membership from current events');
+
+// Assert what navigation delivers, not the syntax of the query builder. Serve
+// the built pages and their catalogs locally; the full-search fallback and
+// Enter must preserve the same scope, including filters without a query.
+const localePrefixes = ['', '/en'];
+const assets = new Map();
+for (const prefix of localePrefixes) {
+  for (const file of ['index.html', 'events.html', 'events-catalog.json']) {
+    const route = `${prefix}/${file}`;
+    assets.set(route, fs.readFileSync(path.join(distDir, route.slice(1))));
+  }
+}
+const server = createServer((request, response) => {
+  const url = new URL(request.url, 'http://127.0.0.1');
+  const asset = assets.get(url.pathname);
+  if (!asset) return response.writeHead(404).end();
+  const contentType = url.pathname.endsWith('.json') ? 'application/json' : 'text/html';
+  response.writeHead(200, { 'content-type': `${contentType}; charset=utf-8` }).end(asset);
+});
+const cases = [
+  { action: 'Enter', query: '  طنطورة  & + / ? # %  ' },
+  { action: 'Enter', query: '  طنطورة  & + / ? # %  ', city: 'AlUla', day: '2026-12-20' },
+  { action: 'click', query: '  غير موجود QA & + / ? # %  ', city: 'AlUla', day: '2026-12-20' },
+  { action: 'Enter', query: '   ', city: 'AlUla', day: '2026-12-20' },
+  { action: 'click', query: '', city: 'AlUla', day: '2099-01-31' },
+  { action: 'Enter', query: '' },
+];
+let browser;
+let browserChecks = 0;
+try {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  // CI uses its installed Playwright Chromium; local runs may choose Chrome.
+  browser = await chromium.launch({ headless: true, channel: process.env.EVENTLIVE_PLAYWRIGHT_CHANNEL || undefined });
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    timezoneId: 'America/Los_Angeles',
+    serviceWorkers: 'block'
+  });
+  await context.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    return url.origin === origin ? route.continue() : route.abort();
+  });
+  const page = await context.newPage();
+  for (const prefix of localePrefixes) {
+    for (const { action, query, city = '', day = '' } of cases) {
+      const label = `${prefix || '/ar'} ${action} ${JSON.stringify({ query, city, day })}`;
+      await page.goto(`${origin}${prefix}/index.html`);
+      const search = page.locator('#homeSearch');
+      await search.fill(query);
+      if (city) await page.locator('#homeSearchCity').selectOption(city);
+      if (day) await page.locator('#homeSearchDate').fill(day);
+      const destination = `${prefix}/events.html`;
+      await Promise.all([
+        page.waitForURL((url) => url.pathname === destination),
+        action === 'Enter' ? search.press('Enter') : page.locator('#searchResults a[href^="./events.html?"]').click()
+      ]);
+      const url = new URL(page.url());
+      const expected = { ...(query.trim() && { q: query.trim() }), ...(city && { city }), ...(day && { day }) };
+      assert.equal(url.origin, origin, `${label}: stays on the same origin`);
+      assert.equal(url.hash, '', `${label}: query characters must not escape into a fragment`);
+      assert.deepEqual([...url.searchParams].sort(), Object.entries(expected).sort(), `${label}: decoded search parameters`);
+      await page.waitForFunction(({ q, c, d }) => (
+        document.querySelector('#eventSearch')?.value === q &&
+        document.querySelector('#cityFilter')?.value === c &&
+        document.querySelector('#eventSearchDate')?.value === d
+      ), { q: query.trim(), c: city, d: day });
+      browserChecks += 1;
+    }
+  }
+} finally {
+  await browser?.close();
+  if (server.listening) await new Promise((resolve) => server.close(resolve));
+}
+console.log(`home-page-data-regression-test: ok (${browserChecks} Arabic/English browser navigation checks)`);
