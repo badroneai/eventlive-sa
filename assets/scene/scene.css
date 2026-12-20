@@ -4,11 +4,11 @@
 @font-face{font-family:SCAlex;src:url(alexandria.woff2) format('woff2');font-weight:200 900;font-display:swap}
 html[data-scene]{
   --sc-paper:#fbfaf8;--sc-ink:#151619;--sc-sub:#545759;--sc-line:#dbdbd9;--sc-tone:#344711;--sc-tint:#f1f1ec;
-  --sc-lime:#d5fc59;--sc-font:SCManrope,SCReadex,Arial,sans-serif;--sc-head:SCManrope,SCAlex,Arial,sans-serif;
+  --sc-lime:#d5fc59;--sc-signal:#d62238;--sc-font:SCManrope,SCReadex,Arial,sans-serif;--sc-head:SCManrope,SCAlex,Arial,sans-serif;
   --sc-pad:max(5vw, (100vw - 1330px)/2); color-scheme:light; background:var(--sc-paper)
 }
 html[data-scene][data-theme=dark]{
-  --sc-paper:#101114;--sc-ink:#fafaf6;--sc-sub:#b9bbc2;--sc-line:#303236;--sc-tone:var(--sc-lime);--sc-tint:#1e1f23;color-scheme:dark
+  --sc-signal:#ff4853;--sc-paper:#101114;--sc-ink:#fafaf6;--sc-sub:#b9bbc2;--sc-line:#303236;--sc-tone:var(--sc-lime);--sc-tint:#1e1f23;color-scheme:dark
 }
 html[data-scene] body{
   margin:0;background:var(--sc-paper)!important;color:var(--sc-ink);font:400 15px/1.6 var(--sc-font);-webkit-font-smoothing:antialiased
@@ -23,9 +23,37 @@ html[data-scene] header :is(.head-in,.nav){
   width:100%!important;min-height:0!important;height:76px;gap:12px!important;padding:0 var(--sc-pad)!important
 }
 html[data-scene] header .brand{min-width:0;flex:none!important;margin:0!important;margin-inline-end:auto!important;width:auto!important;order:0!important}
-html[data-scene] .sc-word{display:flex;align-items:center;color:var(--sc-ink);font:800 25px/1 SCManrope,Arial;letter-spacing:-1.2px}
-html[data-scene] .sc-word span{font-weight:500}
-html[data-scene] .sc-word svg{color:var(--sc-tone);margin-right:4px}
+/* The red i remains part of the name. A status dot always has a text label
+   and is only rendered for the displayed session while its window is open. */
+html[data-scene] .sc-word{display:block;width:134px;height:auto;color:var(--sc-ink);overflow:visible}
+html[data-scene] .sc-word .sc-dot{fill:var(--sc-signal)}
+html[data-scene] .sc-wave{transform-box:fill-box;transform-origin:center}
+@keyframes sc-breathe{
+  0%,100%{opacity:0;transform:scale(1)}
+  14%{opacity:.28;transform:scale(1.33)}
+  50%{opacity:0;transform:scale(2.35)}
+  51%{opacity:0;transform:scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-scene] .sc-wave{animation:sc-breathe 3.6s ease-out infinite}
+}
+html[data-scene] :is(.sc-state,.sc-badge)[data-live="true"],
+html[data-detail-status="live"] .scd-state{
+  display:inline-flex;align-items:center;gap:8px;
+  color:#fff;background:#111316f5;box-shadow:inset 0 0 0 1px #ffffff24;
+  --sc-signal:#ff4853
+}
+html[data-scene] :is(.sc-state,.sc-badge)[data-live="true"]::before,
+html[data-detail-status="live"] .scd-state::before,
+html[data-scene] .session.scd-live .scd-session::before{
+  content:"";display:inline-block;vertical-align:middle;
+  width:8px;height:8px;flex:none;border-radius:50%;background:var(--sc-signal);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--sc-signal) 14%,transparent)
+}
+html[data-scene] .session.scd-live .scd-session{display:inline-flex;align-items:center;gap:8px}
+html[data-scene] .sc-badge[data-live="true"]{padding-inline:13px}
+html[data-scene] .sc-state[data-live="true"]{border-color:transparent;gap:7px}
+
 html[data-scene] header :is(.cta-now,.desktop-more,.head-nav,.nav-links,.brand small){display:none!important}
 html[data-scene] header .sc-tools{order:2;display:flex;align-items:center}
 html[data-scene] header :is(.burger,.mobile-site-menu){display:block!important;position:relative;order:4;margin:0!important}
@@ -50,11 +78,10 @@ html[data-scene] footer a{color:var(--sc-ink)}
 @media(max-width:760px){
   html[data-scene]{--sc-pad:16px}
   html[data-scene] header :is(.head-in,.nav){height:63px;gap:0!important;padding-inline:14px 6px!important}
-  html[data-scene] .sc-word{font-size:20px;letter-spacing:-1px}
-  html[data-scene] .sc-word svg{width:24px;height:24px}
+  html[data-scene] .sc-word{width:108px}
 }
 @media(max-width:365px){
-  html[data-scene] .sc-word{font-size:18px}
+  html[data-scene] .sc-word{width:100px}
   html[data-scene] header :is(.head-in,.nav){padding-inline:11px 3px!important}
 }
 @media(max-width:339px){html[data-scene] .sc-tools a:nth-child(2){display:none!important}}
@@ -80,8 +107,7 @@ html[data-scene=home] :where(.sc-lens,.sc-filters,main.wrap,.sc-drawer) :where(b
 .sc-copy{width:min(810px,88%)}
 .sc-state,.sc-facts,.sc-facts span,.sc-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .sc-state{font-size:16px;line-height:1.45;font-weight:600}
-.sc-state[data-live=true],.sc-state .ic{color:var(--sc-lime)}
-.sc-state i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px #d5fc5926;margin-inline:4px}
+.sc-state .ic{color:var(--sc-lime)}
 html[data-scene=home] .sc-copy h1{color:white!important;text-align:start;max-width:none!important;margin:12px 0!important;font:750 clamp(43px,4.6vw,68px)/1.28 var(--sc-head)!important;letter-spacing:0!important;text-wrap:balance;text-shadow:0 2px 16px #0005;overflow-wrap:anywhere}
 html[data-scene=home] .sc-copy h1.sc-long{font-size:clamp(34px,3.15vw,50px)!important}
 .sc-facts{font-size:16px;gap:18px}
@@ -133,7 +159,6 @@ html[data-scene=home] .sc-card .cover::after,html[data-scene=home] .sc-card .cov
 html[data-scene=home] main .sc-art .sc-fav,.sc-badge{position:absolute;inset-block-start:12px;z-index:2}
 html[data-scene=home] main .sc-art .sc-fav{inset-inline-end:12px;width:44px;height:44px;border-color:#ffffff40}
 .sc-badge{inset-inline-start:12px;max-width:68%;font:600 12px/1.25 var(--sc-font);color:#121316;background:white;border-radius:24px;padding:7px 12px}
-.sc-badge[data-live=true]{background:var(--sc-lime)}
 html[data-scene=home] main .sc-card .card-body{padding:14px 0 0!important;display:flex!important;align-items:stretch!important;flex-direction:column;gap:6px;flex:1;text-align:start!important;background:none!important;color:var(--sc-ink)!important}
 html[data-scene=home] main .sc-card h3,html[data-scene=home] main .sc-card h3 a{font:700 clamp(19px,1.46vw,22px)/1.4 var(--sc-head)!important;letter-spacing:0;text-align:start!important;color:var(--sc-ink)!important;background:none!important;padding:0!important;margin:0!important;overflow-wrap:anywhere}
 html[data-scene=home] main .sc-card h3{display:block!important;overflow:visible!important;min-height:0!important;height:auto!important;max-height:none!important}

@@ -45,9 +45,7 @@ html[data-scene="detail"] .event-detail {
   font-size:14px;line-height:1.55;color:var(--sc-tone)}
 .scd-time,.scd-hours {font-variant-numeric:tabular-nums;white-space:nowrap}
 .scd-time {font-size:13px;color:var(--sc-sub)}
-[data-detail-status="live"] .scd-state {color:#141617;background:var(--sc-lime);
-  border-radius:99px;display:inline-flex;align-items:center;gap:8px;padding:4px 12px}
-[data-detail-status="live"] .scd-state::before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+[data-detail-status="live"] .scd-state {border-radius:99px;padding:4px 12px}
 .scd-ready .event-detail .event-hero h1 {
   font:700 clamp(32px,4.2vw,60px)/1.27 var(--sc-head);margin:12px 0 28px;
   color:inherit;letter-spacing:normal;text-wrap:balance

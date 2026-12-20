@@ -209,7 +209,7 @@
     lastSlide=key;
     const v = title(e);
     reel.innerHTML = `${picture(e,true)}<div class="sc-copy">
-      <div class="sc-state" data-live="${e.s.live}" role="status">${e.s.live?'<i></i>':icon('time',16)}${text}</div>
+      <div class="sc-state" data-live="${e.s.live}" role="status">${e.s.live?'':icon('time',16)}${text}</div>
       <h1 dir="auto" class="${v.length>22?'sc-long':''}">${esc(v)}</h1>
       <div class="sc-facts"><span>${icon('date',16)}${span(e)}</span>${city(e)?`<span>${icon('pin',16)}${esc(city(e))}</span>`:''}</div>
       <div class="sc-actions"><a class="sc-go" href="${url(e)}">${t('اكتشف الفعالية','Explore event')}${icon('next',18)}</a>${heart(e)}</div>
@@ -224,16 +224,28 @@
   });
 
 
-  function contents(e, now, slot, ended=false) {
+  // A marker belongs to the slot on this card, not every occurrence of
+  // the same event. A different day may contain the tail of tonight's show.
+  function contents(e, now, slot = null, dateKey = '') {
     const s = e.s;
-    const time = slot || s.start;
-    const timing = time ? when(time,now)+' · '+hour(time) : span(e);
-    const badge = ended ? t('انتهت الجلسة','Session ended') : slot ? date(slot) : formatBadge(e,s,now);
+    const live = s.live && !slot && (!dateKey || dateKey === day(now));
+    const time = slot ? slot.start : s.start;
+    const until = t('حتى ', 'Until ');
     const link = url(e);
-    const info = !slot && s.live ? t('حتى ','Until ')+hour(s.end) : timing;
+    let info = time ? when(time,now)+' · '+hour(time) : span(e);
+    let badge = formatBadge(e,s,now);
+    if (live) {
+      info = until + hour(s.end);
+    } else if (slot || s.live) {
+      const shownDay = dateKey || day(time);
+      badge = Number.isFinite(slot?.end) && slot.end <= now ? t('انتهت الجلسة','Session ended') : date(Date.parse(shownDay+'T12:00:00+03:00'));
+      if (slot?.end && day(time) < shownDay) {
+        info = when(slot.end,now)+' · '+until+hour(slot.end);
+      }
+    }
     return `<div class="sc-art">
       <a class="cover" href="${link}" aria-label="${esc(title(e))}">${picture(e)}</a>
-      <span class="sc-badge" data-live="${s.live && !slot}">${badge}</span>${heart(e)}</div>
+      <span class="sc-badge" data-live="${live}">${badge}</span>${heart(e)}</div>
       <div class="card-body">
         <h3><a dir="auto" href="${link}">${esc(title(e))}</a></h3>
         <div class="sc-meta">${icon('date',16)}<span>${info}</span></div>
@@ -262,13 +274,15 @@
       const e = bySlug.get(slug);
       if (!e) continue;
       const slot = Date.parse(one('.card-when time',tile)?.dateTime);
-      tiles.push({tile,e,slot});
+      const end = Date.parse(tile.dataset.eventEnd);
+      tiles.push({tile,e,slot,end});
     }
   }
   function targetSlot(e,key,now) {
     if (!key || (key===day(now) && (e.s.live || (e.s.next && day(e.s.next)===key)))) return null;
     const slot = state(e,Date.parse(key+'T00:00:00+03:00'));
-    return slot.start && day(slot.start)===key ? slot : null;
+    if (slot.start && day(slot.start)<=key && day(slot.end-1)>=key) return slot;
+    return {start:null, end:null};
   }
   function shelfContent(rows, now, heading, filtering, notice, target, weekend) {
     const key = target + heading + notice + filtering + day(now) + rows.map(e=>e.slug+e.s.kind+e.s.start).join('|');
@@ -279,7 +293,7 @@
     const list = rows.map(e=>{
       const key = weekend ? weekend.find(k=>onDay(e,k)) : target;
       const slot=targetSlot(e,key,now);
-      return `<article class="card sc-card" data-sc-slug="${esc(e.slug)}">${contents(e,now,slot?.start,slot && slot.end<=now)}</article>`;}).join('');
+      return `<article class="card sc-card" data-sc-slug="${esc(e.slug)}">${contents(e,now,slot,key)}</article>`;}).join('');
     extra.innerHTML = head + (notice?`<p class="sc-note">${esc(notice)}</p>`:'')+
       (rows.length ? `<div class="card-row" role="region" tabindex="0" aria-label="${esc(heading)}">${list}</div>` : '');
     if (clearBtn) one('.sc-clear',extra).onclick = clear;
@@ -358,18 +372,24 @@
         all('.h-section-head p,.more-link',shelf).forEach(node=>node.hidden=true);
       }
     }
-    for (const {e,tile,slot} of tiles) {
+    for (const {e,tile,slot,end} of tiles) {
       if (['cancelled','postponed'].includes(e.s.kind)) {
         tile.hidden = true;
         continue;
       }
-      const stamp=day(now)+e.s.kind+e.s.start+(now>=Date.parse(tile.dataset.eventEnd));
+      const stamp = [day(now),e.s.kind,e.s.start,e.s.end,now>=end].join('|');
       if (tile.dataset.sceneStamp===stamp) continue;
       tile.dataset.sceneStamp=stamp;
       tile.classList.add('sc-card');
-      const at = Number.isFinite(slot) ? state(e,slot) : null;
-      const verified = at?.live && at.start===slot && !(e.s.live && e.s.start===slot);
-      tile.innerHTML=contents(e,now,verified?slot:null,verified && at.end<=now);
+      let shown = null;
+      if (Number.isFinite(slot)) {
+        const current = e.s.live && e.s.start===slot && e.s.end===end;
+        if (!current) {
+          const at = state(e,slot);
+          shown = at.live && at.start===slot && at.end===end ? at : {start:null,end:null};
+        }
+      }
+      tile.innerHTML=contents(e,now,shown,Number.isFinite(slot) ? day(slot) : '');
     }
     timer=setTimeout(()=>update(),Math.max(0,nextTick-Date.now()));
   }
