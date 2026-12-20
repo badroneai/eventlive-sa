@@ -8706,11 +8706,19 @@ function pruneExcludedJson(value, excludedSlugs) {
   return value;
 }
 
+// A venue that only repeats the city ("Riyadh" for an event in Riyadh, as some
+// sources publish it) must not put the raw Latin city back into the Arabic hero
+// meta next to its localized label ("… | Riyadh | الرياض", 2026-12-21 clean
+// build). A real venue that merely contains the city name is kept.
+const TODAY_FOCUS_META_RAW = "controls.focusMeta.textContent = [focus.runtime_status.note, focus.venue, focus.city_label || focus.city].filter(Boolean).join(' | ');";
+const TODAY_FOCUS_META_FIXED = "controls.focusMeta.textContent = [focus.runtime_status.note, focus.venue && focus.venue !== focus.city && focus.venue !== focus.city_label ? focus.venue : '', focus.city_label || focus.city].filter(Boolean).join(' | ');";
+
 function externalizeTodayEventsPayload(html) {
   let next = html.replace(
     /const events = \[[\s\S]*?\];\s*const savedEventsKey/,
     'let events = [];\n    const savedEventsKey'
   );
+  next = next.split(TODAY_FOCUS_META_RAW).join(TODAY_FOCUS_META_FIXED);
   if (!next.includes('function safeRuntimeHref(value')) {
     next = next.replace(
       '    function readSavedEvents() {',
