@@ -113,3 +113,27 @@ html:root .site-head .brand .mark { color:#fff; }
 }
 body .footer { color:var(--muted) !important; }
 body .footer-links a { color:var(--agenda-accent); }
+
+/* Keep the native mobile shelf, including its logical-start snap in RTL. */
+@media (max-width:920px) {
+  .h-section[data-home-window] .card-row {
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:0 16px 8px; scroll-padding-inline:16px;
+    overscroll-behavior-inline:contain;
+  }
+  .h-section[data-home-window] .card-row .card {
+    flex:0 0 min(82vw,320px); scroll-snap-align:start;
+  }
+}
+
+@media (max-width:640px) {
+  .site-head + .hero .hero-in { padding-block:14px 18px; gap:12px; }
+  .city-agenda-days { margin-block:6px; gap:4px; flex-wrap:nowrap; }
+  .city-agenda-days :is(a,#cityAgendaTheme) {
+    flex:1 1 0; min-width:0; padding-inline:3px; font-size:.79rem; text-align:center;
+  }
+}
+.h-section[data-home-window] .card-row:focus-visible {
+  outline:2px solid var(--agenda-accent);
+  outline-offset:-2px;
+}
