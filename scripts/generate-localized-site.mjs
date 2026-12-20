@@ -395,7 +395,7 @@ const runtimeLiteralMap = {
   ' فعالية في المنصة | ': ' events on the platform | ',
   ' برامج جارية | ': ' ongoing programs | ',
   'آخر تحديث: ': 'Last updated: ',
-  'لم يتم العثور على الفعالية المطلوبة: ': 'Could not find the requested event: ',
+  'لم نعثر على الفعالية المطلوبة.': 'Could not find the requested event.',
   // dist/index.html committed homepage shell (live-board carousel + inline
   // search widget) — same "committed shell, patched not regenerated" class.
   'حتى ': 'through ',

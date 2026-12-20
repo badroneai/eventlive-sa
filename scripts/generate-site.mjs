@@ -40,6 +40,7 @@ import { canClaimLiveNow, canClaimLiveNowFor, classifyEventKind, eventKindLabel,
 import { decodeHtmlEntities } from './html-entities.mjs';
 import { compareAttendancePriority, isLiveMoment } from './event-priority.mjs';
 import { homeBoardLiveSection } from './home-board-live.mjs';
+import { eventProseSource, eventSourceHref } from './event-prose-source.mjs';
 import { homeDayCatalogIds, homeShelfSummary, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 import { ANALYTICS, TRACKED_EVENTS, analyticsDashboardStatus } from './analytics-config.mjs';
 import { homeCalendarStrip, remainingMonthDays, riyadhMonthEndExclusive } from './home-month-calendar.mjs';
@@ -327,6 +328,13 @@ const pageCss = `<style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
 :root{--bg:#f7f5ef;--ink:#10231d;--muted:#66756f;--line:#dfe6df;--card:#fffdf8;--green:#0d6b52;--green-dark:#07231c;--live:#c4212b;--gold:#b88a2a}
 *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--green-dark);color:#fff;font-weight:700}.nav-links{display:flex;gap:18px;color:var(--muted);font-weight:700;font-size:.94rem}.mobile-site-menu{display:none;position:relative}.mobile-site-menu>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:1.25rem;cursor:pointer}.mobile-site-menu>summary::-webkit-details-marker{display:none}.mobile-site-menu nav{position:fixed;top:64px;inset-inline:11px;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 18px 40px rgba(16,35,29,.16)}.mobile-site-menu nav a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;background:#f7f5ef;font-weight:700}.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:8px;background:var(--green);color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}.cta.is-saved{background:var(--green-dark)}.cta-status{flex-basis:100%;margin:0;color:var(--muted);font-size:.88rem}.hero{padding:54px 0 30px;background:linear-gradient(135deg,var(--green-dark),#0d6b52);color:#fff}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#f7df9a;font-weight:700}.live-dot{width:9px;height:9px;border-radius:999px;background:var(--live);box-shadow:0 0 0 4px rgba(229,72,77,.18)}h1{font-size:clamp(2rem,5vw,4.4rem);line-height:1.12;margin:14px 0 12px;letter-spacing:0}.lead{font-size:1.08rem;max-width:760px;color:rgba(255,255,255,.82)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.section{padding:32px 0}.card,.activation-card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(16,35,29,.06)}.activation-card{padding:18px}.activation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.card-body{padding:18px}.cover{aspect-ratio:16/9;width:100%;object-fit:cover;background:#dfe6df}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:var(--muted);font-size:.9rem}.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:#fff}.chip-live{background:var(--live);border-color:var(--live);color:#fff}.title{font-size:1.18rem;font-weight:700;margin:0 0 8px}.signal-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}.signal{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:12px}.signal b{display:block;font-size:1.35rem}.facet-focus,.readiness{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}.facet-primary{border-color:rgba(13,107,82,.35);box-shadow:0 16px 36px rgba(13,107,82,.09)}.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.signal-check,.program-check{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}.signal-check.good,.program-check{border-color:rgba(13,107,82,.35)}.signal-check.warn{border-color:rgba(229,72,77,.25)}.decision-score{font-size:2rem;font-weight:700;color:var(--green)}.timeline{display:grid;gap:10px;margin-top:14px}.session{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}.footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted)}.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-weight:700}.footer-links a{color:var(--green)}.event-quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.event-quick-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-weight:700}@media(max-width:760px){html{scroll-padding-top:68px}.nav-links{display:none}.mobile-site-menu{display:block;margin-inline-start:auto}.nav{height:auto;min-height:64px;gap:8px}.brand{min-width:0}.brand b{font-size:.95rem}.brand-mark{flex:0 0 36px}.topbar .cta{padding-inline:10px;font-size:.82rem;white-space:nowrap}.hero{padding:26px 0 22px}.wrap{width:min(100% - 22px,1120px)}.facet-page .hero h1{font-size:1.8rem;margin-block:10px}.facet-page .hero .lead{font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.facet-page .hero .signal-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}.facet-page .hero .signal{padding:8px}.facet-page .hero .signal b{font-size:1.05rem}.facet-page .section{padding:18px 0}.facet-page .facet-focus{margin:0 0 14px;padding:14px}.facet-page .facet-focus h2{font-size:1.25rem;line-height:1.5;margin-block:6px}.facet-page .facet-focus p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.facet-page .card-body>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.facet-page .card-body .meta{max-height:78px;overflow:hidden}.facet-page .card-body .meta .chip:nth-child(n+4){display:none}.facet-page .card-body .cta{min-height:44px}.event-detail .breadcrumbs{padding-top:10px;white-space:nowrap;overflow:hidden}.event-detail .breadcrumbs strong{display:none}.event-detail .hero h1{font-size:1.7rem;line-height:1.3;margin-block:10px}.event-detail .hero .lead{font-size:.92rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.event-detail .hero .signal-strip{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.event-detail .hero .signal{padding:9px}.event-detail .hero .signal b{font-size:.92rem;line-height:1.5}.event-detail .section{padding:20px 0}.event-detail .readiness{margin:0;padding:14px}.event-detail .signals{grid-template-columns:1fr 1fr;gap:8px}.event-detail .signal-check{padding:9px;font-size:.82rem}.event-detail .readiness>.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.event-detail .readiness>.meta .cta{width:100%;min-height:44px}.event-detail .cta-status{grid-column:1/-1}.event-detail .event-quick-actions a{flex:1 1 calc(50% - 4px);padding-inline:8px}.event-detail .program-check{padding:11px}.event-detail .session{padding:11px}.event-detail .session-top{gap:6px}.event-detail .footer-links a{min-height:44px;display:inline-flex;align-items:center}}
+/* The full detail/catalog header overflows translated labels before the
+   760px phone breakpoint. Re-use its accessible compact menu on tablets. */
+@media (min-width:761px) and (max-width:960px) {
+  .topbar .nav-links { display:none }
+  .topbar .mobile-site-menu { display:block; margin-inline-start:auto }
+}
+
 .day-groups{padding-top:8px}.day-group{margin-top:26px;scroll-margin-top:80px}.day-group:first-of-type{margin-top:14px}.day-group h3{font-size:1.1rem;margin:0 0 12px}
 .city-places .city-places-intro{max-width:760px;color:var(--muted)}.city-places .place-category-group{margin-top:26px}.city-places .place-category-group:first-of-type{margin-top:18px}.city-places .place-category-heading{font-size:1.1rem;margin:0 0 12px}.city-places .osm-attribution{margin-top:22px;color:var(--muted);font-size:.86rem}.city-places .osm-attribution a{color:var(--green);font-weight:700}.city-places .place-media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.city-places .place-photo-credit{margin:6px 12px 0;color:var(--muted);font-size:.78rem}.city-places .place-photo-credit a{color:var(--green);font-weight:700}
 </style>`;
@@ -2321,8 +2329,8 @@ function eventCalendarActionHtml(event) {
 }
 
 function eventSourceLinkActionHtml(event) {
-  if (isOnlineEvent(event) || !event.source_url) return '';
-  return `<a class="cta" href="${escapeHtml(safeHref(event.source_url))}">المصدر</a>`;
+  const href = safeHref(eventSourceHref(event));
+  return href !== '#' ? `<a class="cta" href="${escapeHtml(href)}">المصدر</a>` : '';
 }
 
 function eventSaveActionHtml(event, extraClass = '') {
@@ -2850,8 +2858,13 @@ function renderEventDetail(event) {
   // WO-6 section 4: program content only — duration/registration-close/
   // provider moved out to the unified practical-info card (section 5) so
   // each fact appears exactly once on the page.
+  const proseSource = eventProseSource(event);
+  const proseSourceUrl = safeHref(proseSource?.href);
+  const proseSourceLine = proseSource && proseSourceUrl !== '#'
+    ? `<p data-event-prose-citation><span>المصدر:</span> <a href="${escapeHtml(proseSourceUrl)}"><bdi>${escapeHtml(proseSource.name)}</bdi></a></p>`
+    : '';
   const programOutline = (sourceDescription || outlineLists.length)
-    ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج الرسمية"><span>من المصدر الرسمي</span><h2>محاور البرنامج</h2>${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}<div class="grid">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div></article></div></section>`
+    ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج"><h2>محاور البرنامج</h2>${proseSourceLine}${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}<div class="grid">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div></article></div></section>`
     : '';
   const practicalFacts = eventPracticalOutlineFactsHtml(outline, registrationDeadline);
   const lastUpdated = event.seo_modified_at || event.verified_at || buildAt;
@@ -2917,7 +2930,7 @@ ${header(relative)}
   ${programOutline}
   <section class="section" data-section="practical"><div class="wrap"><article class="readiness attendance-summary event-practical" aria-label="معلومات عملية"><span class="attendance-kicker">ما تحتاجه قبل الذهاب</span><h2>معلومات عملية</h2><p>معلومات عملية مرتبطة بالمصدر لمساعدتك قبل الوصول وأثناء الفعالية.</p>${attendanceFacts(event)}${practicalFacts}${eventPracticalActionsHtml(event, relative)}</article></div></section>
   ${relatedEventsHtml(event, events, relative)}
-  <section class="section" data-section="source"><div class="wrap"><article class="readiness" aria-label="المصدر والتحديث"><span>من المصدر الرسمي</span><h2>المصدر والتحديث</h2><p>آخر تحديث: ${escapeHtml(formatDate(lastUpdated))}</p>${mtNote}<div class="meta">${eventSourceLinkActionHtml(event)}</div></article></div></section>
+  <section class="section" data-section="source"><div class="wrap"><article class="readiness" aria-label="المصدر والتحديث"><h2>المصدر والتحديث</h2><p>آخر تحديث: ${escapeHtml(formatDate(lastUpdated))}</p>${mtNote}<div class="meta">${eventSourceLinkActionHtml(event)}</div></article></div></section>
   ${renderFaqSection(eventFaq, 'ما يحتاجه الزائر بسرعة')}
 </main>
 ${footer(relative)}
@@ -8004,7 +8017,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
   const screenRefreshScript = String.raw`async function refresh() {
       try {
         if (requestedEventKey) {
-          const response = await fetch('./events.json', { cache:'no-store' });
+          const response = await fetch('/events.json', { cache:'no-store' });
           if (response.ok) {
             const catalog = await response.json();
             const event = findRequestedEvent(catalog.events || [], requestedEventKey);
@@ -8016,7 +8029,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
                 queue: [],
                 live_updates: { focus: null, totals: { updates: 0, urgent: 0 } },
                 signals: { events: 0, upcoming: 0, ongoing_programs: 0, live_schedule_ready: 0 },
-                screen_summary: 'لم يتم العثور على الفعالية المطلوبة: ' + requestedEventKey
+                screen_summary: 'لم نعثر على الفعالية المطلوبة.'
               };
           }
         } else {
@@ -8046,13 +8059,28 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
       const screenSideTitle = document.querySelector('.screen .side h2');
       const screenBrandTitle = document.querySelector('.screen .brand strong');
       const screenQrPanel = document.querySelector('.screen .qr-panel');
+      if (data.mode === 'event-missing') {
+        controls.liveAlert.hidden = true;
+        controls.focusReason.textContent = '';
+        controls.focusTitle.textContent = data.screen_summary;
+        controls.focusMeta.textContent = '';
+        controls.focusCountdown.textContent = '';
+        controls.focusAction.href = './events.html';
+        controls.focusAction.textContent = 'استعرض الفعاليات';
+        controls.queue.textContent = '';
+        controls.signals.textContent = '';
+        controls.lastUpdated.textContent = '';
+        if (screenSideTitle) screenSideTitle.textContent = '';
+        if (screenQrPanel) screenQrPanel.hidden = true;
+        return;
+      }
       if (screenSideTitle) screenSideTitle.textContent = data.mode === 'event-screen' ? 'جدول الفعالية الآن' : 'القادم على EventLive';
       if (screenBrandTitle) screenBrandTitle.textContent = data.mode === 'event-screen' ? 'شاشة تشغيل الفعالية' : 'شاشة الحضور الحية';
       if (screenQrPanel) screenQrPanel.hidden = data.mode === 'event-screen';`)
     .replace(/controls\.signals\.textContent = \(signals\.events \|\| 0\) \+ ' فعالية في المنصة \| ' \+ \(signals\.upcoming \|\| 0\) \+ ' قادمة \| ' \+ \(signals\.ongoing_programs \|\| 0\) \+ ' برامج جارية \| ' \+ \(signals\.live_schedule_ready \|\| 0\) \+ ' جدول حي جاهز';/, `controls.signals.textContent = data.mode === 'event-screen'
         ? (data.screen_summary || ((signals.live_schedule_ready || 0) + ' فقرات | ' + (signals.upcoming || 0) + ' قادمة'))
         : (signals.events || 0) + ' فعالية في المنصة | ' + (signals.upcoming || 0) + ' قادمة | ' + (signals.ongoing_programs || 0) + ' برامج جارية | ' + (signals.live_schedule_ready || 0) + ' جدول حي جاهز';`)
-    .replace(/async function refresh\(\) \{[\s\S]*?\n    \}\n\n    refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
+    .replace(/async function refresh\(\) \{[\s\S]*?\n[ \t]*\}\n(?:[ \t]*\n)*[ \t]*refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
   if (next !== html) fs.writeFileSync(screenPath, next, 'utf8');
   return next !== html;
 }
@@ -9015,7 +9043,9 @@ fs.writeFileSync(path.join(root, 'reports', 'content-translation-pending.json'),
 const patched = walkFiles(distDir)
   .filter((filePath) => {
     const relativePath = path.relative(distDir, filePath).replaceAll(path.sep, '/');
-    if (relativePath.startsWith('en/') || isHeldEventRoute(relativePath, heldPublicEventPaths)) return false;
+    // English output belongs to the localizer, including when its tree is cached.
+    if (relativePath.startsWith('en/')) return false;
+    if (isHeldEventRoute(relativePath, heldPublicEventPaths)) return false;
     if (!incrementalBuild) return true;
     if (relativePath.startsWith('events/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
     if (relativePath.startsWith('assets/event-covers/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));

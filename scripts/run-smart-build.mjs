@@ -28,6 +28,7 @@ const templateInputs = [
   'scripts/run-smart-build.mjs',
   'scripts/incremental-build-utils.mjs',
   'scripts/generate-site.mjs',
+  'scripts/event-prose-source.mjs',
   'scripts/tantora-source-correction.mjs',
   'scripts/event-canonical-aliases.mjs',
   'scripts/home-shelf-quality.mjs',

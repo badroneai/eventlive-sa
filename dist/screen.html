@@ -1333,6 +1333,21 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
       const screenSideTitle = document.querySelector('.screen .side h2');
       const screenBrandTitle = document.querySelector('.screen .brand strong');
       const screenQrPanel = document.querySelector('.screen .qr-panel');
+      if (data.mode === 'event-missing') {
+        controls.liveAlert.hidden = true;
+        controls.focusReason.textContent = '';
+        controls.focusTitle.textContent = data.screen_summary;
+        controls.focusMeta.textContent = '';
+        controls.focusCountdown.textContent = '';
+        controls.focusAction.href = './events.html';
+        controls.focusAction.textContent = 'استعرض الفعاليات';
+        controls.queue.textContent = '';
+        controls.signals.textContent = '';
+        controls.lastUpdated.textContent = '';
+        if (screenSideTitle) screenSideTitle.textContent = '';
+        if (screenQrPanel) screenQrPanel.hidden = true;
+        return;
+      }
       if (screenSideTitle) screenSideTitle.textContent = data.mode === 'event-screen' ? 'جدول الفعالية الآن' : 'القادم على EventLive';
       if (screenBrandTitle) screenBrandTitle.textContent = data.mode === 'event-screen' ? 'شاشة تشغيل الفعالية' : 'شاشة الحضور الحية';
       if (screenQrPanel) screenQrPanel.hidden = data.mode === 'event-screen';
@@ -1371,7 +1386,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
     async function refresh() {
       try {
         if (requestedEventKey) {
-          const response = await fetch('./events.json', { cache:'no-store' });
+          const response = await fetch('/events.json', { cache:'no-store' });
           if (response.ok) {
             const catalog = await response.json();
             const event = findRequestedEvent(catalog.events || [], requestedEventKey);
@@ -1383,7 +1398,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
                 queue: [],
                 live_updates: { focus: null, totals: { updates: 0, urgent: 0 } },
                 signals: { events: 0, upcoming: 0, ongoing_programs: 0, live_schedule_ready: 0 },
-                screen_summary: 'لم يتم العثور على الفعالية المطلوبة: ' + requestedEventKey
+                screen_summary: 'لم نعثر على الفعالية المطلوبة.'
               };
           }
         } else {
