@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T12:18:18.559Z",
+  "generated_at": "2026-12-20T23:09:42.941Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,20 +9,232 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 53,
-    "verified": 52,
-    "struck": 1,
-    "slots_seen_this_cycle": 56
+    "pdf_crop_assignments": 50,
+    "verified": 19,
+    "struck": 31,
+    "slots_seen_this_cycle": 31
   },
   "struck": [
     {
-      "id": "event-يو-إف-سي",
-      "title": "يو إف سي",
-      "file": "visit-saudi-summer-2026-p006-bottom-left.jpg",
+      "id": "event-معرض-قلب-البحر",
+      "title": "معرض قلب البحر",
+      "file": "visit-saudi-summer-2026-p084-bottom-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 84 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-معرض-في-تتبّع-ذكريات-غامرة",
+      "title": "معرض في تتبّع ذكريات غامرة",
+      "file": "visit-saudi-summer-2026-p060-bottom-right.png",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 60 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوجية",
+      "title": "مسار المشي بين معالم الحِ جر الجيولوجية",
+      "file": "visit-saudi-summer-2026-p023-bottom-right.png",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 23 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوُجية",
+      "title": "مسار المشي بين معالم الحِ جر الجيولوُجية",
+      "file": "visit-saudi-summer-2026-p038-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 38 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-من-البلدة-القديمة-إىل-الواحة-تجربة-الكتشاف-التراث",
+      "title": "من البلدة القديمة إىل الواحة – تجربة الكتشاف التراث",
+      "file": "visit-saudi-summer-2026-p038-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 38 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-موسم-سباقات-ميدان-فروسية-األحساًء",
+      "title": "موسم سباقات ميدان فروسية األحساًء",
+      "file": "visit-saudi-summer-2026-p058-top-right.jpg",
       "reason": "identity-mismatch",
-      "detail": "page 6 bottom-left is now \"يو إف سي\"",
+      "detail": "page 58 top-right is now \"معرض نادي الصقور السعودي\"",
       "matched_tokens": [],
       "ratio": 0
+    },
+    {
+      "id": "event-سوالف-الحي",
+      "title": "سوالف الحي",
+      "file": "visit-saudi-summer-2026-p053-top-right.jpg",
+      "reason": "identity-mismatch",
+      "detail": "page 53 top-right is now \"هبقة\"",
+      "matched_tokens": [],
+      "ratio": 0
+    },
+    {
+      "id": "event-دكة-نخل",
+      "title": "دكة نخل",
+      "file": "visit-saudi-summer-2026-p004-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 4 bottom-right of https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1"
+    },
+    {
+      "id": "event-ُجُالا-س-يف-الرياض",
+      "title": "ُجُالا س يف الرياض",
+      "file": "visit-saudi-summer-2026-p005-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 5 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-سيرك-فونتانا",
+      "title": "سيرك فونتانا",
+      "file": "visit-saudi-summer-2026-p005-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 5 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-دخول-مسائي-حصري-إىل-دادان",
+      "title": "دخول مسائي حصري إلى دادان",
+      "file": "visit-saudi-summer-2026-p039-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 39 bottom-right of https://www.experiencealula.com/en/whats-on/dadan-discoveries-exclusive-evening-access"
+    },
+    {
+      "id": "event-مهرُجان-الجاز-يف-ُجدة",
+      "title": "مهرُجان الجاز يف ُجدة",
+      "file": "visit-saudi-summer-2026-p083-bottom-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 83 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-بـــاور-سالب",
+      "title": "بـــاور سالب",
+      "file": "visit-saudi-summer-2026-p004-bottom-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 4 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-زوفا-بوكسينج-13-14",
+      "title": "زوفا بوكسينج 13 & 14",
+      "file": "visit-saudi-summer-2026-p005-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 5 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-كشف-أسرار-الحِ-جر-اآلثار-وحياة-القدماًء",
+      "title": "كشف أسرار الحِ جر: اآلثار وحياة القدماًء",
+      "file": "visit-saudi-summer-2026-p040-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 40 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-برنس-العالم",
+      "title": "برنس العالم",
+      "file": "visit-saudi-summer-2026-p007-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 7 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-معرض-الرياض-الدولي-للكتاب",
+      "title": "معرض الرياض الدولي للكتاب",
+      "file": "visit-saudi-summer-2026-p007-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 7 top-left of https://spa.gov.sa/N2740271"
+    },
+    {
+      "id": "event-معرض-وِرث-الختامي",
+      "title": "معرض وِرث الختامي",
+      "file": "visit-saudi-summer-2026-p007-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 7 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-كور-يونيتي-العال",
+      "title": "كور يونيتي العال",
+      "file": "visit-saudi-summer-2026-p040-bottom-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 40 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-برنامج-اليوغا",
+      "title": "برنامج اليوغا",
+      "file": "visit-saudi-summer-2026-p041-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 41 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-بطولة-الفنون-القتالية",
+      "title": "بطولة الفنون القتالية",
+      "file": "visit-saudi-summer-2026-p054-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 54 top-left of https://pflmma.com/mena-season/2026"
+    },
+    {
+      "id": "event-سباق-ماراثون-الشرقية-الدولي",
+      "title": "سباق الشرقية الدولي 2026",
+      "file": "visit-saudi-summer-2026-p054-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 54 top-right of https://runningrace.com.sa/ar/race-info/"
+    },
+    {
+      "id": "event-سك-عىل-والدك",
+      "title": "سك عىل والدك",
+      "file": "visit-saudi-summer-2026-p007-bottom-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 7 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-معرض-ثقل-الذكريات",
+      "title": "معرض ثقل الذكريات",
+      "file": "visit-saudi-summer-2026-p008-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 8 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-فعالية-اليوم-العالمي-للغة-العربية",
+      "title": "فعالية اليوم العالمي للغة العربية",
+      "file": "visit-saudi-summer-2026-p008-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 8 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-ترايثلون-وادي-عشار",
+      "title": "ترايثلون وادي عشار",
+      "file": "visit-saudi-summer-2026-p041-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 41 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-بطولة-إي-بري-فورموال-إي-2027",
+      "title": "بطولة إي بري فورموال إي 2027",
+      "file": "visit-saudi-summer-2026-p084-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 84 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-نصف-ماراثون-العا",
+      "title": "نصف ماراثون العا",
+      "file": "visit-saudi-summer-2026-p024-bottom-left.png",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 24 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-نصف-ماراثون-العال",
+      "title": "نصف ماراثون العال",
+      "file": "visit-saudi-summer-2026-p041-bottom-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 41 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-مهرجان-تمور-الاحساء-المصنعة",
+      "title": "مهرجان تمور الاحساء المصنعة",
+      "file": "visit-saudi-summer-2026-p033-bottom-left.png",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 33 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-مهرُجان-تمور-األحساًء-المصنعة",
+      "title": "مهرُجان تمور األحساًء المصنعة",
+      "file": "visit-saudi-summer-2026-p058-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 58 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     }
   ],
   "verified": [
@@ -48,94 +260,12 @@
       ]
     },
     {
-      "id": "event-معرض-قلب-البحر",
-      "title": "معرض قلب البحر",
-      "file": "visit-saudi-summer-2026-p084-bottom-left.jpg",
-      "matched_tokens": [
-        "معرض",
-        "قلب",
-        "البحر"
-      ]
-    },
-    {
-      "id": "event-معرض-في-تتبّع-ذكريات-غامرة",
-      "title": "معرض في تتبّع ذكريات غامرة",
-      "file": "visit-saudi-summer-2026-p060-bottom-right.png",
-      "matched_tokens": [
-        "معرض",
-        "تتبع",
-        "ذكريات",
-        "غامره"
-      ]
-    },
-    {
-      "id": "event-قصة-بقصة",
-      "title": "قصة بقصة",
-      "file": "visit-saudi-summer-2026-p038-top-right.jpg",
-      "matched_tokens": [
-        "قصه",
-        "بقصه"
-      ]
-    },
-    {
-      "id": "event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوجية",
-      "title": "مسار المشي بين معالم الحِ جر الجيولوجية",
-      "file": "visit-saudi-summer-2026-p023-bottom-right.png",
-      "matched_tokens": [
-        "مسار",
-        "المشي",
-        "بين",
-        "معالم",
-        "الح",
-        "الجيولوجيه"
-      ]
-    },
-    {
-      "id": "event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوُجية",
-      "title": "مسار المشي بين معالم الحِ جر الجيولوُجية",
-      "file": "visit-saudi-summer-2026-p038-top-left.jpg",
-      "matched_tokens": [
-        "مسار",
-        "المشي",
-        "بين",
-        "معالم",
-        "الح",
-        "الجيولوجيه"
-      ]
-    },
-    {
       "id": "event-شتاء-اثراء",
       "title": "شتاء اثراء",
       "file": "visit-saudi-summer-2026-p028-bottom-right.png",
       "matched_tokens": [
         "شتاء",
         "اثراء"
-      ]
-    },
-    {
-      "id": "event-من-البلدة-القديمة-إىل-الواحة-تجربة-الكتشاف-التراث",
-      "title": "من البلدة القديمة إىل الواحة – تجربة الكتشاف التراث",
-      "file": "visit-saudi-summer-2026-p038-bottom-right.jpg",
-      "matched_tokens": [
-        "البلده",
-        "القديمه",
-        "ايل",
-        "الواحه",
-        "تجربه",
-        "الكتشاف",
-        "التراث"
-      ]
-    },
-    {
-      "id": "event-موسم-سباقات-ميدان-فروسية-األحساًء",
-      "title": "موسم سباقات ميدان فروسية األحساًء",
-      "file": "visit-saudi-summer-2026-p058-top-right.jpg",
-      "matched_tokens": [
-        "موسم",
-        "سباقات",
-        "ميدان",
-        "فروسيه",
-        "االحساء"
       ]
     },
     {
@@ -148,60 +278,12 @@
       ]
     },
     {
-      "id": "event-سوالف-الحي",
-      "title": "سوالف الحي",
-      "file": "visit-saudi-summer-2026-p053-top-right.jpg",
-      "matched_tokens": [
-        "سوالف",
-        "الحي"
-      ]
-    },
-    {
       "id": "event-سمار-يف-الرياض",
       "title": "سمار يف الرياض",
       "file": "visit-saudi-summer-2026-p004-top-left.jpg",
       "matched_tokens": [
         "سمار",
         "الرياض"
-      ]
-    },
-    {
-      "id": "event-دكة-نخل",
-      "title": "دكة نخل",
-      "file": "visit-saudi-summer-2026-p004-bottom-right.jpg",
-      "matched_tokens": [
-        "دكه",
-        "نخل"
-      ]
-    },
-    {
-      "id": "event-ُجُالا-س-يف-الرياض",
-      "title": "ُجُالا س يف الرياض",
-      "file": "visit-saudi-summer-2026-p005-top-left.jpg",
-      "matched_tokens": [
-        "جالا",
-        "الرياض"
-      ]
-    },
-    {
-      "id": "event-سيرك-فونتانا",
-      "title": "سيرك فونتانا",
-      "file": "visit-saudi-summer-2026-p005-bottom-right.jpg",
-      "matched_tokens": [
-        "سيرك",
-        "فونتانا"
-      ]
-    },
-    {
-      "id": "event-دخول-مسائي-حصري-إىل-دادان",
-      "title": "دخول مسائي حصري إىل دادان",
-      "file": "visit-saudi-summer-2026-p039-bottom-right.jpg",
-      "matched_tokens": [
-        "دخول",
-        "مسايي",
-        "حصري",
-        "ايل",
-        "دادان"
       ]
     },
     {
@@ -214,16 +296,6 @@
         "عيل",
         "طريق",
         "البخور"
-      ]
-    },
-    {
-      "id": "event-ُجولة-األطفال-يف-الحِ-جر",
-      "title": "ُجولة األطفال يف الحِ جر",
-      "file": "visit-saudi-summer-2026-p039-bottom-left.jpg",
-      "matched_tokens": [
-        "جوله",
-        "االطفال",
-        "الح"
       ]
     },
     {
@@ -270,148 +342,6 @@
       ]
     },
     {
-      "id": "event-مهرُجان-الجاز-يف-ُجدة",
-      "title": "مهرُجان الجاز يف ُجدة",
-      "file": "visit-saudi-summer-2026-p083-bottom-left.jpg",
-      "matched_tokens": [
-        "مهرجان",
-        "الجاز",
-        "جده"
-      ]
-    },
-    {
-      "id": "event-بـــاور-سالب",
-      "title": "بـــاور سالب",
-      "file": "visit-saudi-summer-2026-p004-bottom-left.jpg",
-      "matched_tokens": [
-        "بـــاور",
-        "سالب"
-      ]
-    },
-    {
-      "id": "event-زوفا-بوكسينج-13-14",
-      "title": "زوفا بوكسينج 13 & 14",
-      "file": "visit-saudi-summer-2026-p005-top-right.jpg",
-      "matched_tokens": [
-        "زوفا",
-        "بوكسينج"
-      ]
-    },
-    {
-      "id": "event-كشف-أسرار-الحِ-جر-اآلثار-وحياة-القدماًء",
-      "title": "كشف أسرار الحِ جر: اآلثار وحياة القدماًء",
-      "file": "visit-saudi-summer-2026-p040-bottom-right.jpg",
-      "matched_tokens": [
-        "كشف",
-        "اسرار",
-        "الح",
-        "االثار",
-        "وحياه",
-        "القدماء"
-      ]
-    },
-    {
-      "id": "event-برنس-العالم",
-      "title": "برنس العالم",
-      "file": "visit-saudi-summer-2026-p007-top-right.jpg",
-      "matched_tokens": [
-        "برنس",
-        "العالم"
-      ]
-    },
-    {
-      "id": "event-معرض-الرياض-الدولي-للكتاب",
-      "title": "معرض الرياض الدولي للكتاب",
-      "file": "visit-saudi-summer-2026-p007-top-left.jpg",
-      "matched_tokens": [
-        "معرض",
-        "الرياض",
-        "الدولي",
-        "للكتاب"
-      ]
-    },
-    {
-      "id": "event-معرض-وِرث-الختامي",
-      "title": "معرض وِرث الختامي",
-      "file": "visit-saudi-summer-2026-p007-bottom-right.jpg",
-      "matched_tokens": [
-        "معرض",
-        "ورث",
-        "الختامي"
-      ]
-    },
-    {
-      "id": "event-كور-يونيتي-العال",
-      "title": "كور يونيتي العال",
-      "file": "visit-saudi-summer-2026-p040-bottom-left.jpg",
-      "matched_tokens": [
-        "كور",
-        "يونيتي",
-        "العال"
-      ]
-    },
-    {
-      "id": "event-برنامج-اليوغا",
-      "title": "برنامج اليوغا",
-      "file": "visit-saudi-summer-2026-p041-top-right.jpg",
-      "matched_tokens": [
-        "برنامج",
-        "اليوغا"
-      ]
-    },
-    {
-      "id": "event-سباق-ماراثون-الشرقية-الدولي",
-      "title": "سباق ماراثون الشرقية الدولي",
-      "file": "visit-saudi-summer-2026-p054-top-right.jpg",
-      "matched_tokens": [
-        "سباق",
-        "ماراثون",
-        "الشرقيه",
-        "الدولي"
-      ]
-    },
-    {
-      "id": "event-بطولة-الفنون-القتالية",
-      "title": "بطولة الفنون القتالية",
-      "file": "visit-saudi-summer-2026-p054-top-left.jpg",
-      "matched_tokens": [
-        "بطوله",
-        "الفنون",
-        "القتاليه"
-      ]
-    },
-    {
-      "id": "event-سك-عىل-والدك",
-      "title": "سك عىل والدك",
-      "file": "visit-saudi-summer-2026-p007-bottom-left.jpg",
-      "matched_tokens": [
-        "عيل",
-        "والدك"
-      ]
-    },
-    {
-      "id": "event-معرض-ثقل-الذكريات",
-      "title": "معرض ثقل الذكريات",
-      "file": "visit-saudi-summer-2026-p008-top-right.jpg",
-      "matched_tokens": [
-        "معرض",
-        "ثقل",
-        "الذكريات"
-      ]
-    },
-    {
-      "id": "event-فعالية-اليوم-العالمي-للغة-العربية",
-      "title": "فعالية اليوم العالمي للغة العربية",
-      "file": "visit-saudi-summer-2026-p008-top-left.jpg",
-      "matched_tokens": [
-        "فعاليه",
-        "اليوم",
-        "العالمي",
-        "للغه",
-        "العربيه"
-      ]
-    },
-    {
       "id": "event-عىل-خطى-ابن-بطوطة",
       "title": "عىل خطى ابن بطوطة",
       "file": "visit-saudi-summer-2026-p041-top-left.jpg",
@@ -420,47 +350,6 @@
         "خطي",
         "ابن",
         "بطوطه"
-      ]
-    },
-    {
-      "id": "event-ترايثلون-وادي-عشار",
-      "title": "ترايثلون وادي عشار",
-      "file": "visit-saudi-summer-2026-p041-bottom-right.jpg",
-      "matched_tokens": [
-        "ترايثلون",
-        "وادي",
-        "عشار"
-      ]
-    },
-    {
-      "id": "event-بطولة-إي-بري-فورموال-إي-2027",
-      "title": "بطولة إي بري فورموال إي 2027",
-      "file": "visit-saudi-summer-2026-p084-top-right.jpg",
-      "matched_tokens": [
-        "بطوله",
-        "بري",
-        "فورموال",
-        "2027"
-      ]
-    },
-    {
-      "id": "event-نصف-ماراثون-العا",
-      "title": "نصف ماراثون العا",
-      "file": "visit-saudi-summer-2026-p024-bottom-left.png",
-      "matched_tokens": [
-        "نصف",
-        "ماراثون",
-        "العا"
-      ]
-    },
-    {
-      "id": "event-نصف-ماراثون-العال",
-      "title": "نصف ماراثون العال",
-      "file": "visit-saudi-summer-2026-p041-bottom-left.jpg",
-      "matched_tokens": [
-        "نصف",
-        "ماراثون",
-        "العال"
       ]
     },
     {
@@ -475,17 +364,6 @@
       ]
     },
     {
-      "id": "event-مهرجان-تمور-الاحساء-المصنعة",
-      "title": "مهرجان تمور الاحساء المصنعة",
-      "file": "visit-saudi-summer-2026-p033-bottom-left.png",
-      "matched_tokens": [
-        "مهرجان",
-        "تمور",
-        "الاحساء",
-        "المصنعه"
-      ]
-    },
-    {
       "id": "event-منتصف-النهار-يف-طنطورة",
       "title": "منتصف النهار يف طنطورة",
       "file": "visit-saudi-summer-2026-p042-top-left.jpg",
@@ -493,17 +371,6 @@
         "منتصف",
         "النهار",
         "طنطوره"
-      ]
-    },
-    {
-      "id": "event-مهرُجان-تمور-األحساًء-المصنعة",
-      "title": "مهرُجان تمور األحساًء المصنعة",
-      "file": "visit-saudi-summer-2026-p058-bottom-right.jpg",
-      "matched_tokens": [
-        "مهرجان",
-        "تمور",
-        "االحساء",
-        "المصنعه"
       ]
     },
     {

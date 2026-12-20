@@ -1,55 +1,55 @@
 # EventLive Harvest OS Status
 
-- Generated at: 2026-11-30T12:43:24.088Z
+- Generated at: 2026-12-20T23:31:01.758Z
 - Status: NEEDS_WORK
 - Operating rule: Probe before new sources; sample before full harvest; Raw collection is not publication; discovery-only never auto-publishes.
 
 ## Totals
 
 - Sources: 88
-- Candidates: 315
-- Matched candidates: 291
+- Candidates: 254
+- Matched candidates: 221
 - Auto-publish sources: 15
 - Candidate-only sources: 12
 - Partnership-required sources: 5
-- Productive sources / attempted: 11/38
-- Collector errors: 8 (chronic 8, transient 0)
+- Productive sources / attempted: 15/48
+- Collector errors: 7 (chronic 7, transient 0)
 
 ## Publication Funnel
 
 | Stage | Count |
 | --- | --- |
-| discovered_this_run | 106 |
-| candidate_queue | 315 |
-| evaluated_for_publish | 315 |
-| linked_existing | 278 |
-| published_new | 12 |
-| blocked | 25 |
+| discovered_this_run | 142 |
+| candidate_queue | 254 |
+| evaluated_for_publish | 254 |
+| linked_existing | 185 |
+| published_new | 33 |
+| blocked | 36 |
 | secondary_promoted | 0 |
-| secondary_still_blocked | 40 |
+| secondary_still_blocked | 74 |
 
 ## Blocked Reasons
 
 | Reason | Count |
 | --- | --- |
-| unknown category requires review | 15 |
-| publication gate source-evidence is not auto-publishable | 7 |
-| possible duplicate requires review: exact-title-city-source-conflict | 1 |
-| linked catalog row event-music-festival-mdlbeast-soundstorm was superseded by dedupe | 1 |
-| not an attendable event: enrolment-announcement | 1 |
+| publication gate source-evidence is not auto-publishable | 17 |
+| unknown category requires review | 12 |
+| possible duplicate requires review: exact-title-city-source-conflict | 4 |
+| linked catalog row event-قصة-بقصة was superseded by dedupe | 1 |
+| linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe | 1 |
+| possible duplicate already exists: event-cphi-middle-east | 1 |
 
 ## Collector Errors
 
 | Source | Kind | Failed runs in a row | Attempted this run | Reason |
 | --- | --- | --- | --- | --- |
-| mos-events | chronic | 85 | yes | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH] |
-| saudi-pro-league-fixtures | chronic | 65 | yes | collector-error: fetch failed [EAI_AGAIN] |
-| tuwaiq-academy-bootcamps | chronic | 62 | yes | collector-error: HTTP 403 |
-| qassim-chamber-events | chronic | 31 | yes | collector-error: HTTP 403 |
-| moc-cultural-calendar | chronic | 17 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| moc-cultural-subportals | chronic | 17 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| monshaat-events | chronic | 16 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| saudi-space-agency-events | chronic | 8 | yes | collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
+| mos-events | chronic | 86 | yes | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH] |
+| saudi-pro-league-fixtures | chronic | 66 | yes | collector-error: fetch failed [EAI_AGAIN] |
+| tuwaiq-academy-bootcamps | chronic | 63 | yes | collector-error: HTTP 403 |
+| moc-cultural-calendar | chronic | 18 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| moc-cultural-subportals | chronic | 18 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| monshaat-events | chronic | 17 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| saudi-space-agency-events | chronic | 9 | yes | collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
 
 | Source | Policy | Trust | Gate |
 | --- | --- | --- | --- |

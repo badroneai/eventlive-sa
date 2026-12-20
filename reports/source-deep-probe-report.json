@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-11-30T11:46:25.474Z",
+  "generated_at": "2026-12-20T22:37:20.027Z",
   "registry": "data/source_registry.json",
   "source_ingestion_plan": "reports/source-ingestion-plan.json",
   "probe_limit": 28,
   "timeout_ms": 12000,
   "totals": {
     "probed": 21,
-    "extractor_ready": 13,
-    "blocked": 8,
+    "extractor_ready": 12,
+    "blocked": 9,
     "partnership": 0,
     "watch": 0
   },
@@ -60,7 +60,7 @@
         "status": 200,
         "final_url": "https://baha.gov.sa/ar/Events",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 212678,
+        "bytes": 212785,
         "title": "&#x641;&#x639;&#x627;&#x644;&#x64A;&#x627;&#x62A; &#x627;&#x644;&#x628;&#x627;&#x62D;&#x629; | &#x623;&#x645;&#x627;&#x646;&#x629; &#x645;&#x646;&#x637;&#x642;&#x629; &#x627;&#x644;&#x628;&#x627;&#x62D;&#x629;",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -73,7 +73,7 @@
           "datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css\" rel=\"stylesheet\">",
           "calendar-alt\">",
           "date-span\">",
-          "30 Nov 2027",
+          "20 Dec 2027",
           "dated Row -->"
         ]
       },
@@ -128,7 +128,7 @@
         "status": 200,
         "final_url": "https://ncci.org.sa/events",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 193020,
+        "bytes": 192962,
         "title": "غرفة الحدود الشمالية",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -162,7 +162,7 @@
         "status": 200,
         "final_url": "https://www.neom.com/en-us/newsroom/events",
         "content_type": "text/html;charset=utf-8",
-        "bytes": 173687,
+        "bytes": 182169,
         "title": "Events",
         "blocked_reason": "",
         "structured_scripts": 1,
@@ -181,40 +181,6 @@
       },
       "extraction_score": 68,
       "recommendation": "build-html-detail-extractor"
-    },
-    {
-      "id": "cst-events-news",
-      "name": "CST Events and News",
-      "priority": 33,
-      "url": "https://www.cst.gov.sa/en",
-      "trust_level": "official",
-      "fetch_method": "html-listing",
-      "candidate_gate": "source-evidence",
-      "intake_policy": "monitor-public",
-      "signals": {
-        "http_ok": true,
-        "status": 200,
-        "final_url": "https://www.cst.gov.sa/en",
-        "content_type": "text/html; charset=utf-8",
-        "bytes": 1336478,
-        "title": "CST | Communications, Space & Technology Commission",
-        "blocked_reason": "",
-        "structured_scripts": 2,
-        "structured_events": 0,
-        "google_calendar_links": 0,
-        "event_detail_links": 0,
-        "json_or_api_hints": 11,
-        "date_snippets": [
-          "date On:",
-          "Date\":{\"value\":\"2025-08-31T00:00:00Z\"},\"EndDate\":{\"value\":\"2025-09-03T00:00:00Z\"},\"L",
-          "2027-01-01",
-          "Datetime\":{\"value\":\"2025-08-31T10:00:00Z\"},\"HijriDate\":{\"value\":\"8/3/1447 AH\"},\"Loca",
-          "2027-01-01",
-          "Date\":{\"value\":\"2025-05-12T00:00:00Z\"},\"EndDate\":{\"value\":\"2025-05-12T00:00:00Z\"},\"L"
-        ]
-      },
-      "extraction_score": 58,
-      "recommendation": "probe-hidden-api-or-html-table"
     },
     {
       "id": "historic-jeddah-albalad",
@@ -264,7 +230,7 @@
         "status": 200,
         "final_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
         "content_type": "application/pdf",
-        "bytes": 36943733,
+        "bytes": 38093028,
         "title": "",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -273,11 +239,11 @@
         "event_detail_links": 0,
         "json_or_api_hints": 1,
         "date_snippets": [
-          "Date>2026-11-24T10:53:27+02:00",
+          "Date>2026-11-26T14:15:42+02:00",
           "Date>",
-          "Date>2026-11-24T10:54:17+02:00",
+          "Date>2026-11-26T14:16:32+02:00",
           "Date>",
-          "Date>2026-11-24T10:54:17+02:00",
+          "Date>2026-11-26T14:16:32+02:00",
           "Date>"
         ]
       },
@@ -298,7 +264,7 @@
         "status": 200,
         "final_url": "https://www.tabukchamber.sa/",
         "content_type": "text/html; charset=UTF-8",
-        "bytes": 112764,
+        "bytes": 112935,
         "title": "الغرفة التجارية بتبوك | TABUK CHAMBER",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -434,7 +400,7 @@
         "status": 200,
         "final_url": "https://www.kaust.edu.sa/en/",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 92094,
+        "bytes": 92730,
         "title": "KAUST | A top research university in the Middle East",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -509,6 +475,33 @@
       "recommendation": "blocked-or-protected:http-403"
     },
     {
+      "id": "cst-events-news",
+      "name": "CST Events and News",
+      "priority": 33,
+      "url": "https://www.cst.gov.sa/en",
+      "trust_level": "official",
+      "fetch_method": "html-listing",
+      "candidate_gate": "source-evidence",
+      "intake_policy": "monitor-public",
+      "signals": {
+        "http_ok": false,
+        "status": 0,
+        "final_url": "https://www.cst.gov.sa/en",
+        "content_type": "",
+        "bytes": 0,
+        "title": "",
+        "blocked_reason": "fetch failed TypeError: fetch failed",
+        "structured_scripts": 0,
+        "structured_events": 0,
+        "google_calendar_links": 0,
+        "event_detail_links": 0,
+        "json_or_api_hints": 0,
+        "date_snippets": []
+      },
+      "extraction_score": -23,
+      "recommendation": "blocked-or-protected:fetch failed TypeError: fetch failed"
+    },
+    {
       "id": "ricec-events",
       "name": "Riyadh International Convention and Exhibition Center",
       "priority": 41,
@@ -536,6 +529,33 @@
       "recommendation": "blocked-or-protected:fetch failed getaddrinfo EAI_AGAIN www.ricec.com TypeError: fetch failed"
     },
     {
+      "id": "saudi-contractors-authority-events",
+      "name": "Saudi Contractors Authority Events",
+      "priority": 49,
+      "url": "https://www.sca.gov.sa/",
+      "trust_level": "official",
+      "fetch_method": "html-listing",
+      "candidate_gate": "extraction",
+      "intake_policy": "monitor-public",
+      "signals": {
+        "http_ok": false,
+        "status": 0,
+        "final_url": "https://www.sca.gov.sa/",
+        "content_type": "",
+        "bytes": 0,
+        "title": "",
+        "blocked_reason": "fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed",
+        "structured_scripts": 0,
+        "structured_events": 0,
+        "google_calendar_links": 0,
+        "event_detail_links": 0,
+        "json_or_api_hints": 0,
+        "date_snippets": []
+      },
+      "extraction_score": -23,
+      "recommendation": "blocked-or-protected:fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed"
+    },
+    {
       "id": "riyadh-city-events",
       "name": "Riyadh City Events",
       "priority": 51,
@@ -561,35 +581,6 @@
       },
       "extraction_score": -23,
       "recommendation": "blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed"
-    },
-    {
-      "id": "middle-east-banking-ai-summit",
-      "name": "Middle East Banking AI & Analytics Summit Official",
-      "priority": 74,
-      "url": "https://mebankingai.com/sa/",
-      "trust_level": "official",
-      "fetch_method": "html-listing",
-      "candidate_gate": "human-review",
-      "intake_policy": "official-feed-preferred",
-      "signals": {
-        "http_ok": true,
-        "status": 200,
-        "final_url": "https://mebankingai.com/sa/",
-        "content_type": "text/html",
-        "bytes": 2305,
-        "title": "Middle East Banking",
-        "blocked_reason": "bot-protection",
-        "structured_scripts": 0,
-        "structured_events": 0,
-        "google_calendar_links": 0,
-        "event_detail_links": 0,
-        "json_or_api_hints": 1,
-        "date_snippets": [
-          "Date(); (function(){ var s1=document.createElement(\"script\"),s0=document.getElements"
-        ]
-      },
-      "extraction_score": -23,
-      "recommendation": "blocked-or-protected:bot-protection"
     },
     {
       "id": "saudi-digital-academy",
@@ -632,7 +623,7 @@
         "status": 403,
         "final_url": "https://qiddiya.com/",
         "content_type": "text/html; charset=UTF-8",
-        "bytes": 6020,
+        "bytes": 6022,
         "title": "Attention Required! | Cloudflare",
         "blocked_reason": "http-403",
         "structured_scripts": 0,
@@ -700,17 +691,17 @@
       "reason": "score=68, gcal=0, structured=0, links=6"
     },
     {
-      "id": "cst-events-news",
-      "recommendation": "probe-hidden-api-or-html-table",
-      "reason": "score=58, gcal=0, structured=0, links=0"
-    },
-    {
       "id": "historic-jeddah-albalad",
       "recommendation": "probe-hidden-api-or-html-table",
       "reason": "score=58, gcal=0, structured=0, links=2"
     },
     {
       "id": "visit-saudi-calendar-pdf",
+      "recommendation": "probe-hidden-api-or-html-table",
+      "reason": "score=48, gcal=0, structured=0, links=0"
+    },
+    {
+      "id": "tabuk-chamber-events",
       "recommendation": "probe-hidden-api-or-html-table",
       "reason": "score=48, gcal=0, structured=0, links=0"
     }

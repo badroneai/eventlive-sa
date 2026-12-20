@@ -1,21 +1,21 @@
 {
   "schema": "eventlive.harvest-os-status.v1",
-  "generated_at": "2026-11-30T12:43:24.088Z",
+  "generated_at": "2026-12-20T23:31:01.758Z",
   "status": "NEEDS_WORK",
   "operating_rule": "Probe before new sources; sample before full harvest; Raw collection is not publication; discovery-only never auto-publishes.",
   "totals": {
     "sources": 88,
-    "candidates": 315,
-    "matched_candidates": 291,
+    "candidates": 254,
+    "matched_candidates": 221,
     "auto_publish_sources": 15,
     "candidate_only_sources": 12,
     "partnership_required_sources": 5,
     "blocked_or_closed_sources": 0,
     "manual_review_sources": 56,
-    "collection_attempted": 38,
-    "productive_sources": 11,
-    "collector_errors": 8,
-    "chronic_collector_errors": 8,
+    "collection_attempted": 48,
+    "productive_sources": 15,
+    "collector_errors": 7,
+    "chronic_collector_errors": 7,
     "transient_collector_errors": 0
   },
   "policies": {
@@ -25,82 +25,75 @@
     "manual_review": 56
   },
   "candidates_by_gate": {
-    "catalog-review": 291,
-    "duplicate-review": 1,
-    "human-review": 1,
-    "source-evidence": 22
+    "catalog-review": 220,
+    "duplicate-review": 4,
+    "source-evidence": 30
   },
   "funnel": {
-    "discovered_this_run": 106,
-    "candidate_queue": 315,
-    "evaluated_for_publish": 315,
-    "linked_existing": 278,
-    "published_new": 12,
-    "blocked": 25,
+    "discovered_this_run": 142,
+    "candidate_queue": 254,
+    "evaluated_for_publish": 254,
+    "linked_existing": 185,
+    "published_new": 33,
+    "blocked": 36,
     "secondary_promoted": 0,
-    "secondary_still_blocked": 40
+    "secondary_still_blocked": 74
   },
   "blocked_reasons": {
-    "possible duplicate requires review: exact-title-city-source-conflict": 1,
-    "linked catalog row event-music-festival-mdlbeast-soundstorm was superseded by dedupe": 1,
-    "not an attendable event: enrolment-announcement": 1,
-    "unknown category requires review": 15,
-    "publication gate source-evidence is not auto-publishable": 7
+    "linked catalog row event-قصة-بقصة was superseded by dedupe": 1,
+    "possible duplicate requires review: exact-title-city-source-conflict": 4,
+    "publication gate source-evidence is not auto-publishable": 17,
+    "linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe": 1,
+    "unknown category requires review": 12,
+    "possible duplicate already exists: event-cphi-middle-east": 1
   },
   "collector_error_sources": [
     {
       "id": "mos-events",
       "note": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]",
-      "error_streak": 85,
+      "error_streak": 86,
       "kind": "chronic",
       "attempted_this_run": true
     },
     {
       "id": "saudi-pro-league-fixtures",
       "note": "collector-error: fetch failed [EAI_AGAIN]",
-      "error_streak": 65,
+      "error_streak": 66,
       "kind": "chronic",
       "attempted_this_run": true
     },
     {
       "id": "tuwaiq-academy-bootcamps",
       "note": "collector-error: HTTP 403",
-      "error_streak": 62,
-      "kind": "chronic",
-      "attempted_this_run": true
-    },
-    {
-      "id": "qassim-chamber-events",
-      "note": "collector-error: HTTP 403",
-      "error_streak": 31,
+      "error_streak": 63,
       "kind": "chronic",
       "attempted_this_run": true
     },
     {
       "id": "moc-cultural-calendar",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 17,
+      "error_streak": 18,
       "kind": "chronic",
       "attempted_this_run": true
     },
     {
       "id": "moc-cultural-subportals",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 17,
+      "error_streak": 18,
       "kind": "chronic",
       "attempted_this_run": true
     },
     {
       "id": "monshaat-events",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 16,
+      "error_streak": 17,
       "kind": "chronic",
       "attempted_this_run": true
     },
     {
       "id": "saudi-space-agency-events",
       "note": "collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE]",
-      "error_streak": 8,
+      "error_streak": 9,
       "kind": "chronic",
       "attempted_this_run": true
     }

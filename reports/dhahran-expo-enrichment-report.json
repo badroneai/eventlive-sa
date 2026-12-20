@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-30T12:22:11.255Z",
+  "generated_at": "2026-12-20T23:11:48.698Z",
   "catalog": "data/events_catalog.json",
   "source": "Dhahran Expo Calendar",
   "totals": {
-    "targets": 18,
-    "candidates": 7,
-    "enriched": 18,
-    "skipped": 0
+    "targets": 16,
+    "candidates": 0,
+    "enriched": 15,
+    "skipped": 1
   },
   "enriched": [
     {
@@ -118,29 +118,11 @@
       "features": 6
     },
     {
-      "id": "event-consumer-trade-fair",
-      "title": "Consumer Trade Fair",
-      "starts_at": "2026-12-02T09:00:00+03:00",
-      "ends_at": "2026-12-09T18:00:00+03:00",
-      "organizer": "Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences",
-      "category": "exhibitions-conferences",
-      "features": 6
-    },
-    {
       "id": "event-dirayah-forum",
       "title": "Dirayah Forum",
       "starts_at": "2026-12-05T09:00:00+03:00",
       "ends_at": "2026-12-07T18:00:00+03:00",
       "organizer": "Princess Seetah Bint Abdulaziz Award Association",
-      "category": "exhibitions-conferences",
-      "features": 6
-    },
-    {
-      "id": "event-emtec-the-environmental-management-technology-exhibitions-conference",
-      "title": "EMTEC – The Environmental Management & Technology Exhibitions & Conference",
-      "starts_at": "2026-12-07T09:00:00+03:00",
-      "ends_at": "2026-12-09T18:00:00+03:00",
-      "organizer": "AYM Events",
       "category": "exhibitions-conferences",
       "features": 6
     },
@@ -154,15 +136,6 @@
       "features": 6
     },
     {
-      "id": "event-saudi-intl-construction-interior-design-cidex-2026",
-      "title": "Saudi Int’l Construction & Interior Design CIDEX 2026",
-      "starts_at": "2026-12-14T09:00:00+03:00",
-      "ends_at": "2026-12-17T18:00:00+03:00",
-      "organizer": "Creative XP",
-      "category": "exhibitions-conferences",
-      "features": 6
-    },
-    {
       "id": "event-ctw-global-ksa-gulf-4p-mach-tools",
       "title": "CTW Global KSA, Gulf 4P & Mach Tools",
       "starts_at": "2026-12-14T09:00:00+03:00",
@@ -172,5 +145,10 @@
       "features": 6
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "id": "event-consumer-trade-fair",
+      "reason": "preserved exact primary-source date/venue review; conflicting later evidence requires re-review"
+    }
+  ]
 }

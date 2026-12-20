@@ -1,6 +1,6 @@
 # Smart Data & AI Summit 2026 Agenda Enrichment
 
-- generated_at: 2026-11-30T12:24:38.815Z
+- generated_at: 2026-12-20T23:14:20.662Z
 - catalog_targets: 1
 - candidate_targets: 0
 - official_sessions: 31

@@ -1,19 +1,24 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-11-30T12:39:16.743Z",
-  "pages_scanned": 2244,
-  "pages_with_arabic": 452,
+  "generated_at": "2026-12-20T23:26:58.092Z",
+  "pages_scanned": 2299,
+  "pages_with_arabic": 436,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
   "recurring_surface_debt": [
     {
+      "text": "دورة طرق الاعتراض على الأحكام",
+      "pages": 48,
+      "example": "cities/buraydah.html"
+    },
+    {
       "text": "../assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 55,
-      "example": "events/event-إعداد-التقارير-الاحصائية.html",
+      "pages": 45,
+      "example": "events/event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال.html",
       "script": true
     }
   ],
-  "recurring_total": 1,
-  "content_prose_lines": 2398
+  "recurring_total": 2,
+  "content_prose_lines": 1921
 }

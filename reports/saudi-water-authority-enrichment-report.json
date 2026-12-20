@@ -1,72 +1,73 @@
 {
-  "generated_at": "2026-11-30T12:23:26.717Z",
+  "generated_at": "2026-12-20T23:13:07.991Z",
+  "workflow_attempt": {
+    "run_id": "50689431630",
+    "attempt": "1",
+    "job": "sync-build-deploy",
+    "event": "workflow_dispatch"
+  },
   "catalog": "data/events_catalog.json",
   "source": "Saudi Water Authority Events",
   "totals": {
     "targets": 7,
-    "candidates": 5,
-    "enriched": 7,
-    "fetched": 7,
-    "images": 7,
-    "fetch_failures": 0
+    "candidates": 2,
+    "enriched": 0,
+    "fetched": 0,
+    "images": 0,
+    "fetch_failures": 0,
+    "held": 7
   },
-  "enriched": [
+  "enriched": [],
+  "failed": [],
+  "held": [
     {
       "id": "event-global-infrastructure-expo",
       "title": "Global Infrastructure Expo | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/b4fed1f10c414a39a5c49cd9fda6a63d_2026_05_20_07_35_20_655.png",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639148593206554999",
+      "reason": "no-linked-candidate",
+      "evidence_fingerprint": ""
     },
     {
       "id": "event-world-conference-on-desalination-and-water-reuse",
       "title": "World Conference on Desalination and W… | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/a8b384622a1d4281b64b6fd75c82bd5e_2026_05_25_07_44_38_769.jpg",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639152055712272031",
+      "reason": "no-linked-candidate",
+      "evidence_fingerprint": ""
     },
     {
       "id": "event-saudi-water-partnerships-company-forum-and-awards-ceremony",
       "title": "Saudi Water Partnerships Company Forum… | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/de29a012e4fd4f33bae4d98c28e9d8e2_2026_06_04_11_43_33_780.jpg",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639161702137808713",
+      "reason": "no-linked-candidate",
+      "evidence_fingerprint": ""
     },
     {
       "id": "event-global-prize-for-innovation-in-water",
       "title": "Global Prize for Innovation in Water | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/a4ae75a0b5914231a232796f3b7fd47a_2026_06_11_11_02_35_109.png",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639167725551054643",
+      "reason": "no-linked-candidate",
+      "evidence_fingerprint": ""
     },
     {
       "id": "event-the-global-water-sustainability-conference-2026",
       "title": "Innovation Driven Water Sustainability… | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/IDWS2026.png",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639166882740331066",
+      "reason": "no-linked-candidate",
+      "evidence_fingerprint": ""
     },
     {
       "id": "event-foundation-day",
       "title": "Foundation Day | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/8ca9c4254c334d8d90c85b0c4f5f275c_2026_05_25_08_13_47_482.jpg",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639152936274801348",
+      "reason": "page-date-evidence-missing",
+      "evidence_fingerprint": "0332c6e66c25d6900aaa619996ac44f4aea4cacd47e9eea9fed7e9b4abc43e2a"
     },
     {
       "id": "event-saudi-flag-day",
       "title": "Saudi Flag Day | Saudi Water Authority",
-      "source_method": "official-page-html",
-      "image_url": "https://swa-cdn.swa.gov.sa/Events/f168ba04d30d4fec96ca03600421bd99_2026_05_25_08_24_48_478.png",
-      "fetched": true,
-      "features": 7
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639152942884779740",
+      "reason": "page-date-evidence-missing",
+      "evidence_fingerprint": "1b3ae132bb016ce374270d1404b7411f7e7f5e8c38d0a4cb88c7690463c33ac8"
     }
-  ],
-  "failed": []
+  ]
 }

@@ -1,9 +1,9 @@
 # Misk Program Enrichment Report
 
-- generated_at: 2026-11-30T12:22:08.416Z
-- targets: 19
+- generated_at: 2026-12-20T23:11:46.317Z
+- targets: 18
 - enriched: 0
-- failed: 19
+- failed: 18
 
 ## Enriched
 
@@ -24,9 +24,8 @@
 - Nonprofit Sector Skills Program - HTTP 403
 - Discover Your Path Program - HTTP 403
 - Discover Your Path (in collaboration with Nahj Association) - HTTP 403
+- Virtual Work Experiences - HTTP 403
 - Global Exposure Program - HTTP 403
 - Misk x HUMAIN Traineeship Program (Future AI Builders) - HTTP 403
 - Virtual Work Experience - Data analysis at stc - HTTP 403
-- Virtual Work Experiences - HTTP 403
 - IPO Readiness Program - HTTP 403
-- Challenge for Change - HTTP 403
