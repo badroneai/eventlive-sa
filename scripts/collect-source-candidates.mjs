@@ -6199,13 +6199,40 @@ function mergeCandidates(existing, discovered, refreshedSourceLabels = new Set()
     return discoveredKeysById.get(incoming.id).size > 1
       || (prior && candidateMergeKey(prior) !== candidateMergeKey(incoming));
   };
-  const approved = existing.filter((row) => row.review_status === 'approved-for-catalog'
-    && hasValidCandidateDates(row) && !isSeedCandidate(row) && !isPastCandidate(row));
+  // The same event can be approved from two listings (e.g. a calendar PDF row and a
+  // calendar row pointing at one organizer page). They share one merge key, so only
+  // one row can survive; choose it deterministically instead of aborting the whole
+  // collection: a linked catalog event first, then the earliest review, then the id.
+  const approvalRank = (row) => [row.matched_catalog_event_id ? 0 : 1, String(row.reviewed_at || '\uffff'), String(row.id || '')];
+  const compareApprovals = (a, b) => {
+    const [ra, rb] = [approvalRank(a), approvalRank(b)];
+    for (let i = 0; i < ra.length; i += 1) if (ra[i] !== rb[i]) return ra[i] < rb[i] ? -1 : 1;
+    return 0;
+  };
+  const approved = [];
+  const approvedKeyIndex = new Map();
+  for (const row of existing.filter((row) => row.review_status === 'approved-for-catalog'
+    && hasValidCandidateDates(row) && !isSeedCandidate(row) && !isPastCandidate(row))) {
+    const key = candidateMergeKey(row);
+    const keptIndex = approvedKeyIndex.get(key);
+    if (keptIndex === undefined) {
+      approvedKeyIndex.set(key, approved.length);
+      approved.push(row);
+      continue;
+    }
+    const kept = approved[keptIndex];
+    const [winner, loser] = compareApprovals(row, kept) < 0 ? [row, kept] : [kept, row];
+    approved[keptIndex] = winner;
+    held.push({
+      reason: 'duplicate-approval-superseded',
+      prior_candidate_id: winner.id || '',
+      candidate: { ...loser }
+    });
+  }
   const approvedByKey = new Map();
   const approvalByPage = new Map();
   for (const prior of approved) {
     const key = candidateMergeKey(prior);
-    if (approvedByKey.has(key)) throw new Error(`candidate queue has multiple approvals for '${key}'; no candidate or archive write`);
     approvedByKey.set(key, prior);
     const identity = refreshableCandidateIdentity(prior);
     if (identity) {
