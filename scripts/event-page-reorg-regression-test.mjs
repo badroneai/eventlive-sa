@@ -89,11 +89,14 @@ const catalog = {
     }),
     baseFixture(poorEventId, {
       title: 'WO-6 poor fixture event',
+      source_url: 'Pending source review',
+      evidence_url: null,
       starts_at: inTwoWeeks.toISOString(),
       ends_at: inTwoWeeksEnd.toISOString()
     }),
     baseFixture(endedEventId, {
       title: 'WO-6 ended fixture event',
+      source_url: null,
       starts_at: longAgoStart.toISOString(),
       ends_at: longAgoEnd.toISOString()
     })
@@ -225,6 +228,9 @@ try {
     'poor event must omit the program section but keep every other WO-6 section in order'
   );
   assertAscending(poorOrder, 'poor event');
+  const poorSource = poorHtml.slice(poorHtml.indexOf('data-section="source"'), poorHtml.indexOf('data-section="faq"'));
+  assert.match(poorSource, /href="#" aria-disabled="true" tabindex="-1"[^>]*>المصدر غير متاح<\/a>/, 'a recorded source without an available link must be identified without opening a destination');
+  assert.doesNotMatch(poorSource, /Pending source review/, 'internal source note must not enter the website');
   assert.match(poorHtml, />\s*نافذة الحضور\s*</, 'poor event must label its schedule section as an attendance window');
 
   // --- Ended event: "now" strip and sticky bar are hidden (omitted) -----
@@ -236,6 +242,8 @@ try {
     'ended event must hide the "الآن" strip entirely while keeping the rest of the WO-6 order'
   );
   assertAscending(endedOrder, 'ended event');
+  const endedSource = endedHtml.slice(endedHtml.indexOf('data-section="source"'), endedHtml.indexOf('data-section="faq"'));
+  assert.match(endedSource, /href="https:\/\/example\.com\/wo6\/wo6-ended-event">المصدر<\/a>/, 'a valid evidence link must remain usable if no primary source link was supplied');
   assert.doesNotMatch(endedHtml, /data-sticky-cta/, 'ended event must not render the mobile sticky CTA bar');
   assert.doesNotMatch(endedHtml, /data-attendance-save/, 'ended event must not offer the save-for-attendance action');
   assert.match(endedHtml, /فعالية مكتملة محفوظة/, 'ended event must still explain itself as a retained record');

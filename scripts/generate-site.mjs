@@ -2330,7 +2330,11 @@ function eventCalendarActionHtml(event) {
 
 function eventSourceLinkActionHtml(event) {
   const href = safeHref(eventSourceHref(event));
-  return href !== '#' ? `<a class="cta" href="${escapeHtml(href)}">المصدر</a>` : '';
+  if (href !== '#') return `<a class="cta" href="${escapeHtml(href)}">المصدر</a>`;
+  // A recorded source can have no usable destination. Keep that state visible
+  // without sending the visitor to the recorded value or claiming it is official.
+  if (!String(event.source_url || '').trim() && !String(event.evidence_url || '').trim()) return '';
+  return '<a class="cta" href="#" aria-disabled="true" tabindex="-1" style="pointer-events:none">المصدر غير متاح</a>';
 }
 
 function eventSaveActionHtml(event, extraClass = '') {
