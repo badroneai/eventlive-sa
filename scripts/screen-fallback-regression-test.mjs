@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -67,7 +68,38 @@ assert.match(screen, /@media \(max-height: 820px\)/, 'screen mode must handle br
 assert.match(screen, /\.screen \.qr-panel \{ display:none; \}/, 'screen mode must prioritize readable queue cards over QR on short displays');
 assert.match(screen, /requestedEventKey/, 'screen.html must support event-specific screen links');
 assert.match(screen, /eventToScreenData/, 'screen.html must transform an event schedule into screen data');
-assert.match(screen, /fetch\('\.\/events\.json'/, 'screen event mode must load the catalog only when an event key is requested');
+// Exercise the emitted refresh function (without live network or browser UI).
+// AR and EN must use the shared root details feed only for explicit event mode;
+// general signage continues to use its own localized compact feed.
+for (const [locale, relative] of [['ar', 'screen.html'], ['en', 'en/screen.html']]) {
+  const html = readText(relative);
+  const emitted = html.match(/(async function refresh\(\) \{[\s\S]*?\n\s*\})\s*\n\s*refresh\(\);/);
+  assert.ok(emitted, `${locale}: expected generated refresh function`);
+  const pageUrl = new URL(relative, 'https://example.test/');
+  for (const [key, expectedPath, expectedMode] of [
+    ['', locale === 'en' ? '/en/today.json' : '/today.json', 'today'],
+    ['known-event', '/events.json', 'event-screen'],
+    ['missing-event', '/events.json', 'event-missing'],
+  ]) {
+    const requested = [], rendered = [];
+    const context = vm.createContext({
+      requestedEventKey: key,
+      screenData: { mode: 'fallback' },
+      fetch: async (ref, opts) => {
+        const target = new URL(ref, pageUrl);
+        requested.push({ path: target.pathname, origin: target.origin, cache: opts.cache });
+        return { ok: true, json: async () => ({ mode: 'today', events: [{ id: 'known-event' }] }) };
+      },
+      findRequestedEvent: (rows, id) => rows.find(event => event.id === id),
+      eventToScreenData: event => ({ mode: 'event-screen', id: event.id }),
+      render: data => rendered.push(data),
+    });
+    await vm.runInContext(`${emitted[1]}\nrefresh()`, context);
+    assert.deepEqual(requested, [{ path: expectedPath, origin: pageUrl.origin, cache: 'no-store' }],
+      `${locale} ${key || 'general'}: exactly the intended feed, not unconditional catalog loading`);
+    assert.deepEqual(rendered.map(data => data.mode), [expectedMode], `${locale} ${key || 'general'} mode`);
+  }
+}
 assert.match(screen, /شاشة تشغيل الفعالية/, 'screen event mode must clearly identify the event signage purpose');
 assert.match(screen, /جدول الفعالية الآن/, 'screen event mode must label the side queue as the event schedule');
 

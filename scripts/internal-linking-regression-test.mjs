@@ -30,11 +30,41 @@ const inbound = new Map();
 const currentEvents = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8')).events || [];
 const currentBySlug = new Map(currentEvents.map((event) => [event.file_slug, event]));
 const referenceMs = Date.now();
+const ledger = JSON.parse(fs.readFileSync(path.join(root, 'data', 'published_url_ledger.json'), 'utf8')).events;
+const heldReport = JSON.parse(fs.readFileSync(path.join(root, 'reports', 'public-held-event-routes.json'), 'utf8')).held;
+const reportedHolds = new Map(heldReport.map(row => [row.slug.normalize('NFC'), row]));
+assert.equal(reportedHolds.size, heldReport.length, 'one hold report per real historical URL');
+function verifiedStatusOnly(slug, html, report, history, publicBySlug) {
+  return !publicBySlug.has(slug) && report?.path === `events/${slug}.html`
+    && Array.isArray(report.reasons) && report.reasons.length > 0
+    && history?.quality_hold_since && !history.retired_at && !history.moved_to
+    && report.reasons.every(reason => history.quality_hold_reasons?.includes(reason))
+    && /<meta name="eventlive-page-type" content="quality-hold">/i.test(html)
+    && /<meta name="robots" content="noindex,follow">/i.test(html)
+    && /<a href="\/events\.html">/i.test(html)
+    && !/data-section="related"/.test(html);
+}
+const seenStatusOnly = new Set();
+let ordinaryPages = 0;
 
 for (const name of pages) {
   const html = fs.readFileSync(path.join(dir, name), 'utf8');
+  const slug = path.basename(name, '.html').normalize('NFC');
+  if (reportedHolds.has(slug) || /<meta name="eventlive-page-type" content="quality-hold">/i.test(html)) {
+    assert.ok(verifiedStatusOnly(slug, html, reportedHolds.get(slug), ledger[slug], currentBySlug),
+      `${name}: only an evidenced historical HOLD page may replace the related block with a browse link`);
+    // Negative controls: neither a forged marker, an accidentally indexed page
+    // nor an ordinary published occurrence may bypass the event-detail criterion.
+    assert.ok(!verifiedStatusOnly(slug, html, undefined, ledger[slug], currentBySlug));
+    assert.ok(!verifiedStatusOnly(slug, html, reportedHolds.get(slug), undefined, currentBySlug));
+    assert.ok(!verifiedStatusOnly(slug, html.replace('noindex,follow', 'index,follow'), reportedHolds.get(slug), ledger[slug], currentBySlug));
+    assert.ok(!verifiedStatusOnly(slug, html, reportedHolds.get(slug), ledger[slug], new Map([[slug, true]])));
+    seenStatusOnly.add(slug);
+    continue;
+  }
   // Redirect stubs are intentionally bare.
   if (/http-equiv="refresh"/i.test(html)) continue;
+  ordinaryPages++;
   const parts = html.split('data-section="related"');
   if (parts.length < 2) { withoutSection.push(name); continue; }
   const block = parts[1].split('</section>')[0];
@@ -54,6 +84,8 @@ for (const name of pages) {
   if (/>\s*(اقرأ المزيد|المزيد|اضغط هنا|Read more|Click here)\s*</i.test(block)) genericAnchors.push(name);
 }
 
+assert.equal(seenStatusOnly.size, reportedHolds.size, 'every reported status route must exist, not disappear');
+assert.ok(ordinaryPages > 100, 'expected a full corpus of actual event detail pages');
 assert.ok(
   withoutSection.length <= 1,
   `${withoutSection.length} event pages ship no related-events section: ${withoutSection.slice(0, 5).join(', ')}`
@@ -66,8 +98,8 @@ assert.deepEqual(
 // A page with nothing to offer is allowed — but it must be the rare exception,
 // not the norm, or the section has quietly stopped working.
 assert.ok(
-  withoutLinks.length / pages.length < 0.05,
-  `${withoutLinks.length}/${pages.length} event pages have a related section with no links in it`
+  withoutLinks.length / ordinaryPages < 0.05,
+  `${withoutLinks.length}/${ordinaryPages} event pages have a related section with no links in it`
 );
 
 // The links must actually resolve. A related block pointing at pages that do not
@@ -76,4 +108,4 @@ const missing = [...inbound.keys()].filter((slug) => !fs.existsSync(path.join(di
 assert.deepEqual(missing.slice(0, 10), [], `${missing.length} related-event links point at pages that do not exist`);
 
 const totalLinks = [...inbound.values()].reduce((sum, n) => sum + n, 0);
-console.log(`INTERNAL_LINKING_OK pages=${pages.length} links=${totalLinks} targets=${inbound.size} link_less=${withoutLinks.length}`);
+console.log(`INTERNAL_LINKING_OK pages=${ordinaryPages} status_only=${seenStatusOnly.size} links=${totalLinks} targets=${inbound.size} link_less=${withoutLinks.length}`);

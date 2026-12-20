@@ -7909,9 +7909,19 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
       return { status:'ended', label:'انتهت', reason:'آخر ما انتهى' };
     }
 
+    // The shared event-details feed retains the reviewed EN venue label.
+    // Use it for the event venue, not independently named session rooms.
+    function screenVenueLabel(event, candidate = '') {
+      const value = candidate || event.venue || event.venue_address || '';
+      const en = event.public_venue_label_en;
+      const ar = event.public_venue_label_ar;
+      if (!ar || !en || ![event.venue, ar, en].includes(value)) return value;
+      return /^en(?:-|$)/i.test(document.documentElement.lang) ? en : ar;
+    }
+
     function sessionToScreenItem(session, event, index) {
       const status = windowStatus(session.starts_at || event.starts_at, session.ends_at || event.ends_at || session.starts_at);
-      const room = session.room || event.venue || event.venue_address || '';
+      const room = screenVenueLabel(event, session.room);
       return {
         id: session.id || event.id + '-session-' + index,
         title: session.title || event.title,
@@ -7946,8 +7956,8 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         action_url: event.detail_url || './events.html',
         city_label: event.city_label || event.city || '',
         city: event.city || '',
-        venue: event.venue || '',
-        room: event.venue || '',
+        venue: screenVenueLabel(event),
+        room: screenVenueLabel(event),
         track: event.category_label || event.category || '',
         kind: 'event'
       };
@@ -7985,7 +7995,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         screen_title: event.title || 'فعالية EventLive',
         screen_summary: [
           (event.city_label || event.city || '').trim(),
-          (event.venue || '').trim(),
+          screenVenueLabel(event).trim(),
           sessions.length ? sessions.length + ' فقرات' : '',
           current ? 'جلسة مباشرة الآن' : upcoming.length ? upcoming.length + ' قادمة' : 'انتهى الجدول'
         ].filter(Boolean).join(' | '),
@@ -8148,7 +8158,137 @@ function writeServiceWorker() {
     if (!precacheOwnerOnlyExceptions.has(relative) && OWNER_ONLY_PAGES.has(ownerOnlyName)) return false;
     return fs.existsSync(path.join(distDir, relative));
   });
-  writeText(swPath, `const CACHE_NAME = 'eventlive-static-${Date.now()}';\nconst PRECACHE = ${JSON.stringify(precache, null, 2)};\n\nself.addEventListener('install', (event) => {\n  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil((async () => {\n    const keys = await caches.keys();\n    await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));\n    await self.clients.claim();\n  })());\n});\n\nself.addEventListener('message', (event) => {\n  if (event.data?.type !== 'CACHE_EVENT_ASSETS') return;\n  const assets = Array.isArray(event.data.assets) ? event.data.assets : [];\n  event.waitUntil((async () => {\n    const cache = await caches.open(CACHE_NAME);\n    let cached = 0;\n    for (const asset of assets) {\n      try {\n        const url = new URL(asset, self.location.href);\n        if (url.origin !== self.location.origin) continue;\n        const response = await fetch(url.href, { credentials: 'same-origin' });\n        if (!response.ok) continue;\n        await cache.put(url.href, response.clone());\n        cached += 1;\n      } catch (error) {}\n    }\n    event.ports?.[0]?.postMessage({ type: 'CACHE_EVENT_ASSETS_RESULT', cached });\n  })());\n});\n\nself.addEventListener('fetch', (event) => {\n  if (event.request.method !== 'GET') return;\n  const isNavigationRequest = event.request.mode === 'navigate' || event.request.headers.get('Accept')?.includes('text/html');\n  if (isNavigationRequest) {\n    event.respondWith(\n      fetch(event.request).then((response) => {\n        return caches.open(CACHE_NAME).then((cache) => {\n          cache.put(event.request, response.clone()).catch(() => {});\n          return response;\n        });\n      }).catch(async () => (await caches.match(event.request)) || caches.match('./index.html'))\n    );\n    return;\n  }\n\n  const url = new URL(event.request.url);\n  const isEventAsset = url.origin === self.location.origin && (\n    /\\/events\\/.+\\.(?:json|ics)$/.test(url.pathname)\n    || ['image', 'style', 'script', 'font'].includes(event.request.destination)\n  );\n  if (!isEventAsset) {\n    event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));\n    return;\n  }\n  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {\n    if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone())).catch(() => {});\n    return response;\n  })));\n});\n`);
+  writeText(swPath, String.raw`const CACHE_NAME = 'eventlive-static-${Date.now()}';
+const PRECACHE = ${JSON.stringify(precache, null, 2)};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_EVENT_ASSETS') return;
+  const assets = Array.isArray(event.data.assets) ? event.data.assets : [];
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    let cached = 0;
+    for (const asset of assets) {
+      try {
+        const url = new URL(asset, self.location.href);
+        if (url.origin !== self.location.origin) continue;
+        const scope = new URL(self.registration.scope);
+        if (!url.pathname.startsWith(scope.pathname)) continue;
+        const relativePath = url.pathname.slice(scope.pathname.length);
+        const response = await fetch(url.href, { credentials: 'same-origin', cache: 'no-store' });
+        if (!response.ok || (eventDownload(relativePath) && !cacheableDownload(response))) {
+          if (eventDownload(relativePath) && (response.status === 404 || response.status === 410 || response.ok)) {
+            await cache.delete(url.href);
+          }
+          continue;
+        }
+        await cache.put(url.href, response.clone());
+        cached += 1;
+      } catch (error) {}
+    }
+    event.ports?.[0]?.postMessage({ type: 'CACHE_EVENT_ASSETS_RESULT', cached });
+  })());
+});
+
+function eventDownload(relativePath) {
+  return /^(?:en\/)?events\/.+\.(?:json|ics)$/i.test(relativePath);
+}
+
+function cacheableDownload(response) {
+  return response.ok && !/^text\/html\b/i.test(response.headers.get('content-type') || '');
+}
+
+function offlinePage(scope, english) {
+  const home = new URL(english ? 'en/' : './', scope).href;
+  const saved = new URL('attendance.html', scope).href;
+  const escapeAttribute = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const heading = english ? 'Page unavailable offline' : 'الصفحة غير متاحة دون اتصال';
+  const message = english ? 'Reconnect to open this page.' : 'اتصل بالإنترنت لفتح هذه الصفحة.';
+  const homeLabel = english ? 'Home' : 'الصفحة الرئيسية';
+  const savedLabel = english ? 'My saved events (Arabic)' : 'فعالياتي المحفوظة';
+  return new Response('<!doctype html><html lang="' + (english ? 'en' : 'ar') + '" dir="' + (english ? 'ltr' : 'rtl')
+    + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<meta name="robots" content="noindex,nofollow"><title>' + heading + '</title><main><h1>' + heading + '</h1>'
+    + '<p>' + message + '</p><p><a href="' + escapeAttribute(home) + '">' + homeLabel + '</a></p>'
+    + '<p><a href="' + escapeAttribute(saved) + '" hreflang="ar">' + savedLabel + '</a></p></main>', {
+    status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const scope = new URL(self.registration.scope);
+  const url = new URL(event.request.url);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const relativePath = url.pathname.slice(scope.pathname.length);
+  const pathname = '/' + relativePath;
+  const english = pathname.startsWith('/en/') || pathname === '/en';
+  const isNavigationRequest = event.request.mode === 'navigate' || event.request.headers.get('Accept')?.includes('text/html');
+  if (eventDownload(relativePath)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(event.request, { cache: 'no-store' });
+        if (cacheableDownload(response)) {
+          await cache.put(event.request, response.clone()).catch(() => {});
+          return response;
+        }
+        if (response.status === 404 || response.status === 410 || response.ok) {
+          await cache.delete(event.request).catch(() => {});
+        }
+        return response.ok ? new Response(null, { status: 404, headers: { 'cache-control': 'no-store' } }) : response;
+      } catch {
+        const cached = await cache.match(event.request);
+        return cached && cacheableDownload(cached) ? cached : new Response(null, {
+          status: 503, headers: { 'cache-control': 'no-store' },
+        });
+      }
+    })());
+    return;
+  }
+
+  if (isNavigationRequest) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(event.request);
+        if (response.ok) await cache.put(event.request, response.clone()).catch(() => {});
+        return response;
+      } catch {
+        const exact = await cache.match(event.request);
+        if (exact?.ok) return exact;
+        if (['', 'index.html', 'en', 'en/', 'en/index.html'].includes(relativePath)) {
+          const home = await cache.match(new URL(english ? 'en/index.html' : 'index.html', scope).href);
+          if (home?.ok) return home;
+        }
+        return offlinePage(scope, english);
+      }
+    })());
+    return;
+  }
+
+  const isEventAsset = ['image', 'style', 'script', 'font'].includes(event.request.destination);
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(event.request);
+    if (cached) return cached;
+    const response = await fetch(event.request);
+    if (isEventAsset && response.ok) await cache.put(event.request, response.clone()).catch(() => {});
+    return response;
+  })());
+});
+`);
 }
 
 function htmlFiles(dir) {

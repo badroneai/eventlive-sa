@@ -21,6 +21,7 @@ import { buildTitleQualifiers, eventQualifierKey, withTitleQualifier } from './e
 import { englishSeoDescription, englishSeoTitle, withEnglishBrand } from './en-seo-descriptions.mjs';
 import { canonicalEventPage, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
 import { getEventRuntime, hasSourcedClock } from './event-kind-utils.mjs';
+import { catalogQualityRegistry, PUBLIC_VENUE_UNANNOUNCED } from './public-catalog-quality.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -35,6 +36,12 @@ const changeManifest = (() => {
     return null;
   }
 })();
+// Prefer event/venue-specific reviewed names over prose cache entries.
+const reviewedVenueEnglish = Object.fromEntries([
+  ...catalogQualityRegistry.venues,
+  ...catalogQualityRegistry.identities.filter((entry) => entry.action === 'original-venue'),
+  PUBLIC_VENUE_UNANNOUNCED
+].filter(({ ar, en }) => ar && en).map(({ ar, en }) => [ar, en]));
 // English pages depend on inputs the Arabic change manifest cannot see:
 // ar->en entries change NOTHING on the Arabic source pages, so a run that
 // merges fresh machine translations and rebuilds incrementally would ship
@@ -42,6 +49,7 @@ const changeManifest = (() => {
 // a full localization pass whenever they changed since the last pass.
 const translationFingerprint = crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json')))
+  .update(JSON.stringify(reviewedVenueEnglish))
   .update(fs.existsSync(path.join(root, 'data', 'content_translations.json'))
     ? fs.readFileSync(path.join(root, 'data', 'content_translations.json'))
     : '')
@@ -60,6 +68,7 @@ const incrementalBuild = requestedIncrementalBuild
   && fs.existsSync(enDir)
   && storedFingerprint === translationFingerprint;
 const exact = JSON.parse(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json'), 'utf8'));
+Object.assign(exact, reviewedVenueEnglish);
 exact['اليوم بتوقيت الرياض'] = 'Date in Riyadh';
 for (const category of CATEGORY_TAXONOMY) exact[category.label_ar] = category.label_en;
 // City-profiles place category chips (data/city_places.json) — same
@@ -848,7 +857,9 @@ function englishEventFaq(event) {
       question: `Where does ${title} take place?`,
       answer: online
         ? 'This is an online event or one joined through an attendance/registration link; EventLive shows the source link when available.'
-        : `The event takes place in ${city}${venue && venue !== city ? `, ${venue}` : ''}.`
+        : venue === PUBLIC_VENUE_UNANNOUNCED.en
+          ? 'The venue has not been announced.'
+          : `The event takes place in ${city}${venue && venue !== city ? `, ${venue}` : ''}.`
     },
     {
       question: 'Is this information verified?',
@@ -1369,7 +1380,9 @@ function englishEventDescription(event, ended = eventHasEnded(event)) {
   const starts = formatEnglishEventDate(event, event.starts_at);
   const ends = formatEnglishEventDate(event, event.ends_at);
   const when = starts && ends ? ` from ${starts} to ${ends}` : (starts ? ` on ${starts}` : '');
-  const where = venue && venue !== city ? ` Venue: ${venue}.` : '';
+  const where = venue === PUBLIC_VENUE_UNANNOUNCED.en
+    ? ' The venue has not been announced.'
+    : venue && venue !== city ? ` Venue: ${venue}.` : '';
   // Mirrors the Arabic side: a page about an event that already happened must
   // say so in the snippet. 72% of event pages are archives and none of them
   // admitted it (measured 2026-09-03).
@@ -1874,7 +1887,6 @@ function localizeServiceWorker() {
   if (!source.includes('"./en/"')) {
     source = source.replace(/(const PRECACHE = \[[\s\S]*?)(\n\];)/, (match, prefix, suffix) => `${prefix},\n${englishPrecache.map((item) => `  ${JSON.stringify(item)}`).join(',\n')}${suffix}`);
   }
-  source = source.replace("caches.match('./index.html')", "(new URL(event.request.url).pathname.startsWith('/en/') ? caches.match('./en/index.html') : caches.match('./index.html'))");
   fs.writeFileSync(swPath, source);
 }
 

@@ -9,7 +9,8 @@ const PDF = 'visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf';
 const PLACE_FORMAT = /^(?:in[ -]?person|in person|حضوري[ًا]?|حضور شخصي)$/iu;
 const CITY_ONLY = new Set(['saudi arabia','nationwide','السعودية','المملكة العربية السعودية']);
 const FALLBACK = 'راجع التفاصيل من المصدر.';
-const VENUE_PENDING = 'المكان غير معلن';
+export const PUBLIC_VENUE_UNANNOUNCED = Object.freeze({ ar:'المكان غير معلن', en:'Venue not announced' });
+const VENUE_PENDING = PUBLIC_VENUE_UNANNOUNCED.ar;
 const KNOWN_SECTIONS=/^(?:visit saudi summer calendar pdf)$/iu;
 function nbsp(x){return String(x||'').normalize('NFKC').replace(/[\u202a-\u202e\u2066-\u2069]/g,'').trim();}
 export function publicNameKey(x){
@@ -192,8 +193,8 @@ export function projectPublicCatalogQuality(input) {
     }
     if(action?.action==='unannounced-venue-clock'||PLACE_FORMAT.test(rec.venue||'')){
       rec.public_venue_unannounced=true;rec.public_venue_label_ar=VENUE_PENDING;
-      rec.public_venue_label_en='Venue not announced';
-      rec.venue=VENUE_PENDING;rec.venue_address=VENUE_PENDING;rec.venue_original='Venue not announced';
+      rec.public_venue_label_en=PUBLIC_VENUE_UNANNOUNCED.en;
+      rec.venue=VENUE_PENDING;rec.venue_address=VENUE_PENDING;rec.venue_original=PUBLIC_VENUE_UNANNOUNCED.en;
       delete rec.maps_url;delete rec.directions_url;delete rec.latitude;delete rec.longitude;
       derivedPlaces(rec,/\b(?:In[- ]Person)\b|داخل الفرد|(?:الموقع|المكان):\s*(?:حضوري|حضورا)/iu);
       corrections.push({id:rec.id,method:'format-is-not-venue',source:action?.confirmedSource||rec.source_url||''});
