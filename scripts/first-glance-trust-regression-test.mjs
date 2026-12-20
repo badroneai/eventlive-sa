@@ -143,6 +143,9 @@ if (fs.existsSync(enIndexPath)) {
   const enLabel = fs.readFileSync(enIndexPath, 'utf8').match(/function countLabel\(n\) \{[\s\S]*?\n\s*\}/)?.[0];
   assert.ok(enLabel, 'the English runtime pass must carry its own count label');
   assert.doesNotMatch(enLabel, /[\u0600-\u06ff]/u, 'the English count label must not keep an Arabic word');
+  const enHeadline = fs.readFileSync(enIndexPath, 'utf8').match(/function headline\(liveNow, total\) \{[\s\S]*?\n\s*\}/)?.[0];
+  assert.ok(enHeadline, 'the English runtime pass must carry its own live headline');
+  assert.doesNotMatch(enHeadline, /[\u0600-\u06ff]/u, 'the English live headline must not keep an Arabic word');
   const enCountLabel = new Function(`${enLabel}; return countLabel;`)();
   for (const [count, expected] of [[1, '1 event'], [2, '2 events'], [7, '7 events'], [14, '14 events']]) {
     assert.equal(enCountLabel(count), expected, `English countLabel(${count})`);

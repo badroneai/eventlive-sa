@@ -228,6 +228,7 @@ const runtimeLiteralMap = {
   // scripts/home-board-live.mjs): the 3-10 plural suffix and the 11+ suffix
   // reached the English page untranslated («3 فعاليات», «14 Event»).
   ' فعاليات': ' events',
+  'مباشر الآن · ': 'Live now · ',
   ' فعالية': ' events',
   'ساعة واحدة': 'one hour',
   'ساعتان': 'two hours',
