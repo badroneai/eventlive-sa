@@ -22,6 +22,10 @@ const fullIntervalHours = Math.max(6, Number(process.env.EVENTLIVE_FULL_BUILD_IN
 const startedAt = Date.now();
 
 const templateInputs = [
+  'scripts/scene-surface.mjs',
+  ...fs.readdirSync(new URL('../assets/scene/', import.meta.url), {recursive:true,withFileTypes:true})
+    .filter(item => item.isFile())
+    .map(item => path.relative(root,path.join(item.parentPath,item.name))),
   'package.json',
   'package-lock.json',
   'locales/en-SA-static.json',

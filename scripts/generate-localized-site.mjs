@@ -1243,7 +1243,7 @@ function rewriteRuntimeLiterals(source, relativePath) {
 }
 
 function translateRuntimeScripts($, relativePath) {
-  $('script:not([src]):not([type="application/ld+json"])').each((_, element) => {
+  $('script:not(#sc-data):not([src]):not([type="application/ld+json"])').each((_, element) => {
     let script = $(element).html() || '';
     const cacheKey = `${path.posix.dirname(relativePath)}\u0000${script}`;
     if (runtimeScriptCache.has(cacheKey)) {
