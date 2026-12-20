@@ -6402,6 +6402,15 @@ function homeEventCard(event) {
   // need a live countdown) — it starts ticking normally the moment the
   // event's own state flips to live/ended, same as every other card.
   const cardWhenAttrs = showStaticRangeInWhen ? ' data-static-until-live="1"' : '';
+  const agendaStart = dateValue(event.starts_at);
+  const agendaTime = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
+  });
+  const agendaClock = hasSourcedClock(event) && agendaStart
+    ? `<time datetime="${escapeHtml(event.starts_at)}" dir="ltr">${escapeHtml(agendaTime.format(agendaStart))}</time><small>وقت البداية</small>`
+    : '<span class="city-agenda-unconfirmed">وقت غير مؤكد</span>';
+  const agendaSource = safeHref(event.evidence_url || event.source_url);
+
 
   return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
         <a class="cover" href="${escapeHtml(detail)}" style="--c1:#4a1d4f;--c2:#7c3f84">
@@ -6411,12 +6420,14 @@ function homeEventCard(event) {
           <span class="chips">${chips}</span>
         </a>
         <div class="card-body">
+          <div class="city-agenda-clock">${agendaClock}</div>
           <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${coverIllustrationNote(image)}</div>
           <h3><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h3>
           <div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>
           <div class="card-foot">
             <a class="btn-sm primary" href="${escapeHtml(detail)}">التفاصيل</a>
             <a class="btn-sm" href="${escapeHtml(event.ics_url || (String(detail).endsWith('.html') ? `${detail.replace(/\\.html$/, '.ics')}` : `${detail}.ics`))}" aria-label="أضف للتقويم">التقويم</a>
+            ${agendaSource !== '#' ? `<a class="city-agenda-source" href="${escapeHtml(agendaSource)}">المصدر</a>` : ''}
             <span class="trust" title="المصدر: ${escapeHtml(trustSource)} · آخر تحقق: ${escapeHtml(formatDate(event.verified_at || event.updated_at))}">${escapeHtml(trustLabel)}</span>
           </div>
         </div>
