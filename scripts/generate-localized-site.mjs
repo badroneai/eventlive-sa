@@ -224,6 +224,12 @@ const runtimeLiteralMap = {
   // ' يوم '-adjacent), already covered above/below — only the new
   // singular-with-واحد(ة) and dual literals, and the new plural suffixes,
   // are net-new here.
+  // Home live board countLabel() (mirrors liveCountLabel() in
+  // scripts/home-board-live.mjs): the 3-10 plural suffix and the 11+ suffix
+  // reached the English page untranslated («3 فعاليات», «14 Event»).
+  ' فعاليات': ' events',
+  'مباشر الآن · ': 'Live now · ',
+  ' فعالية': ' events',
   'ساعة واحدة': 'one hour',
   'ساعتان': 'two hours',
   ' ساعات': ' hours',
