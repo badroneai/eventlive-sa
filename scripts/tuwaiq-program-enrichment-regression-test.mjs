@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('TUWAIQ');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -16,7 +19,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const tuwaiqCatalog = catalogEvents.filter((event) => /tuwaiq/i.test(`${event.source_label || ''} ${event.source_url || ''}`));
 const enrichedCatalog = tuwaiqCatalog.filter((event) => event.program_outline?.source_method === 'official-api');
 
-assert.ok(tuwaiqCatalog.length >= 5, 'catalog must include Tuwaiq events');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('Tuwaiq publishes at least five events', () => assert.ok(tuwaiqCatalog.length >= 5, 'catalog must include Tuwaiq events'));
 assert.ok(enrichedCatalog.length >= Math.min(5, tuwaiqCatalog.length), 'Tuwaiq official API enrichment must cover multiple catalog rows');
 
 for (const event of enrichedCatalog.slice(0, 10)) {
@@ -50,4 +55,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.enriched, report.enriched.length, 'Tuwaiq enrichment report totals must match rows');
 }
 
-console.log(`tuwaiq-program-enrichment-regression-test: ok enriched=${enrichedCatalog.length}`);
+console.log(`tuwaiq-program-enrichment-regression-test: ok enriched=${enrichedCatalog.length} ${liveSummary()}`);

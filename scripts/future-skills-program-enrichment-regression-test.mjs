@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('FUTURE_SKILLS');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -16,7 +19,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const futureCatalog = catalogEvents.filter((event) => /future skills/i.test(`${event.source_label || ''} ${event.source_url || ''}`));
 const enrichedCatalog = futureCatalog.filter((event) => event.program_outline?.source_method === 'official-html');
 
-assert.ok(futureCatalog.length >= 4, 'catalog must include multiple Future Skills events');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('Future Skills publishes at least four events', () => assert.ok(futureCatalog.length >= 4, 'catalog must include multiple Future Skills events'));
 assert.ok(enrichedCatalog.length >= Math.min(4, futureCatalog.length), 'Future Skills official HTML enrichment must cover multiple catalog rows');
 
 for (const event of enrichedCatalog) {
@@ -53,4 +58,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.enriched, report.enriched.length, 'Future Skills enrichment report totals must match rows');
 }
 
-console.log(`future-skills-program-enrichment-regression-test: ok enriched=${enrichedCatalog.length}`);
+console.log(`future-skills-program-enrichment-regression-test: ok enriched=${enrichedCatalog.length} ${liveSummary()}`);

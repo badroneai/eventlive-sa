@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('VISIT_SAUDI');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -16,7 +19,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const visitSaudiCatalog = catalogEvents.filter((event) => event.source_label === 'Visit Saudi Calendar');
 const enrichedCatalog = visitSaudiCatalog.filter((event) => event.program_outline?.provider === 'Visit Saudi Calendar');
 
-assert.ok(visitSaudiCatalog.length >= 8, 'catalog must include multiple Visit Saudi Calendar rows');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('Visit Saudi publishes at least eight calendar rows', () => assert.ok(visitSaudiCatalog.length >= 8, 'catalog must include multiple Visit Saudi Calendar rows'));
 assert.equal(enrichedCatalog.length, visitSaudiCatalog.length, 'Visit Saudi enrichment must cover every catalog row');
 
 for (const event of enrichedCatalog) {
@@ -27,7 +32,7 @@ for (const event of enrichedCatalog) {
 }
 
 const imageRichRows = enrichedCatalog.filter((event) => /scene7\.com\/is\/image\/scth/i.test(event.image_url || ''));
-assert.ok(imageRichRows.length >= 5, 'Visit Saudi enrichment must preserve or discover high quality official Scene7 images');
+liveCheck('Visit Saudi rows carry at least five official Scene7 images', () => assert.ok(imageRichRows.length >= 5, 'Visit Saudi enrichment must preserve or discover high quality official Scene7 images'));
 
 const distEnriched = distEvents.filter((event) => event.program_outline?.provider === 'Visit Saudi Calendar');
 // The catalog and dist/events.json are NOT one-to-one: the build collapses duplicates onto a
@@ -42,11 +47,16 @@ assert.ok(
 );
 
 const sample = distEnriched.find((event) => event.id === 'event-leap-2026') || distEnriched[0];
-const detailPath = path.join(root, 'dist', String(sample.detail_url || '').replace(/^\.\//, ''));
-assert.equal(fs.existsSync(detailPath), true, `${sample.detail_url} must exist`);
-const html = fs.readFileSync(detailPath, 'utf8');
-assert.match(html, /محاور البرنامج/, 'event detail page must render Visit Saudi outline');
-assert.ok(html.includes('Visit Saudi Calendar'), 'event detail page must include Visit Saudi provider');
+if (sample) {
+  const detailPath = path.join(root, 'dist', String(sample.detail_url || '').replace(/^\.\//, ''));
+  assert.equal(fs.existsSync(detailPath), true, `${sample.detail_url} must exist`);
+  const html = fs.readFileSync(detailPath, 'utf8');
+  assert.match(html, /محاور البرنامج/, 'event detail page must render Visit Saudi outline');
+  assert.ok(html.includes('Visit Saudi Calendar'), 'event detail page must include Visit Saudi provider');
+} else {
+  // cannot-evaluate is not evaluated-and-bad (AGENTS.md law 6): no published Visit Saudi row today.
+  console.warn('VISIT_SAUDI_LIVE_CORPUS_DEBT (non-blocking): no published Visit Saudi row to render-check today');
+}
 
 if (fs.existsSync(reportPath)) {
   const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
@@ -54,4 +64,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.fetch_failures, report.failed.length, 'Visit Saudi enrichment failure totals must match rows');
 }
 
-console.log(`visit-saudi-enrichment-regression-test: ok enriched=${enrichedCatalog.length} images=${imageRichRows.length}`);
+console.log(`visit-saudi-enrichment-regression-test: ok enriched=${enrichedCatalog.length} images=${imageRichRows.length} ${liveSummary()}`);

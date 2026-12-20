@@ -41,7 +41,7 @@ import { decodeHtmlEntities } from './html-entities.mjs';
 import { compareAttendancePriority, isLiveMoment } from './event-priority.mjs';
 import { homeBoardLiveSection } from './home-board-live.mjs';
 import { eventProseSource, eventSourceHref } from './event-prose-source.mjs';
-import { homeDayCatalogIds, homeShelfSummary, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
+import { homeDayCatalogIds, homeShelfSummary, orderHomeShelf, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 import { ANALYTICS, TRACKED_EVENTS, analyticsDashboardStatus } from './analytics-config.mjs';
 import { homeCalendarStrip, remainingMonthDays, riyadhMonthEndExclusive } from './home-month-calendar.mjs';
 import {
@@ -7417,8 +7417,9 @@ function patchHomePage(events) {
   const nextEvent = prioritized[0] || events[0];
   // Homepage projection only: excluded rows stay in the temporal/catalog feeds.
   const featured = selectFeaturedHomeShelves(prioritized, now, sourceImageIndex(imageCacheManifest.images));
-  const featuredToday = prioritized.filter(event => featured.today.has(event.id)).sort((a, b) => Date.parse(featured.today.get(a.id).start) - Date.parse(featured.today.get(b.id).start));
-  const featuredTomorrow = upcoming.filter(event => featured.tomorrow.has(event.id)).sort((a, b) => Date.parse(featured.tomorrow.get(a.id).start) - Date.parse(featured.tomorrow.get(b.id).start));
+  // One shared total order (slot start, attendance priority, id): see orderHomeShelf.
+  const featuredToday = orderHomeShelf(upcoming, featured.today, now);
+  const featuredTomorrow = orderHomeShelf(upcoming, featured.tomorrow, now);
   // Reserve both lead windows (including explicit sessions) before other shelves,
   // so a promoted ongoing event is not repeated lower on the same homepage.
   const isFeatured = event => featured.today.has(event.id) || featured.tomorrow.has(event.id);

@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('SFDA');
 
 // This gate asserts POST-ENRICHMENT catalog state, so run order matters: on a
 // fresh checkout it reads whatever the committed catalog last carried, which
@@ -23,7 +26,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const sfdaCatalog = catalogEvents.filter((event) => /saudi food and drug authority|sfda/i.test(`${event.source_label || ''} ${event.source_url || ''}`));
 const enrichedCatalog = sfdaCatalog.filter((event) => event.program_outline?.provider === 'Saudi Food and Drug Authority');
 
-assert.ok(sfdaCatalog.length >= 5, 'catalog must include multiple SFDA workshops');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('SFDA publishes at least five workshops', () => assert.ok(sfdaCatalog.length >= 5, 'catalog must include multiple SFDA workshops'));
 assert.ok(enrichedCatalog.length >= Math.min(5, sfdaCatalog.length), 'SFDA official HTML enrichment must cover multiple workshop rows');
 
 for (const event of enrichedCatalog) {
@@ -84,4 +89,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.enriched, report.enriched.length, 'SFDA enrichment report totals must match rows');
 }
 
-console.log(`sfda-workshop-enrichment-regression-test: ok enriched=${enrichedCatalog.length}`);
+console.log(`sfda-workshop-enrichment-regression-test: ok enriched=${enrichedCatalog.length} ${liveSummary()}`);

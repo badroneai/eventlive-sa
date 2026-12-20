@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { homeDayCatalogIds, homeShelfSummary, homeShelfCount, homeShelfSlot, latinDisplayDigits, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
+import { homeDayCatalogIds, homeShelfSummary, homeShelfCount, homeShelfSlot, latinDisplayDigits, orderHomeShelf, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 const now = Date.parse('2026-12-20T12:00:00+03:00');
 const image = '/assets/event-images/real.webp';
 const origin = 'https://host.test/image/real.webp';
@@ -53,6 +53,19 @@ assert.ok(homeDayCatalogIds(rows,'tomorrow',now).has('session'));
 assert.equal(homeShelfSummary(2,'today','catalog'),'في الكتالوج: فعاليتان اليوم');
 assert.equal(homeShelfSummary(1,'tomorrow','shown','en'),'Shown with a sourced image and confirmed time: 1 event tomorrow');
 assert.ok(rows.some(x=>x.id==='uncertain'),'catalog input must remain untouched');
+// Equal slot starts (2026-12-20 sync, run 50671653627: three sourced 09:00 sessions).
+// The shelf order is total and independent of input order: slot start, then the
+// attendance-priority rule (title in Arabic collation), then id.
+const tie = (id, title, start) => ({ ...base, id, title, image_url: origin, starts_at: start, ends_at: '2026-12-20T15:00:00+03:00' });
+const ties = [tie('tie-z', 'ب', '2026-12-20T13:00:00+03:00'), tie('tie-a', 'ب', '2026-12-20T13:00:00+03:00'),
+  tie('tie-m', 'أ', '2026-12-20T13:00:00+03:00'), tie('early', 'ي', '2026-12-20T12:30:00+03:00')];
+const perms = (xs) => xs.length < 2 ? [xs] : xs.flatMap((x, i) => perms([...xs.slice(0, i), ...xs.slice(i + 1)]).map(rest => [x, ...rest]));
+for (const order of perms(ties)) {
+  const shelf = selectFeaturedHomeShelves(order, now, index).today;
+  assert.equal(shelf.size, 4, 'every sourced tie is eligible');
+  assert.deepEqual(orderHomeShelf(order, shelf, now).map(event => event.id), ['early', 'tie-m', 'tie-a', 'tie-z'],
+    `equal-start shelf order must not depend on input order (${order.map(event => event.id).join(',')})`);
+}
 // Optional fresh catalog evidence. A zero result is honest and not a volume-based gate.
 const catalog = process.argv[2];
 if (catalog) {

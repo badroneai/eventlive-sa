@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { canonicalEventSlug } from './event-canonical-aliases.mjs';
-import { projectPublicCatalogQuality } from './public-catalog-quality.mjs';
+import { catalogQualityRegistry, projectPublicCatalogQuality } from './public-catalog-quality.mjs';
 import { correctLegacyTantora } from './tantora-source-correction.mjs';
 import { collapseCuratedPublicDuplicates } from './curated-public-duplicates.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
 
 const isPublishedPdf = (event) => event.approval_status === 'published'
   && /\/saudi-calendar-ar\.pdf(?:$|[?#])/i.test(event.source_url || event.evidence_url || '');
@@ -116,27 +117,57 @@ const missing = unrepresentedPdfEvents(catalog, publicEvents, exclusions, event 
 
 // A valid hold needs current facts, exact report and retained route, not a PDF
 // URL alone. A genuinely eligible PDF-backed event still must render.
-const auditedHold = pdfEvents.find(row => computedHolds.get(row.id)?.reason === 'quality-legacy-pdf-needs-event-specific-evidence');
-const actualHold = computedHolds.get(auditedHold.id);
-assert.ok(matchingPdfHold(auditedHold, actualHold, exclusions, retainedRoute(actualHold)));
-assert.equal(matchingPdfHold(auditedHold, actualHold, [], true), false, 'unrecorded hold');
-assert.equal(matchingPdfHold(auditedHold, actualHold, [{ ...actualHold, source: 'https://example.test/other.pdf' }], true), false, 'mismatched source');
-assert.equal(matchingPdfHold(auditedHold, actualHold, [{ ...actualHold, reason: 'quality-reviewed-conflict' }], true), false, 'mismatched reason');
-assert.equal(matchingPdfHold(auditedHold, actualHold, [actualHold, actualHold], true), false, 'duplicate evidence');
-assert.equal(matchingPdfHold(auditedHold, actualHold, [actualHold], false), false, 'lost route');
-assert.equal(matchingPdfHold(auditedHold, undefined, [actualHold], true), false, 'fabricated projection hold');
-const eventSpecific = pdfEvents.find(row => row.id === 'event-منتصف-النهار-يف-طنطورة');
-assert.ok(eventSpecific && publicIds.has(eventSpecific.id) && !computedHolds.has(eventSpecific.id),
-  'Tantora with independent event-specific source must remain publicly represented');
-assert.deepEqual(unrepresentedPdfEvents([eventSpecific], [], [{ ...actualHold, id: eventSpecific.id }],
-  row => matchingPdfHold(row, computedHolds.get(row.id), [{ ...actualHold, id: row.id }], true))
-  .map(row => row.id), [eventSpecific.id], 'a made-up hold must not excuse a missing independently verified occurrence');
+// Fixed fixture (blocking, 2026-12-21): until then both rules were checked only on
+// whichever live PDF row happened to be held and on the live Tantora record, so
+// the gate needed those third-party rows to exist (AGENTS.md gate law 2). The
+// fixture runs the same projection the build uses: a PDF row registered in our
+// provenance exceptions keeps its public page, the same row without that
+// evidence is held, and the hold is only accepted with its exact recorded facts.
+{
+  const exception = catalogQualityRegistry.provenance_exceptions[0];
+  assert.ok(exception, 'the provenance exception registry must name at least one reviewed PDF row');
+  const pdfUrl = 'https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf';
+  const pdfRow = (id, extra) => ({ id, file_slug: id, title: `Fixture PDF row ${id}`, approval_status: 'published', source_url: pdfUrl,
+    city: exception.city, venue: 'Fixture venue', starts_at: '2026-12-27T18:00:00+03:00', ends_at: '2026-12-27T21:00:00+03:00', ...extra });
+  const verified = pdfRow(exception.id, { evidence_url: exception.evidence, program_outline: { source_method: exception.method } });
+  const unverified = pdfRow('event-fixture-pdf-without-evidence', { evidence_url: pdfUrl });
+  const fixtureProjection = projectPublicCatalogQuality([[verified, 'catalog'], [unverified, 'catalog']]);
+  const fixtureHolds = new Map(fixtureProjection.holds.map(row => [row.id, row]));
+  assert.ok(isPublishedPdf(verified) && isPublishedPdf(unverified), 'both fixture rows come from the shared multi-event PDF');
+  assert.equal(fixtureHolds.has(verified.id), false, 'a PDF row with independent event-specific evidence must remain publicly represented');
+  assert.ok(fixtureProjection.records.some(([row]) => row.id === verified.id), 'the verified PDF row must stay in the public projection');
+  const fixtureHold = fixtureHolds.get(unverified.id);
+  assert.equal(fixtureHold?.reason, 'quality-legacy-pdf-needs-event-specific-evidence', 'a PDF row without event-specific evidence must be held');
+  assert.ok(matchingPdfHold(unverified, fixtureHold, [fixtureHold], true));
+  assert.equal(matchingPdfHold(unverified, fixtureHold, [], true), false, 'unrecorded hold');
+  assert.equal(matchingPdfHold(unverified, fixtureHold, [{ ...fixtureHold, source: 'https://example.test/other.pdf' }], true), false, 'mismatched source');
+  assert.equal(matchingPdfHold(unverified, fixtureHold, [{ ...fixtureHold, reason: 'quality-reviewed-conflict' }], true), false, 'mismatched reason');
+  assert.equal(matchingPdfHold(unverified, fixtureHold, [fixtureHold, fixtureHold], true), false, 'duplicate evidence');
+  assert.equal(matchingPdfHold(unverified, fixtureHold, [fixtureHold], false), false, 'lost route');
+  assert.equal(matchingPdfHold(unverified, undefined, [fixtureHold], true), false, 'fabricated projection hold');
+  assert.deepEqual(unrepresentedPdfEvents([verified], [], [{ ...fixtureHold, id: verified.id }],
+    row => matchingPdfHold(row, fixtureHolds.get(row.id), [{ ...fixtureHold, id: row.id }], true))
+    .map(row => row.id), [verified.id], 'a made-up hold must not excuse a missing independently verified occurrence');
+}
+// Live records (advisory): the same rules on today's held PDF row and on Tantora.
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('MULTI_EVENT_DOCUMENT');
+liveCheck('a live held PDF row matches its recorded hold exactly', () => {
+  const auditedHold = pdfEvents.find(row => computedHolds.get(row.id)?.reason === 'quality-legacy-pdf-needs-event-specific-evidence');
+  assert.ok(auditedHold, 'no live PDF row is held for missing event-specific evidence today');
+  const actualHold = computedHolds.get(auditedHold.id);
+  assert.ok(matchingPdfHold(auditedHold, actualHold, exclusions, retainedRoute(actualHold)));
+});
+liveCheck('Tantora with independent event-specific source stays public', () => {
+  const eventSpecific = pdfEvents.find(row => row.id === 'event-منتصف-النهار-يف-طنطورة');
+  assert.ok(eventSpecific && publicIds.has(eventSpecific.id) && !computedHolds.has(eventSpecific.id),
+    'Tantora with independent event-specific source must remain publicly represented');
+});
 
-assert.ok(pdfEvents.length > 1, 'the official summer PDF fixture must contain multiple published events');
+liveCheck('the live summer PDF still lists several events', () => assert.ok(pdfEvents.length > 1, 'the official summer PDF fixture must contain multiple published events'));
 assert.deepEqual(missing.map((event) => event.id), [], 'a shared multi-event PDF URL must not collapse distinct public events');
 
 const pdfPublicEvents = publicEvents.filter((event) => pdfEvents.some((catalogEvent) => catalogEvent.id === event.id));
 const detailUrls = pdfPublicEvents.map((event) => event.detail_url);
 assert.equal(new Set(detailUrls).size, detailUrls.length, 'events from one multi-event document must retain unique detail URLs');
 const representedAliases = pdfEvents.length - pdfPublicEvents.length - routeModes.status - routeModes.redirects;
-console.log(`MULTI_EVENT_DOCUMENT_BUILD_OK catalog=${pdfEvents.length} public=${pdfPublicEvents.length} guarded_aliases=${representedAliases} quality_status=${routeModes.status} quality_reviewed_redirects=${routeModes.redirects} hold_reasons=${JSON.stringify(Object.fromEntries(heldReasons))} missing=${missing.length}`);
+console.log(`MULTI_EVENT_DOCUMENT_BUILD_OK catalog=${pdfEvents.length} public=${pdfPublicEvents.length} guarded_aliases=${representedAliases} quality_status=${routeModes.status} quality_reviewed_redirects=${routeModes.redirects} hold_reasons=${JSON.stringify(Object.fromEntries(heldReasons))} missing=${missing.length} ${liveSummary()}`);
