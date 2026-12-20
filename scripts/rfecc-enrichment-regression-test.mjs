@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('RFECC');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -16,7 +19,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const rfeccCatalog = catalogEvents.filter((event) => event.source_label === "RFECC What's On");
 const enrichedCatalog = rfeccCatalog.filter((event) => event.program_outline?.provider === 'RFECC What’s On');
 
-assert.ok(rfeccCatalog.length >= 4, 'catalog must retain the four deduplicated RFECC rows');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('RFECC publishes four rows', () => assert.ok(rfeccCatalog.length >= 4, 'catalog must retain the four deduplicated RFECC rows'));
 assert.equal(enrichedCatalog.length, rfeccCatalog.length, 'RFECC enrichment must cover every catalog row');
 
 for (const event of enrichedCatalog) {
@@ -53,4 +58,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.fetch_failures, report.failed.length, 'RFECC enrichment failure totals must match rows');
 }
 
-console.log(`rfecc-enrichment-regression-test: ok enriched=${enrichedCatalog.length}`);
+console.log(`rfecc-enrichment-regression-test: ok enriched=${enrichedCatalog.length} ${liveSummary()}`);

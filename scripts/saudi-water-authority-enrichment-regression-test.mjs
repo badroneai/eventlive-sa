@@ -4,6 +4,9 @@ import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
 
 import { enrichSwaEvent, assessSwaCandidate, swaRemoteEvidenceFingerprint, hasCurrentSwaRemoteHold } from './enrich-saudi-water-authority-details.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('SWA');
 
 const eventUrl = 'https://www.swa.gov.sa/en/events/Event-12345';
 const base = {
@@ -101,7 +104,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const swaCatalog = catalogEvents.filter((event) => event.source_label === 'Saudi Water Authority Events');
 const enrichedCatalog = swaCatalog.filter((event) => event.program_outline?.provider === 'Saudi Water Authority');
 
-assert.ok(swaCatalog.length >= 7, 'catalog must include multiple Saudi Water Authority event rows');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('Saudi Water Authority publishes at least seven rows', () => assert.ok(swaCatalog.length >= 7, 'catalog must include multiple Saudi Water Authority event rows'));
 const report = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : undefined;
 const catalogCandidates = JSON.parse(fs.readFileSync(path.join(root, 'data', 'source_candidates.json'), 'utf8')).candidates || [];
 const swaCandidates = catalogCandidates.filter(candidate => candidate.source_label === 'Saudi Water Authority Events');
@@ -156,4 +161,4 @@ if (report) {
   }
 }
 
-console.log(`saudi-water-authority-enrichment-regression-test: ok enriched=${enrichedCatalog.length}`);
+console.log(`saudi-water-authority-enrichment-regression-test: ok enriched=${enrichedCatalog.length} ${liveSummary()}`);

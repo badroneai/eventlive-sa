@@ -1,5 +1,5 @@
 import { isStrictPublicDateTime } from './event-session-window.mjs';
-import { isLiveMoment } from './event-priority.mjs';
+import { compareAttendancePriority, isLiveMoment } from './event-priority.mjs';
 import { canClaimLiveNowFor } from './event-kind-utils.mjs';
 import { isLikelyImageAssetUrl, isRejectedImageAssetUrl } from './image-asset-utils.mjs';
 import { riyadhDateKey } from './riyadh-date-utils.mjs';
@@ -91,6 +91,20 @@ export function selectFeaturedHomeShelves(events, now, imageIndex) {
     if (next) tomorrow.set(event.id, next);
   }
   return { today, tomorrow };
+}
+
+// The one order of a featured shelf, shared by the writer (generate-site.mjs)
+// and its rendered-output test. Sorted by the confirmed slot start, then by the
+// attendance-priority rule, then by id, so it is a total order: it does not
+// depend on the order the events arrive in. Before 2026-12-21 the writer broke
+// equal-start ties by attendance priority and the test by dist/events.json
+// order, so the sync of 2026-12-20 went red the first time three sourced
+// sessions shared the same 09:00 slot (run 50671653627).
+export function orderHomeShelf(events, slots, now) {
+  return events.filter(event => slots.has(event.id)).sort((a, b) =>
+    (Date.parse(slots.get(a.id).start) - Date.parse(slots.get(b.id).start)) ||
+    compareAttendancePriority(a, b, now) ||
+    (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0));
 }
 
 // Full day surface: ordinary catalog dates plus independently sourced sessions.
