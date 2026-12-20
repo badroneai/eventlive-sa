@@ -47,7 +47,7 @@ export function tantoraRecurrence(event) {
   return {start:start(0),end:end(0),source:ar,rule:'FREQ=DAILY;COUNT=8'};
 }
 
-const savedScheduleTag = /(<script type="application\/json" id="tantoraSavedSchedule">)[\s\S]*?(<\/script>)/;
+const savedScheduleTag = /(<template id="tantoraSavedSchedule" data-schedule=")[^"]*("><\/template>)/;
 
 export function embedTantoraSavedSchedule(html, event) {
   // Direct ICS and saved export must share the same validated source evidence.
@@ -57,6 +57,8 @@ export function embedTantoraSavedSchedule(html, event) {
     ar: { title, venue },
     en: { title: titleEn, venue: venueEn }
   } : null;
-  const json = JSON.stringify(schedule).replace(/</g, '\\u003c');
+  const json = JSON.stringify(schedule)
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return html.replace(savedScheduleTag, (_, open, close) => open + json + close);
 }

@@ -778,7 +778,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       <section class="grid" id="savedGrid" aria-live="polite"></section>
     </section>
   </main>
-  <script type="application/json" id="tantoraSavedSchedule">null</script>
+  <template id="tantoraSavedSchedule" data-schedule="null"></template>
   <script>
     const savedEventsKey = 'eventlive-saved-events';
     const controls = {
@@ -882,7 +882,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       if (!rows.some(row => row.id === correctedId)) return downloadCalendar(rows);
       const english = document.documentElement.lang.startsWith('en');
       try {
-        const schedule = JSON.parse(document.getElementById('tantoraSavedSchedule')?.textContent || 'null');
+        const schedule = JSON.parse(document.getElementById('tantoraSavedSchedule')?.dataset.schedule || 'null');
         const labels = english ? schedule?.en : schedule?.ar;
         if (schedule?.id !== correctedId || schedule.city !== 'AlUla' ||
             schedule.source !== 'https://www.experiencealula.com/ar/whats-on/midday-at-tantora' ||

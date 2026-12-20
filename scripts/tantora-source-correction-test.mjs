@@ -28,8 +28,9 @@ test('verified series never advertises an unbroken live interval',()=>{
 });
 
 test('embedded bilingual schedule shares the direct ICS recurrence and discards stale evidence', () => {
-  const shell = '<script type="application/json" id="tantoraSavedSchedule">null</script>';
-  const payload = html => JSON.parse(html.slice(html.indexOf('>') + 1, html.lastIndexOf('<')));
+  const shell = '<template id="tantoraSavedSchedule" data-schedule="null"></template>';
+  const payload = html => JSON.parse(html.match(/data-schedule="([^"]*)"/)[1]
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
   const emitted = embedTantoraSavedSchedule(shell, row);
   const { ar, en, id, city, ...recurrence } = payload(emitted);
   assert.deepEqual(recurrence, tantoraRecurrence(row));

@@ -181,6 +181,7 @@ const wordReplacements = [
 const wordReplacementPatterns = wordReplacements.map(([ar, en]) => [new RegExp(`(?<![ء-ي])${ar}(?![ء-ي])`, 'gu'), en]);
 
 const runtimeLiteralMap = {
+  'تعذّر تحميل جدول طنطورة الموثّق. لم يُنزّل التقويم.': 'The verified Tantora schedule could not be loaded. No calendar was downloaded.',
   'تصفية وترتيب (': 'Filter and sort (',
   'تعذر تحميل ملف الفعاليات. حاول تحديث الصفحة.': 'Could not load the events file. Refresh the page and try again.',
   '<div class="empty">لم نستطع تحميل كتالوج الفعاليات الآن.<br /><br /></div>': '<div class="empty">The event catalog could not be loaded right now.<br /><br /></div>',
@@ -1178,7 +1179,7 @@ function rewriteRuntimeLiterals(source, relativePath) {
 }
 
 function translateRuntimeScripts($, relativePath) {
-  $('script:not([src]):not([type="application/ld+json"]):not(#tantoraSavedSchedule)').each((_, element) => {
+  $('script:not([src]):not([type="application/ld+json"])').each((_, element) => {
     let script = $(element).html() || '';
     const cacheKey = `${path.posix.dirname(relativePath)}\u0000${script}`;
     if (runtimeScriptCache.has(cacheKey)) {
