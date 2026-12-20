@@ -52,6 +52,13 @@
     </g>
   </svg>`;
   if (small) brand.append(small);
+  const footerBrand = document.querySelector('footer .foot-brand a.brand');
+  if (footerBrand) {
+    const word = brand.querySelector('.sc-word').cloneNode(true);
+    word.querySelector('.sc-wave').remove();
+    footerBrand.setAttribute('aria-label', 'EventLive');
+    footerBrand.replaceChildren(word);
+  }
   const browse = head.querySelector('.head-nav');
   if (browse) {
     for (const [route,label] of [['cities',t('المدن','Cities')],['categories',t('الفئات','Categories')]]) {

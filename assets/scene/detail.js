@@ -63,21 +63,25 @@
     badge.append(save, icon('heart'));
     media.append(badge);
   }
+  // Keep one status and its hours together. The title leads on entry
+  // from both a card and a direct link, without a second photo badge.
   const row = make('div', 'scd-status');
+  row.setAttribute('role', 'status');
+  row.setAttribute('aria-atomic', 'true');
   const status = make('strong', 'scd-state');
-  status.setAttribute('role', 'status');
   const time = make('time', 'scd-time');
-  row.append(status, time);
-  title.before(row);
   const info = make('div', 'scd-info');
   const when = make('div', 'scd-when');
+  const calendar = make('div', 'scd-calendar');
   const start = Date.parse(event.starts_at), end = Date.parse(event.ends_at);
   if (Number.isFinite(start) && end >= start) {
     const range = dates.formatRange(start, end);
-    when.append(make('strong', 'scd-range', en ? range : range.replace(/\s*–\s*/g, ' إلى ')));
+    calendar.append(make('strong', 'scd-range', en ? range : range.replace(/\s*–\s*/g, ' إلى ')));
   }
-  const slot = make('div', 'scd-slot');
-  when.append(slot);
+  calendar.append(time);
+  const slot = make('span', 'scd-slot');
+  row.append(status, slot);
+  when.append(calendar, row);
   info.append(icon('date'), when);
   title.after(info);
   const city = (en ? event.cityEn : event.city) || '';
@@ -155,7 +159,7 @@
     return { item, one, valid, chip };
   });
   const labels = {
-    live: t('جارية الآن', 'On now'),
+    live: t('جارية الآن', 'Live now'),
     upcoming: t('قادمة', 'Upcoming'),
     between: t('لا توجد جلسة الآن', 'Between sessions'),
     ended: t('انتهت', 'Ended'),
@@ -187,24 +191,25 @@
     }
     const stopped = ['cancelled', 'postponed', 'ended'].includes(state.kind);
     html.dataset.detailStatus = state.kind;
-    update(status, labels[state.kind]);
+    let label = labels[state.kind];
+    if (state.kind === 'upcoming' && state.source === 'session') label = t('الجلسة القادمة', 'Next session');
     update(time, t('الرياض ', 'Riyadh ') + times.format(now));
     time.dateTime = new Date(now).toISOString();
     let note = '';
     let range = '';
     if (Number.isFinite(state.start) && Number.isFinite(state.end)) {
-      if (state.source === 'session') {
-        note = state.live ? t('الجلسة الحالية', 'Current session') : t('الجلسة القادمة', 'Next session');
-        note += ' · ' + slotDate.format(state.start);
+      if (state.source === 'session' && !state.live) {
+        note = (state.kind === 'between' ? t('التالية ', 'Next ') : '') + slotDate.format(state.start);
       }
       range = times.format(state.start) + ' – ' + times.format(state.end);
     } else if (state.kind === 'cancelled' || state.kind === 'postponed') {
       note = t('راجع المصدر لآخر المستجدات.', 'Check the source for updates.');
     } else if (!stopped) {
-      note = state.reason === 'invalid' ? t('الموعد غير مؤكد', 'Date not confirmed')
-        : state.reason === 'uncertain-time' ? t('وقت غير مؤكد', 'Time not confirmed')
-        : t('راجع المواعيد لدى المصدر', 'Check times at the source');
+      if (state.reason === 'invalid') label = t('الموعد غير مؤكد', 'Date not confirmed');
+      if (state.reason === 'uncertain-time') label = t('الوقت غير مؤكد', 'Time not confirmed');
+      note = t('راجع المواعيد لدى المصدر', 'Check times at the source');
     }
+    update(status, label);
     const parts = note ? [note] : [];
     if (range) {
       if (note) parts.push(' · ');
@@ -217,7 +222,7 @@
       const verdict = one && !stopped ? clock.state(one, now) : state;
       let key = stopped ? state.kind : valid && verdict.source === 'session' ? verdict.kind : '';
       if (!key && valid && Date.parse(item.dataset.end) <= now) key = 'ended';
-      update(chip, labels[key] || '');
+      update(chip, key === 'live' ? t('الآن', 'Now') : labels[key] || '');
       item.classList.toggle('scd-live', key === 'live');
     }
     const wait = Math.min(60000 - now % 60000,

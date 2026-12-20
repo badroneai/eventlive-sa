@@ -175,8 +175,7 @@
     return slot.source==='session' ? day(slot.start) <= key && day(slot.end-1) >= key :
       !(e.live_schedule_ready && e.official_sessions_count>0 && !slot.start);
   }
-  const formatBadge = (e,s,now) => {
-    if (s.live) return t('جارية الآن','Live now');
+  const dateBadge = (e,s,now) => {
     if (s.next) return when(s.next,now);
     return (day(from(e))===day(to(e)) ? '' : t('حتى ','Until ')) + date(to(e));
   };
@@ -220,35 +219,42 @@
     pinned=true;
     const n=slides.findIndex(e=>e.slug===current);
     current=slides[(n+Number(btn.dataset.cycle)+slides.length)%slides.length].slug;
-    renderHero(Date.now());
+    update();
   });
 
 
   // A marker belongs to the slot on this card, not every occurrence of
   // the same event. A different day may contain the tail of tonight's show.
-  function contents(e, now, slot = null, dateKey = '') {
+  function contents(e, now, slot = null, dateKey = '', filter = '') {
     const s = e.s;
     const live = s.live && !slot && (!dateKey || dateKey === day(now));
     const time = slot ? slot.start : s.start;
     const until = t('حتى ', 'Until ');
     const link = url(e);
     let info = time ? when(time,now)+' · '+hour(time) : span(e);
-    let badge = formatBadge(e,s,now);
+    let badge = '';
     if (live) {
-      info = until + hour(s.end);
+      // The active rail already names the state. Mixed rails still need
+      // a visible text cue, even without colour or the image.
+      info = (filter === 'live' ? until : t('الآن حتى ', 'Live until ')) + hour(s.end);
     } else if (slot || s.live) {
       const shownDay = dateKey || day(time);
       badge = Number.isFinite(slot?.end) && slot.end <= now ? t('انتهت الجلسة','Session ended') : date(Date.parse(shownDay+'T12:00:00+03:00'));
       if (slot?.end && day(time) < shownDay) {
         info = when(slot.end,now)+' · '+until+hour(slot.end);
       }
+    } else {
+      badge = dateBadge(e,s,now);
     }
+    // The selected day already heads the results. Keep exceptional labels
+    // (an ended slot, for example) and the time in the card's own context.
+    if (['date','today','tomorrow'].includes(filter) && !(slot?.end <= now)) badge = '';
     return `<div class="sc-art">
       <a class="cover" href="${link}" aria-label="${esc(title(e))}">${picture(e)}</a>
-      <span class="sc-badge" data-live="${live}">${badge}</span>${heart(e)}</div>
+      ${badge ? `<span class="sc-badge">${badge}</span>` : ''}${heart(e)}</div>
       <div class="card-body">
         <h3><a dir="auto" href="${link}">${esc(title(e))}</a></h3>
-        <div class="sc-meta">${icon('date',16)}<span>${info}</span></div>
+        <div class="sc-meta sc-timing" data-live="${live}">${live ? '' : icon('date',16)}<span>${info}</span></div>
         <div class="sc-meta">${icon('pin',16)}<span>${esc(place(e) || category(e))}</span></div>
         <div class="sc-card-end"><a href="${link}">${t('عرض التفاصيل','View details')}${icon('next',18)}</a></div>
       </div>`;
@@ -289,11 +295,14 @@
     if (lastRail===key) return;
     lastRail=key;
     const clearBtn = filtering ? `<button class="sc-clear">${t('مسح الفلاتر','Clear filters')}</button>` : '';
-    const head = `<div class="sc-rail-head"><h2>${esc(heading)}</h2>${clearBtn}${rows.length>1?sliders():''}</div>`;
+    const headline = filtering
+      ? `<div class="sc-result-heading"><h1>${esc(heading)}</h1><small>${t('توقيت الرياض','Riyadh time')} <time dir="ltr"></time></small></div>`
+      : `<h2>${esc(heading)}</h2>`;
+    const head = `<div class="sc-rail-head">${headline}${clearBtn}${rows.length>1?sliders():''}</div>`;
     const list = rows.map(e=>{
       const key = weekend ? weekend.find(k=>onDay(e,k)) : target;
       const slot=targetSlot(e,key,now);
-      return `<article class="card sc-card" data-sc-slug="${esc(e.slug)}">${contents(e,now,slot,key)}</article>`;}).join('');
+      return `<article class="card sc-card" data-sc-slug="${esc(e.slug)}">${contents(e,now,slot,key,selected.period)}</article>`;}).join('');
     extra.innerHTML = head + (notice?`<p class="sc-note">${esc(notice)}</p>`:'')+
       (rows.length ? `<div class="card-row" role="region" tabindex="0" aria-label="${esc(heading)}">${list}</div>` : '');
     if (clearBtn) one('.sc-clear',extra).onclick = clear;
@@ -326,13 +335,18 @@
     const picks=pool.filter(e=>e.fallback.match(/\/\d+\.svg$/) && day(from(e))<=plusDay(now,7)).sort((a,b)=>(a.s.start||Infinity)-(b.s.start||Infinity));
     const featured=inSeason.find(e=>e.categoryKey==='family-entertainment' && title(e).length<=24) || inSeason[0];
     const options=unique([...live,featured,...upcoming,...pool].filter(Boolean));
-    slides=selected.period==='live' && live.length ? live : options.slice(0,Math.max(3,live.length));
+    const period=selected.period;
+    const active=!!(period || selected.city || selected.category);
+    // Browsing gets one feature. A filtered list gets its own heading and
+    // clock, without repeating the first result or losing a matching card.
+    lens.hidden=active;
+    slides=options.slice(0,Math.max(3,live.length));
     if (reset || !pinned || !slides.some(e=>e.slug===current)) {
       current=slides[0]?.slug;
       pinned=false;
     }
-    renderHero(now);
-    cue.hidden=!!live.length || !pool.length || selected.period==='live';
+    if (!active) renderHero(now);
+    cue.hidden=active || !!live.length || !pool.length;
     one('[data-period="live"]',filters).classList.toggle('sc-zero',!live.length);
     if (!cue.hidden) {
       const first=upcoming[0];
@@ -340,8 +354,6 @@
         (first ? '<a href="'+url(first)+'">'+t('التالي','Next')+' · '+when(first.s.next,now)+' '+hour(first.s.next)+arrow(1)+'</a>':'');
     }
     one('[data-period="live"] span',filters).textContent = String(live.length);
-    const period=selected.period;
-    const active=!!(period || selected.city || selected.category);
     const target=period==='today'?today:period==='tomorrow'?tomorrow:period==='date'?selected.day:'';
     let rows=active ? unique([...live,...upcoming,...pool]) : unique([...live,...picks,...upcoming,...pool]).filter(e=>e.slug!==current).slice(0,6);
     let heading=t('اختيارات الأسبوع','Weekly picks'), notice='';
@@ -351,7 +363,7 @@
     } else {
       heading=chips.find(c=>c[0]===period)?.[1] || (target?date(Date.parse(target+'T12:00:00+03:00')):t('نتائج البحث','Results'));
       if (period==='live') {
-        heading=t('الآن حسب الجدول','On now');
+        heading=t('جارية حسب الجدول','Scheduled now');
         rows=live;
       } else if (period==='weekend') rows=rows.filter(e=>(friday>=today && onDay(e,friday)) || onDay(e,saturday));
       else if (target) rows=rows.filter(e=>onDay(e,target));
@@ -362,6 +374,11 @@
     }
     const weekend=period==='weekend'?[friday,saturday].filter(k=>k>=today):null;
     shelfContent(rows,now,heading,active,notice,target,weekend);
+    if (active) {
+      const resultTime = one('.sc-result-heading time',extra);
+      resultTime.textContent=clock.textContent;
+      resultTime.dateTime=clock.dateTime;
+    }
     for (const shelf of shelves) {
       // Persist the original shelf's calendar meaning across Riyadh midnight.
       const first = one('article[data-event-start]',shelf);

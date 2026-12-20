@@ -37,22 +37,25 @@ html[data-scene] .sc-wave{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
   html[data-scene] .sc-wave{animation:sc-breathe 3.6s ease-out infinite}
 }
-html[data-scene] :is(.sc-state,.sc-badge)[data-live="true"],
-html[data-detail-status="live"] .scd-state{
+html[data-scene] .sc-state[data-live="true"]{
   display:inline-flex;align-items:center;gap:8px;
   color:#fff;background:#111316f5;box-shadow:inset 0 0 0 1px #ffffff24;
   --sc-signal:#ff4853
 }
-html[data-scene] :is(.sc-state,.sc-badge)[data-live="true"]::before,
-html[data-detail-status="live"] .scd-state::before,
-html[data-scene] .session.scd-live .scd-session::before{
+html[data-scene] .sc-state[data-live="true"]::before{
   content:"";display:inline-block;vertical-align:middle;
   width:8px;height:8px;flex:none;border-radius:50%;background:var(--sc-signal);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--sc-signal) 14%,transparent)
 }
-html[data-scene] .session.scd-live .scd-session{display:inline-flex;align-items:center;gap:8px}
-html[data-scene] .sc-badge[data-live="true"]{padding-inline:13px}
 html[data-scene] .sc-state[data-live="true"]{border-color:transparent;gap:7px}
+/* Only the feature overlays the photo. Inline time cues share a quiet,
+   fixed mark. Keep the icon column on mixed cards aligned with the pin. */
+.sc-timing[data-live="true"]::before,
+html[data-detail-status="live"] .scd-state::before{
+  content:"";flex:none;inline-size:6px;block-size:6px;border-radius:50%;background:var(--sc-signal)
+}
+.sc-timing[data-live="true"]::before{margin-inline:5px}
+.sc-timing[data-live="true"] span{font-weight:600;color:var(--sc-ink)}
 
 html[data-scene] header :is(.cta-now,.desktop-more,.head-nav,.nav-links,.brand small){display:none!important}
 html[data-scene] header .sc-tools{order:2;display:flex;align-items:center}
@@ -75,6 +78,12 @@ html[data-scene] header :is(.more-panel,.mobile-site-menu nav) a{color:var(--sc-
 html[data-scene] header .grp{color:var(--sc-sub)}
 html[data-scene] footer{background:var(--sc-tint);color:var(--sc-sub);border-color:var(--sc-line)}
 html[data-scene] footer a{color:var(--sc-ink)}
+html[data-scene=home] footer :is(.foot-brand p,.copyright){color:var(--sc-sub);border-color:var(--sc-line)}
+html[data-scene=home] footer .foot-grid h4{color:var(--sc-ink)}
+html[data-scene=home] footer :is(.foot-grid,.footer-links) a{
+  display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%
+}
+html[data-scene=home] footer .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding-inline:var(--sc-pad)}
 @media(max-width:760px){
   html[data-scene]{--sc-pad:16px}
   html[data-scene] header :is(.head-in,.nav){height:63px;gap:0!important;padding-inline:14px 6px!important}
@@ -146,7 +155,9 @@ html[data-scene=home] .sc-drawer #searchResults{inset-block-start:100%;inset-inl
 html[data-scene=home] :is(.sc-extra,.h-section,.ongoing-strip,.trust-band){padding:28px var(--sc-pad) 20px;margin:0;border:0;border-block-end:1px solid var(--sc-line);border-radius:0;background:var(--sc-paper);color:var(--sc-ink);box-shadow:none}
 html[data-scene=home] :is(.sc-rail-head,.h-section-head){display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}
 html[data-scene=home] :is(.sc-rail-head h2,.h-section-head>div){margin-inline-end:auto!important;min-width:0}
-html[data-scene=home] main h2{font:700 clamp(23px,2.2vw,32px)/1.4 var(--sc-head);color:var(--sc-ink);margin:0;letter-spacing:0}
+html[data-scene=home] main :is(h2,.sc-result-heading h1){font:700 clamp(23px,2.2vw,32px)/1.4 var(--sc-head);color:var(--sc-ink);margin:0;letter-spacing:0}
+.sc-result-heading{margin-inline-end:auto;flex:1;min-width:0}
+.sc-result-heading small{color:var(--sc-sub);font-size:13px;font-variant-numeric:tabular-nums}
 html[data-scene=home] main :is(.sc-note,.h-section-head p){color:var(--sc-sub);font-size:14px;margin:4px 0}
 html[data-scene=home] main .more-link{display:inline-flex;align-items:center;min-height:44px;color:var(--sc-tone);font-weight:700}
 html[data-scene=home] main .card-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:30px 24px;overflow:visible;align-items:stretch;grid-auto-flow:row;padding:0;margin:0;max-width:none;width:auto}
@@ -242,12 +253,16 @@ html[data-scene=home] button.sc-chip.sc-zero[aria-pressed=false]{background:var(
 .sc-zero span{background:var(--sc-paper);color:var(--sc-ink)}
 .sc-drawer .s-icon{display:none}
 html[data-scene=home] #searchResults :is(span,small){color:var(--sc-sub)!important}
-html[data-scene=home] .sc-rail-head h2{font-size:clamp(21px,2vw,30px)}
+html[data-scene=home] main .sc-rail-head :is(h1,h2){font-size:clamp(21px,2vw,30px)}
 html[data-scene=home] main .sc-card[hidden]{display:none!important}
 @media(max-width:760px){
   .sc-reel{min-height:clamp(310px,84vw,385px)}
   .sc-lens:has(+.sc-cue:not([hidden])) .sc-reel{min-height:clamp(302px,78vw,359px)}
   html[data-scene=home] .sc-extra:has(.sc-clear) .sc-arrows{display:none}
+  html[data-scene=home] main .sc-extra:has(.sc-clear) .card-row{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;margin:0;padding:0;overflow:visible;gap:24px
+  }
+  html[data-scene=home] main .sc-extra:has(.sc-clear) .card-row>article.card{width:100%!important}
   html[data-scene=home] main .sc-card h3 a{min-height:0}
   html[data-scene=home] main .sc-card h3{position:relative}
   html[data-scene=home] main .sc-card h3 a:after{content:"";position:absolute;inset:-9px 0}
@@ -260,4 +275,14 @@ html[data-scene=home] main .sc-card[hidden]{display:none!important}
 @media(min-width:1200px){
   html[data-scene=home] main .card-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .sc-reel{min-height:clamp(390px,30vw,492px)}
+}
+/* Let a short set of matches fill the desktop without enlarging a lone
+   poster beyond half the grid. Keep the discovery shelves unchanged. */
+@media(min-width:1001px){
+  html[data-scene=home] main .sc-extra:has(.sc-clear) .card-row:not(:has(> article:nth-child(4))){
+    grid-template-columns:repeat(3,minmax(0,1fr))!important
+  }
+  html[data-scene=home] main .sc-extra:has(.sc-clear) .card-row:not(:has(> article:nth-child(3))){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important
+  }
 }
