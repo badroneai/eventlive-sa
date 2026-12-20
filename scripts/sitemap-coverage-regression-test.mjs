@@ -39,7 +39,23 @@ function walkHtml(directory) {
 // sitemap for the same reason as the legacy stubs above: submitting a URL for
 // indexing while its own canonical points elsewhere is a contradiction Search
 // Console reports back as an error.
+const heldReportPath = path.join(root, 'reports', 'public-held-event-routes.json');
+const heldRows = fs.existsSync(heldReportPath) ? JSON.parse(fs.readFileSync(heldReportPath, 'utf8')).held : [];
+assert.ok(Array.isArray(heldRows), 'held-route report must list held routes');
+const heldPaths = new Set(heldRows.flatMap(({ path: route, reasons }) => {
+  assert.match(route, /^events\/[^/]+\.html$/u);
+  assert.ok(Array.isArray(reasons) && reasons.length > 0, `missing HOLD evidence: ${route}`);
+  return [route, `en/${route}`].map(file => file.normalize('NFC'));
+}));
+function isVerifiedHold(file) {
+  if (!heldPaths.has(file.normalize('NFC'))) return false;
+  const html = fs.readFileSync(path.join(distDir, file), 'utf8');
+  assert.match(html, /<meta name="eventlive-page-type" content="quality-hold">/i, file);
+  assert.match(html, /<meta name="robots" content="noindex,follow">/i, file);
+  return true;
+}
 const htmlFiles = walkHtml(distDir)
+  .filter((file) => !isVerifiedHold(file))
   .filter((file) => !OWNER_ONLY_PAGES.has(file))
   .filter((file) => !isRedirectStubPath(file))
   .filter((file) => !EVENT_ALIAS_PAGES.has(file.normalize('NFC').replace(/^en\//, '')))
@@ -64,6 +80,10 @@ const publicUrlForFile = (file) => {
   if (file.endsWith('/index.html')) return `${siteUrl}/${file.slice(0, -'index.html'.length)}`;
   return `${siteUrl}/${file}`;
 };
+for (const file of heldPaths) {
+  assert.ok(fs.existsSync(path.join(distDir, file)), `missing HOLD status page: ${file}`);
+  assert.ok(!uniqueUrls.includes(publicUrlForFile(file).normalize('NFC')), `HOLD in sitemap: ${file}`);
+}
 const expectedUrls = htmlFiles.map((file) => publicUrlForFile(file).normalize('NFC'));
 const missing = expectedUrls.filter((url) => !urls.includes(url));
 assert.deepEqual(missing, [], `sitemap missing generated HTML pages:\n${missing.join('\n')}`);

@@ -231,6 +231,9 @@ export function pruneMixedTranslations() {
   return removed.length;
 }
 
+const DISPLAY_PLACE_FIELDS = new Set(['venue', 'venue_address', 'room']);
+const CURATED_PLACE_CACHE_METHODS = new Set(['llm-agent', 'primary-source-factual-review', 'primary-source-name-review']);
+
 export function createContentTranslator() {
   const cache = loadContentTranslations();
   const pendingByKey = new Map();
@@ -291,8 +294,15 @@ export function createContentTranslator() {
     const apply = (holder, field) => {
       const value = holder?.[field];
       if (typeof value !== 'string' || !value.trim()) return;
+      const isPlace = DISPLAY_PLACE_FIELDS.has(field);
+      // Keep quality-reviewed public labels, including the unknown venue;
+      // a separately named room can still take its reviewed cache entry.
+      if (isPlace && event.public_venue_label_ar && [event.public_venue_label_ar,
+        event.public_venue_label_en, event.venue].includes(value)) return;
       const result = translate(value, targetLang, options);
-      if (result.translated) {
+      // Track unlocalized place fields in the normal registry, but do not
+      // let unreviewed machine prose transliterate a sourced place name.
+      if (result.translated && (!isPlace || CURATED_PLACE_CACHE_METHODS.has(result.method))) {
         if (holder[`${field}_original`] === undefined) holder[`${field}_original`] = value;
         holder[field] = result.text;
         summary.applied += 1;

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { publicEventDirections as f } from './public-event-directions.mjs';
+const ctx={city:'Riyadh',cityLabel:'الرياض'};
+const voided={maps_url:'',directions_url:''};
+assert.deepEqual(f({...ctx,venue:'Riyadh',venueAddress:'الرياض'}),voided);
+assert.deepEqual(f({...ctx,venue:'السعودية · داخل الفرد',venueAddress:'السعودية'}),voided);
+assert.deepEqual(f({...ctx,venue:'Riyadh',directions:'https://www.google.com/maps/dir/?api=1&destination=Riyadh+Riyadh',map:'https://www.google.com/maps/search/?api=1&query=Riyadh+Saudi+Arabia'}),voided);
+assert.match(decodeURIComponent(f({...ctx,venue:'Riyadh',venueAddress:'Convention Centre Malham'}).directions_url),/Convention Centre Malham/);
+assert.match(f({...ctx,coordinates:'24.711,46.675'}).directions_url,/24\.711%2C46\.675/);
+const official='https://maps.app.goo.gl/rGmXVcaRNtWr9deZ8';
+assert.equal(f({city:'AlUla',cityLabel:'العلا',venue:'ساحة الطنطورة',directions:official}).directions_url,official);
+console.log('PUBLIC_EVENT_DIRECTIONS_OK 6/6');

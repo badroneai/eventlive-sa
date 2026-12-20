@@ -736,6 +736,12 @@
     min-width:0;
     scroll-snap-align:start;
   }
+  /* Keep the leading shelf card and the start of long titles readable in RTL and LTR. */
+  .h-section[data-home-window] .card-row { min-inline-size:0; justify-content:flex-start; }
+  .h-section[data-home-window] .card-row > .card { box-sizing:border-box; min-inline-size:0; }
+  .h-section[data-home-window] .card-row > .card h3 {
+    display:block; overflow:visible; overflow-wrap:anywhere; -webkit-line-clamp:unset;
+  }
   .card-row:focus-visible {
     outline:3px solid rgba(13,107,82,.35);
     outline-offset:4px;
@@ -844,7 +850,11 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
         <div class="search-box">
           <svg class="s-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
           <input id="homeSearch" type="search" placeholder="ابحث عن فعالية أو مدينة أو مجال…" autocomplete="off" aria-label="بحث الفعاليات">
-          <div class="s-results" id="searchResults"></div>
+          <div class="s-results" id="searchResults" aria-live="polite"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem; padding:.5rem 0">
+            <select id="homeSearchCity" style="min-height:44px; max-width:100%; color-scheme:dark" aria-label="تصفية حسب المدينة"></select>
+            <input id="homeSearchDate" type="date" style="flex:1; width:auto; min-width:9rem; padding:8px; color-scheme:dark" aria-label="اليوم بتوقيت الرياض">
+          </div>
         </div>
         <nav class="city-agenda-days" aria-label="أجندة المدينة">
           <a href="#soon" aria-current="location">اليوم</a>
@@ -1951,16 +1961,32 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
         }
         return '';
       }
-      input.addEventListener('input', function () {
+      var cityScope = document.getElementById('homeSearchCity');
+      var dayScope = document.getElementById('homeSearchDate');
+      var anyCity = document.documentElement.lang.startsWith('en') ? 'All cities' : 'كل المدن';
+      cityScope.add(new Option(anyCity, ''));
+      var scopeCities = new Map(searchData.filter(function (row) { return row.k; }).map(function (row) { return [row.k, row.c]; }));
+      Array.from(scopeCities).sort(function (a, b) { return a[1].localeCompare(b[1], document.documentElement.lang); })
+        .forEach(function (row) { cityScope.add(new Option(row[1], row[0])); });
+      function scopedSearchUrl() {
+        var params = new URLSearchParams();
+        if (input.value.trim()) params.set('q', input.value.trim());
+        if (cityScope.value) params.set('city', cityScope.value);
+        if (dayScope.value) params.set('day', dayScope.value);
+        return './events.html?' + params.toString();
+      }
+      function showSearch() {
         var q = norm(input.value.trim());
-        if (q.length < 2) { resultsEl.classList.remove('open'); resultsEl.innerHTML = ''; return; }
+        if (q.length < 2 && !cityScope.value && !dayScope.value) { resultsEl.classList.remove('open'); resultsEl.innerHTML = ''; return; }
         var targetCity = cityIntent(input.value);
         var hits = [];
         for (var i = 0; i < searchData.length && hits.length < 6; i += 1) {
           var row = searchData[i];
+          if (cityScope.value && row.k !== cityScope.value) continue;
+          if (dayScope.value && (!row.from || !row.to || dayScope.value < row.from || dayScope.value > row.to)) continue;
           if (targetCity ? row.k === targetCity : (norm(row.t).indexOf(q) !== -1 || norm(row.c).indexOf(q) !== -1)) hits.push(row);
         }
-        var searchUrl = './events.html?q=' + encodeURIComponent(input.value.trim());
+        var searchUrl = scopedSearchUrl();
         if (!hits.length) { resultsEl.innerHTML = '<a href="' + searchUrl + '">لا نتائج مباشرة — افتح البحث الكامل</a>'; }
         else {
           resultsEl.innerHTML = hits.map(function (row) {
@@ -1968,14 +1994,15 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
           }).join('');
         }
         resultsEl.classList.add('open');
-      });
+      }
+      [input, cityScope, dayScope].forEach(function (field) { field.addEventListener('input', showSearch); });
       document.addEventListener('click', function (evt) {
         if (!evt.target.closest('.search-box')) resultsEl.classList.remove('open');
       });
       input.addEventListener('keydown', function (evt) {
         if (evt.key === 'Enter') {
           evt.preventDefault();
-          window.location.href = './events.html?q=' + encodeURIComponent(input.value.trim());
+          window.location.href = scopedSearchUrl();
         }
       });
 

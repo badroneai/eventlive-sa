@@ -187,7 +187,10 @@ try {
     // verified below by the live registrationHref/ticketHref/directionsHref/
     // sourceHref assertions — only the literal source fragment moved.
     'escapeHtml(safeHref(event.directions_url))',
-    'escapeHtml(safeHref(event.source_url))',
+    // #145: the event source action reads source_url, then evidence_url, through
+    // eventSourceHref (http/https only) and still passes safeHref + escapeHtml.
+    'const href = safeHref(eventSourceHref(event));',
+    'href="${escapeHtml(href)}">المصدر</a>',
     'escapeHtml(safeHref(event.registration_url || event.ticket_url || event.source_url || event.evidence_url))',
     'escapeHtml(safeHref(event.registration_url || event.ticket_url))',
     'escapeHtml(safeHref(session.source_url))',

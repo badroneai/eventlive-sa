@@ -1,3 +1,4 @@
+import { correctLegacyTantora, embedTantoraSavedSchedule, tantoraOfficial, tantoraRecurrence } from './tantora-source-correction.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import crypto from 'node:crypto';
 import { renderNeutralCover } from './neutral-event-cover.mjs';
@@ -22,6 +23,7 @@ const contentTranslator = createContentTranslator();
 const contentProseStats = { events: 0, translated: 0, leaks: 0, eventsWithLeaks: 0 };
 const coverEnStats = { generated: 0, written: 0, arFallback: 0 };
 import { normalizeSaudiCity } from './city-utils.mjs';
+import { publicEventDirections } from './public-event-directions.mjs';
 import { latestOfficialSessionEnd } from './event-session-window.mjs';
 import { CITY_NAME_REGISTRY, cityNameBySlug } from './city-name-registry.mjs';
 import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
@@ -38,6 +40,8 @@ import { canClaimLiveNow, canClaimLiveNowFor, classifyEventKind, eventKindLabel,
 import { decodeHtmlEntities } from './html-entities.mjs';
 import { compareAttendancePriority, isLiveMoment } from './event-priority.mjs';
 import { homeBoardLiveSection } from './home-board-live.mjs';
+import { eventProseSource, eventSourceHref } from './event-prose-source.mjs';
+import { homeDayCatalogIds, homeShelfSummary, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 import { ANALYTICS, TRACKED_EVENTS, analyticsDashboardStatus } from './analytics-config.mjs';
 import { homeCalendarStrip, remainingMonthDays, riyadhMonthEndExclusive } from './home-month-calendar.mjs';
 import {
@@ -54,6 +58,8 @@ import { hasSourcedClock, SOURCED_TIME_PRECISION } from './event-kind-utils.mjs'
 import { buildIndexNowDelta, mergeIndexNowBatchUrls, reconcileSeoPageState, reconcileStaticPageState } from './seo-discovery-utils.mjs';
 import { applyFreshnessClaims, maskFreshnessClaims } from './freshness-claim-utils.mjs';
 import { coordinatesQuery, resolveVenueLocation } from './venue-location-utils.mjs';
+import { clearExpiredHeldRoutePages, isHeldEventRoute, reconcileHeldEventRoutes, reviewedHeldAliases, writeHeldEventRoutes } from './held-event-routes.mjs';
+import { applyOfficialVenueDisplay, projectPublicCatalogQuality, publicOccurrenceKey } from './public-catalog-quality.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -322,6 +328,13 @@ const pageCss = `<style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
 :root{--bg:#f7f5ef;--ink:#10231d;--muted:#66756f;--line:#dfe6df;--card:#fffdf8;--green:#0d6b52;--green-dark:#07231c;--live:#c4212b;--gold:#b88a2a}
 *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--green-dark);color:#fff;font-weight:700}.nav-links{display:flex;gap:18px;color:var(--muted);font-weight:700;font-size:.94rem}.mobile-site-menu{display:none;position:relative}.mobile-site-menu>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:1.25rem;cursor:pointer}.mobile-site-menu>summary::-webkit-details-marker{display:none}.mobile-site-menu nav{position:fixed;top:64px;inset-inline:11px;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 18px 40px rgba(16,35,29,.16)}.mobile-site-menu nav a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;background:#f7f5ef;font-weight:700}.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:8px;background:var(--green);color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}.cta.is-saved{background:var(--green-dark)}.cta-status{flex-basis:100%;margin:0;color:var(--muted);font-size:.88rem}.hero{padding:54px 0 30px;background:linear-gradient(135deg,var(--green-dark),#0d6b52);color:#fff}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#f7df9a;font-weight:700}.live-dot{width:9px;height:9px;border-radius:999px;background:var(--live);box-shadow:0 0 0 4px rgba(229,72,77,.18)}h1{font-size:clamp(2rem,5vw,4.4rem);line-height:1.12;margin:14px 0 12px;letter-spacing:0}.lead{font-size:1.08rem;max-width:760px;color:rgba(255,255,255,.82)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.section{padding:32px 0}.card,.activation-card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(16,35,29,.06)}.activation-card{padding:18px}.activation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.card-body{padding:18px}.cover{aspect-ratio:16/9;width:100%;object-fit:cover;background:#dfe6df}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:var(--muted);font-size:.9rem}.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:#fff}.chip-live{background:var(--live);border-color:var(--live);color:#fff}.title{font-size:1.18rem;font-weight:700;margin:0 0 8px}.signal-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}.signal{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:12px}.signal b{display:block;font-size:1.35rem}.facet-focus,.readiness{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}.facet-primary{border-color:rgba(13,107,82,.35);box-shadow:0 16px 36px rgba(13,107,82,.09)}.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.signal-check,.program-check{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}.signal-check.good,.program-check{border-color:rgba(13,107,82,.35)}.signal-check.warn{border-color:rgba(229,72,77,.25)}.decision-score{font-size:2rem;font-weight:700;color:var(--green)}.timeline{display:grid;gap:10px;margin-top:14px}.session{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}.footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted)}.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-weight:700}.footer-links a{color:var(--green)}.event-quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.event-quick-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-weight:700}@media(max-width:760px){html{scroll-padding-top:68px}.nav-links{display:none}.mobile-site-menu{display:block;margin-inline-start:auto}.nav{height:auto;min-height:64px;gap:8px}.brand{min-width:0}.brand b{font-size:.95rem}.brand-mark{flex:0 0 36px}.topbar .cta{padding-inline:10px;font-size:.82rem;white-space:nowrap}.hero{padding:26px 0 22px}.wrap{width:min(100% - 22px,1120px)}.facet-page .hero h1{font-size:1.8rem;margin-block:10px}.facet-page .hero .lead{font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.facet-page .hero .signal-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}.facet-page .hero .signal{padding:8px}.facet-page .hero .signal b{font-size:1.05rem}.facet-page .section{padding:18px 0}.facet-page .facet-focus{margin:0 0 14px;padding:14px}.facet-page .facet-focus h2{font-size:1.25rem;line-height:1.5;margin-block:6px}.facet-page .facet-focus p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.facet-page .card-body>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.facet-page .card-body .meta{max-height:78px;overflow:hidden}.facet-page .card-body .meta .chip:nth-child(n+4){display:none}.facet-page .card-body .cta{min-height:44px}.event-detail .breadcrumbs{padding-top:10px;white-space:nowrap;overflow:hidden}.event-detail .breadcrumbs strong{display:none}.event-detail .hero h1{font-size:1.7rem;line-height:1.3;margin-block:10px}.event-detail .hero .lead{font-size:.92rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.event-detail .hero .signal-strip{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.event-detail .hero .signal{padding:9px}.event-detail .hero .signal b{font-size:.92rem;line-height:1.5}.event-detail .section{padding:20px 0}.event-detail .readiness{margin:0;padding:14px}.event-detail .signals{grid-template-columns:1fr 1fr;gap:8px}.event-detail .signal-check{padding:9px;font-size:.82rem}.event-detail .readiness>.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.event-detail .readiness>.meta .cta{width:100%;min-height:44px}.event-detail .cta-status{grid-column:1/-1}.event-detail .event-quick-actions a{flex:1 1 calc(50% - 4px);padding-inline:8px}.event-detail .program-check{padding:11px}.event-detail .session{padding:11px}.event-detail .session-top{gap:6px}.event-detail .footer-links a{min-height:44px;display:inline-flex;align-items:center}}
+/* The full detail/catalog header overflows translated labels before the
+   760px phone breakpoint. Re-use its accessible compact menu on tablets. */
+@media (min-width:761px) and (max-width:960px) {
+  .topbar .nav-links { display:none }
+  .topbar .mobile-site-menu { display:block; margin-inline-start:auto }
+}
+
 .day-groups{padding-top:8px}.day-group{margin-top:26px;scroll-margin-top:80px}.day-group:first-of-type{margin-top:14px}.day-group h3{font-size:1.1rem;margin:0 0 12px}
 .city-places .city-places-intro{max-width:760px;color:var(--muted)}.city-places .place-category-group{margin-top:26px}.city-places .place-category-group:first-of-type{margin-top:18px}.city-places .place-category-heading{font-size:1.1rem;margin:0 0 12px}.city-places .osm-attribution{margin-top:22px;color:var(--muted);font-size:.86rem}.city-places .osm-attribution a{color:var(--green);font-weight:700}.city-places .place-media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.city-places .place-photo-credit{margin:6px 12px 0;color:var(--muted);font-size:.78rem}.city-places .place-photo-credit a{color:var(--green);font-weight:700}
 </style>`;
@@ -394,6 +407,12 @@ function readJson(relativePath, fallback = {}) {
 
 function writeJson(relativePath, value) {
   writeText(path.join(distDir, relativePath), `${JSON.stringify(value, null, 2)}\n`);
+}
+
+// Build evidence is kept with operator reports, never under the deployable tree.
+function writePrivateQualityReport(name, value) {
+  writeText(path.join(reportsDir, name), `${JSON.stringify(value, null, 2)}\n`);
+  fs.rmSync(path.join(distDir, 'reports', name), { force: true });
 }
 
 // Both stamping passes must agree on where the state lives, including the
@@ -1126,6 +1145,11 @@ function decodeEventText(raw = {}) {
 // Leave ordinary feeds' existing previous-output fallback untouched.
 function previousForReviewedEvent(raw, previous) {
   const method = raw?.program_outline?.source_method;
+  if (raw?.public_unsourced_clock) {
+    const safePrevious = { ...previous };
+    for (const key of ['sessions','sessions_count','tracks_count','rooms_count','official_sessions_count','live_schedule_ready','agenda_ready','schedule_quality','schedule_depth']) delete safePrevious[key];
+    return safePrevious;
+  }
   if (!['primary-source-review', 'primary-source-date-and-venue-review', 'primary-source-reschedule-review', 'primary-source-duplicate-identity-review', 'primary-source-factual-review'].includes(method)) return previous;
   const revised = { ...previous };
   // A reviewed PDF alias has no independently sourced agenda. Its earlier
@@ -1194,7 +1218,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     venue: raw.venue || previous.venue || normalizedCity,
     venue_address: raw.venue_address || previous.venue_address || raw.venue || normalizedCity
   }, venueRegistry);
-  const venueCoordinates = coordinatesQuery(venueLocation);
+  const venueCoordinates = tantoraRecurrence(raw) ? null : coordinatesQuery(venueLocation);
   const detailUrl = `./events/${fileSlug}.html`;
   const imageCandidate = raw.cached_image_url || previous.cached_image_url || raw.image_url || raw.image || previous.image_url || '';
   const suppressReviewedCrop = isReviewedMismatchedCrop(raw.id || previous.id, imageCandidate);
@@ -1263,12 +1287,14 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     location_verified_at: venueLocation?.verified_at || '',
     location_evidence_url: venueLocation?.evidence_url || '',
     location_registry_id: venueLocation?.registry_id || '',
-    maps_url: venueCoordinates
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueCoordinates)}`
-      : raw.maps_url || previous.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${raw.venue || normalizedCity} ${normalizedCity}`)}`,
-    directions_url: venueCoordinates
-      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venueCoordinates)}`
-      : raw.directions_url || previous.directions_url || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${raw.venue || normalizedCity} ${normalizedCity}`)}`,
+    ...publicEventDirections({
+      city: normalizedCity, cityLabel: cityLabel(normalizedCity),
+      venue: raw.venue || previous.venue,
+      venueAddress: raw.venue_address || previous.venue_address,
+      coordinates: venueCoordinates,
+      map: raw.maps_url || previous.maps_url,
+      directions: raw.directions_url || previous.directions_url
+    }),
     catalog_group: sourceGroup,
     richness_score: Number(raw.richness_score ?? previous.richness_score ?? 3)
   };
@@ -1337,11 +1363,12 @@ function buildEvents() {
   const catalog = readJson('data/events_catalog.json', { events: [] }).events || [];
   const ended = readJson('data/source_ended_events.json', { ended_events: [] }).ended_events || [];
   const demoEvent = includeDemoEvent ? makeDemoEvent(readJson('data/demo_program.json', {})) : null;
-  const rawEvents = [
-    ...catalog.map((event) => [event, 'catalog']),
+  const quality = projectPublicCatalogQuality([
+    ...catalog.map((event) => [correctLegacyTantora(event), 'catalog']),
     ...ended.map((event) => [event, 'ended']),
     ...(demoEvent ? [[demoEvent, 'demo']] : [])
-  ];
+  ]);
+  const rawEvents = quality.records;
   const seenIds = new Set();
   const seenSemantic = new Set();
   const seenSourceIdentity = new Set();
@@ -1356,7 +1383,7 @@ function buildEvents() {
   // is what made SOURCE_HEALTH_FAIL undiagnosable: the gate could say a
   // published event had not survived the build, but neither it nor the build
   // could name the event.
-  const recordExclusions = [];
+  const recordExclusions = [...quality.holds];
   for (const [raw, sourceGroup] of rawEvents) {
     if (!isPublicLaunchRecord(raw, sourceGroup)) {
       excludedDraftLikeRecords += 1;
@@ -1371,7 +1398,8 @@ function buildEvents() {
       normalizeSaudiCity(event.city, event.city),
       event.starts_at,
       event.ends_at,
-      normalizeArabicSearch(event.source_label || event.organizer)
+      normalizeArabicSearch(event.source_label || event.organizer),
+      publicOccurrenceKey(event)
     ].join('|');
     let sourceIdentityKey = '';
     const sourceIdentityUrl = event.source_url || event.evidence_url || '';
@@ -1387,6 +1415,9 @@ function buildEvents() {
       if (pathParts.length >= 2 && !genericTail.has(pathParts.at(-1)?.toLowerCase())) {
         sourceIdentityKey = `${sourceUrl.hostname}/${pathParts.join('/')}`.replace(/\/+$/g, '').toLowerCase();
         if (stableParams.length) sourceIdentityKey += `?${new URLSearchParams(stableParams).toString().toLowerCase()}`;
+        // A stable event page may publish multiple sessions or editions.
+        const occurrence = publicOccurrenceKey(event);
+        sourceIdentityKey = occurrence ? [sourceIdentityKey, occurrence].join('|') : '';
       }
     } catch {
       sourceIdentityKey = '';
@@ -1423,6 +1454,7 @@ function buildEvents() {
     }
     const translationOptions = { trackPending: event.status !== 'ended' && sourceGroup !== 'ended' };
     const proseSummary = contentTranslator.localizeEventProse(event, 'ar', translationOptions);
+    applyOfficialVenueDisplay(event, raw);
     // Translation can shorten a previously sufficient summary. Enforce the
     // same metadata-backed writer contract on the text that will be rendered.
     event.summary = enrichEventSummary(event.summary, event);
@@ -1480,6 +1512,12 @@ function buildEvents() {
   });
   sortedEvents.excludedDraftLikeRecords = excludedDraftLikeRecords;
   sortedEvents.recordExclusions = recordExclusions;
+  sortedEvents.qualityAliases = quality.redirects;
+  writePrivateQualityReport('public-catalog-quality.json', {
+    schema: 'eventlive.public-catalog-quality.v1', generated_at: buildAt,
+    before: { ...quality.audit, ids: quality.audit.ids.size }, after: quality.after,
+    corrections: quality.corrections, holds: quality.holds, variants: quality.variants
+  });
   sortedEvents.excludedPublicSlugs = excludedPublicSlugs;
   return sortedEvents;
 }
@@ -2291,8 +2329,12 @@ function eventCalendarActionHtml(event) {
 }
 
 function eventSourceLinkActionHtml(event) {
-  if (isOnlineEvent(event) || !event.source_url) return '';
-  return `<a class="cta" href="${escapeHtml(safeHref(event.source_url))}">المصدر</a>`;
+  const href = safeHref(eventSourceHref(event));
+  if (href !== '#') return `<a class="cta" href="${escapeHtml(href)}">المصدر</a>`;
+  // A recorded source can have no usable destination. Keep that state visible
+  // without sending the visitor to the recorded value or claiming it is official.
+  if (!String(event.source_url || '').trim() && !String(event.evidence_url || '').trim()) return '';
+  return '<a class="cta" href="#" aria-disabled="true" tabindex="-1" style="pointer-events:none">المصدر غير متاح</a>';
 }
 
 function eventSaveActionHtml(event, extraClass = '') {
@@ -2820,8 +2862,13 @@ function renderEventDetail(event) {
   // WO-6 section 4: program content only — duration/registration-close/
   // provider moved out to the unified practical-info card (section 5) so
   // each fact appears exactly once on the page.
+  const proseSource = eventProseSource(event);
+  const proseSourceUrl = safeHref(proseSource?.href);
+  const proseSourceLine = proseSource && proseSourceUrl !== '#'
+    ? `<p data-event-prose-citation><span>المصدر:</span> <a href="${escapeHtml(proseSourceUrl)}"><bdi>${escapeHtml(proseSource.name)}</bdi></a></p>`
+    : '';
   const programOutline = (sourceDescription || outlineLists.length)
-    ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج الرسمية"><span>من المصدر الرسمي</span><h2>محاور البرنامج</h2>${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}<div class="grid">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div></article></div></section>`
+    ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج"><h2>محاور البرنامج</h2>${proseSourceLine}${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}<div class="grid">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div></article></div></section>`
     : '';
   const practicalFacts = eventPracticalOutlineFactsHtml(outline, registrationDeadline);
   const lastUpdated = event.seo_modified_at || event.verified_at || buildAt;
@@ -2887,7 +2934,7 @@ ${header(relative)}
   ${programOutline}
   <section class="section" data-section="practical"><div class="wrap"><article class="readiness attendance-summary event-practical" aria-label="معلومات عملية"><span class="attendance-kicker">ما تحتاجه قبل الذهاب</span><h2>معلومات عملية</h2><p>معلومات عملية مرتبطة بالمصدر لمساعدتك قبل الوصول وأثناء الفعالية.</p>${attendanceFacts(event)}${practicalFacts}${eventPracticalActionsHtml(event, relative)}</article></div></section>
   ${relatedEventsHtml(event, events, relative)}
-  <section class="section" data-section="source"><div class="wrap"><article class="readiness" aria-label="المصدر والتحديث"><span>من المصدر الرسمي</span><h2>المصدر والتحديث</h2><p>آخر تحديث: ${escapeHtml(formatDate(lastUpdated))}</p>${mtNote}<div class="meta">${eventSourceLinkActionHtml(event)}</div></article></div></section>
+  <section class="section" data-section="source"><div class="wrap"><article class="readiness" aria-label="المصدر والتحديث"><h2>المصدر والتحديث</h2><p>آخر تحديث: ${escapeHtml(formatDate(lastUpdated))}</p>${mtNote}<div class="meta">${eventSourceLinkActionHtml(event)}</div></article></div></section>
   ${renderFaqSection(eventFaq, 'ما يحتاجه الزائر بسرعة')}
 </main>
 ${footer(relative)}
@@ -2935,7 +2982,12 @@ function icsEventBoundaries(event) {
 }
 
 function renderIcsEvent(event) {
-  const boundaries = icsEventBoundaries(event);
+  const recurrence = tantoraRecurrence(event);
+  // A reviewed recurrence must not degrade into one misleading multi-day event.
+  if (event.source_correction?.id === 'tantora-2026-12-20' && !recurrence) return '';
+  const boundaries = recurrence
+    ? [`DTSTART:${icsDate(recurrence.start)}`, `DTEND:${icsDate(recurrence.end)}`, `RRULE:${recurrence.rule}`]
+    : icsEventBoundaries(event);
   if (!boundaries.length) return '';
 
   return [
@@ -2944,7 +2996,7 @@ function renderIcsEvent(event) {
     `DTSTAMP:${icsDate(buildAt)}`,
     ...boundaries,
     `SUMMARY:${icsText(event.title)}`,
-    `DESCRIPTION:${icsText(event.summary)}`,
+    `DESCRIPTION:${icsText(recurrence ? event.summary + '\n' + recurrence.source : event.summary)}`,
     `LOCATION:${icsText(event.venue_address || event.venue || event.city)}`,
     `URL:${absoluteUrl(event.detail_url)}`,
     'END:VEVENT'
@@ -3447,7 +3499,7 @@ function writeLegacyCategoryRedirectPages(events) {
 <meta name="description" content="${escapeHtml(`تم دمج تصنيف ${staleSlug} ضمن ${targetLabel} في ${platformName}. تابع الصفحة الحالية لفعاليات ${targetLabel} في السعودية.`)}" />
 </head>
 <body>
-<p>تم دمج هذا التصنيف ضمن <a href="${targetHref}">${escapeHtml(targetLabel)}</a>.</p>
+<p>أصبح هذا التصنيف جزءًا من <a href="${targetHref}">${escapeHtml(targetLabel)}</a>.</p>
 </body>
 </html>
 `;
@@ -3910,7 +3962,7 @@ function writeAudiencesIndexPage(events) {
 ${header('./')}
 <main>
   <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><strong>الجمهور</strong></nav>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>اكتشاف حسب الشخص</span><h1>فعاليات حسب الجمهور</h1><p class="lead">اختر الفئة التي تشبهك: طالب، تقني، رائد أعمال، عائلة، مهني، مبدع، أو باحث عن فرصة. EventLive يحول الفعاليات إلى مسارات عملية تساعد المستخدم أن يجد ما يناسبه بسرعة في وقت الحدث وقبله.</p><div class="signal-strip"><div class="signal"><span>فئات الجمهور</span><b>${rows.length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>اكتشاف حسب الشخص</span><h1>فعاليات حسب الجمهور</h1><p class="lead">اختر ما يهمك: فعاليات للطلاب أو التقنيين أو رواد الأعمال أو العائلات أو المهنيين أو المشتغلين بالفنون أو الباحثين عن فرص. تصفّح الفعاليات قبل موعدها أو أثناءها.</p><div class="signal-strip"><div class="signal"><span>فئات الجمهور</span><b>${rows.length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
   <section class="section"><div class="wrap grid">${rows.map(audienceDirectoryCard).join('')}</div></section>
 </main>
 ${footer('./')}
@@ -4307,7 +4359,7 @@ function regionCoverageScore(stats, targetCityCount = 1, activeCityCount = 0, re
 
 function coverageNextAction(stats, registeredSourceCount = 0) {
   if (!stats.active && !stats.ended && registeredSourceCount > 0) return 'المصادر الرسمية مسجلة؛ شغّل فحص HTML/API محافظ ثم انشر فقط الصفوف مكتملة التاريخ.';
-  if (!stats.active && stats.ended > 0) return 'ابحث عن فعاليات قادمة من نفس المصدر أو من غرفة/منصة محلية مساندة.';
+  if (!stats.active && stats.ended > 0) return 'ابحث عن فعاليات قادمة لدى المصدر نفسه، أو لدى غرفة أو منصة محلية.';
   if (!stats.source_images && stats.total > 0) return 'أعد فحص صفحات التفاصيل لجلب صورة رسمية أعلى جودة أو اربط مصدر صورة موثوق.';
   if (!stats.live_ready && stats.active > 0) return 'استخرج جدول الجلسات أو أوقات الفقرات لتحويل البطاقات النشطة إلى وضع حضور حي.';
   return 'استمر في الجلب الدوري وراقب التكرار وجودة الصور عند كل نشر.';
@@ -5966,7 +6018,7 @@ function writeOrganizerIntakePage() {
 ${header('./')}
 <main>
   <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><a href="./organizers.html">للمنظمين</a><span>/</span><strong>إضافة فعالية</strong></nav>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>مدخل منظّم للفعاليات</span><h1>إضافة فعالية أو جدول حي</h1><p class="lead">هذا المسار يحوّل بيانات الجهة المنظمة إلى طلب واضح قابل للفحص: وقت، مكان، مصدر اعتماد، وصيغة جلسات تساعد EventLive على عرض الفعالية بشكل حي وموثوق.</p><div class="signal-strip"><div class="signal"><span>شرط النشر</span><b>مصدر موثوق</b></div><div class="signal"><span>أفضل قيمة</span><b>جلسات بوقت</b></div><div class="signal"><span>النشر</span><b>eventme.live</b></div></div></div></section>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>مدخل منظّم للفعاليات</span><h1>إضافة فعالية أو جدول حي</h1><p class="lead">لإضافة فعالية، اذكر موعدها ومكانها وأرفق رابط مصدرها. إذا كان لها جدول جلسات، أضفه أيضًا.</p><div class="signal-strip"><div class="signal"><span>شرط النشر</span><b>مصدر موثوق</b></div><div class="signal"><span>جدول الجلسات</span><b>جلسات بوقت</b></div><div class="signal"><span>النشر</span><b>eventme.live</b></div></div></div></section>
   <section class="section"><div class="wrap grid">
     <article class="activation-card">
       <h2>بيانات الفعالية</h2>
@@ -6088,7 +6140,7 @@ function searchIntentPageConfigs(events) {
       description: 'أقرب فعاليات الرياض على EventLive: مؤتمرات، معارض، ورش، دورات وفعاليات عامة مع المصدر والوقت الحي.',
       events: cityMatches('riyadh').slice(0, 36),
       faq: [
-        ['ما أفضل صفحة لفعاليات الرياض؟', 'ابدأ بهذه الصفحة للفعاليات القريبة، أو افتح صفحة مدينة الرياض لرؤية كل السجل القادم والمنتهي.'],
+        ['أين أجد فعاليات الرياض؟', 'ابدأ بهذه الصفحة للفعاليات القريبة، أو افتح صفحة مدينة الرياض لرؤية كل السجل القادم والمنتهي.'],
         ['هل تشمل الصفحة المعارض والمؤتمرات؟', 'نعم، تظهر الفعاليات حسب ما يتوفر في الكتالوج من مصادر رسمية أو موثوقة.'],
         ['هل تعرض EventLive الاتجاهات؟', 'تعرض صفحة الفعالية رابط الاتجاهات عندما يتوفر موقع واضح أو رابط خرائط.']
       ],
@@ -6116,7 +6168,7 @@ function searchIntentPageConfigs(events) {
       description: 'صفحة مخصصة للدورات التقنية والبرامج التدريبية عن بعد أو القابلة للتسجيل في السعودية، من مصادر مثل طويق والمهارات المستقبلية وغيرها.',
       events: categoryMatches(/تقني|تدريب|دورة|bootcamp|course|program|academy|طويق|مهارات|برمجة|ذكاء/i).slice(0, 36),
       faq: [
-        ['هل EventLive منصة تسجيل للدورات؟', 'لا، EventLive يعرض بيانات الدورة وروابط المصدر، ويتم التسجيل من خلال الجهة المنظمة أو المصدر الرسمي.'],
+        ['هل EventLive منصة تسجيل للدورات؟', 'لا. يعرض EventLive معلومات الدورة وروابطها. سجّل لدى الجهة المنظمة أو عبر رابط التسجيل الرسمي.'],
         ['هل تشمل الدورات الحضورية؟', 'نعم، قد تظهر الدورات الحضورية وعن بعد إذا كانت ضمن مصادر موثوقة وببيانات تاريخ واضحة.'],
         ['كيف أميز الدورة القادمة؟', 'تعرض البطاقة حالة الوقت وموعد البداية، وتعرض صفحة التفاصيل رابط التقويم والمصدر.']
       ],
@@ -6251,7 +6303,7 @@ function patchGuidesHubWithSearchIntentPages(pages = []) {
   if (!fs.existsSync(guidesPath) || !pages.length) return false;
   const html = fs.readFileSync(guidesPath, 'utf8');
   if (html.includes('seo-intent-pages')) return false;
-  const section = `<section class="section" id="seo-intent-pages"><div class="wrap"><h2>مسارات بحث مباشرة</h2><p class="lead">صفحات محدثة من الكتالوج تساعد الزائر ومحركات البحث والذكاءات على الوصول لعبارات البحث الأكثر شيوعًا.</p><div class="grid">${pages.map((page) => `<article class="event-card"><div class="card-body"><h3><a href="./${escapeHtml(page.file)}">${escapeHtml(page.title)}</a></h3><p>${escapeHtml(page.description)}</p><div class="card-foot"><a class="btn-sm primary" href="./${escapeHtml(page.file)}">فتح الصفحة</a></div></div></article>`).join('')}</div></div></section>`;
+  const section = `<section class="section" id="seo-intent-pages"><div class="wrap"><h2>مسارات بحث مباشرة</h2><p class="lead">تصفّح قوائم الفعاليات حسب الموعد أو المدينة أو الفئة.</p><div class="grid">${pages.map((page) => `<article class="event-card"><div class="card-body"><h3><a href="./${escapeHtml(page.file)}">${escapeHtml(page.title)}</a></h3><p>${escapeHtml(page.description)}</p><div class="card-foot"><a class="btn-sm primary" href="./${escapeHtml(page.file)}">فتح الصفحة</a></div></div></article>`).join('')}</div></div></section>`;
   const next = html.replace(/<\/main>/i, `${section}\n</main>`);
   fs.writeFileSync(guidesPath, next, 'utf8');
   return true;
@@ -6305,13 +6357,23 @@ function homeTickerEvent(event) {
   };
 }
 
+function scopedSearchDay(value, endExclusive = false) {
+  const time = dateValue(value)?.getTime();
+  return Number.isFinite(time)
+    ? new Date(time + 10800000 - (endExclusive ? 1 : 0)).toISOString().slice(0, 10)
+    : '';
+}
+
 function homeSearchEvent(event) {
   return {
     t: event.title,
     c: event.city_label || cityLabel(event.city),
     k: event.city,
     d: formatShortDate(event.starts_at),
-    u: compactEventUrl(event)
+    from: scopedSearchDay(event.starts_at),
+    to: scopedSearchDay(event.ends_at, true),
+    u: compactEventUrl(event),
+    ...(event.source_correction?.id === 'tantora-2026-12-20' ? { a: [event.venue, event.title_original, ...(event.tags || [])].join(' ') } : {})
   };
 }
 
@@ -6342,10 +6404,11 @@ function cardMetaLine(cityText, venue, whenMeta) {
   return [cityText, showVenue ? venueText : null, whenMeta].filter(Boolean).join(' · ');
 }
 
-function homeEventCard(event) {
+function homeEventCard(event, shelfSlot = null) {
+  const displayEvent = shelfSlot?.kind === 'session' ? { ...event, starts_at: shelfSlot.start, ends_at: shelfSlot.end } : event;
   const image = rootAsset(event.image_url || event.image || './assets/eventlive-hero.png');
   const detail = compactEventUrl(event);
-  const start = formatHomeCardDate(event.starts_at);
+  const start = formatHomeCardDate(displayEvent.starts_at);
   const audience = event.audience_labels?.[0];
   const audienceName = audience?.label || audience?.label_ar || audience?.slug || event.audience_label || event.category_label || 'فعاليات';
   const trustSource = event.source_label || 'مصدر موثوق';
@@ -6355,12 +6418,12 @@ function homeEventCard(event) {
   const cityText = event.city_label || cityLabel(event.city);
   const eventDay = start.day || '—';
   const eventMonth = start.month || '—';
-  const end = formatHomeCardDate(event.ends_at || event.starts_at);
+  const end = formatHomeCardDate(displayEvent.ends_at || displayEvent.starts_at);
   // WO-7: multiDay + the "من X إلى Y" range wording now come from the
   // shared scripts/event-date-range.mjs module (also used by eventCard)
   // instead of a second inline copy — this was the reference behavior
   // every other card renderer needed to match.
-  const multiDay = isMultiDayEvent(event) && end.day && end.month;
+  const multiDay = isMultiDayEvent(displayEvent) && end.day && end.month;
   // WO-7b corrective round: the owner's requirement is explicit — the
   // date-tab BADGE on the cover (not the card-meta line below it) must
   // carry BOTH endpoints for any multi-day non-ended event. The
@@ -6377,8 +6440,8 @@ function homeEventCard(event) {
       ? `<b>${escapeHtml(`${eventDay}–${end.day}`)}</b><span>${escapeHtml(eventMonth)}</span>`
       : `<span class="date-tab-part"><b>${escapeHtml(eventDay)}</b><span>${escapeHtml(eventMonth)}</span></span><span class="date-tab-sep" aria-hidden="true">–</span><span class="date-tab-part"><b>${escapeHtml(end.day)}</b><span>${escapeHtml(end.month)}</span></span>`;
   const whenMeta = multiDay
-    ? eventDateRangeLabel(event, formatShortDate)
-    : formatWeekday(event.starts_at);
+    ? eventDateRangeLabel(displayEvent, formatShortDate)
+    : formatWeekday(displayEvent.starts_at);
 
   // WO-7b point D: a multi-day event that hasn't started yet used to show
   // "تبدأ X" ("starts X") in this prominent under-title line — a single
@@ -6402,17 +6465,14 @@ function homeEventCard(event) {
   // need a live countdown) — it starts ticking normally the moment the
   // event's own state flips to live/ended, same as every other card.
   const cardWhenAttrs = showStaticRangeInWhen ? ' data-static-until-live="1"' : '';
-  const agendaStart = dateValue(event.starts_at);
-  const agendaTime = new Intl.DateTimeFormat('en-GB', {
+  // Featured shelves must show the organizer's confirmed slot in the existing
+  // card-time line. Keep this functional evidence instead of changing the design.
+  const shelfTime = shelfSlot && dateValue(shelfSlot.start);
+  const shelfClock = shelfTime && new Intl.DateTimeFormat('en-GB', {
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
-  });
-  const agendaClock = hasSourcedClock(event) && agendaStart
-    ? `<time datetime="${escapeHtml(event.starts_at)}" dir="ltr">${escapeHtml(agendaTime.format(agendaStart))}</time><small>وقت البداية</small>`
-    : '<span class="city-agenda-unconfirmed">وقت غير مؤكد</span>';
-  const agendaSource = safeHref(event.evidence_url || event.source_url);
+  }).format(shelfTime);
 
-
-  return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
+  return `<article class="card" data-event-start="${escapeHtml(displayEvent.starts_at || '')}" data-event-end="${escapeHtml(displayEvent.ends_at || displayEvent.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
         <a class="cover" href="${escapeHtml(detail)}" style="--c1:#4a1d4f;--c2:#7c3f84">
           <img src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.cover').classList.add('noimg');this.remove();" />
           <span class="cover-cat">${escapeHtml(audienceName)}</span>
@@ -6420,10 +6480,9 @@ function homeEventCard(event) {
           <span class="chips">${chips}</span>
         </a>
         <div class="card-body">
-          <div class="city-agenda-clock">${agendaClock}</div>
-          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${coverIllustrationNote(image)}</div>
+          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${shelfSlot ? '' : coverIllustrationNote(image)}</div>
           <h3><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h3>
-          <div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>
+          ${shelfClock ? `<div class="card-when"><time datetime="${escapeHtml(shelfSlot.start)}" dir="ltr">${escapeHtml(shelfClock)}</time></div>` : `<div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>`}
           <div class="card-foot">
             <a class="btn-sm primary" href="${escapeHtml(detail)}">التفاصيل</a>
             <a class="btn-sm" href="${escapeHtml(event.ics_url || (String(detail).endsWith('.html') ? `${detail.replace(/\\.html$/, '.ics')}` : `${detail}.ics`))}" aria-label="أضف للتقويم">التقويم</a>
@@ -7173,14 +7232,16 @@ function enhanceHomeRuntime(html, events) {
   return next.replace(/<\/body>/i, `<script id="eventlive-runtime-clock">${liveRuntimeScript().replace(/^<script>|<\/script>$/g, '')}</script>\n</body>`);
 }
 
-function homeTimelineSection({ id, windowName, title, description, events, href, linkLabel, limit = 8, extraHtml = '' }) {
-  const cards = events.slice(0, limit).map((event) => homeEventCard(event)).join('\n');
+function homeTimelineSection({ id, windowName, title, events, catalogCount = events.length, href, linkLabel, slots = null, limit = 8, extraHtml = '' }) {
+  const shown = Math.min(limit, events.length);
+  const cards = events.slice(0, limit).map((event) => homeEventCard(event, slots?.get(event.id))).join('\n');
   const content = cards || `<p class="empty-state">لا توجد فعاليات مؤكدة في هذه النافذة حتى الآن. <a href="${href}">استعرض أقرب الفعاليات</a>.</p>`;
   return `<section class="h-section" id="${id}" data-home-window="${windowName}">
       ${extraHtml}<div class="h-section-head">
         <div>
           <h2>${title}</h2>
-          <p><b>${events.length}</b> <span>${description}</span></p>
+          <p data-shelf-count="${catalogCount}" data-shelf-window="${windowName}" data-shelf-scope="catalog">${escapeHtml(homeShelfSummary(catalogCount, windowName, 'catalog'))}</p>
+          <p data-shelf-count="${shown}" data-shelf-window="${windowName}" data-shelf-scope="shown">${escapeHtml(homeShelfSummary(shown, windowName, 'shown'))}</p>
         </div>
         <a class="more-link" href="${href}">${linkLabel}</a>
       </div>
@@ -7234,10 +7295,10 @@ function patchHomeTickerClockRuntime(html) {
           boardCta.href = ev.u;
           if (f.live) {
             boardLabel.innerHTML = '<span class="live-dot"></span>يحدث الآن — ينتهي خلال';
-            boardCta.textContent = 'افتح الجدول الحي';
+            boardCta.textContent = ev.r ? 'افتح الجدول الحي' : 'التفاصيل والتذكير';
           } else if (f.next) {
             boardLabel.textContent = sourced ? 'أقرب فعالية — تبدأ خلال' : 'أقرب فعالية · وقت غير مؤكد';
-            boardCta.textContent = ev.r ? 'افتح الجدول الحي' : 'التفاصيل والتذكير';
+            boardCta.textContent = 'التفاصيل والتذكير';
           } else {
             boardLabel.textContent = 'مستمرة هذه الأيام';
             boardCta.textContent = 'التفاصيل والتذكير';
@@ -7355,11 +7416,18 @@ function patchHomePage(events) {
   const remainingDays = remainingMonthDays(events, monthReference);
   const calendarStripHtml = homeCalendarStrip(remainingDays);
   const nextEvent = prioritized[0] || events[0];
+  // Homepage projection only: excluded rows stay in the temporal/catalog feeds.
+  const featured = selectFeaturedHomeShelves(prioritized, now, sourceImageIndex(imageCacheManifest.images));
+  const featuredToday = prioritized.filter(event => featured.today.has(event.id)).sort((a, b) => Date.parse(featured.today.get(a.id).start) - Date.parse(featured.today.get(b.id).start));
+  const featuredTomorrow = upcoming.filter(event => featured.tomorrow.has(event.id)).sort((a, b) => Date.parse(featured.tomorrow.get(a.id).start) - Date.parse(featured.tomorrow.get(b.id).start));
+  // Reserve both lead windows (including explicit sessions) before other shelves,
+  // so a promoted ongoing event is not repeated lower on the same homepage.
+  const isFeatured = event => featured.today.has(event.id) || featured.tomorrow.has(event.id);
   const timelineSections = [
-    homeTimelineSection({ id: 'soon', windowName: 'today', title: 'اليوم في السعودية', description: 'فعالية تبدأ اليوم أو تجري الآن', events: todayEvents, href: './today-events.html', linkLabel: 'كل فعاليات اليوم' }),
-    homeTimelineSection({ id: 'tomorrow', windowName: 'tomorrow', title: 'غدًا', description: 'فعالية تبدأ غدًا', events: tomorrowEvents, href: './saudi-events-tomorrow.html', linkLabel: 'كل فعاليات الغد' }),
-    homeTimelineSection({ id: 'week', windowName: 'week', title: 'هذا الأسبوع', description: 'فعالية أخرى خلال الأيام السبعة القادمة', events: weekEvents, href: './this-week.html', linkLabel: 'استعرض الأسبوع' }),
-    homeTimelineSection({ id: 'month', windowName: 'month', title: 'هذا الشهر', description: 'فعالية أخرى حتى نهاية الشهر', events: monthEvents, href: './this-month.html', linkLabel: 'استعرض الشهر كاملًا', limit: 12, extraHtml: calendarStripHtml })
+    homeTimelineSection({ id: 'soon', windowName: 'today', title: 'اليوم في السعودية', events: featuredToday, catalogCount: homeDayCatalogIds(upcoming, 'today', now).size, slots: featured.today, href: './today-events.html', linkLabel: 'كل فعاليات اليوم' }),
+    homeTimelineSection({ id: 'tomorrow', windowName: 'tomorrow', title: 'غدًا', events: featuredTomorrow, catalogCount: homeDayCatalogIds(upcoming, 'tomorrow', now).size, slots: featured.tomorrow, href: './saudi-events-tomorrow.html', linkLabel: 'كل فعاليات الغد' }),
+    homeTimelineSection({ id: 'week', windowName: 'week', title: 'هذا الأسبوع', events: weekEvents.filter(event => !isFeatured(event)), catalogCount: weekEvents.length, href: './this-week.html', linkLabel: 'استعرض الأسبوع' }),
+    homeTimelineSection({ id: 'month', windowName: 'month', title: 'هذا الشهر', events: monthEvents.filter(event => !isFeatured(event)), catalogCount: monthEvents.length, href: './this-month.html', linkLabel: 'استعرض الشهر كاملًا', limit: 12, extraHtml: calendarStripHtml })
   ].join('\n');
   const tenDaysFromNow = now + (10 * 24 * 60 * 60 * 1000);
   const withinTenDays = upcoming.filter((event) => {
@@ -7405,7 +7473,8 @@ function patchHomePage(events) {
     // Earns the hour only with BOTH a short window and a clock the source
     // published — a fabricated 09:00–18:00 default is short but says nothing
     // about the hour.
-    liveNow: canClaimLiveNowFor(event)
+    liveNow: canClaimLiveNowFor(event),
+    hasSchedule: Boolean(event.live_schedule_ready)
   }))
     // Entitled cards lead. The headline names the strongest TRUE claim about the
     // set ("مباشر الآن · فعالية واحدة"), so the first card the visitor sees must
@@ -7431,6 +7500,8 @@ function patchHomePage(events) {
     .replace(/<p>[\d,]+\s+فعالية من\s+[\d,]+\s+مصدرًا مسجلًا · آخر مزامنة:[^<]*<\/p>/, `<p>${events.length} فعالية من ${sourceCount} مصدرًا مسجلًا · آخر مزامنة: ${formatDate(buildAt)} بتوقيت الرياض</p>`)
     .replace(/var ticker = [\s\S]*?;\n\s*var cdD =/, `var ticker = ${scriptValue(ticker)};\n      var cdD =`)
     .replace(/var searchData = [\s\S]*?;\n\s*var input =/, `var searchData = ${scriptValue(searchData)};\n      var input =`)
+    .replace('norm(row.c).indexOf(q) !== -1)) hits.push(row);', 'norm(row.c).indexOf(q) !== -1 || norm(row.a).indexOf(q) !== -1)) hits.push(row);')
+    .replace('var q = norm(input.value.trim());', "var q = norm(input.value.trim()).replace(/\\s+/g, ' ');")
     .replace(/<div class="board-single" id="boardSingle"[^>]*>/, boardSingleOpenTag)
     .replace(/<section class="board-live" id="boardLive"[^>]*>[\s\S]*?<\/section>/, homeBoardLiveSection(liveBoardCards))
     .replace(/<section class=\"h-section\" id=\"(?:tomorrow|week|month)\"[^>]*>[\s\S]*?<\/section>\s*/g, '')
@@ -7572,6 +7643,11 @@ function patchEventsBrowsePage(events) {
     function applyInitialSearchQuery() {
       const params = new URLSearchParams(window.location.search);
       const query = (params.get('q') || params.get('search') || params.get('query') || '').trim();
+      const city = params.get('city');
+      const day = params.get('day');
+      if (city && [...controls.city.options].some(option => option.value === city)) controls.city.value = city;
+      if (day && /^\\d{4}-\\d{2}-\\d{2}$/.test(day)) controls.day.value = day;
+      updateFilterDrawerLabel();
       if (!query || !controls.search) return;
       controls.search.value = query;
       controls.search.setAttribute('data-initial-query', query);
@@ -7838,9 +7914,19 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
       return { status:'ended', label:'انتهت', reason:'آخر ما انتهى' };
     }
 
+    // The shared event-details feed retains the reviewed EN venue label.
+    // Use it for the event venue, not independently named session rooms.
+    function screenVenueLabel(event, candidate = '') {
+      const value = candidate || event.venue || event.venue_address || '';
+      const en = event.public_venue_label_en;
+      const ar = event.public_venue_label_ar;
+      if (!ar || !en || ![event.venue, ar, en].includes(value)) return value;
+      return /^en(?:-|$)/i.test(document.documentElement.lang) ? en : ar;
+    }
+
     function sessionToScreenItem(session, event, index) {
       const status = windowStatus(session.starts_at || event.starts_at, session.ends_at || event.ends_at || session.starts_at);
-      const room = session.room || event.venue || event.venue_address || '';
+      const room = screenVenueLabel(event, session.room);
       return {
         id: session.id || event.id + '-session-' + index,
         title: session.title || event.title,
@@ -7875,8 +7961,8 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         action_url: event.detail_url || './events.html',
         city_label: event.city_label || event.city || '',
         city: event.city || '',
-        venue: event.venue || '',
-        room: event.venue || '',
+        venue: screenVenueLabel(event),
+        room: screenVenueLabel(event),
         track: event.category_label || event.category || '',
         kind: 'event'
       };
@@ -7914,7 +8000,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         screen_title: event.title || 'فعالية EventLive',
         screen_summary: [
           (event.city_label || event.city || '').trim(),
-          (event.venue || '').trim(),
+          screenVenueLabel(event).trim(),
           sessions.length ? sessions.length + ' فقرات' : '',
           current ? 'جلسة مباشرة الآن' : upcoming.length ? upcoming.length + ' قادمة' : 'انتهى الجدول'
         ].filter(Boolean).join(' | '),
@@ -7946,7 +8032,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
   const screenRefreshScript = String.raw`async function refresh() {
       try {
         if (requestedEventKey) {
-          const response = await fetch('./events.json', { cache:'no-store' });
+          const response = await fetch('/events.json', { cache:'no-store' });
           if (response.ok) {
             const catalog = await response.json();
             const event = findRequestedEvent(catalog.events || [], requestedEventKey);
@@ -7958,7 +8044,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
                 queue: [],
                 live_updates: { focus: null, totals: { updates: 0, urgent: 0 } },
                 signals: { events: 0, upcoming: 0, ongoing_programs: 0, live_schedule_ready: 0 },
-                screen_summary: 'لم يتم العثور على الفعالية المطلوبة: ' + requestedEventKey
+                screen_summary: 'لم نعثر على الفعالية المطلوبة.'
               };
           }
         } else {
@@ -7988,13 +8074,28 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
       const screenSideTitle = document.querySelector('.screen .side h2');
       const screenBrandTitle = document.querySelector('.screen .brand strong');
       const screenQrPanel = document.querySelector('.screen .qr-panel');
+      if (data.mode === 'event-missing') {
+        controls.liveAlert.hidden = true;
+        controls.focusReason.textContent = '';
+        controls.focusTitle.textContent = data.screen_summary;
+        controls.focusMeta.textContent = '';
+        controls.focusCountdown.textContent = '';
+        controls.focusAction.href = './events.html';
+        controls.focusAction.textContent = 'استعرض الفعاليات';
+        controls.queue.textContent = '';
+        controls.signals.textContent = '';
+        controls.lastUpdated.textContent = '';
+        if (screenSideTitle) screenSideTitle.textContent = '';
+        if (screenQrPanel) screenQrPanel.hidden = true;
+        return;
+      }
       if (screenSideTitle) screenSideTitle.textContent = data.mode === 'event-screen' ? 'جدول الفعالية الآن' : 'القادم على EventLive';
       if (screenBrandTitle) screenBrandTitle.textContent = data.mode === 'event-screen' ? 'شاشة تشغيل الفعالية' : 'شاشة الحضور الحية';
       if (screenQrPanel) screenQrPanel.hidden = data.mode === 'event-screen';`)
     .replace(/controls\.signals\.textContent = \(signals\.events \|\| 0\) \+ ' فعالية في المنصة \| ' \+ \(signals\.upcoming \|\| 0\) \+ ' قادمة \| ' \+ \(signals\.ongoing_programs \|\| 0\) \+ ' برامج جارية \| ' \+ \(signals\.live_schedule_ready \|\| 0\) \+ ' جدول حي جاهز';/, `controls.signals.textContent = data.mode === 'event-screen'
         ? (data.screen_summary || ((signals.live_schedule_ready || 0) + ' فقرات | ' + (signals.upcoming || 0) + ' قادمة'))
         : (signals.events || 0) + ' فعالية في المنصة | ' + (signals.upcoming || 0) + ' قادمة | ' + (signals.ongoing_programs || 0) + ' برامج جارية | ' + (signals.live_schedule_ready || 0) + ' جدول حي جاهز';`)
-    .replace(/async function refresh\(\) \{[\s\S]*?\n    \}\n\n    refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
+    .replace(/async function refresh\(\) \{[\s\S]*?\n[ \t]*\}\n(?:[ \t]*\n)*[ \t]*refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
   if (next !== html) fs.writeFileSync(screenPath, next, 'utf8');
   return next !== html;
 }
@@ -8062,7 +8163,137 @@ function writeServiceWorker() {
     if (!precacheOwnerOnlyExceptions.has(relative) && OWNER_ONLY_PAGES.has(ownerOnlyName)) return false;
     return fs.existsSync(path.join(distDir, relative));
   });
-  writeText(swPath, `const CACHE_NAME = 'eventlive-static-${Date.now()}';\nconst PRECACHE = ${JSON.stringify(precache, null, 2)};\n\nself.addEventListener('install', (event) => {\n  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil((async () => {\n    const keys = await caches.keys();\n    await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));\n    await self.clients.claim();\n  })());\n});\n\nself.addEventListener('message', (event) => {\n  if (event.data?.type !== 'CACHE_EVENT_ASSETS') return;\n  const assets = Array.isArray(event.data.assets) ? event.data.assets : [];\n  event.waitUntil((async () => {\n    const cache = await caches.open(CACHE_NAME);\n    let cached = 0;\n    for (const asset of assets) {\n      try {\n        const url = new URL(asset, self.location.href);\n        if (url.origin !== self.location.origin) continue;\n        const response = await fetch(url.href, { credentials: 'same-origin' });\n        if (!response.ok) continue;\n        await cache.put(url.href, response.clone());\n        cached += 1;\n      } catch (error) {}\n    }\n    event.ports?.[0]?.postMessage({ type: 'CACHE_EVENT_ASSETS_RESULT', cached });\n  })());\n});\n\nself.addEventListener('fetch', (event) => {\n  if (event.request.method !== 'GET') return;\n  const isNavigationRequest = event.request.mode === 'navigate' || event.request.headers.get('Accept')?.includes('text/html');\n  if (isNavigationRequest) {\n    event.respondWith(\n      fetch(event.request).then((response) => {\n        return caches.open(CACHE_NAME).then((cache) => {\n          cache.put(event.request, response.clone()).catch(() => {});\n          return response;\n        });\n      }).catch(async () => (await caches.match(event.request)) || caches.match('./index.html'))\n    );\n    return;\n  }\n\n  const url = new URL(event.request.url);\n  const isEventAsset = url.origin === self.location.origin && (\n    /\\/events\\/.+\\.(?:json|ics)$/.test(url.pathname)\n    || ['image', 'style', 'script', 'font'].includes(event.request.destination)\n  );\n  if (!isEventAsset) {\n    event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));\n    return;\n  }\n  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {\n    if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone())).catch(() => {});\n    return response;\n  })));\n});\n`);
+  writeText(swPath, String.raw`const CACHE_NAME = 'eventlive-static-${Date.now()}';
+const PRECACHE = ${JSON.stringify(precache, null, 2)};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_EVENT_ASSETS') return;
+  const assets = Array.isArray(event.data.assets) ? event.data.assets : [];
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    let cached = 0;
+    for (const asset of assets) {
+      try {
+        const url = new URL(asset, self.location.href);
+        if (url.origin !== self.location.origin) continue;
+        const scope = new URL(self.registration.scope);
+        if (!url.pathname.startsWith(scope.pathname)) continue;
+        const relativePath = url.pathname.slice(scope.pathname.length);
+        const response = await fetch(url.href, { credentials: 'same-origin', cache: 'no-store' });
+        if (!response.ok || (eventDownload(relativePath) && !cacheableDownload(response))) {
+          if (eventDownload(relativePath) && (response.status === 404 || response.status === 410 || response.ok)) {
+            await cache.delete(url.href);
+          }
+          continue;
+        }
+        await cache.put(url.href, response.clone());
+        cached += 1;
+      } catch (error) {}
+    }
+    event.ports?.[0]?.postMessage({ type: 'CACHE_EVENT_ASSETS_RESULT', cached });
+  })());
+});
+
+function eventDownload(relativePath) {
+  return /^(?:en\/)?events\/.+\.(?:json|ics)$/i.test(relativePath);
+}
+
+function cacheableDownload(response) {
+  return response.ok && !/^text\/html\b/i.test(response.headers.get('content-type') || '');
+}
+
+function offlinePage(scope, english) {
+  const home = new URL(english ? 'en/' : './', scope).href;
+  const saved = new URL('attendance.html', scope).href;
+  const escapeAttribute = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const heading = english ? 'Page unavailable offline' : 'الصفحة غير متاحة دون اتصال';
+  const message = english ? 'Reconnect to open this page.' : 'اتصل بالإنترنت لفتح هذه الصفحة.';
+  const homeLabel = english ? 'Home' : 'الصفحة الرئيسية';
+  const savedLabel = english ? 'My saved events (Arabic)' : 'فعالياتي المحفوظة';
+  return new Response('<!doctype html><html lang="' + (english ? 'en' : 'ar') + '" dir="' + (english ? 'ltr' : 'rtl')
+    + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<meta name="robots" content="noindex,nofollow"><title>' + heading + '</title><main><h1>' + heading + '</h1>'
+    + '<p>' + message + '</p><p><a href="' + escapeAttribute(home) + '">' + homeLabel + '</a></p>'
+    + '<p><a href="' + escapeAttribute(saved) + '" hreflang="ar">' + savedLabel + '</a></p></main>', {
+    status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const scope = new URL(self.registration.scope);
+  const url = new URL(event.request.url);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const relativePath = url.pathname.slice(scope.pathname.length);
+  const pathname = '/' + relativePath;
+  const english = pathname.startsWith('/en/') || pathname === '/en';
+  const isNavigationRequest = event.request.mode === 'navigate' || event.request.headers.get('Accept')?.includes('text/html');
+  if (eventDownload(relativePath)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(event.request, { cache: 'no-store' });
+        if (cacheableDownload(response)) {
+          await cache.put(event.request, response.clone()).catch(() => {});
+          return response;
+        }
+        if (response.status === 404 || response.status === 410 || response.ok) {
+          await cache.delete(event.request).catch(() => {});
+        }
+        return response.ok ? new Response(null, { status: 404, headers: { 'cache-control': 'no-store' } }) : response;
+      } catch {
+        const cached = await cache.match(event.request);
+        return cached && cacheableDownload(cached) ? cached : new Response(null, {
+          status: 503, headers: { 'cache-control': 'no-store' },
+        });
+      }
+    })());
+    return;
+  }
+
+  if (isNavigationRequest) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(event.request);
+        if (response.ok) await cache.put(event.request, response.clone()).catch(() => {});
+        return response;
+      } catch {
+        const exact = await cache.match(event.request);
+        if (exact?.ok) return exact;
+        if (['', 'index.html', 'en', 'en/', 'en/index.html'].includes(relativePath)) {
+          const home = await cache.match(new URL(english ? 'en/index.html' : 'index.html', scope).href);
+          if (home?.ok) return home;
+        }
+        return offlinePage(scope, english);
+      }
+    })());
+    return;
+  }
+
+  const isEventAsset = ['image', 'style', 'script', 'font'].includes(event.request.destination);
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(event.request);
+    if (cached) return cached;
+    const response = await fetch(event.request);
+    if (isEventAsset && response.ok) await cache.put(event.request, response.clone()).catch(() => {});
+    return response;
+  })());
+});
+`);
 }
 
 function htmlFiles(dir) {
@@ -8104,6 +8335,7 @@ function writeSitemap(events = []) {
     // for indexing would contradict their own canonical tag.
     .filter((file) => !EVENT_ALIAS_PAGES.has(file))
     .filter((file) => !eventRedirectStubPages.has(file))
+    .filter((file) => !isHeldEventRoute(file, heldPublicEventPaths))
     .map((file) => file === 'index.html' ? '' : file))];
   const urls = sitemapPaths
     .sort()
@@ -8795,11 +9027,21 @@ function writeBrandIcon() {
   writeText(path.join(distDir, `${key}.txt`), `${key}\n`);
 }
 
+const qualityBuiltEvents = buildEvents();
 const curatedDuplicates = collapseCuratedPublicDuplicates(
-  buildEvents(),
+  qualityBuiltEvents,
   readJson('data/events_catalog.json', { events: [] }).events || []
 );
+for (const [alias, primary] of qualityBuiltEvents.qualityAliases || []) {
+  if (!curatedDuplicates.redirects.has(alias)) curatedDuplicates.redirects.set(alias, primary);
+}
 const events = curatedDuplicates.events;
+// An exact reviewed route rename, not another record or a title-based merge.
+const renamedTantora = events.find(event =>
+  event.id === tantoraOfficial.id && event.file_slug === tantoraOfficial.canonicalFileSlug && tantoraRecurrence(event));
+if (renamedTantora) {
+  curatedDuplicates.redirects.set(tantoraOfficial.id, canonicalEventSlug(tantoraOfficial.id));
+}
 // Stamp title qualifiers BEFORE prepareSeoDiscovery(): the qualifier is part of
 // eventSearchSnapshot(), so an event that only just became a duplicate (because
 // a second occurrence was ingested) changes fingerprint and gets re-rendered on
@@ -8809,7 +9051,24 @@ for (const event of events) event.seo_title_qualifier = titleQualifiers.get(even
 // Which published URLs died, and which merely moved (see published-url-ledger.mjs).
 // Reconciled BEFORE the artifact removal below so the removal can be told which
 // of the slugs it is about to delete still have a live event behind them.
-const urlLedger = reconcileUrlLedger(events, loadUrlLedger(), buildAt, curatedDuplicates.redirects);
+const previousUrlLedger = loadUrlLedger();
+for (const [alias, target] of reviewedHeldAliases({
+  exclusions: events.recordExclusions,
+  previous: previousUrlLedger,
+  activeSlugs: new Set(events.map(event => event.file_slug || event.id)),
+  knownTarget: canonicalEventSlug
+})) {
+  if (!curatedDuplicates.redirects.has(alias)) curatedDuplicates.redirects.set(alias, target);
+}
+const urlLedger = reconcileUrlLedger(events, previousUrlLedger, buildAt, curatedDuplicates.redirects);
+const heldPublicRoutes = reconcileHeldEventRoutes({
+  exclusions: events.recordExclusions,
+  previous: previousUrlLedger,
+  current: urlLedger,
+  aliases: curatedDuplicates.redirects,
+  buildAt
+});
+const heldPublicEventPaths = new Set(heldPublicRoutes.map(r => r.path));
 const seoDiscovery = prepareSeoDiscovery(events);
 const deletedEventArtifacts = removeDeletedEventArtifacts(seoDiscovery.removed_event_slugs);
 const changedEventSlugs = new Set(seoDiscovery.changed_event_slugs);
@@ -8817,6 +9076,11 @@ const eventDetailsToRender = incrementalBuild
   ? events.filter((event) => changedEventSlugs.has(event.file_slug) || !eventDetailArtifactsExist(event))
   : events;
 writeCatalogFiles(events);
+const savedEventsPage = path.join(distDir, 'my-events.html');
+if (fs.existsSync(savedEventsPage)) {
+  const tantora = events.find((event) => event.id === tantoraOfficial.id);
+  writeText(savedEventsPage, embedTantoraSavedSchedule(fs.readFileSync(savedEventsPage, 'utf8'), tantora));
+}
 writeMethodologyPage(events);
 writeOrganizerIntakePage();
 for (const event of eventDetailsToRender) renderEventDetail(event);
@@ -8844,13 +9108,27 @@ if (incrementalBuild) {
   }
 }
 writeIcs(events, [...eventDetailsToRender, ...curatedDuplicates.retainedAliases]);
+// Preserve old Saved/Attendance/API references and calendar subscribers, but
+// expose only the corrected route in discovery. Keep UID, canonical link and
+// official recurrence identical on both download paths.
+if (renamedTantora) {
+  for (const ext of ['json', 'ics']) {
+    const from = path.join(eventsDir, `${renamedTantora.file_slug}.${ext}`);
+    const to = path.join(eventsDir, `${tantoraOfficial.id}.${ext}`);
+    fs.copyFileSync(from, to);
+  }
+}
 writeSubscriptionFeeds(events);
 writeFacetPages(events);
 writeLegacyCategoryRedirectPages(events);
 // After removeDeletedEventArtifacts(): a moved slug's page is deleted with the
 // rest and then re-created here as a redirect stub, so the stub is rebuilt from
 // the ledger on every build rather than lingering as an orphan file.
+clearExpiredHeldRoutePages({ distDir, previous:previousUrlLedger, activeSlugs:heldPublicRoutes.map(r=>r.slug), locale:'ar' });
 writeEventRedirectStubs(urlLedger.moved);
+writePrivateQualityReport('public-held-event-routes.json', {
+  held: heldPublicRoutes, total_held: heldPublicRoutes.length, total_retired: urlLedger.retired.length
+});
 saveUrlLedger(urlLedger.state, buildAt);
 writeCitiesIndexPage(events);
 writeCategoriesIndexPage(events);
@@ -8910,7 +9188,9 @@ fs.writeFileSync(path.join(root, 'reports', 'content-translation-pending.json'),
 const patched = walkFiles(distDir)
   .filter((filePath) => {
     const relativePath = path.relative(distDir, filePath).replaceAll(path.sep, '/');
+    // English output belongs to the localizer, including when its tree is cached.
     if (relativePath.startsWith('en/')) return false;
+    if (isHeldEventRoute(relativePath, heldPublicEventPaths)) return false;
     if (!incrementalBuild) return true;
     if (relativePath.startsWith('events/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
     if (relativePath.startsWith('assets/event-covers/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
@@ -8922,6 +9202,9 @@ const patched = walkFiles(distDir)
 syncPublicSourceSnapshots(root);
 hideOwnerOnlyManifestShortcuts();
 const pageFreshness = stampPageFreshness();
+// Render the status-only hold last; generic EventLive metadata would otherwise
+// index the fallback page and attach unrelated subscriptions/calendars.
+writeHeldEventRoutes({ distDir, slugs:heldPublicRoutes.map(r=>r.slug), locale:'ar' });
 const changeManifest = writeHtmlChangeManifest(initialArabicHtmlHashes, {
   event_details_rendered: eventDetailsToRender.length,
   event_details_reused: events.length - eventDetailsToRender.length,

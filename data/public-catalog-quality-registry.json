@@ -1,0 +1,77 @@
+{
+  "as_of": "2026-12-20",
+  "venues": [
+    {
+      "id": "ricec", "city": "Riyadh",
+      "ar": "مركز الرياض الدولي للمؤتمرات والمعارض",
+      "en": "Riyadh International Convention & Exhibition Center",
+      "source": "https://www.wmiec.com.sa/ar/venue",
+      "aliases": ["Riyadh International Convention & Exhibition Center", "Riyadh International Convention and Exhibition Center", "Riyadh International Convention & Exhibition Center (RICEC)", "Riyadh International Convention and Exhibition Center (RICEC)", "RICEC", "مركز الرياض الدولي للمؤتمرات والمعارض"]
+    },
+    {
+      "id": "rfecc", "city": "Riyadh",
+      "ar": "واجهة الرياض للمعارض والمؤتمرات",
+      "en": "Riyadh Front Exhibition & Conference Center",
+      "source": "https://rfecc.sa/ar/home/",
+      "aliases": ["Riyadh Front Exhibition & Conference Center", "Riyadh Front Exhibition and Conference Center", "Riyadh Front Exhibition & Convention Center", "Riyadh Front Exhibition Center", "RFECC", "واجهة الرياض للمعارض والمؤتمرات"]
+    }
+  ],
+  "identities": [
+    {
+      "id": "event-in-act-act-xii-new-years-eve",
+      "expectedSource": "https://nofomo.com/events/in-act-act-xii-new-years-eve",
+      "confirmedSource": "https://www.inact.live/events/in-act-riyadh-nye",
+      "alternateSource": "https://www.nofomo.com/ar/events/in-act-act-xii-new-years-eve",
+      "action": "original-venue",
+      "ar": "Plot K, JAX District", "en": "Plot K, JAX District",
+      "reviewedWindow": {
+        "expectedCity": "Riyadh",
+        "priorStartAt": "2026-12-31T17:00:00+03:00",
+        "startsAt": "2026-12-31T18:00:00+03:00",
+        "endsAt": "2027-01-01T03:30:00+03:00",
+        "summaryAr": "تبدأ فعالية IN ACT XII في Plot K, JAX District بالرياض الساعة 18:00 يوم 31 ديسمبر 2026. يعرض موقع التذاكر نهاية الموعد عند الساعة 03:30 صباح 1 يناير 2027. الحضور لمن أعمارهم 18 سنة فأكثر."
+      },
+      "rationale": "صفحة المنظم تُثبت البدء الساعة 18:00 والمكان باسم Plot K, JAX District. بطاقة التذاكر تعرض نافذة الفعالية من 18:00 إلى 03:30 في صباح اليوم التالي؛ لا ندّعي موعد انتهاء فقرة بعينها."
+    },
+    {
+      "id": "event-ipo-readiness-program",
+      "expectedSource": "https://hub.misk.org.sa/programs/entrepreneurship/from-private-to-public-preparing-for-a-successful-ipo/",
+      "confirmedSource": "https://hub.misk.org.sa/programs/entrepreneurship/from-private-to-public-preparing-for-a-successful-ipo/",
+      "action": "unannounced-venue-clock",
+      "rationale": "In-Person وسيلة حضور لا اسم موقع. تاريخ الأيام مؤكد، والمدينة والمكان وساعات الحضور غير معلنة في الصفحة."
+    },
+    {
+      "id": "event-china-homelife-saudi-arabia-2026",
+      "expectedSource": "https://rfecc.sa/events/china-homelife-saudi-arabia-2026/",
+      "confirmedSource": "https://rfecc.sa/events/china-homelife-saudi-arabia-2026/",
+      "action": "unannounced-clock",
+      "rationale": "المقر يثبت تاريخ الأيام ومكانها، لكنه لا يصرح بساعتي فتح وإغلاق؛ الواجهة العربية تثبت اسم المركز."
+    },
+    {
+      "id": "event-مهرجان-تمور-الاحساء-المصنعة",
+      "expectedSource": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "confirmedSource": "https://x.com/Alahsamun/status/2133656019636994403",
+      "action": "hold", "city": "Al Ahsa",
+      "rationale": "إعلان الأمانة لنسخة 2027 يثبت الأحساء وقرية النخيل والبدء 28 ديسمبر 2026. لا دليل لهذه البطاقة المؤرخة 20 ديسمبر في جدة، ولا ساعة أو نهاية في الإعلان."
+    },
+    {
+      "id": "event-مهرُجان-تمور-األحساًء-المصنعة",
+      "expectedSource": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "confirmedSource": "https://x.com/Alahsamun/status/2133656019636994403",
+      "action": "hold", "city": "Al Ahsa",
+      "rationale": "السجل الآخر من PDF في الرياض يوم 20 ديسمبر يدعي مكانًا وتاريخًا غير مثبتين. يبقى في سجل المراجعة ولا يدمج آليًا في نسخة 2027."
+    },
+    {
+      "id": "event-al-ahsa-factory-dates-festival",
+      "expectedSource": "https://www.visitsaudi.com/en/al-ahsa/events/alahsa-factory-dates-festival",
+      "confirmedSource": "https://x.com/Alahsamun/status/2133656019636994403",
+      "alternateSource": "https://www.visitsaudi.com/en/destinations/al-ahsa",
+      "action": "hold", "city": "Al Ahsa",
+      "rationale": "مدينة الأحساء ثابتة. تاريخ 20 ديسمبر–3 مارس من جدول السياحة يتعارض مع إعلان الأمانة الخاص بنسخة 2027، ولا قرينة كافية لخلطهما أو نقل النهاية."
+    }
+  ],
+  "provenance_exceptions": [
+    {"id":"event-قصة-بقصة","evidence":"https://www.experiencealula.com/en/whats-on/events/qissa-bi-qissa","city":"AlUla","method":"primary-source-duplicate-identity-review"},
+    {"id":"event-ُجولة-األطفال-يف-الحِ-جر","evidence":"https://www.experiencealula.com/en/whats-on/hegra-childrens-tour","city":"AlUla","method":"primary-source-duplicate-identity-review"}
+  ]
+}

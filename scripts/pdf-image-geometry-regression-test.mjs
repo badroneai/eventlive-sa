@@ -300,11 +300,34 @@ try {
     ...linked, confidence: 'official', review_status: 'approved-for-catalog',
     publication_gate: 'catalog-review', matched_catalog_event_id: 'known-event'
   };
-  const merged = mergeCandidates([previous], [linked, fresh], new Set([evidenceSource.name]));
+  // A previously approved envelope is immutable: revised evidence is reviewed
+  // on its own, without inheriting the old row's gate or catalog identity.
+  const priorSnapshot = JSON.stringify(previous);
+  const held = [];
+  const merged = mergeCandidates([previous], [linked, fresh], new Set([evidenceSource.name]), held);
   assert.equal(merged.length, 2);
-  const refreshed = merged.find(row => row.id === linked.id);
-  assert.equal(refreshed.publication_gate, 'catalog-review', 'simulate existing sticky gate');
-  assert.equal(refreshed.confidence, 'unverified', 'fresh field-level uncertainty overrides legacy official label');
+  assert.equal(JSON.stringify(merged.find(row => row.id === linked.id)), priorSnapshot);
+  assert.equal(JSON.stringify(previous), priorSnapshot);
+  assert.equal(held.length, 1);
+  assert.equal(held[0].reason, 'changed-evidence-requires-fresh-review');
+  assert.equal(held[0].prior_candidate_id, previous.id);
+  const quarantine = held[0].candidate;
+  assert.equal(quarantine.id, linked.id);
+  assert.equal(quarantine.confidence, 'unverified', 'fresh evidence must not inherit the official label');
+  assert.equal(quarantine.review_status, 'evidence-captured');
+  assert.equal(quarantine.publication_gate, 'source-evidence');
+  for (const field of ['matched_catalog_event_id', 'reviewed_at', 'reviewed_by', 'reviewer_notes']) {
+    assert.equal(Object.hasOwn(quarantine, field), false, 'quarantine must not inherit ' + field);
+  }
+  const exactReplayHolds = [];
+  const replay = mergeCandidates(
+    [previous], [{ ...previous, discovered_at: '2099-01-01T00:00:00.000Z' }],
+    new Set([evidenceSource.name]), exactReplayHolds
+  );
+  assert.equal(JSON.stringify(replay), `[${priorSnapshot}]`, 'exact reviewed evidence must still be accepted unchanged');
+  assert.deepEqual(exactReplayHolds, []);
+  const freshQueueEntry = merged.find(row => row.id === fresh.id);
+  assert.equal(freshQueueEntry.confidence, 'unverified');
   const reviewed = {
     ...identityCatalog.events[0],
     id: 'known-event', title: linked.title, slug: 'known-event',
@@ -316,7 +339,7 @@ try {
   };
   const cpath = path.join(evidenceRelative, 'candidates.json'), epath = path.join(evidenceRelative, 'catalog.json');
   const report = path.join(evidenceRelative, 'result.json');
-  fs.writeFileSync(cpath, JSON.stringify({ candidates: merged }), 'utf8');
+  fs.writeFileSync(cpath, JSON.stringify({ candidates: [quarantine, freshQueueEntry] }), 'utf8');
   fs.writeFileSync(epath, JSON.stringify({ events: [reviewed] }), 'utf8');
   const result = spawnSync(process.execPath, ['scripts/auto-publish-source-candidates.mjs'], {
     encoding: 'utf8',
@@ -333,7 +356,7 @@ try {
   }
   assert.equal(evidenceReport.published.length, 0, 'no automatic publication from unidentified PDF cards');
   assert.equal(evidenceReport.blocked.length, 2, 'both unverified cases must be held');
-  console.log('pdf-location-evidence: linked legacy gate + new candidate => 2 held, 0 published, reviewed event unchanged');
+  console.log('pdf-location-evidence: immutable legacy review + quarantined change + new candidate => 2 held, 0 published, reviewed event unchanged');
 } finally {
   fs.rmSync(evidenceWorkdir, { recursive: true, force: true });
 }

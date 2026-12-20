@@ -82,6 +82,7 @@ assert.equal(delta.refreshed_candidates, 1);
 assert.equal(delta.missing_from_latest_run, 1);
 assert.equal(delta.approved_linked_preserved, 1);
 
+const recurringHolds = [];
 const refreshedRecurring = mergeCandidates([{
   id: 'candidate-recurring-old',
   source_label: 'Ithra Events',
@@ -100,11 +101,42 @@ const refreshedRecurring = mergeCandidates([{
   starts_at: '2099-07-12T10:00:00+03:00',
   ends_at: '2099-08-01T12:00:00+03:00',
   sessions: [{ title: 'Next session', starts_at: '2099-07-12T10:00:00+03:00', ends_at: '2099-07-12T12:00:00+03:00' }]
-}], new Set(['Ithra Events']));
+}], new Set(['Ithra Events']), recurringHolds);
 assert.equal(refreshedRecurring.length, 1, 'a recurring official page must not accumulate a candidate per next-session date');
-assert.equal(refreshedRecurring[0].id, 'candidate-recurring-new');
+assert.equal(refreshedRecurring[0].id, 'candidate-recurring-old');
+assert.equal(refreshedRecurring[0].starts_at, '2099-07-10T10:00:00+03:00');
+assert.equal(refreshedRecurring[0].sessions, undefined);
+assert.equal(recurringHolds.length, 1);
+assert.equal(recurringHolds[0].reason, 'changed-evidence-requires-fresh-review');
+assert.equal(recurringHolds[0].candidate.id, 'candidate-recurring-new');
+assert.equal(recurringHolds[0].candidate.publication_gate, 'source-evidence');
+assert.equal(recurringHolds[0].candidate.review_status, 'evidence-captured');
+assert.equal(recurringHolds[0].candidate.matched_catalog_event_id, undefined);
 assert.equal(refreshedRecurring[0].matched_catalog_event_id, 'event-recurring-program');
 assert.equal(refreshedRecurring[0].review_status, 'approved-for-catalog');
+const unchangedReviewHolds = [];
+const unchangedReview = mergeCandidates(refreshedRecurring, [{
+  ...refreshedRecurring[0], discovered_at: '2099-07-13T00:00:00.000Z'
+}], new Set(['Ithra Events']), unchangedReviewHolds);
+assert.deepEqual(unchangedReview, refreshedRecurring);
+assert.deepEqual(unchangedReviewHolds, []);
+
+const distinctRowsSharingId = ['First Conference', 'Second Conference'].map((title, index) => ({
+  ...refreshedRecurring[0],
+  id: 'collision-one-id',
+  title,
+  source_url: `https://example.gov.sa/events/fixture-${index}`,
+  confidence: 'official',
+  review_status: 'ready-for-review',
+  publication_gate: 'human-review',
+  matched_catalog_event_id: undefined
+}));
+const collisionHolds = [];
+assert.deepEqual(mergeCandidates([], distinctRowsSharingId, new Set(), collisionHolds), []);
+assert.equal(collisionHolds.length, 2);
+assert.ok(collisionHolds.every(({ reason }) => reason === 'candidate-id-conflicts-with-distinct-identity'));
+assert.throws(() => mergeCandidates([distinctRowsSharingId[0], distinctRowsSharingId[0]], []), /already contains duplicate id/);
+
 
 const punctuationDuplicates = mergeCandidates([], [{
   id: 'candidate-dhahran-shared-id',

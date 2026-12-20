@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
@@ -6062,7 +6063,7 @@ function inferKaustCategory(title = '', description = '') {
 }
 
 function mergeCandidateRecord(existing, discovered) {
-  if (!existing) return discovered;
+  if (!existing || existing.review_status === 'approved-for-catalog') return discovered;
   const merged = { ...existing, ...discovered };
   for (const field of [
     'review_status',
@@ -6176,8 +6177,61 @@ function endedStableMergeKey(candidate) {
   return `${source}|${title}|${city}|${startsAt}|${endsAt}`;
 }
 
-function mergeCandidates(existing, discovered, refreshedSourceLabels = new Set()) {
+function mergeCandidates(existing, discovered, refreshedSourceLabels = new Set(), held = []) {
+  const liveDiscovered = discovered.filter(hasValidCandidateDates).filter((candidate) => !isPastCandidate(candidate));
   const byKey = new Map();
+  const priorIds = new Map();
+  for (const prior of existing) {
+    if (!prior.id) continue;
+    if (priorIds.has(prior.id)) throw new Error(`candidate queue already contains duplicate id '${prior.id}'; no candidate or archive write`);
+    priorIds.set(prior.id, prior);
+  }
+  const discoveredKeysById = new Map();
+  for (const incoming of liveDiscovered) {
+    if (!incoming.id) continue;
+    const keys = discoveredKeysById.get(incoming.id) || new Set();
+    keys.add(candidateMergeKey(incoming));
+    discoveredKeysById.set(incoming.id, keys);
+  }
+  const hasIdCollision = (incoming) => {
+    if (!incoming.id) return false;
+    const prior = priorIds.get(incoming.id);
+    return discoveredKeysById.get(incoming.id).size > 1
+      || (prior && candidateMergeKey(prior) !== candidateMergeKey(incoming));
+  };
+  const approved = existing.filter((row) => row.review_status === 'approved-for-catalog'
+    && hasValidCandidateDates(row) && !isSeedCandidate(row) && !isPastCandidate(row));
+  const approvedByKey = new Map();
+  const approvalByPage = new Map();
+  for (const prior of approved) {
+    const key = candidateMergeKey(prior);
+    if (approvedByKey.has(key)) throw new Error(`candidate queue has multiple approvals for '${key}'; no candidate or archive write`);
+    approvedByKey.set(key, prior);
+    const identity = refreshableCandidateIdentity(prior);
+    if (identity) {
+      const rows = approvalByPage.get(identity) || [];
+      rows.push(prior);
+      approvalByPage.set(identity, rows);
+    }
+  }
+  const quarantine = (incoming, reason, prior) => {
+    const { review_status, publication_gate, matched_catalog_event_id, reviewed_at, reviewed_by, reviewer_notes, ...evidence } = incoming;
+    held.push({
+      reason,
+      ...(prior ? { prior_candidate_id: prior.id || '' } : {}),
+      candidate: { ...evidence, review_status: 'evidence-captured', publication_gate: 'source-evidence' }
+    });
+  };
+  const evidenceKey = (value) => JSON.stringify(value, (_, item) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+    return Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b)));
+  });
+  const sameReviewedEvidence = (prior, incoming) => {
+    const ignored = new Set(['discovered_at', 'review_status', 'publication_gate',
+      'matched_catalog_event_id', 'reviewed_at', 'reviewed_by', 'reviewer_notes']);
+    return Object.entries(incoming).every(([key, value]) => ignored.has(key)
+      || evidenceKey(value) === evidenceKey(prior[key]));
+  };
   const discoveredKeys = new Set(discovered.map((candidate) => candidateMergeKey(candidate)));
   const existingByIdentity = new Map(existing
     .map((candidate) => [refreshableCandidateIdentity(candidate), candidate])
@@ -6194,10 +6248,13 @@ function mergeCandidates(existing, discovered, refreshedSourceLabels = new Set()
     .filter((candidate) => candidate.source_url && !String(candidate.title || '').startsWith('Application deadline:'))
     .filter((candidate) => candidate.publication_gate !== 'source-evidence')
     .map((candidate) => candidate.source_url));
+  const collidedIds = new Set(liveDiscovered.filter(hasIdCollision).map((row) => row.id));
   const activeExisting = existing
     .filter(hasValidCandidateDates)
     .filter((candidate) => !isSeedCandidate(candidate) && !isPastCandidate(candidate))
     .filter((candidate) => {
+      if (candidate.review_status === 'approved-for-catalog') return true;
+      if (collidedIds.has(candidate.id)) return true;
       if (!refreshedSourceLabels.has(candidate.source_label)) return true;
       const identity = refreshableCandidateIdentity(candidate);
       if (identity && uniqueDiscoveredIdentities.has(identity)) return discoveredKeys.has(candidateMergeKey(candidate));
@@ -6207,14 +6264,26 @@ function mergeCandidates(existing, discovered, refreshedSourceLabels = new Set()
     .filter((candidate) => {
       const isDeadlineOnly = String(candidate.title || '').startsWith('Application deadline:')
         || candidate.category === 'application deadline';
-      return !(isDeadlineOnly && strongerDiscoveredUrls.has(candidate.source_url));
+      return candidate.review_status === 'approved-for-catalog' || !(isDeadlineOnly && strongerDiscoveredUrls.has(candidate.source_url));
     });
   for (const candidate of activeExisting) {
-    byKey.set(candidateMergeKey(candidate), candidate);
+    const key = candidateMergeKey(candidate);
+    byKey.set(key, approvedByKey.get(key) || candidate);
   }
-  for (const candidate of discovered.filter(hasValidCandidateDates).filter((candidate) => !isPastCandidate(candidate))) {
+  for (const candidate of liveDiscovered) {
     const key = candidateMergeKey(candidate);
     const identity = refreshableCandidateIdentity(candidate);
+    const directApproval = approvedByKey.get(key);
+    const related = identity && uniqueDiscoveredIdentities.has(identity) ? approvalByPage.get(identity) : null;
+    if (hasIdCollision(candidate)) {
+      quarantine(candidate, 'candidate-id-conflicts-with-distinct-identity', priorIds.get(candidate.id));
+      continue;
+    }
+    if (directApproval || related?.length) {
+      const prior = directApproval || (related.length === 1 ? related[0] : null);
+      if (!prior || !sameReviewedEvidence(prior, candidate)) quarantine(candidate, 'changed-evidence-requires-fresh-review', prior);
+      continue;
+    }
     const previous = byKey.get(key)
       || (identity && uniqueDiscoveredIdentities.has(identity) ? existingByIdentity.get(identity) : null);
     byKey.set(key, mergeCandidateRecord(previous, candidate));
@@ -6541,6 +6610,35 @@ function snapshotExtensionFor(source) {
   return /\/api\/|api\.|\.json(?:$|\?)/i.test(target) ? 'json' : 'html';
 }
 
+// Run the existing schema and candidate gates on a staged file before either queue is replaced.
+function writeValidatedCandidateEnvelope(envelope, target, beforeReplace = () => {}) {
+  // Stage on the target filesystem so a validated file can replace the queue atomically.
+  ensureDir(path.dirname(target));
+  const scratch = fs.mkdtempSync(path.join(path.dirname(target), '.candidate-validation-'));
+  try {
+    const staged = path.join(scratch, 'source_candidates.json');
+    writeJson(staged, envelope);
+    const check = spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-data.mjs')], {
+      cwd: root,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        EVENTLIVE_SOURCE_CANDIDATES_FILE: path.relative(root, staged),
+        EVENTLIVE_VALIDATION_REPORT_FILE: path.relative(root, path.join(scratch, 'validation.md'))
+      }
+    });
+    if (check.error) throw check.error;
+    if (check.status !== 0) {
+      throw new Error(`candidate write refused by validator: ${(check.stdout || check.stderr || 'validator did not complete').trim()}`);
+    }
+    beforeReplace();
+    if (exists(target)) fs.chmodSync(staged, fs.statSync(target).mode & 0o777);
+    fs.renameSync(staged, target);
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
 function writeReport(summary) {
   writeJson(reportJsonPath, summary);
   const lines = [
@@ -6721,18 +6819,23 @@ async function main() {
     .filter((summary) => summary.status === 'ok')
     .map((summary) => allSources.find((source) => source.id === summary.id)?.name)
     .filter(Boolean));
-  const merged = mergeCandidates(existingCandidates, discovered, refreshedSourceLabels);
+  const held = [];
+  const merged = mergeCandidates(existingCandidates, discovered, refreshedSourceLabels, held);
   const mergedEndedEvents = collectEndedEvents
     ? mergeEndedEvents(existingEndedEvents, endedDiscovered)
     : existingEndedEvents;
 
   if (!dryRun) {
-    writeJson(sourceCandidatesPath, {
+    writeValidatedCandidateEnvelope({
       ...existingEnvelope,
       generated_for: existingEnvelope.generated_for || 'EventLive source intake foundation',
       notes: 'Pre-publication queue for discovered Saudi event leads. Candidates must be reviewed before they are copied into data/events_catalog.json.',
       candidates: merged
-    });
+    }, sourceCandidatesPath, () => writeJson(path.join(path.dirname(reportMdPath), 'source-candidate-holds.json'), {
+      collected_at: collectedAt,
+      candidates_held: held.length,
+      holds: held
+    }));
     if (collectEndedEvents) {
       const { archived_events, archive_status, archive_reason, archive_value, ...endedEnvelope } = existingEndedEventsEnvelope;
       writeJson(sourceEndedEventsPath, {
@@ -6764,6 +6867,7 @@ async function main() {
     baseline_key: 'source_url + title + start_date',
     checkpoint: rel(checkpointJsonPath),
     candidates_discovered: discovered.length,
+    candidate_holds: held,
     ended_events_discovered: endedDiscovered.length,
     past_rows_skipped: sourceSummaries.reduce((sum, source) => sum + (source.past_rows_skipped || 0), 0),
     candidates_written: dryRun ? existingCandidates.length : merged.length,
@@ -6780,6 +6884,7 @@ async function main() {
   console.log(`- Sources deferred by cadence: ${report.sources_deferred}`);
   console.log(`- Candidates discovered: ${report.candidates_discovered}`);
   console.log(`- Candidates written: ${report.candidates_written}`);
+  console.log(`- Candidate holds (not sent to catalog): ${held.length}`);
   console.log(`- Ended events written this run: ${report.ended_events_written}`);
   console.log(`- Existing ended events preserved: ${report.ended_events_preserved}`);
   console.log(`- Past rows skipped: ${report.past_rows_skipped}`);
@@ -6794,6 +6899,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 }
 
 export {
+  writeValidatedCandidateEnvelope,
   fetchHtml,
   freshBrowserProbeHtml,
   browserProbeEvidenceTimestamp,
