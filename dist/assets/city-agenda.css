@@ -74,7 +74,9 @@ body { background:var(--paper); color:var(--ink); }
   column-gap:12px; row-gap:4px; padding-block:12px; padding-inline-start:12px;
 }
 .h-section[data-home-window] .card-body > :not(.city-agenda-clock) { grid-column:2; min-width:0; }
-.city-agenda-clock { grid-column:1; grid-row:1 / span 4; padding-inline-end:6px; border-inline-end:1px solid var(--line); }
+.city-agenda-clock { grid-column:1; grid-row:1 / span 3; padding-inline-end:6px; border-inline-end:1px solid var(--line); }
+/* Actions span the whole card body, so «التفاصيل · التقويم · المصدر» sit on one row on phones. */
+.h-section[data-home-window] article.card[data-event-start] .card-body > .card-foot { grid-column:1 / -1; }
 .city-agenda-clock time { font-size:clamp(1rem,2.6vw,1.7rem); font-weight:800; font-variant-numeric:tabular-nums; display:block; white-space:nowrap; }
 .city-agenda-clock small { display:block; color:var(--muted); font-size:.72rem; }
 .city-agenda-clock .city-agenda-unconfirmed { display:inline-block; border-radius:4px; padding:2px 4px; color:var(--ink); background:var(--agenda-status); font-size:.74rem; }
