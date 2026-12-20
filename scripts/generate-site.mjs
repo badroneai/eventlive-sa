@@ -1,4 +1,4 @@
-import { correctLegacyTantora, tantoraRecurrence } from './tantora-source-correction.mjs';
+import { correctLegacyTantora, embedTantoraSavedSchedule, tantoraOfficial, tantoraRecurrence } from './tantora-source-correction.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import crypto from 'node:crypto';
 import { renderNeutralCover } from './neutral-event-cover.mjs';
@@ -4192,7 +4192,6 @@ function writeCatalogFiles(events) {
     starts_at: event.starts_at,
     ends_at: event.ends_at,
     time_precision: event.time_precision || 'unknown',
-    ...(tantoraRecurrence(event) ? { calendar_recurrence: tantoraRecurrence(event) } : {}),
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -8830,6 +8829,11 @@ const eventDetailsToRender = incrementalBuild
   ? events.filter((event) => changedEventSlugs.has(event.file_slug) || !eventDetailArtifactsExist(event))
   : events;
 writeCatalogFiles(events);
+const savedEventsPage = path.join(distDir, 'my-events.html');
+if (fs.existsSync(savedEventsPage)) {
+  const tantora = events.find((event) => event.id === tantoraOfficial.id);
+  writeText(savedEventsPage, embedTantoraSavedSchedule(fs.readFileSync(savedEventsPage, 'utf8'), tantora));
+}
 writeMethodologyPage(events);
 writeOrganizerIntakePage();
 for (const event of eventDetailsToRender) renderEventDetail(event);

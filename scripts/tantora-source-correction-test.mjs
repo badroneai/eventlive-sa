@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import {correctLegacyTantora,tantoraOfficial as f,tantoraRecurrence} from './tantora-source-correction.mjs';
+import {correctLegacyTantora,embedTantoraSavedSchedule,tantoraOfficial as f,tantoraRecurrence} from './tantora-source-correction.mjs';
 import {getEventRuntime} from './event-kind-utils.mjs';
 const raw = JSON.parse(fs.readFileSync(new URL('../data/events_catalog.json', import.meta.url))).events.find(r=>r.id===f.id);
 const original=JSON.stringify(raw);
@@ -25,4 +25,17 @@ test('verified series never advertises an unbroken live interval',()=>{
  for(const [time,status] of [['2026-12-20T11:59:59+03:00','upcoming'],['2026-12-20T12:00:00+03:00','ongoing'],['2026-12-20T12:15:00+03:00','ongoing'],['2026-12-22T03:00:00+03:00','ongoing'],['2026-12-27T12:15:01+03:00','ended']]) {
   assert.equal(getEventRuntime(row,Date.parse(time)).status.key,status);
  }
+});
+
+test('embedded bilingual schedule shares the direct ICS recurrence and discards stale evidence', () => {
+  const shell = '<script type="application/json" id="tantoraSavedSchedule">null</script>';
+  const payload = html => JSON.parse(html.slice(html.indexOf('>') + 1, html.lastIndexOf('<')));
+  const emitted = embedTantoraSavedSchedule(shell, row);
+  const { ar, en, id, city, ...recurrence } = payload(emitted);
+  assert.deepEqual(recurrence, tantoraRecurrence(row));
+  assert.deepEqual([ar, en], [{ title: f.title, venue: f.venue }, { title: f.titleEn, venue: f.venueEn }]);
+  assert.equal(id, f.id);
+  assert.equal(city, 'AlUla');
+  assert.equal(embedTantoraSavedSchedule(emitted, { ...row, sessions: [] }), shell);
+  assert.equal(embedTantoraSavedSchedule(emitted, undefined), shell);
 });

@@ -46,3 +46,17 @@ export function tantoraRecurrence(event) {
       ||s.inferred!==false||s.session_type!=='official-program-session'||s.source_url!==ar)) return null;
   return {start:start(0),end:end(0),source:ar,rule:'FREQ=DAILY;COUNT=8'};
 }
+
+const savedScheduleTag = /(<script type="application\/json" id="tantoraSavedSchedule">)[\s\S]*?(<\/script>)/;
+
+export function embedTantoraSavedSchedule(html, event) {
+  // Direct ICS and saved export must share the same validated source evidence.
+  const recurrence = tantoraRecurrence(event);
+  const schedule = recurrence ? {
+    ...recurrence, id, city: event.city,
+    ar: { title, venue },
+    en: { title: titleEn, venue: venueEn }
+  } : null;
+  const json = JSON.stringify(schedule).replace(/</g, '\\u003c');
+  return html.replace(savedScheduleTag, (_, open, close) => open + json + close);
+}
