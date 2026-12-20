@@ -183,6 +183,7 @@
     "test:visit-saudi-summer-pdf": "node scripts/visit-saudi-summer-pdf-regression-test.mjs",
     "test:source-limit-policy": "node scripts/source-limit-policy-regression-test.mjs",
     "test:source-future-only": "node scripts/source-future-only-collection-regression-test.mjs",
+    "test:source-candidate-approval-merge": "node scripts/source-candidate-approval-merge-regression-test.mjs",
     "test:source-cadence": "node scripts/source-cadence-regression-test.mjs",
     "test:experience-alula-extractor": "node scripts/experience-alula-extractor-regression-test.mjs",
     "test:leap-agenda-enrichment": "node scripts/leap-agenda-enrichment-regression-test.mjs",
