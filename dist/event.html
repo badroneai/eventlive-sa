@@ -1092,7 +1092,7 @@
           <div>
             <div class="kicker">الخط الزمني المباشر</div>
             <h2>أين نحن الآن في الفعالية؟</h2>
-            <p id="timelineStatus">يتم تحديث الحالة تلقائيا كل نصف دقيقة مع تمييز الجاري الآن والتالي.</p>
+            <p id="timelineStatus">تُحدَّث حالة الجلسات كل 30 ثانية، لتعرف ما يجري الآن وما يلي.</p>
           </div>
           <div class="timeline-actions">
             <span class="live-clock" id="nowText">--:--</span>
@@ -1258,7 +1258,7 @@
       const start = new Date(program.startsAt).getTime();
       const end = new Date(program.endsAt).getTime();
       if (Number.isNaN(start) || Number.isNaN(end)) {
-        return { key:'unknown', title:'وقت الفعالية غير مكتمل', countdown:'--', note:'سيتم تحديث الوقت عند اعتماد بيانات الفعالية.', progress:0 };
+        return { key:'unknown', title:'وقت الفعالية غير مكتمل', countdown:'--', note:'سنحدّث الموعد بعد اعتماد بيانات الفعالية.', progress:0 };
       }
       if (now < start) {
         const remaining = start - now;
@@ -1585,7 +1585,7 @@
       const url = window.location.href;
       try {
         await navigator.clipboard.writeText(url);
-        controls.copyEventLink.textContent = 'تم النسخ';
+        controls.copyEventLink.textContent = 'نُسخ الرابط';
       } catch {
         controls.copyEventLink.textContent = 'انسخ من المتصفح';
       }
@@ -1615,14 +1615,14 @@
 
     function registerOfflineSupport() {
       updateOfflineStatus();
-      window.addEventListener('online', () => updateOfflineStatus('عاد الاتصال، سيتم تحديث البيانات عند إعادة التحميل'));
+      window.addEventListener('online', () => updateOfflineStatus('عاد الاتصال. أعِد تحميل الصفحة لتحديث البيانات.'));
       window.addEventListener('offline', () => updateOfflineStatus('أنت دون اتصال، ويتم عرض النسخة المحفوظة'));
       if (!('serviceWorker' in navigator)) {
         updateOfflineStatus('المتصفح لا يدعم الحفظ دون اتصال');
         return;
       }
       navigator.serviceWorker.register('./sw.js')
-        .then(() => updateOfflineStatus('تم تجهيز الصفحة للعمل عند ضعف الشبكة'))
+        .then(() => updateOfflineStatus('الصفحة جاهزة للعمل عند ضعف الشبكة'))
         .catch(() => updateOfflineStatus('تعذر تجهيز وضع دون اتصال في هذا المتصفح'));
     }
 

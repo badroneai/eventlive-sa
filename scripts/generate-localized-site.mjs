@@ -1,8 +1,11 @@
 import { tantoraEnglish } from './tantora-source-correction.mjs';
+import { heldEventSlugs, writeHeldEventRoutes } from './held-event-routes.mjs';
+import { loadUrlLedger } from './published-url-ledger.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
+import { homeShelfSummary, latinDisplayDigits } from './home-shelf-quality.mjs';
 import { parse } from 'acorn';
 import { CATEGORY_TAXONOMY, categoryDefinitionByKey } from './category-taxonomy.mjs';
 import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
@@ -18,6 +21,7 @@ import { buildTitleQualifiers, eventQualifierKey, withTitleQualifier } from './e
 import { englishSeoDescription, englishSeoTitle, withEnglishBrand } from './en-seo-descriptions.mjs';
 import { canonicalEventPage, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
 import { getEventRuntime, hasSourcedClock } from './event-kind-utils.mjs';
+import { catalogQualityRegistry, PUBLIC_VENUE_UNANNOUNCED } from './public-catalog-quality.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -32,6 +36,12 @@ const changeManifest = (() => {
     return null;
   }
 })();
+// Prefer event/venue-specific reviewed names over prose cache entries.
+const reviewedVenueEnglish = Object.fromEntries([
+  ...catalogQualityRegistry.venues,
+  ...catalogQualityRegistry.identities.filter((entry) => entry.action === 'original-venue'),
+  PUBLIC_VENUE_UNANNOUNCED
+].filter(({ ar, en }) => ar && en).map(({ ar, en }) => [ar, en]));
 // English pages depend on inputs the Arabic change manifest cannot see:
 // ar->en entries change NOTHING on the Arabic source pages, so a run that
 // merges fresh machine translations and rebuilds incrementally would ship
@@ -39,6 +49,7 @@ const changeManifest = (() => {
 // a full localization pass whenever they changed since the last pass.
 const translationFingerprint = crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json')))
+  .update(JSON.stringify(reviewedVenueEnglish))
   .update(fs.existsSync(path.join(root, 'data', 'content_translations.json'))
     ? fs.readFileSync(path.join(root, 'data', 'content_translations.json'))
     : '')
@@ -57,6 +68,7 @@ const incrementalBuild = requestedIncrementalBuild
   && fs.existsSync(enDir)
   && storedFingerprint === translationFingerprint;
 const exact = JSON.parse(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json'), 'utf8'));
+Object.assign(exact, reviewedVenueEnglish);
 exact['اليوم بتوقيت الرياض'] = 'Date in Riyadh';
 for (const category of CATEGORY_TAXONOMY) exact[category.label_ar] = category.label_en;
 // City-profiles place category chips (data/city_places.json) — same
@@ -326,6 +338,7 @@ const runtimeLiteralMap = {
   ' ساعة': ' hr',
   'أقل من دقيقة': 'Less than a minute',
   'وقت غير مؤكد': 'Time not confirmed',
+  'وقت الجلسة': 'Session time',
   'يبدأ بعد ': 'Starts in ',
   'نافذة البرنامج مفتوحة، ينتهي بعد ': 'Program window open · ends in ',
   'ينتهي بعد ': 'Ends in ',
@@ -391,7 +404,7 @@ const runtimeLiteralMap = {
   ' فعالية في المنصة | ': ' events on the platform | ',
   ' برامج جارية | ': ' ongoing programs | ',
   'آخر تحديث: ': 'Last updated: ',
-  'لم يتم العثور على الفعالية المطلوبة: ': 'Could not find the requested event: ',
+  'لم نعثر على الفعالية المطلوبة.': 'Could not find the requested event.',
   // dist/index.html committed homepage shell (live-board carousel + inline
   // search widget) — same "committed shell, patched not regenerated" class.
   'حتى ': 'through ',
@@ -737,7 +750,38 @@ function faqMarkup() {
   return `<section class="section"><div class="wrap"><div class="facet-focus facet-primary i18n-content-hero"><span class="eyebrow">Quick guide</span><h1>Saudi events FAQ</h1><p class="lead">Straight answers about discovery, verification, live schedules, historical events, and EventLive's role.</p></div><div class="grid">${faqs.map(([question, answer]) => `<article class="card"><div class="card-body"><h2 class="title">${question}</h2><p>${answer}</p></div></article>`).join('')}</div><div class="event-quick-actions"><a class="cta" href="./events.html">Browse all events</a><a class="cta" href="./guide-event-sources-methodology.html">Read the source methodology</a></div></div></section>`;
 }
 
-function guidesIndexMarkup() {
+// The Arabic hub owns the ordering and membership of its discovery cards.
+// Read that section before generic translation so the authored SEO dictionary
+// sees the complete source sentence. Never copy source markup into EN.
+function englishGuideDiscovery($) {
+  const source = $('main > #seo-intent-pages').first();
+  if (!source.length) return { html: '', links: new Set() };
+
+  const links = new Set();
+  const cards = [];
+  const cleanEnglish = (text) => typeof text === 'string' && text.trim() && !/[\p{Script=Arabic}]/u.test(text);
+  source.find('article').each((_, element) => {
+    const card = $(element);
+    const href = card.find('h3 a').first().attr('href') || '';
+    const arTitle = normalizeContentText(card.find('h3 a').first().text());
+    const arBody = normalizeContentText(card.find('.card-body > p').first().text());
+    if (!/^\.\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/u.test(href) || links.has(href) || ownerOnly.has(href.slice(2))) return;
+    const title = englishSeoTitle(arTitle, translateMetaText) || exact[arTitle];
+    const body = englishSeoDescription(arBody, translateMetaText) || exact[arBody];
+    if (!cleanEnglish(title) || !cleanEnglish(body)) {
+      console.warn(`English guide discovery copy requires review: ${href}`);
+      return;
+    }
+    links.add(href);
+    cards.push(`<article class="event-card"><div class="card-body"><h3><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></h3><p>${escapeHtml(body)}</p><div class="card-foot"><a class="btn-sm primary" href="${escapeHtml(href)}" aria-label="Open ${escapeHtml(title)}">Open page</a></div></div></article>`);
+  });
+  const html = cards.length
+    ? `<section class="section" id="seo-intent-pages"><div class="wrap"><h2>Find events quickly</h2><p class="lead">Browse event lists by date, city, or category.</p><div class="grid">${cards.join('')}</div></div></section>`
+    : '';
+  return { html, links };
+}
+
+function guidesIndexMarkup(discovery) {
   const guides = [
     ['guide-live-events-saudi.html', 'Using EventLive during an event', 'A visitor-first walkthrough of live status, countdowns, agendas, venues, and directions.'],
     ['guide-event-sources-methodology.html', 'Source and verification methodology', 'How discovery, official evidence, trust gates, deduplication, and publication work.'],
@@ -749,7 +793,8 @@ function guidesIndexMarkup() {
     ['guide-ended-events-value.html', 'The value of past events', 'Why completed events remain normal, useful pages for visitors, organizers, search, and analysis.'],
     ['saudi-events-faq.html', 'Saudi events FAQ', 'Clear answers about EventLive, verification, tickets, historical records, and update frequency.']
   ];
-  return `<section class="section"><div class="wrap"><div class="facet-focus facet-primary i18n-content-hero"><span class="eyebrow">EventLive Knowledge Center</span><h1>Practical guides for Saudi events</h1><p class="lead">Use these guides to make a faster attendance decision, understand how event information is verified, and turn an organizer program into a useful live visitor experience.</p></div><div class="grid">${guides.map(([href, title, body]) => `<article class="card"><div class="card-body"><h2 class="title">${title}</h2><p>${body}</p><a class="cta" href="./${href}">Read guide</a></div></article>`).join('')}</div></div></section>`;
+  const primary = guides.filter(([href]) => !discovery.links.has(`./${href}`));
+  return `<section class="section"><div class="wrap"><div class="facet-focus facet-primary i18n-content-hero"><span class="eyebrow">EventLive Knowledge Center</span><h1>Practical guides for Saudi events</h1><p class="lead">Use these guides to make a faster attendance decision, understand how event information is verified, and turn an organizer program into a useful live visitor experience.</p></div><div class="grid">${primary.map(([href, title, body]) => `<article class="card"><div class="card-body"><h2 class="title">${title}</h2><p>${body}</p><a class="cta" href="./${href}">Read guide</a></div></article>`).join('')}</div><div class="event-quick-actions"><a class="cta" href="./events.html">Browse all events</a><a class="cta" href="./today.html">Attendance view</a><a class="cta" href="./organizers.html">For organizers</a></div></div></section>${discovery.html}`;
 }
 
 function insightsMarkup() {
@@ -812,7 +857,9 @@ function englishEventFaq(event) {
       question: `Where does ${title} take place?`,
       answer: online
         ? 'This is an online event or one joined through an attendance/registration link; EventLive shows the source link when available.'
-        : `The event takes place in ${city}${venue && venue !== city ? `, ${venue}` : ''}.`
+        : venue === PUBLIC_VENUE_UNANNOUNCED.en
+          ? 'The venue has not been announced.'
+          : `The event takes place in ${city}${venue && venue !== city ? `, ${venue}` : ''}.`
     },
     {
       question: 'Is this information verified?',
@@ -852,11 +899,11 @@ function rebuildEnglishEventFaq($, event) {
   });
 }
 
-function applyEnglishContentOverrides($, relativePath) {
+function applyEnglishContentOverrides($, relativePath, guideDiscovery) {
   if (relativePath === 'organizers.html') $('main').html(organizersMarkup());
   else if (relativePath === 'about.html') $('main').html(aboutMarkup());
   else if (relativePath === 'saudi-events-faq.html') $('main').html(faqMarkup());
-  else if (relativePath === 'guides.html') $('main').html(guidesIndexMarkup());
+  else if (relativePath === 'guides.html') $('main').html(guidesIndexMarkup(guideDiscovery));
   else if (relativePath === 'saudi-events-insights.html') $('main').html(insightsMarkup());
   else if (guideContent[relativePath]) $('main').html(guideMarkup(guideContent[relativePath]));
 
@@ -982,7 +1029,10 @@ function publicPathsFromSitemap() {
   for (const relative of [...NOINDEX_PUBLIC_PAGES, ...EVENT_ALIAS_PAGES, ...LEGACY_REDIRECT_PAGES, ...movedEventPages.keys()]) {
     if (resolveUnicodePath(relative)) paths.push(relative);
   }
-  return [...new Set(paths)];
+  // A genuine hold has a dedicated noindex surface in both languages. Its
+  // historical alias key must not re-introduce it through the fallback routes.
+  const holds = new Set(heldEventSlugs(loadUrlLedger()).map(slug => `events/${slug}.html`));
+  return [...new Set(paths)].filter(relativePath => !holds.has(relativePath));
 }
 
 function resolveUnicodePath(relativePath) {
@@ -1330,7 +1380,9 @@ function englishEventDescription(event, ended = eventHasEnded(event)) {
   const starts = formatEnglishEventDate(event, event.starts_at);
   const ends = formatEnglishEventDate(event, event.ends_at);
   const when = starts && ends ? ` from ${starts} to ${ends}` : (starts ? ` on ${starts}` : '');
-  const where = venue && venue !== city ? ` Venue: ${venue}.` : '';
+  const where = venue === PUBLIC_VENUE_UNANNOUNCED.en
+    ? ' The venue has not been announced.'
+    : venue && venue !== city ? ` Venue: ${venue}.` : '';
   // Mirrors the Arabic side: a page about an event that already happened must
   // say so in the snippet. 72% of event pages are archives and none of them
   // admitted it (measured 2026-09-03).
@@ -1583,6 +1635,28 @@ function englishMeta($, relativePath) {
   }
 }
 
+function standardizeDisplayedNumbers($) {
+  // Policy is typographic only. Never rewrite URLs, data attributes or JSON-LD.
+  $('body').find('*').addBack('body').contents().filter((_, node) => node.type === 'text').each((_, node) => {
+    if ($(node).parents('script,style,template,code,pre').length) return;
+    const rendered = latinDisplayDigits(node.data);
+    if (node.data !== rendered) node.data = rendered;
+  });
+  $('[aria-label],[title],[alt],[placeholder]').each((_, node) => {
+    for (const name of ['aria-label','title','alt','placeholder']) {
+      const value = $(node).attr(name);
+      if (value !== undefined) $(node).attr(name, latinDisplayDigits(value));
+    }
+  });
+  $('script:not([src])').each((_, node) => {
+    const el = $(node);
+    if (el.attr('type') && !/^(?:module|(?:text|application)\/javascript)$/.test(el.attr('type'))) return;
+    const source = el.html() || '';
+    const rendered = source.replace(/new Intl\.(DateTimeFormat|NumberFormat)\((['"])ar-SA\2/g, 'new Intl.$1($2ar-SA-u-nu-latn$2');
+    if (source !== rendered) el.html(rendered);
+  });
+}
+
 function prepareArabic(html, relativePath) {
   const $ = load(html, { decodeEntities: false });
   $('html').attr({ lang: 'ar-SA', dir: 'rtl', 'data-locale': 'ar-SA' });
@@ -1593,22 +1667,28 @@ function prepareArabic(html, relativePath) {
   updateSeo($, relativePath, 'ar-SA');
   $('#eventlive-language-runtime').remove();
   $('body').append(languageRuntime('ar-SA'));
+  standardizeDisplayedNumbers($);
   return $.html();
 }
 
 function prepareEnglish(html, relativePath) {
   const $ = load(html, { decodeEntities: false });
+  const guideDiscovery = relativePath === 'guides.html' ? englishGuideDiscovery($) : null;
   $('html').attr({ lang: 'en-SA', dir: 'ltr', 'data-locale': 'en-SA' });
   $('#eventlive-i18n-css').remove();
   $('head').append(languageCss());
   const target = `/${relativePath === 'index.html' ? '' : relativePath}`;
   injectLanguageSwitcher($, target, 'العربية', 'View this page in Arabic');
   translateVisibleText($);
+  $('[data-shelf-count][data-shelf-window]').each((_, node) => {
+    const label = $(node);
+    label.removeAttr('lang').removeAttr('dir').text(homeShelfSummary(Number(label.attr('data-shelf-count')), label.attr('data-shelf-window'), label.attr('data-shelf-scope'), 'en'));
+  });
   translateAttributes($);
   translateRuntimeScripts($, relativePath);
   translateStyleBlocks($);
   translateJsonLd($);
-  applyEnglishContentOverrides($, relativePath);
+  applyEnglishContentOverrides($, relativePath, guideDiscovery);
   applyCityPlacesEnglishOverride($, relativePath);
   localizeEnglishFooter($);
   rewriteEnglishAssetUrls($, relativePath);
@@ -1616,6 +1696,7 @@ function prepareEnglish(html, relativePath) {
   updateSeo($, relativePath, 'en-SA');
   $('#eventlive-language-runtime').remove();
   $('body').append(languageRuntime('en-SA'));
+  standardizeDisplayedNumbers($);
   return translateSourceAttributionLabels($.html());
 }
 
@@ -1806,7 +1887,6 @@ function localizeServiceWorker() {
   if (!source.includes('"./en/"')) {
     source = source.replace(/(const PRECACHE = \[[\s\S]*?)(\n\];)/, (match, prefix, suffix) => `${prefix},\n${englishPrecache.map((item) => `  ${JSON.stringify(item)}`).join(',\n')}${suffix}`);
   }
-  source = source.replace("caches.match('./index.html')", "(new URL(event.request.url).pathname.startsWith('/en/') ? caches.match('./en/index.html') : caches.match('./index.html'))");
   fs.writeFileSync(swPath, source);
 }
 
@@ -1881,6 +1961,9 @@ function main() {
   writeEnglishManifest();
   localizeServiceWorker();
   updateAiDiscovery();
+  // Holds are intentionally outside discovery/locale manifests and are only
+  // written after the locale cleanup so a noindex old URL still answers.
+  writeHeldEventRoutes({ distDir, slugs:heldEventSlugs(loadUrlLedger()), locale:'en' });
   writeLocalizedSitemap(paths);
   fs.writeFileSync(path.join(distDir, 'locale-routes.json'), `${JSON.stringify({ generated_at: new Date().toISOString(), default_locale: 'ar-SA', locales: ['ar-SA', 'en-SA'], routes }, null, 2)}\n`);
   const publicEvents = routes.filter((route) => route.key.startsWith('events/')).length;

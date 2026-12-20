@@ -23,7 +23,15 @@
 // and source. Primary = the record with the more precise time window and the
 // more specific source; between two PDF rows, the correctly spelled one.
 
+import { tantoraOfficial } from './tantora-source-correction.mjs';
+
 export const EVENT_CANONICAL_ALIASES = new Map([
+  // Same record: preserve the formerly shared OCR-spelled URL.
+  [tantoraOfficial.id, tantoraOfficial.canonicalFileSlug],
+  // Same organizer workshop IDs and same date, not recurring editions.
+  // Prefer SFDA's timed record over the broad archive attendance window.
+  ['ended-sfda-events-نقل-مبيدات-آفات-الصحة-العامة-20260706-6a3399bd', 'event-نقل-مبيدات-آفات-الصحة-العامة'], // 5521944
+  ['ended-sfda-events-آلية-تقديم-طلبات-اذونات-استيراد-مواد-التصوير-الطبي-في-النظام-الالكتروني--20260706-e8fb38fa', 'event-آلية-تقديم-طلبات-اذونات-استيراد-مواد-التصوير-الطبي-في-النظام-الالكتروني-'], // 5521972
   // Aseer destinations: Discover Aseer (09:00–18:00 windows) vs the PDF's
   // whole-day rows for the same place and the same season.
   ['event-حديقة-مطار-ابها-الدولي', 'event-abha-international-airport-park'],

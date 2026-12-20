@@ -2,6 +2,7 @@
 // files are intentionally unchanged. Reviewed official programme 2026-12-20.
 const id = 'event-منتصف-النهار-يف-طنطورة';
 const slug = 'منتصف-النهار-يف-طنطورة';
+const canonicalFileSlug = 'event-منتصف-النهار-في-طنطورة';
 const legacy = 'https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf';
 const ar = 'https://www.experiencealula.com/ar/whats-on/midday-at-tantora';
 const en = 'https://www.experiencealula.com/en/whats-on/midday-at-tantora';
@@ -16,7 +17,7 @@ const day = n => `2026-12-${n+20}`;
 const start = n => day(n)+'T12:00:00+03:00';
 const end = n => day(n)+'T12:15:00+03:00';
 export const tantoraEnglish = Object.freeze({[title]:titleEn,[venue]:venueEn,[summary]:summaryEn,'زيارة الساعة الشمسية':'Sundial visit','لم يُذكر المنظم في المصدر':'Organizer not named by the source'});
-export const tantoraOfficial = Object.freeze({ id, slug, legacy, ar, en, map, title, titleEn, venue, venueEn, summary, summaryEn });
+export const tantoraOfficial = Object.freeze({ id, slug, canonicalFileSlug, legacy, ar, en, map, title, titleEn, venue, venueEn, summary, summaryEn });
 export function correctLegacyTantora(row) {
   if (row?.id!==id || row.slug!==slug || row.source_url!==legacy || row.city!=='Jeddah'
     || row.starts_at!=='2026-12-20T00:00:00+03:00' || row.ends_at!=='2026-12-27T23:59:00+03:00') return row;
@@ -25,7 +26,7 @@ export function correctLegacyTantora(row) {
     room:venue, source_url:ar, session_type:'official-program-session', inferred:false
   }));
   const updated = {
-    ...row, title, title_original:titleEn, city:'AlUla', organizer:'لم يُذكر المنظم في المصدر', venue, venue_address:venue, summary,
+    ...row, file_slug:canonicalFileSlug, title, title_original:titleEn, city:'AlUla', organizer:'لم يُذكر المنظم في المصدر', venue, venue_address:venue, summary,
     description:summary, rich_summary:summary, summary_original:summaryEn, image_alt:title,
     starts_at:start(0), ends_at:end(7), event_kind:'program', time_precision:'official-session-times',
     verification_method:'primary-source-factual-review', verified_at:'2026-12-20T02:52:00+03:00',

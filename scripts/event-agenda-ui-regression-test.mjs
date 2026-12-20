@@ -106,7 +106,18 @@ assert.equal(money.sessions.length, 242, 'Money20/20 must retain all official ag
 assert.equal(money.rooms_count, 11, 'Money20/20 must retain every official stage');
 const moneyHtml = fs.readFileSync(path.join('dist', money.detail_url.replace(/^\.\//, '')), 'utf8');
 assert.equal((moneyHtml.match(/<article class="session"[^>]+data-session-item/g) || []).length, 242, 'Money20/20 detail page must render every official session');
-assert.match(moneyHtml, /الأحد، ١٤ سبتمبر/, 'Money20/20 detail page must include its official pre-event programme day');
+// The public agenda display deliberately normalizes digits to Latin glyphs.
+const moneyPage = load(moneyHtml);
+const officialProgrammeDay = '2025-09-14';
+const preEventDay = moneyPage(`button[data-agenda-day="${officialProgrammeDay}"]`);
+assert.equal(preEventDay.length, 1, 'Money20/20 needs one official pre-event day selector');
+assert.equal(preEventDay.text().trim(), 'الأحد، 14 سبتمبر', 'Money20/20 must label the day accurately in Arabic using the visible agenda digit convention');
+const officialSessionsThatDay = money.sessions.filter(session =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(new Date(session.starts_at)) === officialProgrammeDay);
+assert.ok(officialSessionsThatDay.length > 0, 'the official programme must contain sessions on its pre-event day');
+assert.equal(moneyPage(`article.session[data-session-item][data-day="${officialProgrammeDay}"]`).length,
+  officialSessionsThatDay.length, 'the machine day selector must match every official pre-event session');
 assert.doesNotMatch(moneyHtml, /Future of Money copy/, 'CMS duplicate sessions must never reach the public agenda');
 
 const hrse = events.find((event) => event.id === 'event-hrse-ksa');

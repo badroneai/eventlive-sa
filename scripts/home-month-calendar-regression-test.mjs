@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { homeShelfSummary, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 import { eventCountLabel } from './event-count-label.mjs';
 import { homeCalendarStrip, remainingMonthDays, riyadhMonthEndExclusive } from './home-month-calendar.mjs';
 
@@ -193,11 +194,36 @@ const expectedMonth = upcoming.filter((event) => {
   return !used.has(event.id) && start > weekLimit && start < monthEnd;
 });
 
-assert.match(monthSectionMatch[1], new RegExp(`<p><b>${expectedMonth.length}</b>`), 'month section must disclose its full (usedIds-excluded) event count');
-const monthLinks = [...monthSectionMatch[1].matchAll(/<article class="card"[\s\S]*?<a class="cover" href="([^"]+)"/g)].map((card) => card[1]);
-assert.equal(monthLinks.length, Math.min(12, expectedMonth.length), 'month section must cap at 12 cards (not the 8-card cap used by the other three windows)');
-if (expectedMonth.length === 0) {
-  assert.match(monthSectionMatch[1], /class="empty-state"/, 'an empty month window (everything already surfaced by today/tomorrow/week) must degrade to the shared empty-state pattern');
+const cache = JSON.parse(fs.readFileSync(path.join(root, 'data', 'event_image_cache_manifest.json'), 'utf8'));
+const featured = selectFeaturedHomeShelves(upcoming, now, sourceImageIndex(cache.images));
+const expectedShown = expectedMonth
+  .filter(event => !featured.today.has(event.id) && !featured.tomorrow.has(event.id))
+  .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at) || a.title.localeCompare(b.title, 'ar'))
+  .slice(0, 12);
+const monthCards = (block) => [...block.matchAll(/<article class="card"[\s\S]*?<a class="cover" href="([^"]+)"/g)].map(card => card[1]);
+const normalizeLink = (url) => decodeURI(url).replace(/^(?:\.\/|\/)?(?:en\/)?/, '');
+function assertMonthCounts(block, locale, catalogCount, shownCount) {
+  for (const [scope, count] of [['catalog', catalogCount], ['shown', shownCount]]) {
+    const labels = [...block.matchAll(new RegExp(`<p[^>]*data-shelf-count="(\\d+)"[^>]*data-shelf-window="month"[^>]*data-shelf-scope="${scope}"[^>]*>([^<]+)</p>`, 'g'))];
+    assert.equal(labels.length, 1, `${locale} month requires one visible ${scope} label`);
+    assert.equal(+labels[0][1], count, `${locale} month ${scope} value`);
+    assert.equal(labels[0][2], homeShelfSummary(count, 'month', scope, locale), `${locale} month ${scope} copy`);
+  }
+}
+for (const [locale, file] of [['ar', 'dist/index.html'], ['en', 'dist/en/index.html']]) {
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  const match = html.match(/<section class="h-section" id="month"[^>]*data-home-window="month"[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(match, `${locale} month section must exist`);
+  assertMonthCounts(match[1], locale, expectedMonth.length, expectedShown.length);
+  assert.deepEqual(monthCards(match[1]).map(normalizeLink),
+    expectedShown.map(event => normalizeLink(event.detail_url || `events/${event.file_slug}.html`)),
+    `${locale} month links must follow the full usedIds exclusion and 12-card cap without duplicating featured events`);
+  const label = (scope, count) => `<p data-shelf-count="${count}" data-shelf-window="month" data-shelf-scope="${scope}">${homeShelfSummary(count, 'month', scope, locale)}</p>`;
+  assert.throws(() => assertMonthCounts(label('catalog', 12) + label('shown', 15), locale, 15, 12),
+    /month catalog value/, `${locale} cannot swap shown and catalog totals`);
+}
+if (expectedShown.length === 0) {
+  assert.match(monthSectionMatch[1], /class="empty-state"/, 'an empty month window must degrade to the shared empty-state pattern');
 }
 
 // 4c. Calendar strip day count = remaining Riyadh days of the current month,

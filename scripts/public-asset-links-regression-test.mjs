@@ -30,13 +30,28 @@ function stripExecutableBlocks(html) {
 function localTargetPath(htmlFile, href) {
   const withoutHash = href.split('#')[0].split('?')[0];
   if (!withoutHash) return '';
-  if (withoutHash.startsWith('/')) return path.join(distDir, withoutHash.replace(/^\//, ''));
-  return path.normalize(path.join(path.dirname(htmlFile), withoutHash));
+  // Resolve the URL as served: filenames on disk are decoded, while
+  // query/fragment delimiters are removed before decoding the path.
+  let pathname;
+  try {
+    pathname = withoutHash.split('/').map((segment) => {
+      const decoded = decodeURIComponent(segment);
+      if (/[/\\\0]/.test(decoded) || (decoded !== segment && /^\.{1,2}$/.test(decoded))) {
+        throw new URIError('invalid encoded path segment');
+      }
+      return decoded;
+    }).join('/');
+  } catch {
+    return null;
+  }
+  if (pathname.startsWith('/')) return path.join(distDir, pathname.slice(1));
+  return path.normalize(path.join(path.dirname(htmlFile), pathname));
 }
 
 function localTargetExists(htmlFile, href) {
   if (!href || /^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(href)) return true;
   const target = localTargetPath(htmlFile, href);
+  if (target === null) return false;
   if (!target) return true;
   return fs.existsSync(target);
 }
