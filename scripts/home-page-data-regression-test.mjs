@@ -1,4 +1,8 @@
 import './home-program-precision-regression-test.mjs';
+// The real, bilateral contract tests visible labels, exact slots/links and
+// excludes illustrated/uncertain cards. Do not demand fabricated filler when
+// the full day catalog contains more entries than the sourced home shelf.
+import './home-shelf-rendered-regression-test.mjs';
 import { getEventRuntime } from './event-kind-utils.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -7,6 +11,7 @@ import { createServer } from 'node:http';
 import { chromium } from 'playwright';
 import path from 'node:path';
 import { compareAttendancePriority } from './event-priority.mjs';
+import { selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -56,19 +61,24 @@ const expectedWeek = upcoming.filter((event) => {
   return !used.has(event.id) && start > now && start <= weekLimit;
 });
 
+const imageCache = JSON.parse(fs.readFileSync(path.join(root, 'data/event_image_cache_manifest.json'), 'utf8'));
+const sourced = selectFeaturedHomeShelves(upcoming, now, sourceImageIndex(imageCache.images));
+const promoted = new Set([...sourced.today.keys(), ...sourced.tomorrow.keys()]);
 const windows = [
-  ['soon', 'today', 'اليوم في السعودية', expectedToday],
-  ['tomorrow', 'tomorrow', 'غدًا', expectedTomorrow],
-  ['week', 'week', 'هذا الأسبوع', expectedWeek]
+  ['soon', 'today', 'اليوم في السعودية', sourced.today.size],
+  ['tomorrow', 'tomorrow', 'غدًا', sourced.tomorrow.size],
+  ['week', 'week', 'هذا الأسبوع', expectedWeek.filter((event) => !promoted.has(event.id)).length]
 ];
 const allVisibleLinks = [];
-for (const [id, windowName, heading, expected] of windows) {
-  const match = html.match(new RegExp(`<section class="h-section" id="${id}"[^>]*data-home-window="${windowName}"[^>]*>([\\s\\S]*?)<\\/section>`));
+for (const [id, windowName, heading, expectedShown] of windows) {
+  const match = html.match(new RegExp(`<section class="h-section" id="${id}"[^>]*data-home-window="${windowName}"[^>]*>([\\s\\S]*?)<\/section>`));
   assert.ok(match, `home page must expose the ${windowName} timeline section`);
-  assert.match(match[1], new RegExp(`<h2>${heading}<\\/h2>`), `${windowName} section must have a clear public heading`);
-  assert.match(match[1], new RegExp(`<p><b>${expected.length}<\\/b>`), `${windowName} section must disclose its full event count`);
+  assert.match(match[1], new RegExp(`<h2>${heading}<\/h2>`), `${windowName} section must have a clear public heading`);
   const links = [...match[1].matchAll(/<article class="card"[\s\S]*?<a class="cover" href="([^"]+)"/g)].map((card) => card[1]);
-  assert.equal(links.length, Math.min(8, expected.length), `${windowName} cards must match the public timeline window`);
+  assert.equal(links.length, Math.min(8, expectedShown), `${windowName} visible cards must match its distinct projection`);
+  if (windowName === 'week') {
+    assert.match(match[1], new RegExp(`data-shelf-count="${expectedWeek.length}" data-shelf-window="week" data-shelf-scope="catalog"`), 'week must disclose its catalog count before deduplication');
+  }
   allVisibleLinks.push(...links);
 }
 assert.equal(new Set(allVisibleLinks).size, allVisibleLinks.length, 'home timeline sections must not repeat the same event');

@@ -46,7 +46,7 @@ export function liveCountLabel(count = 0) {
  * index carries the `hidden` attribute — the runtime carousel script only
  * toggles this attribute, it never builds card markup from scratch.
  */
-export function homeBoardLiveCard({ title, meta, url, startsAt, endsAt, liveNow } = {}, index = 0) {
+export function homeBoardLiveCard({ title, meta, url, startsAt, endsAt, liveNow, hasSchedule } = {}, index = 0) {
   // data-start / data-end let the runtime drop a card whose window has closed.
   // Without them the board is only as truthful as the last build: an event that
   // ended at noon keeps claiming "مباشر الآن" until the next publish. That is the
@@ -63,7 +63,7 @@ export function homeBoardLiveCard({ title, meta, url, startsAt, endsAt, liveNow 
               <h2>${escapeHtml(title)}</h2>
               <div class="b-meta">${escapeHtml(meta)}</div>
               <div class="board-actions">
-                <a class="primary" href="${escapeHtml(url)}">افتح الجدول الحي</a>
+                <a class="primary" href="${escapeHtml(url)}">${liveNow && hasSchedule ? 'افتح الجدول الحي' : 'التفاصيل'}</a>
               </div>
             </article>`;
 }
@@ -94,7 +94,7 @@ export function homeBoardLiveNav(count) {
               <span class="board-live-count" aria-hidden="true"><b class="board-live-count-current">1</b><span class="board-live-count-sep">/</span><span class="board-live-count-total">${count}</span></span>
               <button type="button" class="board-live-arrow board-live-next" aria-label="الفعالية التالية">&lsaquo;</button>
             </div>
-            <div class="board-live-dots" id="boardLiveDots" role="group" aria-label="التنقل بين الفعاليات المباشرة">${dots}</div>
+            <div class="board-live-dots" id="boardLiveDots" role="group" aria-label="التنقل بين الفعاليات">${dots}</div>
           </div>`;
 }
 

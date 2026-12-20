@@ -289,6 +289,9 @@ export function createContentTranslator() {
   function localizeEventProse(event, targetLang, options = {}) {
     const summary = { applied: 0, translationApplied: false, machineApplied: false, leaks: 0 };
     const apply = (holder, field) => {
+      // A name is not prose. Preserve the sourced venue/room in both locales
+      // unless an independently reviewed official-name mapping supplies a label.
+      if (['venue', 'venue_address', 'room'].includes(field)) return;
       const value = holder?.[field];
       if (typeof value !== 'string' || !value.trim()) return;
       const result = translate(value, targetLang, options);

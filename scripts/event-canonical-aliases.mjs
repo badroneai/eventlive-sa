@@ -23,7 +23,11 @@
 // and source. Primary = the record with the more precise time window and the
 // more specific source; between two PDF rows, the correctly spelled one.
 
+import { tantoraOfficial } from './tantora-source-correction.mjs';
+
 export const EVENT_CANONICAL_ALIASES = new Map([
+  // Same record: preserve the formerly shared OCR-spelled URL.
+  [tantoraOfficial.id, tantoraOfficial.canonicalFileSlug],
   // Aseer destinations: Discover Aseer (09:00–18:00 windows) vs the PDF's
   // whole-day rows for the same place and the same season.
   ['event-حديقة-مطار-ابها-الدولي', 'event-abha-international-airport-park'],

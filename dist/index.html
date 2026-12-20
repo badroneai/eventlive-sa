@@ -735,6 +735,12 @@
     min-width:0;
     scroll-snap-align:start;
   }
+  /* Keep the leading shelf card and the start of long titles readable in RTL and LTR. */
+  .h-section[data-home-window] .card-row { min-inline-size:0; justify-content:flex-start; }
+  .h-section[data-home-window] .card-row > .card { box-sizing:border-box; min-inline-size:0; }
+  .h-section[data-home-window] .card-row > .card h3 {
+    display:block; overflow:visible; overflow-wrap:anywhere; -webkit-line-clamp:unset;
+  }
   .card-row:focus-visible {
     outline:3px solid rgba(13,107,82,.35);
     outline-offset:4px;

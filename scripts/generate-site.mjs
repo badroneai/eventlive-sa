@@ -23,6 +23,7 @@ const contentTranslator = createContentTranslator();
 const contentProseStats = { events: 0, translated: 0, leaks: 0, eventsWithLeaks: 0 };
 const coverEnStats = { generated: 0, written: 0, arFallback: 0 };
 import { normalizeSaudiCity } from './city-utils.mjs';
+import { publicEventDirections } from './public-event-directions.mjs';
 import { latestOfficialSessionEnd } from './event-session-window.mjs';
 import { CITY_NAME_REGISTRY, cityNameBySlug } from './city-name-registry.mjs';
 import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
@@ -39,6 +40,7 @@ import { canClaimLiveNow, canClaimLiveNowFor, classifyEventKind, eventKindLabel,
 import { decodeHtmlEntities } from './html-entities.mjs';
 import { compareAttendancePriority, isLiveMoment } from './event-priority.mjs';
 import { homeBoardLiveSection } from './home-board-live.mjs';
+import { homeDayCatalogIds, homeShelfSummary, selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-quality.mjs';
 import { ANALYTICS, TRACKED_EVENTS, analyticsDashboardStatus } from './analytics-config.mjs';
 import { homeCalendarStrip, remainingMonthDays, riyadhMonthEndExclusive } from './home-month-calendar.mjs';
 import {
@@ -55,6 +57,8 @@ import { hasSourcedClock, SOURCED_TIME_PRECISION } from './event-kind-utils.mjs'
 import { buildIndexNowDelta, mergeIndexNowBatchUrls, reconcileSeoPageState, reconcileStaticPageState } from './seo-discovery-utils.mjs';
 import { applyFreshnessClaims, maskFreshnessClaims } from './freshness-claim-utils.mjs';
 import { coordinatesQuery, resolveVenueLocation } from './venue-location-utils.mjs';
+import { clearExpiredHeldRoutePages, isHeldEventRoute, reconcileHeldEventRoutes, reviewedHeldAliases, writeHeldEventRoutes } from './held-event-routes.mjs';
+import { applyOfficialVenueDisplay, projectPublicCatalogQuality, publicOccurrenceKey } from './public-catalog-quality.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -395,6 +399,12 @@ function readJson(relativePath, fallback = {}) {
 
 function writeJson(relativePath, value) {
   writeText(path.join(distDir, relativePath), `${JSON.stringify(value, null, 2)}\n`);
+}
+
+// Build evidence is kept with operator reports, never under the deployable tree.
+function writePrivateQualityReport(name, value) {
+  writeText(path.join(reportsDir, name), `${JSON.stringify(value, null, 2)}\n`);
+  fs.rmSync(path.join(distDir, 'reports', name), { force: true });
 }
 
 // Both stamping passes must agree on where the state lives, including the
@@ -1127,6 +1137,11 @@ function decodeEventText(raw = {}) {
 // Leave ordinary feeds' existing previous-output fallback untouched.
 function previousForReviewedEvent(raw, previous) {
   const method = raw?.program_outline?.source_method;
+  if (raw?.public_unsourced_clock) {
+    const safePrevious = { ...previous };
+    for (const key of ['sessions','sessions_count','tracks_count','rooms_count','official_sessions_count','live_schedule_ready','agenda_ready','schedule_quality','schedule_depth']) delete safePrevious[key];
+    return safePrevious;
+  }
   if (!['primary-source-review', 'primary-source-date-and-venue-review', 'primary-source-reschedule-review', 'primary-source-duplicate-identity-review', 'primary-source-factual-review'].includes(method)) return previous;
   const revised = { ...previous };
   // A reviewed PDF alias has no independently sourced agenda. Its earlier
@@ -1264,12 +1279,14 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     location_verified_at: venueLocation?.verified_at || '',
     location_evidence_url: venueLocation?.evidence_url || '',
     location_registry_id: venueLocation?.registry_id || '',
-    maps_url: venueCoordinates
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueCoordinates)}`
-      : raw.maps_url || previous.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${raw.venue || normalizedCity} ${normalizedCity}`)}`,
-    directions_url: venueCoordinates
-      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venueCoordinates)}`
-      : raw.directions_url || previous.directions_url || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${raw.venue || normalizedCity} ${normalizedCity}`)}`,
+    ...publicEventDirections({
+      city: normalizedCity, cityLabel: cityLabel(normalizedCity),
+      venue: raw.venue || previous.venue,
+      venueAddress: raw.venue_address || previous.venue_address,
+      coordinates: venueCoordinates,
+      map: raw.maps_url || previous.maps_url,
+      directions: raw.directions_url || previous.directions_url
+    }),
     catalog_group: sourceGroup,
     richness_score: Number(raw.richness_score ?? previous.richness_score ?? 3)
   };
@@ -1338,11 +1355,12 @@ function buildEvents() {
   const catalog = readJson('data/events_catalog.json', { events: [] }).events || [];
   const ended = readJson('data/source_ended_events.json', { ended_events: [] }).ended_events || [];
   const demoEvent = includeDemoEvent ? makeDemoEvent(readJson('data/demo_program.json', {})) : null;
-  const rawEvents = [
+  const quality = projectPublicCatalogQuality([
     ...catalog.map((event) => [correctLegacyTantora(event), 'catalog']),
     ...ended.map((event) => [event, 'ended']),
     ...(demoEvent ? [[demoEvent, 'demo']] : [])
-  ];
+  ]);
+  const rawEvents = quality.records;
   const seenIds = new Set();
   const seenSemantic = new Set();
   const seenSourceIdentity = new Set();
@@ -1357,7 +1375,7 @@ function buildEvents() {
   // is what made SOURCE_HEALTH_FAIL undiagnosable: the gate could say a
   // published event had not survived the build, but neither it nor the build
   // could name the event.
-  const recordExclusions = [];
+  const recordExclusions = [...quality.holds];
   for (const [raw, sourceGroup] of rawEvents) {
     if (!isPublicLaunchRecord(raw, sourceGroup)) {
       excludedDraftLikeRecords += 1;
@@ -1372,7 +1390,8 @@ function buildEvents() {
       normalizeSaudiCity(event.city, event.city),
       event.starts_at,
       event.ends_at,
-      normalizeArabicSearch(event.source_label || event.organizer)
+      normalizeArabicSearch(event.source_label || event.organizer),
+      publicOccurrenceKey(event)
     ].join('|');
     let sourceIdentityKey = '';
     const sourceIdentityUrl = event.source_url || event.evidence_url || '';
@@ -1388,6 +1407,9 @@ function buildEvents() {
       if (pathParts.length >= 2 && !genericTail.has(pathParts.at(-1)?.toLowerCase())) {
         sourceIdentityKey = `${sourceUrl.hostname}/${pathParts.join('/')}`.replace(/\/+$/g, '').toLowerCase();
         if (stableParams.length) sourceIdentityKey += `?${new URLSearchParams(stableParams).toString().toLowerCase()}`;
+        // A stable event page may publish multiple sessions or editions.
+        const occurrence = publicOccurrenceKey(event);
+        sourceIdentityKey = occurrence ? [sourceIdentityKey, occurrence].join('|') : '';
       }
     } catch {
       sourceIdentityKey = '';
@@ -1424,6 +1446,7 @@ function buildEvents() {
     }
     const translationOptions = { trackPending: event.status !== 'ended' && sourceGroup !== 'ended' };
     const proseSummary = contentTranslator.localizeEventProse(event, 'ar', translationOptions);
+    applyOfficialVenueDisplay(event, raw);
     // Translation can shorten a previously sufficient summary. Enforce the
     // same metadata-backed writer contract on the text that will be rendered.
     event.summary = enrichEventSummary(event.summary, event);
@@ -1481,6 +1504,12 @@ function buildEvents() {
   });
   sortedEvents.excludedDraftLikeRecords = excludedDraftLikeRecords;
   sortedEvents.recordExclusions = recordExclusions;
+  sortedEvents.qualityAliases = quality.redirects;
+  writePrivateQualityReport('public-catalog-quality.json', {
+    schema: 'eventlive.public-catalog-quality.v1', generated_at: buildAt,
+    before: { ...quality.audit, ids: quality.audit.ids.size }, after: quality.after,
+    corrections: quality.corrections, holds: quality.holds, variants: quality.variants
+  });
   sortedEvents.excludedPublicSlugs = excludedPublicSlugs;
   return sortedEvents;
 }
@@ -3453,7 +3482,7 @@ function writeLegacyCategoryRedirectPages(events) {
 <meta name="description" content="${escapeHtml(`تم دمج تصنيف ${staleSlug} ضمن ${targetLabel} في ${platformName}. تابع الصفحة الحالية لفعاليات ${targetLabel} في السعودية.`)}" />
 </head>
 <body>
-<p>تم دمج هذا التصنيف ضمن <a href="${targetHref}">${escapeHtml(targetLabel)}</a>.</p>
+<p>أصبح هذا التصنيف جزءًا من <a href="${targetHref}">${escapeHtml(targetLabel)}</a>.</p>
 </body>
 </html>
 `;
@@ -3916,7 +3945,7 @@ function writeAudiencesIndexPage(events) {
 ${header('./')}
 <main>
   <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><strong>الجمهور</strong></nav>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>اكتشاف حسب الشخص</span><h1>فعاليات حسب الجمهور</h1><p class="lead">اختر الفئة التي تشبهك: طالب، تقني، رائد أعمال، عائلة، مهني، مبدع، أو باحث عن فرصة. EventLive يحول الفعاليات إلى مسارات عملية تساعد المستخدم أن يجد ما يناسبه بسرعة في وقت الحدث وقبله.</p><div class="signal-strip"><div class="signal"><span>فئات الجمهور</span><b>${rows.length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>اكتشاف حسب الشخص</span><h1>فعاليات حسب الجمهور</h1><p class="lead">اختر ما يهمك: فعاليات للطلاب أو التقنيين أو رواد الأعمال أو العائلات أو المهنيين أو المشتغلين بالفنون أو الباحثين عن فرص. تصفّح الفعاليات قبل موعدها أو أثناءها.</p><div class="signal-strip"><div class="signal"><span>فئات الجمهور</span><b>${rows.length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
   <section class="section"><div class="wrap grid">${rows.map(audienceDirectoryCard).join('')}</div></section>
 </main>
 ${footer('./')}
@@ -4313,7 +4342,7 @@ function regionCoverageScore(stats, targetCityCount = 1, activeCityCount = 0, re
 
 function coverageNextAction(stats, registeredSourceCount = 0) {
   if (!stats.active && !stats.ended && registeredSourceCount > 0) return 'المصادر الرسمية مسجلة؛ شغّل فحص HTML/API محافظ ثم انشر فقط الصفوف مكتملة التاريخ.';
-  if (!stats.active && stats.ended > 0) return 'ابحث عن فعاليات قادمة من نفس المصدر أو من غرفة/منصة محلية مساندة.';
+  if (!stats.active && stats.ended > 0) return 'ابحث عن فعاليات قادمة لدى المصدر نفسه، أو لدى غرفة أو منصة محلية.';
   if (!stats.source_images && stats.total > 0) return 'أعد فحص صفحات التفاصيل لجلب صورة رسمية أعلى جودة أو اربط مصدر صورة موثوق.';
   if (!stats.live_ready && stats.active > 0) return 'استخرج جدول الجلسات أو أوقات الفقرات لتحويل البطاقات النشطة إلى وضع حضور حي.';
   return 'استمر في الجلب الدوري وراقب التكرار وجودة الصور عند كل نشر.';
@@ -5972,7 +6001,7 @@ function writeOrganizerIntakePage() {
 ${header('./')}
 <main>
   <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><a href="./organizers.html">للمنظمين</a><span>/</span><strong>إضافة فعالية</strong></nav>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>مدخل منظّم للفعاليات</span><h1>إضافة فعالية أو جدول حي</h1><p class="lead">هذا المسار يحوّل بيانات الجهة المنظمة إلى طلب واضح قابل للفحص: وقت، مكان، مصدر اعتماد، وصيغة جلسات تساعد EventLive على عرض الفعالية بشكل حي وموثوق.</p><div class="signal-strip"><div class="signal"><span>شرط النشر</span><b>مصدر موثوق</b></div><div class="signal"><span>أفضل قيمة</span><b>جلسات بوقت</b></div><div class="signal"><span>النشر</span><b>eventme.live</b></div></div></div></section>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>مدخل منظّم للفعاليات</span><h1>إضافة فعالية أو جدول حي</h1><p class="lead">لإضافة فعالية، اذكر موعدها ومكانها وأرفق رابط مصدرها. إذا كان لها جدول جلسات، أضفه أيضًا.</p><div class="signal-strip"><div class="signal"><span>شرط النشر</span><b>مصدر موثوق</b></div><div class="signal"><span>جدول الجلسات</span><b>جلسات بوقت</b></div><div class="signal"><span>النشر</span><b>eventme.live</b></div></div></div></section>
   <section class="section"><div class="wrap grid">
     <article class="activation-card">
       <h2>بيانات الفعالية</h2>
@@ -6094,7 +6123,7 @@ function searchIntentPageConfigs(events) {
       description: 'أقرب فعاليات الرياض على EventLive: مؤتمرات، معارض، ورش، دورات وفعاليات عامة مع المصدر والوقت الحي.',
       events: cityMatches('riyadh').slice(0, 36),
       faq: [
-        ['ما أفضل صفحة لفعاليات الرياض؟', 'ابدأ بهذه الصفحة للفعاليات القريبة، أو افتح صفحة مدينة الرياض لرؤية كل السجل القادم والمنتهي.'],
+        ['أين أجد فعاليات الرياض؟', 'ابدأ بهذه الصفحة للفعاليات القريبة، أو افتح صفحة مدينة الرياض لرؤية كل السجل القادم والمنتهي.'],
         ['هل تشمل الصفحة المعارض والمؤتمرات؟', 'نعم، تظهر الفعاليات حسب ما يتوفر في الكتالوج من مصادر رسمية أو موثوقة.'],
         ['هل تعرض EventLive الاتجاهات؟', 'تعرض صفحة الفعالية رابط الاتجاهات عندما يتوفر موقع واضح أو رابط خرائط.']
       ],
@@ -6122,7 +6151,7 @@ function searchIntentPageConfigs(events) {
       description: 'صفحة مخصصة للدورات التقنية والبرامج التدريبية عن بعد أو القابلة للتسجيل في السعودية، من مصادر مثل طويق والمهارات المستقبلية وغيرها.',
       events: categoryMatches(/تقني|تدريب|دورة|bootcamp|course|program|academy|طويق|مهارات|برمجة|ذكاء/i).slice(0, 36),
       faq: [
-        ['هل EventLive منصة تسجيل للدورات؟', 'لا، EventLive يعرض بيانات الدورة وروابط المصدر، ويتم التسجيل من خلال الجهة المنظمة أو المصدر الرسمي.'],
+        ['هل EventLive منصة تسجيل للدورات؟', 'لا. يعرض EventLive معلومات الدورة وروابطها. سجّل لدى الجهة المنظمة أو عبر رابط التسجيل الرسمي.'],
         ['هل تشمل الدورات الحضورية؟', 'نعم، قد تظهر الدورات الحضورية وعن بعد إذا كانت ضمن مصادر موثوقة وببيانات تاريخ واضحة.'],
         ['كيف أميز الدورة القادمة؟', 'تعرض البطاقة حالة الوقت وموعد البداية، وتعرض صفحة التفاصيل رابط التقويم والمصدر.']
       ],
@@ -6257,7 +6286,7 @@ function patchGuidesHubWithSearchIntentPages(pages = []) {
   if (!fs.existsSync(guidesPath) || !pages.length) return false;
   const html = fs.readFileSync(guidesPath, 'utf8');
   if (html.includes('seo-intent-pages')) return false;
-  const section = `<section class="section" id="seo-intent-pages"><div class="wrap"><h2>مسارات بحث مباشرة</h2><p class="lead">صفحات محدثة من الكتالوج تساعد الزائر ومحركات البحث والذكاءات على الوصول لعبارات البحث الأكثر شيوعًا.</p><div class="grid">${pages.map((page) => `<article class="event-card"><div class="card-body"><h3><a href="./${escapeHtml(page.file)}">${escapeHtml(page.title)}</a></h3><p>${escapeHtml(page.description)}</p><div class="card-foot"><a class="btn-sm primary" href="./${escapeHtml(page.file)}">فتح الصفحة</a></div></div></article>`).join('')}</div></div></section>`;
+  const section = `<section class="section" id="seo-intent-pages"><div class="wrap"><h2>مسارات بحث مباشرة</h2><p class="lead">تصفّح قوائم الفعاليات حسب الموعد أو المدينة أو الفئة.</p><div class="grid">${pages.map((page) => `<article class="event-card"><div class="card-body"><h3><a href="./${escapeHtml(page.file)}">${escapeHtml(page.title)}</a></h3><p>${escapeHtml(page.description)}</p><div class="card-foot"><a class="btn-sm primary" href="./${escapeHtml(page.file)}">فتح الصفحة</a></div></div></article>`).join('')}</div></div></section>`;
   const next = html.replace(/<\/main>/i, `${section}\n</main>`);
   fs.writeFileSync(guidesPath, next, 'utf8');
   return true;
@@ -6358,10 +6387,11 @@ function cardMetaLine(cityText, venue, whenMeta) {
   return [cityText, showVenue ? venueText : null, whenMeta].filter(Boolean).join(' · ');
 }
 
-function homeEventCard(event) {
+function homeEventCard(event, shelfSlot = null) {
+  const displayEvent = shelfSlot?.kind === 'session' ? { ...event, starts_at: shelfSlot.start, ends_at: shelfSlot.end } : event;
   const image = rootAsset(event.image_url || event.image || './assets/eventlive-hero.png');
   const detail = compactEventUrl(event);
-  const start = formatHomeCardDate(event.starts_at);
+  const start = formatHomeCardDate(displayEvent.starts_at);
   const audience = event.audience_labels?.[0];
   const audienceName = audience?.label || audience?.label_ar || audience?.slug || event.audience_label || event.category_label || 'فعاليات';
   const trustSource = event.source_label || 'مصدر موثوق';
@@ -6371,12 +6401,12 @@ function homeEventCard(event) {
   const cityText = event.city_label || cityLabel(event.city);
   const eventDay = start.day || '—';
   const eventMonth = start.month || '—';
-  const end = formatHomeCardDate(event.ends_at || event.starts_at);
+  const end = formatHomeCardDate(displayEvent.ends_at || displayEvent.starts_at);
   // WO-7: multiDay + the "من X إلى Y" range wording now come from the
   // shared scripts/event-date-range.mjs module (also used by eventCard)
   // instead of a second inline copy — this was the reference behavior
   // every other card renderer needed to match.
-  const multiDay = isMultiDayEvent(event) && end.day && end.month;
+  const multiDay = isMultiDayEvent(displayEvent) && end.day && end.month;
   // WO-7b corrective round: the owner's requirement is explicit — the
   // date-tab BADGE on the cover (not the card-meta line below it) must
   // carry BOTH endpoints for any multi-day non-ended event. The
@@ -6393,8 +6423,8 @@ function homeEventCard(event) {
       ? `<b>${escapeHtml(`${eventDay}–${end.day}`)}</b><span>${escapeHtml(eventMonth)}</span>`
       : `<span class="date-tab-part"><b>${escapeHtml(eventDay)}</b><span>${escapeHtml(eventMonth)}</span></span><span class="date-tab-sep" aria-hidden="true">–</span><span class="date-tab-part"><b>${escapeHtml(end.day)}</b><span>${escapeHtml(end.month)}</span></span>`;
   const whenMeta = multiDay
-    ? eventDateRangeLabel(event, formatShortDate)
-    : formatWeekday(event.starts_at);
+    ? eventDateRangeLabel(displayEvent, formatShortDate)
+    : formatWeekday(displayEvent.starts_at);
 
   // WO-7b point D: a multi-day event that hasn't started yet used to show
   // "تبدأ X" ("starts X") in this prominent under-title line — a single
@@ -6418,8 +6448,14 @@ function homeEventCard(event) {
   // need a live countdown) — it starts ticking normally the moment the
   // event's own state flips to live/ended, same as every other card.
   const cardWhenAttrs = showStaticRangeInWhen ? ' data-static-until-live="1"' : '';
+  // Featured shelves must show the organizer's confirmed slot in the existing
+  // card-time line. Keep this functional evidence instead of changing the design.
+  const shelfTime = shelfSlot && dateValue(shelfSlot.start);
+  const shelfClock = shelfTime && new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
+  }).format(shelfTime);
 
-  return `<article class="card" data-event-start="${escapeHtml(event.starts_at || '')}" data-event-end="${escapeHtml(event.ends_at || event.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
+  return `<article class="card" data-event-start="${escapeHtml(displayEvent.starts_at || '')}" data-event-end="${escapeHtml(displayEvent.ends_at || displayEvent.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
         <a class="cover" href="${escapeHtml(detail)}" style="--c1:#4a1d4f;--c2:#7c3f84">
           <img src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.cover').classList.add('noimg');this.remove();" />
           <span class="cover-cat">${escapeHtml(audienceName)}</span>
@@ -6427,9 +6463,9 @@ function homeEventCard(event) {
           <span class="chips">${chips}</span>
         </a>
         <div class="card-body">
-          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${coverIllustrationNote(image)}</div>
+          <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${shelfSlot ? '' : coverIllustrationNote(image)}</div>
           <h3><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h3>
-          <div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>
+          ${shelfClock ? `<div class="card-when"><time datetime="${escapeHtml(shelfSlot.start)}" dir="ltr">${escapeHtml(shelfClock)}</time></div>` : `<div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>`}
           <div class="card-foot">
             <a class="btn-sm primary" href="${escapeHtml(detail)}">التفاصيل</a>
             <a class="btn-sm" href="${escapeHtml(event.ics_url || (String(detail).endsWith('.html') ? `${detail.replace(/\\.html$/, '.ics')}` : `${detail}.ics`))}" aria-label="أضف للتقويم">التقويم</a>
@@ -7178,14 +7214,16 @@ function enhanceHomeRuntime(html, events) {
   return next.replace(/<\/body>/i, `<script id="eventlive-runtime-clock">${liveRuntimeScript().replace(/^<script>|<\/script>$/g, '')}</script>\n</body>`);
 }
 
-function homeTimelineSection({ id, windowName, title, description, events, href, linkLabel, limit = 8, extraHtml = '' }) {
-  const cards = events.slice(0, limit).map((event) => homeEventCard(event)).join('\n');
+function homeTimelineSection({ id, windowName, title, events, catalogCount = events.length, href, linkLabel, slots = null, limit = 8, extraHtml = '' }) {
+  const shown = Math.min(limit, events.length);
+  const cards = events.slice(0, limit).map((event) => homeEventCard(event, slots?.get(event.id))).join('\n');
   const content = cards || `<p class="empty-state">لا توجد فعاليات مؤكدة في هذه النافذة حتى الآن. <a href="${href}">استعرض أقرب الفعاليات</a>.</p>`;
   return `<section class="h-section" id="${id}" data-home-window="${windowName}">
       ${extraHtml}<div class="h-section-head">
         <div>
           <h2>${title}</h2>
-          <p><b>${events.length}</b> <span>${description}</span></p>
+          <p data-shelf-count="${catalogCount}" data-shelf-window="${windowName}" data-shelf-scope="catalog">${escapeHtml(homeShelfSummary(catalogCount, windowName, 'catalog'))}</p>
+          <p data-shelf-count="${shown}" data-shelf-window="${windowName}" data-shelf-scope="shown">${escapeHtml(homeShelfSummary(shown, windowName, 'shown'))}</p>
         </div>
         <a class="more-link" href="${href}">${linkLabel}</a>
       </div>
@@ -7239,10 +7277,10 @@ function patchHomeTickerClockRuntime(html) {
           boardCta.href = ev.u;
           if (f.live) {
             boardLabel.innerHTML = '<span class="live-dot"></span>يحدث الآن — ينتهي خلال';
-            boardCta.textContent = 'افتح الجدول الحي';
+            boardCta.textContent = ev.r ? 'افتح الجدول الحي' : 'التفاصيل والتذكير';
           } else if (f.next) {
             boardLabel.textContent = sourced ? 'أقرب فعالية — تبدأ خلال' : 'أقرب فعالية · وقت غير مؤكد';
-            boardCta.textContent = ev.r ? 'افتح الجدول الحي' : 'التفاصيل والتذكير';
+            boardCta.textContent = 'التفاصيل والتذكير';
           } else {
             boardLabel.textContent = 'مستمرة هذه الأيام';
             boardCta.textContent = 'التفاصيل والتذكير';
@@ -7360,11 +7398,18 @@ function patchHomePage(events) {
   const remainingDays = remainingMonthDays(events, monthReference);
   const calendarStripHtml = homeCalendarStrip(remainingDays);
   const nextEvent = prioritized[0] || events[0];
+  // Homepage projection only: excluded rows stay in the temporal/catalog feeds.
+  const featured = selectFeaturedHomeShelves(prioritized, now, sourceImageIndex(imageCacheManifest.images));
+  const featuredToday = prioritized.filter(event => featured.today.has(event.id)).sort((a, b) => Date.parse(featured.today.get(a.id).start) - Date.parse(featured.today.get(b.id).start));
+  const featuredTomorrow = upcoming.filter(event => featured.tomorrow.has(event.id)).sort((a, b) => Date.parse(featured.tomorrow.get(a.id).start) - Date.parse(featured.tomorrow.get(b.id).start));
+  // Reserve both lead windows (including explicit sessions) before other shelves,
+  // so a promoted ongoing event is not repeated lower on the same homepage.
+  const isFeatured = event => featured.today.has(event.id) || featured.tomorrow.has(event.id);
   const timelineSections = [
-    homeTimelineSection({ id: 'soon', windowName: 'today', title: 'اليوم في السعودية', description: 'فعالية تبدأ اليوم أو تجري الآن', events: todayEvents, href: './today-events.html', linkLabel: 'كل فعاليات اليوم' }),
-    homeTimelineSection({ id: 'tomorrow', windowName: 'tomorrow', title: 'غدًا', description: 'فعالية تبدأ غدًا', events: tomorrowEvents, href: './saudi-events-tomorrow.html', linkLabel: 'كل فعاليات الغد' }),
-    homeTimelineSection({ id: 'week', windowName: 'week', title: 'هذا الأسبوع', description: 'فعالية أخرى خلال الأيام السبعة القادمة', events: weekEvents, href: './this-week.html', linkLabel: 'استعرض الأسبوع' }),
-    homeTimelineSection({ id: 'month', windowName: 'month', title: 'هذا الشهر', description: 'فعالية أخرى حتى نهاية الشهر', events: monthEvents, href: './this-month.html', linkLabel: 'استعرض الشهر كاملًا', limit: 12, extraHtml: calendarStripHtml })
+    homeTimelineSection({ id: 'soon', windowName: 'today', title: 'اليوم في السعودية', events: featuredToday, catalogCount: homeDayCatalogIds(upcoming, 'today', now).size, slots: featured.today, href: './today-events.html', linkLabel: 'كل فعاليات اليوم' }),
+    homeTimelineSection({ id: 'tomorrow', windowName: 'tomorrow', title: 'غدًا', events: featuredTomorrow, catalogCount: homeDayCatalogIds(upcoming, 'tomorrow', now).size, slots: featured.tomorrow, href: './saudi-events-tomorrow.html', linkLabel: 'كل فعاليات الغد' }),
+    homeTimelineSection({ id: 'week', windowName: 'week', title: 'هذا الأسبوع', events: weekEvents.filter(event => !isFeatured(event)), catalogCount: weekEvents.length, href: './this-week.html', linkLabel: 'استعرض الأسبوع' }),
+    homeTimelineSection({ id: 'month', windowName: 'month', title: 'هذا الشهر', events: monthEvents.filter(event => !isFeatured(event)), catalogCount: monthEvents.length, href: './this-month.html', linkLabel: 'استعرض الشهر كاملًا', limit: 12, extraHtml: calendarStripHtml })
   ].join('\n');
   const tenDaysFromNow = now + (10 * 24 * 60 * 60 * 1000);
   const withinTenDays = upcoming.filter((event) => {
@@ -7410,7 +7455,8 @@ function patchHomePage(events) {
     // Earns the hour only with BOTH a short window and a clock the source
     // published — a fabricated 09:00–18:00 default is short but says nothing
     // about the hour.
-    liveNow: canClaimLiveNowFor(event)
+    liveNow: canClaimLiveNowFor(event),
+    hasSchedule: Boolean(event.live_schedule_ready)
   }))
     // Entitled cards lead. The headline names the strongest TRUE claim about the
     // set ("مباشر الآن · فعالية واحدة"), so the first card the visitor sees must
@@ -8116,6 +8162,7 @@ function writeSitemap(events = []) {
     // for indexing would contradict their own canonical tag.
     .filter((file) => !EVENT_ALIAS_PAGES.has(file))
     .filter((file) => !eventRedirectStubPages.has(file))
+    .filter((file) => !isHeldEventRoute(file, heldPublicEventPaths))
     .map((file) => file === 'index.html' ? '' : file))];
   const urls = sitemapPaths
     .sort()
@@ -8807,11 +8854,21 @@ function writeBrandIcon() {
   writeText(path.join(distDir, `${key}.txt`), `${key}\n`);
 }
 
+const qualityBuiltEvents = buildEvents();
 const curatedDuplicates = collapseCuratedPublicDuplicates(
-  buildEvents(),
+  qualityBuiltEvents,
   readJson('data/events_catalog.json', { events: [] }).events || []
 );
+for (const [alias, primary] of qualityBuiltEvents.qualityAliases || []) {
+  if (!curatedDuplicates.redirects.has(alias)) curatedDuplicates.redirects.set(alias, primary);
+}
 const events = curatedDuplicates.events;
+// An exact reviewed route rename, not another record or a title-based merge.
+const renamedTantora = events.find(event =>
+  event.id === tantoraOfficial.id && event.file_slug === tantoraOfficial.canonicalFileSlug && tantoraRecurrence(event));
+if (renamedTantora) {
+  curatedDuplicates.redirects.set(tantoraOfficial.id, canonicalEventSlug(tantoraOfficial.id));
+}
 // Stamp title qualifiers BEFORE prepareSeoDiscovery(): the qualifier is part of
 // eventSearchSnapshot(), so an event that only just became a duplicate (because
 // a second occurrence was ingested) changes fingerprint and gets re-rendered on
@@ -8821,7 +8878,24 @@ for (const event of events) event.seo_title_qualifier = titleQualifiers.get(even
 // Which published URLs died, and which merely moved (see published-url-ledger.mjs).
 // Reconciled BEFORE the artifact removal below so the removal can be told which
 // of the slugs it is about to delete still have a live event behind them.
-const urlLedger = reconcileUrlLedger(events, loadUrlLedger(), buildAt, curatedDuplicates.redirects);
+const previousUrlLedger = loadUrlLedger();
+for (const [alias, target] of reviewedHeldAliases({
+  exclusions: events.recordExclusions,
+  previous: previousUrlLedger,
+  activeSlugs: new Set(events.map(event => event.file_slug || event.id)),
+  knownTarget: canonicalEventSlug
+})) {
+  if (!curatedDuplicates.redirects.has(alias)) curatedDuplicates.redirects.set(alias, target);
+}
+const urlLedger = reconcileUrlLedger(events, previousUrlLedger, buildAt, curatedDuplicates.redirects);
+const heldPublicRoutes = reconcileHeldEventRoutes({
+  exclusions: events.recordExclusions,
+  previous: previousUrlLedger,
+  current: urlLedger,
+  aliases: curatedDuplicates.redirects,
+  buildAt
+});
+const heldPublicEventPaths = new Set(heldPublicRoutes.map(r => r.path));
 const seoDiscovery = prepareSeoDiscovery(events);
 const deletedEventArtifacts = removeDeletedEventArtifacts(seoDiscovery.removed_event_slugs);
 const changedEventSlugs = new Set(seoDiscovery.changed_event_slugs);
@@ -8861,13 +8935,27 @@ if (incrementalBuild) {
   }
 }
 writeIcs(events, [...eventDetailsToRender, ...curatedDuplicates.retainedAliases]);
+// Preserve old Saved/Attendance/API references and calendar subscribers, but
+// expose only the corrected route in discovery. Keep UID, canonical link and
+// official recurrence identical on both download paths.
+if (renamedTantora) {
+  for (const ext of ['json', 'ics']) {
+    const from = path.join(eventsDir, `${renamedTantora.file_slug}.${ext}`);
+    const to = path.join(eventsDir, `${tantoraOfficial.id}.${ext}`);
+    fs.copyFileSync(from, to);
+  }
+}
 writeSubscriptionFeeds(events);
 writeFacetPages(events);
 writeLegacyCategoryRedirectPages(events);
 // After removeDeletedEventArtifacts(): a moved slug's page is deleted with the
 // rest and then re-created here as a redirect stub, so the stub is rebuilt from
 // the ledger on every build rather than lingering as an orphan file.
+clearExpiredHeldRoutePages({ distDir, previous:previousUrlLedger, activeSlugs:heldPublicRoutes.map(r=>r.slug), locale:'ar' });
 writeEventRedirectStubs(urlLedger.moved);
+writePrivateQualityReport('public-held-event-routes.json', {
+  held: heldPublicRoutes, total_held: heldPublicRoutes.length, total_retired: urlLedger.retired.length
+});
 saveUrlLedger(urlLedger.state, buildAt);
 writeCitiesIndexPage(events);
 writeCategoriesIndexPage(events);
@@ -8927,7 +9015,7 @@ fs.writeFileSync(path.join(root, 'reports', 'content-translation-pending.json'),
 const patched = walkFiles(distDir)
   .filter((filePath) => {
     const relativePath = path.relative(distDir, filePath).replaceAll(path.sep, '/');
-    if (relativePath.startsWith('en/')) return false;
+    if (relativePath.startsWith('en/') || isHeldEventRoute(relativePath, heldPublicEventPaths)) return false;
     if (!incrementalBuild) return true;
     if (relativePath.startsWith('events/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
     if (relativePath.startsWith('assets/event-covers/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
@@ -8939,6 +9027,9 @@ const patched = walkFiles(distDir)
 syncPublicSourceSnapshots(root);
 hideOwnerOnlyManifestShortcuts();
 const pageFreshness = stampPageFreshness();
+// Render the status-only hold last; generic EventLive metadata would otherwise
+// index the fallback page and attach unrelated subscriptions/calendars.
+writeHeldEventRoutes({ distDir, slugs:heldPublicRoutes.map(r=>r.slug), locale:'ar' });
 const changeManifest = writeHtmlChangeManifest(initialArabicHtmlHashes, {
   event_details_rendered: eventDetailsToRender.length,
   event_details_reused: events.length - eventDetailsToRender.length,
