@@ -25,6 +25,9 @@
   const hm = dateFormatter({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   const short = dateFormatter({day:'numeric',month:'short'});
   const date = n => short.format(n);
+  const long = dateFormatter({day:'numeric',month:'long'});
+  // A multi-day event always names its whole run, with full month names.
+  const runLabel = e => long.formatRange(from(e), to(e));
   const hour = n => `<bdi dir="ltr">${hm.format(n)}</bdi>`;
   const from = e => Date.parse(e.starts_at), to = e => Date.parse(e.ends_at);
   const span = e => day(from(e)) === day(to(e)) ? date(from(e)) : date(from(e)) + ' – ' + date(to(e));
@@ -246,15 +249,26 @@
     } else {
       badge = dateBadge(e,s,now);
     }
+    const multi = day(from(e)) !== day(to(e));
+    let range = '';
+    if (multi && !filter) {
+      // The image carries one badge at most. A live card has none, so its run
+      // sits as quiet text with the other facts.
+      if (badge) {
+        if (slot?.end <= now) info = badge + ' · ' + info;
+        badge = runLabel(e);
+      } else range = runLabel(e);
+    }
     // The selected day already heads the results. Keep exceptional labels
     // (an ended slot, for example) and the time in the card's own context.
     if (['date','today','tomorrow'].includes(filter) && !(slot?.end <= now)) badge = '';
     return `<div class="sc-art">
       <a class="cover" href="${link}" aria-label="${esc(title(e))}">${picture(e)}</a>
-      ${badge ? `<span class="sc-badge">${badge}</span>` : ''}${heart(e)}</div>
+      ${badge ? `<span class="sc-badge chip">${badge}</span>` : ''}${heart(e)}</div>
       <div class="card-body">
         <h3><a dir="auto" href="${link}">${esc(title(e))}</a></h3>
         <div class="sc-meta sc-timing" data-live="${live}">${live ? '' : icon('date',16)}<span>${info}</span></div>
+        ${range ? `<div class="sc-meta">${icon('date',16)}<span class="chip sc-range">${range}</span></div>` : ''}
         <div class="sc-meta">${icon('pin',16)}<span>${esc(place(e) || category(e))}</span></div>
         <div class="sc-card-end"><a href="${link}">${t('عرض التفاصيل','View details')}${icon('next',18)}</a></div>
       </div>`;

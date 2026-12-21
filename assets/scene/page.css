@@ -98,3 +98,6 @@ html[data-scene=page] :is(.wrap>p,main p.muted,.results-note){color:var(--sc-sub
 html[data-scene=page] :is(#eventSummary,.article-card p,.article-card li){color:var(--sc-sub)!important}
 html[data-scene=page] :is(.toolbar,.facet-nav,.saved-panel,.live-alert-center) :is(input,select,button,summary){background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;border-radius:14px}
 html[data-scene=page] :is(.live-alert-center,.status-center,.saved-panel,.facet-nav) :is(p,span,small,li,dd){color:var(--sc-sub)!important}
+html[data-scene=page] .fact{background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;border-radius:16px;box-shadow:none!important}
+html[data-scene=page] .fact :is(.label,.value){color:var(--sc-ink)!important}
+html[data-scene=page] .fact .label{color:var(--sc-sub)!important}

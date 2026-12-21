@@ -83,7 +83,10 @@ export function attachScene(html, data, surface = Array.isArray(data) ? 'home' :
   const json = JSON.stringify(surface === 'page' ? [] : detail ? [data] : data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
   const css = name => `<link rel="stylesheet" href="/assets/scene/${name}.css">`;
   const js = name => `<script defer src="/assets/scene/${name}.js"></script>`;
-  const block = `<!--scene:start-->${css('scene')}${detail ? css('detail') : surface === 'page' ? css('page') : ''}
+  // The detail template is rebuilt by script. Keep it unpainted until that is done
+  // (never longer than 2.5 s, and never without JavaScript) so nothing visible shifts.
+  const hold = detail ? `<script>document.documentElement.classList.add('sc-pending');setTimeout(function(){document.documentElement.classList.remove('sc-pending')},2500)</script>` : '';
+  const block = `<!--scene:start-->${hold}${css('scene')}${detail ? css('detail') : surface === 'page' ? css('page') : ''}
 <script id="sc-data" type="application/json" data-surface="${surface}">${json}</script>
 ${js('clock')}${js('ui')}${surface === 'page' ? '' : js(detail ? 'detail' : 'home')}<!--scene:end-->`;
   return clean.replace(/<\/head>/i, () => block + '\n</head>');
