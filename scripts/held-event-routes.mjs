@@ -71,6 +71,9 @@ export function heldEventHtml(locale, slug) {
   const title=en?'Event details under review':'التفاصيل قيد التحقق';
   const body=en?'We’re checking the event details. This notice does not mean the event has been cancelled.':'نراجع معلومات هذه الفعالية. لا يعني هذا التنبيه أنها أُلغيت.';
   const more=en?'Browse other events':'تصفح فعاليات أخرى';
+  // The snippet gives visitors the same next action offered on this hold page,
+  // without asserting event facts or suggesting cancellation.
+  const description=en?`${body} You can browse other events on EventLive.`:`${body} يمكنك تصفح فعاليات أخرى على EventLive.`;
   const prefix=en?'/en/':'/';
   const switchLabel=en?'العربية':'English';
   const route='events/'+encodeURIComponent(slugOf(slug))+'.html';
@@ -84,7 +87,7 @@ export function heldEventHtml(locale, slug) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
 <meta name="eventlive-page-type" content="quality-hold">
-<meta name="description" content="${body}">
+<meta name="description" content="${description}">
 <meta property="og:site_name" content="EventLive">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="ar-SA" href="https://eventme.live${arRoute}">

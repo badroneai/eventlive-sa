@@ -61,6 +61,7 @@ import { applyFreshnessClaims, maskFreshnessClaims } from './freshness-claim-uti
 import { coordinatesQuery, resolveVenueLocation } from './venue-location-utils.mjs';
 import { clearExpiredHeldRoutePages, isHeldEventRoute, reconcileHeldEventRoutes, reviewedHeldAliases, writeHeldEventRoutes } from './held-event-routes.mjs';
 import { applyOfficialVenueDisplay, projectPublicCatalogQuality, publicOccurrenceKey } from './public-catalog-quality.mjs';
+import { applyVerifiedCityProjection } from './verified-city-projection.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -1177,7 +1178,7 @@ function previousForReviewedEvent(raw, previous) {
 }
 
 function normalizeEvent(raw, sourceGroup, previousLookup) {
-  raw = decodeEventText(raw);
+  raw = applyVerifiedCityProjection(decodeEventText(raw));
   const previous = previousForReviewedEvent(raw, previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {});
   raw = normalizeEventCategoryMetadata(normalizeEventCategoryWithFallback({
     ...raw,

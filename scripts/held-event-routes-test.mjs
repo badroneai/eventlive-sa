@@ -33,6 +33,11 @@ try{
   const rel=prefix+'events/'+valid, html=fs.readFileSync(path.join(dist,rel+'.html'),'utf8');
   assert.match(html,/content="noindex,follow"/);
   assert.match(html,/name="eventlive-page-type" content="quality-hold"/);
+  // Mirror the exact prelaunch text-length rule; it still applies to holds.
+  const description=html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
+  assert.ok(description.length>=80 && description.length<=160);
+  assert.match(description,prefix?/does not mean the event has been cancelled/:/لا يعني هذا التنبيه أنها أُلغيت/);
+  assert.match(description,prefix?/browse other events on EventLive/:/تصفح فعاليات أخرى على EventLive/);
   assert.match(html,/IBM Plex Sans Arabic/);
   assert.match(html, prefix ? /lang="en-SA" dir="ltr"/ : /lang="ar-SA" dir="rtl"/);
   assert.doesNotMatch(html,/STALE EVENT DATA|\.ics|\.json|maps|calendar|visitsaudi|booking|registration/i);

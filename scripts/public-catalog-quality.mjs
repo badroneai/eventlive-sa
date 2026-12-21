@@ -99,6 +99,11 @@ function confirmedPdf(r){
   const ex=exceptions.get(r.id);
   return ex&&sourceKey(ex.evidence)===sourceKey(r.evidence_url)&&r.city===ex.city&&r.program_outline?.source_method===ex.method;
 }
+export function legacyPdfPublicHoldReason(record) {
+  return isLegacyPdfRecord(record) && !confirmedPdf(record)
+    ? 'quality-legacy-pdf-needs-event-specific-evidence'
+    : '';
+}
 const falsifiedPdfCity = new Map([
   ['الاحساء','Al Ahsa'],['العلا','AlUla'],['طنطورة','AlUla'],['الرياض','Riyadh'],['جدة','Jeddah'],['ابها','Aseer'],['عسير','Aseer'],['الطائف','Taif'],['الباحة','Al Baha']
 ]);
@@ -153,7 +158,8 @@ export function projectPublicCatalogQuality(input) {
       || parsedTime(raw.ends_at)!==parsedTime(window.endsAt))){
       hold(raw,group,'quality-reviewed-window-changed',{evidence:action.confirmedSource});continue;
     }
-    if(legacy&&!proof){hold(raw,group,'quality-legacy-pdf-needs-event-specific-evidence',{possible_city:citySignal||null});continue;}
+    const pdfHoldReason=legacyPdfPublicHoldReason(raw);
+    if(pdfHoldReason){hold(raw,group,pdfHoldReason,{possible_city:citySignal||null});continue;}
     if(rv&&raw.city&&raw.city!==rv.city&&!CITY_ONLY.has(publicNameKey(raw.city))){
       hold(raw,group,'quality-venue-city-disagreement',{registered_city:rv.city,observed_city:raw.city,evidence:rv.source});continue;
     }
