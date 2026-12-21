@@ -134,6 +134,9 @@ const TITLE_TEMPLATES = [
 ];
 
 const AUTHORED_TITLES = new Map([
+  ['EventLive | فعاليات السعودية الآن', 'Saudi events happening now'],
+  ['EventLive | فعاليات السعودية مباشرة', 'Live events across Saudi Arabia'],
+  ['فعاليات اليوم | EventLive', "Today's events"],
   ['EventLive | لماذا يعرض EventLive الفعاليات المنتهية؟', 'Why EventLive Shows Completed Events'],
   ['EventLive | منهجية مصادر EventLive والتحقق', 'EventLive Source and Verification Methodology'],
   ['EventLive | دليل الدورات التقنية والأونلاين في السعودية', 'Guide to Technical and Online Courses in Saudi Arabia'],

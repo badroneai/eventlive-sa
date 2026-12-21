@@ -723,7 +723,7 @@ function eventsForWindow(events = [], referenceMs, hours) {
 function formatDate(value) {
   const date = dateValue(value);
   if (!date) return 'لم يحدد الوقت';
-  return new Intl.DateTimeFormat('ar-SA', {
+  return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', {
     dateStyle: 'medium',
     timeStyle: 'short',
     timeZone: 'Asia/Riyadh'
@@ -734,7 +734,7 @@ function formatEventDate(event, value = event.starts_at) {
   if (hasSourcedClock(event)) return formatDate(value);
   const date = dateValue(value);
   if (!date) return 'لم يحدد الوقت';
-  return new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(date);
+  return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(date);
 }
 
 function absoluteUrl(relativePath = '') {
@@ -8790,6 +8790,20 @@ function isHomeFile(filePath = '') {
   return path.relative(distDir, filePath).replace(/\\/g, '/') === 'index.html';
 }
 
+// The authored Arabic homepage title is the one used for search and shares.
+// Deriving both cards from the title makes repeat builds idempotent.
+function normalizeHomeShareTitles(html) {
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
+  const title = head?.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+  if (!title) return html;
+  const content = escapeHtml(unescapeHtml(title));
+  const updated = head.replace(/<meta\b[^>]*>/gi, tag => {
+    if (!/\s(?:property=(["'])og:title\1|name=(["'])twitter:title\2)(?=[\s/>])/i.test(tag)) return tag;
+    return tag.replace(/(\scontent=)(["'])(.*?)\2/i, (_match, prefix) => `${prefix}"${content}"`);
+  });
+  return html.replace(head, () => updated);
+}
+
 function stripStandaloneWebSiteJsonLd(html, filePath) {
   return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (match, source) => {
     try {
@@ -9178,7 +9192,7 @@ function decorateBrandHtml(html, filePath) {
     next = next.replace(/<\/footer>/i, `<nav class="footer-links" aria-label="روابط الثقة"><a href="./saudi-events-insights.html">نبض الفعاليات</a><a href="./about.html">عن المنصة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./source-rights.html">حقوق المصادر</a></nav></footer>`);
   }
   if (isHomeFile(filePath)) {
-    return attachScene(next, events.filter(e => !eventHasEnded(e, Date.parse(buildAt))).map(projectScene), 'home', { now: Date.parse(buildAt) });
+    return attachScene(normalizeHomeShareTitles(next), events.filter(e => !eventHasEnded(e, Date.parse(buildAt))).map(projectScene), 'home', { now: Date.parse(buildAt) });
   }
   if (path.dirname(filePath) === eventsDir && next.includes('<body class="event-detail">')) {
     const row = sceneBySlug.get(path.basename(filePath, '.html').normalize('NFC'));

@@ -1121,10 +1121,9 @@ function isRedirectStubPath(relativePath) {
   return LEGACY_REDIRECT_PAGES.has(normalized) || movedEventPages.has(normalized);
 }
 
-// hreflang stays self-referential (this Arabic page's English twin is still
-// THIS page under /en/), but the canonical must survive updateSeo(): a
-// redirect stub or a duplicate event record points somewhere else on BOTH
-// surfaces, and rewriting it to self here would undo that.
+// Both redirect stubs and duplicate records point to the canonical page
+// in their own locale. The language switch still takes visitors to the
+// exact translated route, even when its head omits hreflang.
 function canonicalUrls(relativePath) {
   const normalized = String(relativePath).normalize('NFC');
   const target = canonicalEventPage(normalized)
@@ -1148,7 +1147,8 @@ function updateSeo($, relativePath, locale) {
   const canonical = locale === 'en-SA' ? canonicalPair.enUrl : canonicalPair.arUrl;
   $('link[rel="canonical"]').attr('href', canonical);
   $('link[rel="alternate"][hreflang]').remove();
-  if (!isRedirectStubPath(relativePath)) {
+  const isSelfCanonical = canonicalPair.arUrl === arUrl && canonicalPair.enUrl === enUrl;
+  if (isSelfCanonical && !isRedirectStubPath(relativePath)) {
     $('head').append(`<link rel="alternate" hreflang="ar-SA" href="${arUrl}" />`);
     $('head').append(`<link rel="alternate" hreflang="en-SA" href="${enUrl}" />`);
     $('head').append(`<link rel="alternate" hreflang="x-default" href="${arUrl}" />`);
@@ -1745,7 +1745,9 @@ function prepareEnglish(arabicHtml, relativePath) {
 function translateSourceAttributionLabels(html = '') {
   return html
     .replace(/رابط المصدر الرسمي:/g, 'Official source link:')
-    .replace(/المصدر الرسمي:/g, 'Official source:');
+    .replace(/المصدر الرسمي:/g, 'Official source:')
+    // Structured program highlights use the shorter platform-owned label.
+    .replace(/(<li(?:\s[^>]*)?>\s*)رابط المصدر:(?=\s*https?:\/\/)/g, '$1Source link:');
 }
 
 function translateCatalog() {
@@ -1874,6 +1876,7 @@ function writeEnglishManifest() {
   const shortcutLabels = {
     'أقرب جدول حي': 'Nearest live schedule',
     'الجدول الحي': 'Live schedule',
+    'فعاليات اليوم': "Today's events",
     'الآن': 'Now',
     'التحديثات الحية': 'Live updates',
     'التحديثات': 'Updates',
