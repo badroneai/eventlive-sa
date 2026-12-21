@@ -88,6 +88,7 @@ body.events-browse .status-center{margin-top:16px}
 body.events-browse .status-board{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.events-browse .live-alert-center[hidden]{display:none}
 body.events-browse .trust{margin-top:16px}
+body.events-browse .ev-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:980px){
  body.events-browse .toolbar{grid-template-columns:minmax(0,1fr) auto;gap:8px}
  body.events-browse .filter-drawer{grid-column:auto}
@@ -148,6 +149,8 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
         const image = String(event.image_url || '');
         const generated = image.includes('/assets/event-covers/');
         const badge = status.key === 'live' ? '<span class="ev-badge status-live">' + escapeHTML(status.label) + '</span>' : (ended ? '<span class="ev-badge status-ended">' + escapeHTML(status.label) + '</span>' : (status.key === 'ongoing' ? '<span class="ev-badge">' + escapeHTML(status.label) + '</span>' : ''));
+        // The cover is aria-hidden (decorative); the status stays readable for screen readers in the body.
+        const statusSr = (status.key === 'live' || status.key === 'ongoing' || ended) ? '<span class="ev-sr">' + escapeHTML(status.label) + ' · </span>' : '';
         const cover = '<a class="ev-media' + (image ? '' : ' noimg') + (generated ? ' gen' : '') + '" href="' + escapeHTML(detailHref) + '" tabindex="-1" aria-hidden="true">' +
           eventDatePillHtml(event, ended) + badge +
           (image ? '<img src="' + escapeHTML(image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.remove();" />' : '') +
@@ -158,7 +161,7 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
           cover +
           '<div class="ev-body"><div class="ev-where"><a href="' + escapeHTML(event.city_url || './events.html') + '">' + escapeHTML(city) + '</a>' + (venue ? ' · ' + escapeHTML(venue) : '') + '</div>' +
           '<h3 dir="auto"><a href="' + escapeHTML(detailHref) + '">' + escapeHTML(event.title) + '</a></h3>' +
-          '<div class="ev-when">' + escapeHTML(whenText) + '</div>' +
+          '<div class="ev-when">' + statusSr + escapeHTML(whenText) + '</div>' +
           '<div class="ev-chips">' + chips + '</div>' +
           '<div class="ev-actions"><a class="primary" href="' + escapeHTML(detailHref) + '">' + UI.details + '</a>' + calendar +
           '<button type="button" class="ev-ico ev-save" data-save-event="' + escapeHTML(event.id) + '" aria-label="' + UI.save + '" aria-pressed="false" title="' + UI.save + '">${SAVE_SVG}</button></div></div>' +
@@ -257,6 +260,8 @@ export function redesignEventsPage(html, { cityLinks, categoryLinks }) {
   js = js.replace(/controls\.loadMore\.textContent = 'عرض المزيد \(' \+ Math\.min\(pageSize, rows\.length - visibleRows\.length\) \+ '\)';/, "controls.loadMore.textContent = UI.more + ' (' + Math.min(pageSize, rows.length - visibleRows.length) + ')';");
   // filter drawer label + no node shuffling on mobile (A)
   js = js.replace("summary.textContent = activeCount ? 'تصفية وترتيب (' + activeCount + ')' : 'تصفية وترتيب';", "summary.textContent = activeCount ? UI.filter + ' (' + activeCount + ')' : UI.filter;\n      const dateText = document.getElementById('dateText');\n      if (dateText) { dateText.textContent = controls.day.value ? fmtDay(controls.day.value + 'T12:00:00+03:00') : UI.pick; dateText.parentNode.classList.toggle('has-value', Boolean(controls.day.value)); }");
+  // The filter overlay starts at 980px (CSS), so the drawer's collapse and outside-tap close follow the same breakpoint.
+  js = swapAll(js, "window.matchMedia('(max-width: 680px)')", "window.matchMedia('(max-width: 980px)')");
   js = js.replace(/function prioritizeCatalogOnMobile\(\) \{[\s\S]*?\n    \}\n/, "function prioritizeCatalogOnMobile() {\n      if (mobileCatalogQuery.matches && filterDrawer) filterDrawer.removeAttribute('open');\n    }\n");
   // status center: drop internal ops counters + the third ops card (A)
   js = js.replace(/ongoingRows\.length \+ ' برنامج جارٍ \| ' \+\s*actionableRows\.length \+ ' تحتاج تفعيل جدول حي';/, "ongoingRows.length + ' برنامج جارٍ';");
