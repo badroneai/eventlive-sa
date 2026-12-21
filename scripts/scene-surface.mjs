@@ -174,6 +174,9 @@ export function detailPage(page, row, en, now = Date.now()) {
   // its source, size and priority are set here, as the script used to do.
   page = page.replace(/<div class="event-hero-media"><img class="cover" ([^>]*?)>/, (m, attrs) => {
     const alt = /\balt="[^"]*"/.exec(attrs)?.[0] || 'alt=""';
+    // An unrecognised source stays exactly as the generator wrote it (inert text).
+    const own = /\bsrc="(?:\.\.?)?\/?(?:\.\.\/)?assets\/(?:event-covers|scene\/covers)\//.test(attrs) || /\bsrc="\/assets\/(?:scene\/covers|event-covers)\//.test(attrs);
+    if (!row.photo && !own) return m;
     return `<div class="event-hero-media"><img class="cover" src="${esc(row.cover)}" ${alt} width="960" height="540" fetchpriority="high" data-backup="${esc(row.fallback)}">`;
   });
   if (!/class="scd-save"/.test(page)) {

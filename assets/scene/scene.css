@@ -316,3 +316,4 @@ html[data-scene=home] .trust-band :is(p,small){color:var(--sc-sub)!important}
 /* Legacy cards would pull two more webfonts; the scene face covers them. */
 html[data-scene=home] body :where(*){font-family:var(--sc-font)}
 html[data-scene=home] main>.sc-extra:not(.sc-ph){content-visibility:auto;contain-intrinsic-size:auto calc(260px + 46vw)}
+html[data-scene=home] main .card:not(.sc-card) h3 a{color:var(--sc-ink)!important}
