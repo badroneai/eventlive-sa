@@ -3,6 +3,8 @@
 // so the first paint is already the final layout, with or without JavaScript.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { riyadhDateKey } from './riyadh-date-utils.mjs';
 import { LIVE_CLAIM_MAX_WINDOW_HOURS, SOURCED_TIME_PRECISION } from './event-kind-utils.mjs';
 
@@ -41,6 +43,23 @@ export function pickHero(rows, now, en = false) {
   return [...live, featured, ...upcoming, ...pool].filter(Boolean)[0]?.e || null;
 }
 
+// The first-screen photo is shown at most ~1200px wide. Serve a resized copy of
+// the same published photo (generated into dist at build, never committed); fall
+// back to the original if the tool is unavailable.
+export function heroImage(e) {
+  const m = /^\/assets\/event-images\/([\p{L}\p{N}_.-]+)\.(?:jpe?g|png|webp|avif)$/iu.exec(e?.cover || '');
+  if (!m || !e.photo) return e?.cover || '';
+  const dist = path.join(process.cwd(), 'dist');
+  const out = path.join(dist, 'assets', 'scene', 'hero', m[1] + '.jpg');
+  if (!fs.existsSync(out)) {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    const code = 'import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert("RGB")\nim.thumbnail((1200,1200))\nim.save(sys.argv[2],quality=72,optimize=True,progressive=True)';
+    const r = spawnSync('python3', ['-I', '-c', code, path.join(dist, e.cover), out], { timeout: 30000 });
+    if (r.status !== 0 || !fs.existsSync(out)) return e.cover;
+  }
+  return '/assets/scene/hero/' + m[1] + '.jpg';
+}
+
 export function heroHtml(e, en) {
   if (!e) return '';
   const prefix = en ? '/en/' : '/';
@@ -52,7 +71,7 @@ export function heroHtml(e, en) {
   const label = (en ? 'Save ' : 'حفظ ') + title;
   const url = prefix + 'events/' + encodeURIComponent(e.slug) + '.html';
   return `<div class="sc-lens sc-lens-static" data-sc-hero="${esc(e.slug)}"><div class="sc-reel">` +
-    `<img src="${esc(e.cover)}" data-backup="${esc(e.fallback)}" width="960" height="540" alt="" decoding="async" fetchpriority="high">` +
+    `<img src="${esc(heroImage(e))}" data-backup="${esc(e.fallback)}" width="960" height="540" alt="" decoding="async" fetchpriority="high">` +
     `<div class="sc-copy"><div class="sc-state" data-live="false" role="status"></div>` +
     `<h2 dir="auto" class="${title.length > 22 ? 'sc-long' : ''}">${esc(title)}</h2>` +
     `<div class="sc-facts"><span>${icon('date', 16)}${span}</span>${city ? `<span>${icon('pin', 16)}${esc(city)}</span>` : ''}</div>` +

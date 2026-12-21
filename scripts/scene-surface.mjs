@@ -4,7 +4,7 @@ import path from 'node:path';
 import { riyadhDateKey } from './riyadh-date-utils.mjs';
 import { LIVE_CLAIM_MAX_WINDOW_HOURS, SOURCED_TIME_PRECISION } from './event-kind-utils.mjs';
 import { tantoraEnglish } from './tantora-source-correction.mjs';
-import { clock, detailShell, esc, heroHtml, icon, pickHero, EXTRA_PLACEHOLDER } from './scene-static.mjs';
+import { clock, detailShell, heroImage, esc, heroHtml, icon, pickHero, EXTRA_PLACEHOLDER } from './scene-static.mjs';
 
 // Display translations for literal English names in the Arabic feed.
 const arabicNames = new Map([
@@ -78,7 +78,7 @@ export function sceneRecord(e, titleEn, translated = {}) {
 export function preloadHtml(cover, en) {
   const font = f => `<link rel="preload" as="font" type="font/woff2" href="/assets/scene/${f}.woff2" crossorigin>`;
   return '<!--sc:preload-->' + (cover ? `<link rel="preload" as="image" href="${cover}" fetchpriority="high">` : '') +
-    font('manrope-latin') + (en ? '' : font('readex-pro') + font('alexandria')) + '<!--/sc:preload-->';
+    font('manrope-latin') + '<!--/sc:preload-->';
 }
 
 // Keep only what the clock can still use after the build instant: sessions that
@@ -134,7 +134,7 @@ export function attachScene(html, data, surface = Array.isArray(data) ? 'home' :
   let cover = '';
   if (surface === 'home') {
     const first = pickHero(data, now, false);
-    cover = first?.cover || '';
+    cover = heroImage(first);
     page = page.replace(/<section class="hero">/, m => m + '<!--sc:hero-->' + heroHtml(first, false) + '<!--/sc:hero-->')
       .replace(/<main class="wrap">/, m => m + '<!--sc:extra-->' + EXTRA_PLACEHOLDER + '<!--/sc:extra-->');
   } else if (detail) {
@@ -211,7 +211,7 @@ export function sceneEnglishEnd(html, scene) {
   if (scene.surface === 'home') {
     const first = pickHero(scene.rows, scene.now, true);
     html = put('hero', heroHtml(first, true));
-    return html.replace(/<!--sc:preload-->[\s\S]*?<!--\/sc:preload-->/, () => preloadHtml(first?.cover || '', true));
+    return html.replace(/<!--sc:preload-->[\s\S]*?<!--\/sc:preload-->/, () => preloadHtml(heroImage(first), true));
   }
   const row = scene.rows[0];
   if (!row) return html;

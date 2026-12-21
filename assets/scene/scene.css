@@ -313,3 +313,6 @@ html[data-scene=home] main>:is(.h-section,.ongoing-strip,.trust-band):not(.sc-ex
 html[data-scene=home] :is(.ongoing-strip p,.ongoing-strip .om,.ongoing-strip small){color:var(--sc-sub)!important}
 html[data-scene=home] .trust-band :is(strong,span,p,a,small){color:var(--sc-ink)!important}
 html[data-scene=home] .trust-band :is(p,small){color:var(--sc-sub)!important}
+/* Legacy cards would pull two more webfonts; the scene face covers them. */
+html[data-scene=home] body :where(*){font-family:var(--sc-font)}
+html[data-scene=home] main>.sc-extra:not(.sc-ph){content-visibility:auto;contain-intrinsic-size:auto calc(260px + 46vw)}

@@ -14,7 +14,9 @@
 
   function day(ms = Date.now()) {
     if (!Number.isFinite(ms) || !Number.isFinite(new Date(ms).getTime())) return '';
-    return policy.day ? policy.day(ms) : calendar.format(ms);
+    // Riyadh is a fixed UTC+3 (no daylight saving), so the calendar day is plain
+    // arithmetic: identical to the Intl key, and far cheaper in the hot loops.
+    return new Date(ms + 10800000).toISOString().slice(0, 10);
   }
 
   // Public timestamps carry the KSA offset. Reject invalid dates that

@@ -135,6 +135,7 @@
   // The build already paints the first slide as plain HTML. Keep its image element
   // when the same slide is chosen, so the hero never repaints.
   let paintedImg = one('.sc-lens-static .sc-reel > img',hero);
+  const paintedSlug = one('.sc-lens-static',hero)?.dataset.scHero;
   hero.replaceChildren(lens,filters,drawer);
   if (location.hash==='#search') one('#homeSearch')?.focus();
   const cue = document.createElement('div');
@@ -189,7 +190,7 @@
     return (day(from(e))===day(to(e)) ? '' : t('حتى ','Until ')) + date(to(e));
   };
   function picture(e,hero=false) {
-    return `<img src="${esc(e.cover)}" data-backup="${esc(e.fallback)}" width="960" height="540" alt="" decoding="async" ${hero?'fetchpriority="high"':'loading="lazy"'}>`;
+    return `<img src="${esc(e.cover)}" data-backup="${esc(e.fallback)}" width="960" height="540" alt="" decoding="async" ${hero?'fetchpriority="high"':'loading="lazy" fetchpriority="low"'}>`;
   }
   document.addEventListener('error',ev => {
     const img = ev.target;
@@ -223,7 +224,8 @@
       <div class="sc-actions"><a class="sc-go" href="${url(e)}">${t('اكتشف الفعالية','Explore event')}${icon('next',18)}</a>${heart(e)}</div>
       </div>`;
     const img = one('img',reel);
-    if (paintedImg && img && paintedImg.getAttribute('src')===img.getAttribute('src')) {
+    if (paintedImg && img && paintedSlug===e.slug) {
+      paintedImg.dataset.backup = e.fallback;
       img.replaceWith(paintedImg);
     }
     paintedImg = null;
@@ -334,6 +336,28 @@
     for (const shelf of shelves) shelf.hidden = filtering;
     all('.ongoing-strip',main).forEach(s=>s.hidden=filtering);
   }
+  let tilesDone = false;
+  function refreshTiles(now) {
+    for (const {e,tile,slot,end} of tiles) {
+      if (['cancelled','postponed'].includes(e.s.kind)) {
+        tile.hidden = true;
+        continue;
+      }
+      const stamp = [day(now),e.s.kind,e.s.start,e.s.end,now>=end].join('|');
+      if (tile.dataset.sceneStamp===stamp) continue;
+      tile.dataset.sceneStamp=stamp;
+      tile.classList.add('sc-card');
+      let shown = null;
+      if (Number.isFinite(slot)) {
+        const current = e.s.live && e.s.start===slot && e.s.end===end;
+        if (!current) {
+          const at = state(e,slot);
+          shown = at.live && at.start===slot && at.end===end ? at : {start:null,end:null};
+        }
+      }
+      tile.innerHTML=contents(e,now,shown,Number.isFinite(slot) ? day(slot) : '');
+    }
+  }
   function unique(rows) { return [...new Set(rows)]; }
   let timer;
   function update(reset=false) {
@@ -414,28 +438,22 @@
         all('.h-section-head p,.more-link',shelf).forEach(node=>node.hidden=true);
       }
     }
-    for (const {e,tile,slot,end} of tiles) {
-      if (['cancelled','postponed'].includes(e.s.kind)) {
-        tile.hidden = true;
-        continue;
-      }
-      const stamp = [day(now),e.s.kind,e.s.start,e.s.end,now>=end].join('|');
-      if (tile.dataset.sceneStamp===stamp) continue;
-      tile.dataset.sceneStamp=stamp;
-      tile.classList.add('sc-card');
-      let shown = null;
-      if (Number.isFinite(slot)) {
-        const current = e.s.live && e.s.start===slot && e.s.end===end;
-        if (!current) {
-          const at = state(e,slot);
-          shown = at.live && at.start===slot && at.end===end ? at : {start:null,end:null};
-        }
-      }
-      tile.innerHTML=contents(e,now,shown,Number.isFinite(slot) ? day(slot) : '');
-    }
+    // The shelves sit below the first screen: restyle them once the first paint
+    // and the hero are done, so they never add to the load-time main-thread work.
+    if (!tilesDone) {
+      tilesDone = true;
+      // On the first sign of use (scroll, touch, key) or after a pause, whichever comes first.
+      const go = () => {
+        for (const type of ['scroll','pointerdown','keydown','touchstart']) removeEventListener(type,go,true);
+        clearTimeout(late);
+        refreshTiles(Date.now());
+      };
+      const late = setTimeout(go,6000);
+      for (const type of ['scroll','pointerdown','keydown','touchstart']) addEventListener(type,go,{capture:true,passive:true,once:true});
+    } else refreshTiles(now);
     timer=setTimeout(()=>update(),Math.max(0,nextTick-Date.now()));
   }
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) update();});
-  window.addEventListener('pageshow',()=>update());
+  window.addEventListener('pageshow',e=>{if (e.persisted) update();});
   update();
 })();
