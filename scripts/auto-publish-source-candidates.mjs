@@ -14,6 +14,7 @@ import { distinctiveTitleTokens, passesImageIdentityGate } from './image-identit
 import { isLiveScheduleReady, liveReadySessionCount } from './live-ready-utils.mjs';
 import { reconcileCatalogSessionWindows, reconcileSessionWindow } from './event-session-window.mjs';
 import { nonEventReason } from './non-event-record.mjs';
+import { legacyPdfPublicHoldReason } from './public-catalog-quality.mjs';
 import { ensureDir, exists, readJson, rel, root, writeJson } from './program-lifecycle-utils.mjs';
 
 const candidatesPath = process.env.EVENTLIVE_SOURCE_CANDIDATES_FILE
@@ -1051,6 +1052,15 @@ function main() {
     }
 
     const event = catalogEventFromCandidate(candidate, existingIds);
+    // Do not create/count a new promotion the public build must refuse.
+    // Check the projected row: its ID and independently reviewed provenance
+    // must match the very same rule the public build uses.
+    const publicHold = legacyPdfPublicHoldReason(event);
+    if (publicHold) {
+      existingIds.delete(event.id);
+      blocked.push({ candidate_id: candidate.id, title: candidate.title, reason: publicHold });
+      return candidate;
+    }
     catalogEvents.push(event);
     catalogByMatch.set(candidateMatchKey(event), event);
     catalogByLooseMatch.set(candidateLooseMatchKey(event), event);
