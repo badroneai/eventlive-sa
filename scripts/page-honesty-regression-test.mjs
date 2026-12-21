@@ -28,6 +28,15 @@ const engineFacing = [];
 
 for (const dir of dirs) {
   assert.equal(fs.existsSync(dir), true, `${dir} must exist; run npm run build first`);
+  // A date-only endDate ("2026-12-21") means the whole Riyadh day, the same rule
+  // eventHasEnded() applies to a defaulted hour in generate-site.mjs. new Date()
+  // reads it as 00:00 UTC (03:00 Riyadh), which called an event finished while
+  // its evening session was still ahead and failed the daily sync on 2026-12-21.
+  const endDateMs = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? Date.parse(`${value}T23:59:59.999+03:00`)
+    : new Date(value).getTime());
+  assert.ok(endDateMs('2026-12-21') > Date.parse('2026-12-21T20:00:00+03:00'), 'date-only endDate must cover the whole Riyadh day');
+  assert.equal(endDateMs('2026-12-21T20:00:00+03:00'), Date.parse('2026-12-21T20:00:00+03:00'), 'a timed endDate is read as written');
   for (const name of fs.readdirSync(dir)) {
     if (!name.endsWith('.html')) continue;
     const html = fs.readFileSync(path.join(dir, name), 'utf8');
@@ -37,7 +46,7 @@ for (const dir of dirs) {
     // 2026-08-25 while its sessions run to 2026-12-29), and reading ends_at alone
     // calls a live recurring event finished. Same rule as effectiveEventEnd() in
     // generate-site.mjs, so the gate and the generator cannot disagree.
-    const endDates = [...html.matchAll(/"endDate":\s*"([^"]+)"/g)].map((match) => new Date(match[1]).getTime()).filter(Number.isFinite);
+    const endDates = [...html.matchAll(/"endDate":\s*"([^"]+)"/g)].map((match) => endDateMs(match[1])).filter(Number.isFinite);
     if (!endDates.length) continue;
     const endDate = new Date(Math.max(...endDates)).toISOString();
     scanned += 1;
