@@ -1,0 +1,43 @@
+{
+  "status": "review-only",
+  "contextual": [
+    {
+      "source": "الفعالية",
+      "preferred_en": "the event",
+      "when": "A scheduling subject, an event label, or event details, names or venue explicitly establish the event sense.",
+      "never": "Do not add a bare global dictionary mapping. In research, safety, medicine or performance, effectiveness can be correct."
+    },
+    {
+      "source": "الفعالية:",
+      "preferred_en": "Event:",
+      "when": "A leading structured catalog label, matched as a complete field prefix.",
+      "never": "Do not apply inside quotations or ordinary narrative."
+    }
+  ],
+  "protected_name_proposals": [
+    {
+      "source": "ابن بطوطة",
+      "preferred_en": "Ibn Battuta",
+      "status": "already present; preserve",
+      "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+    },
+    {
+      "source": "طوني أبو جودة",
+      "preferred_en": "Tony Abou Jaoude",
+      "status": "propose full-name mapping only; name corroborated on event listing, date/edition must be checked separately",
+      "source_url": "https://grintahub.com/en/events/tony-abou-jaoude-live-in-riyadh"
+    },
+    {
+      "source": "قرية آل ينفع",
+      "preferred_en": "Al Yanfa Heritage Village",
+      "status": "propose exact place mapping, not family prefix mapping",
+      "source_url": "https://www.visitsaudi.com/en/destinations/aseer/attractions/al-yanfaa"
+    }
+  ],
+  "source_ocr": [
+    {"suspect": "يف", "read_as": "في"},
+    {"suspect": "خالل", "read_as": "خلال"},
+    {"suspect": "عىل", "read_as": "على"}
+  ],
+  "ocr_rule": "Confirm the exact word in the underlying PDF, organizer page or prior clean AR text. Do not rewrite cache source strings globally. A corrected source has a different cache key and may already have correct reviewed English."
+}

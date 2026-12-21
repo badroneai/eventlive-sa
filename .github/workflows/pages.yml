@@ -34,6 +34,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Block unsafe published translations
+        run: npm run test:translation-guard
+
       - name: Verify bilingual site contract
         run: |
           npm run test:i18n-contract

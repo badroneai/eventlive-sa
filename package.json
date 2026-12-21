@@ -292,7 +292,11 @@
     "test:held-event-routes": "node scripts/held-event-routes-test.mjs",
     "test:public-event-directions": "node scripts/public-event-directions-test.mjs",
     "test:public-catalog-quality": "node scripts/public-catalog-quality-audit.mjs . \"$(mktemp -d)\"",
+<<<<<<< HEAD
     "ci:site-gates": "npm run test:weekend && npm run test:public-catalog-quality && npm run test:held-event-routes && npm run test:public-event-directions && npm run test:home-data && npm run test:card-covers && npm run test:brand && npm run test:site-design-coverage && npm run test:cities-index && npm run test:city-places && npm run test:categories-index && npm run test:audiences-index && npm run test:feeds && npm run test:live-runtime-clock && npm run test:lightweight-utility-pages && npm run test:screen-fallback && npm run test:public-transparency-feeds && npm run test:owner-status && npm run test:public-dedupe && npm run test:multi-event-document-build && npm run test:public-demo-isolation && npm run test:session-xss && npm run test:url-attribute-xss && npm run test:trust-transparency && npm run test:events-shell && npm run test:event-detail && npm run test:event-agenda-ui && npm run test:facet-pages && npm run test:search-authority && npm run test:search-crawler-evidence && npm run test:production-domain && npm run test:organizers && npm run test:regions-coverage && npm run test:readiness-trust && npm run test:duration-label && npm run test:today-hero && npm run test:site-launch-sweep && npm run test:translation-queue-hygiene && npm run test:publish-gate-drift && npm run test:session-window && npm run test:hayy-year-integrity && npm run test:non-event-publication && npm run test:jev-quality-reporter && npm run test:agent-leads-intake",
+=======
+    "ci:site-gates": "npm run test:translation-guard && npm run test:public-catalog-quality && npm run test:held-event-routes && npm run test:public-event-directions && npm run test:home-data && npm run test:card-covers && npm run test:brand && npm run test:site-design-coverage && npm run test:cities-index && npm run test:city-places && npm run test:categories-index && npm run test:audiences-index && npm run test:feeds && npm run test:live-runtime-clock && npm run test:lightweight-utility-pages && npm run test:screen-fallback && npm run test:public-transparency-feeds && npm run test:owner-status && npm run test:public-dedupe && npm run test:multi-event-document-build && npm run test:public-demo-isolation && npm run test:session-xss && npm run test:url-attribute-xss && npm run test:trust-transparency && npm run test:events-shell && npm run test:event-detail && npm run test:event-agenda-ui && npm run test:facet-pages && npm run test:search-authority && npm run test:search-crawler-evidence && npm run test:production-domain && npm run test:organizers && npm run test:regions-coverage && npm run test:readiness-trust && npm run test:duration-label && npm run test:today-hero && npm run test:site-launch-sweep && npm run test:translation-queue-hygiene && npm run test:publish-gate-drift && npm run test:session-window && npm run test:hayy-year-integrity && npm run test:non-event-publication && npm run test:jev-quality-reporter && npm run test:agent-leads-intake",
+>>>>>>> origin/main
     "test:readiness-trust": "node scripts/readiness-trust-regression-test.mjs",
     "test:trust-transparency": "node scripts/trust-transparency-regression-test.mjs",
     "test:live-operational-feeds": "node scripts/live-operational-feeds-regression-test.mjs",
@@ -302,6 +306,7 @@
     "test:home-month-calendar": "node scripts/home-month-calendar-regression-test.mjs",
     "test:multiday-card": "node scripts/multiday-card-regression-test.mjs",
     "test:mt-glossary": "node scripts/mt-glossary-regression-test.mjs",
+    "test:translation-guard": "node scripts/published-translation-guard-test.mjs && node scripts/published-translation-guard.mjs",
     "test:translation-queue-hygiene": "node scripts/translation-queue-hygiene-regression-test.mjs",
     "test:ksa-egress": "node scripts/ksa-egress-regression-test.mjs",
     "test:bot-challenge-detection": "node scripts/bot-challenge-detection-regression-test.mjs"
@@ -321,6 +326,7 @@
   "overrides": {
     "cheerio": {
       "css-what": "8.1.0"
-    }
+    },
+    "parse5": "8.1.1"
   }
 }
