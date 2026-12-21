@@ -7722,7 +7722,9 @@ function patchEventsBrowsePage(events) {
   for (const definition of CATEGORY_TAXONOMY) {
     for (const alias of [definition.key, ...(definition.aliases || [])]) {
       const aliasKey = String(alias || '').trim().toLowerCase();
-      if (aliasKey && !categoryMap[aliasKey]) categoryMap[aliasKey] = definition.label_ar;
+      // Latin aliases only: an Arabic raw category already reads in Arabic, and an Arabic KEY would ship
+      // inside the English page's script (the localizer maps values, not keys; en-surface-sweep gate).
+      if (aliasKey && !/[\u0600-\u06FF]/.test(aliasKey) && !categoryMap[aliasKey]) categoryMap[aliasKey] = definition.label_ar;
     }
   }
 
