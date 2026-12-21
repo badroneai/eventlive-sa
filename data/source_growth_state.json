@@ -1,33 +1,7 @@
 {
   "schema": "eventlive.source-growth-state.v1",
-  "generated_at": "2026-11-30T12:27:42.998Z",
+  "generated_at": "2026-12-20T23:17:08.647Z",
   "runs": [
-    {
-      "run_id": "2026-08-12T02:49:20.210Z",
-      "generated_at": "2026-08-12T03:01:38.683Z",
-      "collected_at": "2026-08-12T02:49:20.210Z",
-      "catalog_active_rows": 747,
-      "catalog_ended_rows": 762,
-      "public_events": 1487,
-      "candidates_discovered": 315,
-      "new_active_candidates": 19,
-      "new_ended_events": 0,
-      "published_new": 6,
-      "linked_existing": 557,
-      "blocked_remaining": 38,
-      "sources_attempted": 24,
-      "productive_sources": 21,
-      "collector_errors": 1,
-      "lost_published_output": false,
-      "missing_published_ids": [],
-      "published_ids_checked": 6,
-      "publish_report_correlated": true,
-      "measurement_integrity": "ok",
-      "public_delta": null,
-      "catalog_delta": null,
-      "no_growth_streak": 0,
-      "status": "degraded"
-    },
     {
       "run_id": "2026-08-12T07:56:56.504Z",
       "generated_at": "2026-08-12T08:08:13.641Z",
@@ -49,10 +23,10 @@
       "published_ids_checked": 6,
       "publish_report_correlated": true,
       "measurement_integrity": "ok",
-      "public_delta": 0,
-      "catalog_delta": 0,
-      "no_growth_streak": 1,
-      "status": "healthy"
+      "public_delta": null,
+      "catalog_delta": null,
+      "no_growth_streak": 0,
+      "status": "baseline"
     },
     {
       "run_id": "2026-08-12T13:53:29.262Z",
@@ -3277,6 +3251,36 @@
       "catalog_delta": 10,
       "no_growth_streak": 0,
       "status": "degraded"
+    },
+    {
+      "run_id": "2026-12-20T22:57:56.963Z",
+      "generated_at": "2026-12-20T23:17:08.647Z",
+      "collected_at": "2026-12-20T22:57:56.963Z",
+      "catalog_active_rows": 1416,
+      "catalog_ended_rows": 762,
+      "public_events": 1935,
+      "candidates_discovered": 142,
+      "new_active_candidates": 107,
+      "new_ended_events": 0,
+      "published_new": 33,
+      "linked_existing": 185,
+      "blocked_remaining": 36,
+      "sources_attempted": 48,
+      "productive_sources": 15,
+      "collector_errors": 7,
+      "lost_published_output": true,
+      "collapsed_published_ids": [],
+      "persistence_severity": "partial",
+      "missing_published_ids": [
+        "event-مكونات-البخور (quality-legacy-pdf-needs-event-specific-evidence)"
+      ],
+      "published_ids_checked": 33,
+      "publish_report_correlated": true,
+      "measurement_integrity": "ok",
+      "public_delta": -180,
+      "catalog_delta": 30,
+      "no_growth_streak": 1,
+      "status": "critical-persistence-gap"
     }
   ]
 }

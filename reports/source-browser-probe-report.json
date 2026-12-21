@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:56:37.836Z",
+  "generated_at": "2026-12-20T22:48:24.223Z",
   "source_registry": "data/source_registry.json",
   "collection_report": "reports/source-collection-report.json",
   "output_dir": "data/raw/browser-probes",
@@ -16,16 +16,16 @@
   "methodology": "Browser-level probe inspired by cafe platform work: classify fetchability, hydration payloads, network APIs, structured HTML, rendered DOM, and policy-protected lanes before writing extractors.",
   "totals": {
     "probed": 8,
-    "browser_network_api": 0,
+    "browser_network_api": 1,
     "browser_hydration_payload": 0,
-    "rendered_html_candidates": 0,
-    "blocked_or_protected": 1,
+    "rendered_html_candidates": 1,
+    "blocked_or_protected": 0,
     "policy_skipped": 0
   },
   "sources": [
     {
       "id": "moc-cultural-calendar",
-      "probed_at": "2026-11-30T11:58:52.120Z",
+      "probed_at": "2026-12-20T22:50:40.436Z",
       "name": "Ministry of Culture Cultural Calendar",
       "priority": 3,
       "url": "https://www.moc.gov.sa/en/Modules/Pages/Cultural-Calendar",
@@ -33,13 +33,13 @@
       "status": "error",
       "http_status": 0,
       "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.moc.gov.sa/en/Modules/Pages/Cultural-Calendar\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 133821,
+      "duration_ms": 135766,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 0,
       "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/moc-cultural-calendar-2026-11-30T11-56-37-836Z.html",
+      "html_snapshot": "data/raw/browser-probes/moc-cultural-calendar-2026-12-20T22-48-24-223Z.html",
       "screenshot": "",
       "signals": {
         "has_next_data": false,
@@ -61,7 +61,7 @@
     },
     {
       "id": "mos-events",
-      "probed_at": "2026-11-30T12:01:07.283Z",
+      "probed_at": "2026-12-20T22:52:55.605Z",
       "name": "Ministry of Sport Events",
       "priority": 4,
       "url": "https://www.mos.gov.sa/en/media/events",
@@ -69,13 +69,13 @@
       "status": "error",
       "http_status": 0,
       "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.mos.gov.sa/en/media/events\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 135126,
+      "duration_ms": 135128,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 0,
       "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/mos-events-2026-11-30T11-56-37-836Z.html",
+      "html_snapshot": "data/raw/browser-probes/mos-events-2026-12-20T22-48-24-223Z.html",
       "screenshot": "",
       "signals": {
         "has_next_data": false,
@@ -97,7 +97,7 @@
     },
     {
       "id": "monshaat-events",
-      "probed_at": "2026-11-30T12:03:22.459Z",
+      "probed_at": "2026-12-20T22:55:10.769Z",
       "name": "Monsha'at All Events",
       "priority": 9,
       "url": "https://www.monshaat.gov.sa/en/events-list",
@@ -105,13 +105,13 @@
       "status": "error",
       "http_status": 0,
       "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.monshaat.gov.sa/en/events-list\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 135134,
+      "duration_ms": 135123,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 0,
       "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/monshaat-events-2026-11-30T11-56-37-836Z.html",
+      "html_snapshot": "data/raw/browser-probes/monshaat-events-2026-12-20T22-48-24-223Z.html",
       "screenshot": "",
       "signals": {
         "has_next_data": false,
@@ -133,7 +133,7 @@
     },
     {
       "id": "tuwaiq-academy-bootcamps",
-      "probed_at": "2026-11-30T12:03:28.844Z",
+      "probed_at": "2026-12-20T22:55:16.846Z",
       "name": "Tuwaiq Academy Bootcamps and Programs",
       "priority": 16,
       "url": "https://tuwaiq.edu.sa/api/GetInitiativePublishesShorten/12/1?category=ac41152d-f228-8af4-8406-e0cda6df6c35&type=NORMAL",
@@ -141,27 +141,27 @@
       "status": "ok",
       "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 6345,
-      "classification": "browser-structured-html",
-      "next_action": "اكتب extractor من JSON-LD أو structured scripts مع fallback للبطاقات.",
+      "duration_ms": 6036,
+      "classification": "browser-network-api",
+      "next_action": "ثبت endpoint مرشحًا كجامع مباشر، ثم اكتب extractor من JSON مع اختبار انحدار.",
       "title": "",
-      "text_bytes": 10737,
-      "html_bytes": 10900,
-      "html_snapshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-11-30T11-56-37-836Z.html",
-      "screenshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-11-30T11-56-37-836Z.png",
+      "text_bytes": 11354,
+      "html_bytes": 11517,
+      "html_snapshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-20T22-48-24-223Z.html",
+      "screenshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-20T22-48-24-223Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
         "has_json_ld": false,
         "has_event_schema": true,
         "date_snippets": [
-          "لبيرتون - المسار التأسيسي\",\"startDate\":\"2027-01-03T00:00:00+03:00\",\"endDate\":\"2027-10-07T23:59:00+03:00\",\"autoCloseRegistration\":f",
-          "nStartDate\":null,\"registrationEndDate\":\"2026-12-27T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":null,\"isPaid\":",
-          "يق الجنائي الرقمي المتقدم\",\"startDate\":\"2027-01-03T10:00:00+03:00\",\"endDate\":\"2027-04-08T15:00:00+03:00\",\"autoCloseRegistration\":f",
+          "d Virtual Worlds Bootcamp\",\"startDate\":\"2027-01-10T16:00:00+03:00\",\"endDate\":\"2027-02-25T21:00:00+03:00\",\"autoCloseRegistration\":f",
           "nStartDate\":null,\"registrationEndDate\":\"2026-12-13T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\"",
-          "ديثة والعوالم الافتراضية \",\"startDate\":\"2027-01-03T16:00:00+03:00\",\"endDate\":\"2027-02-25T20:00:00+03:00\",\"autoCloseRegistration\":f",
-          "nStartDate\":null,\"registrationEndDate\":\"2026-12-13T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\"",
-          "ميم تجربة المستخدم UX\\\\UI\",\"startDate\":\"2027-01-24T09:00:00+03:00\",\"endDate\":\"2027-04-01T14:00:00+03:00\",\"autoCloseRegistration\":f",
+          "rks for Business Bootcamp\",\"startDate\":\"2027-01-13T18:00:00+03:00\",\"endDate\":\"2027-03-03T21:00:00+03:00\",\"autoCloseRegistration\":f",
+          "nStartDate\":null,\"registrationEndDate\":\"2027-01-11T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\"",
+          "tems Development Bootcamp\",\"startDate\":\"2027-01-24T17:00:00+03:00\",\"endDate\":\"2027-04-29T21:00:00+03:00\",\"autoCloseRegistration\":f",
+          "nStartDate\":null,\"registrationEndDate\":\"2027-01-03T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\"",
+          "and Automation Bootcamp \",\"startDate\":\"2027-01-24T18:00:00+03:00\",\"endDate\":\"2027-04-01T22:00:00+03:00\",\"autoCloseRegistration\":f",
           "nStartDate\":null,\"registrationEndDate\":\"2027-01-03T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\""
         ],
         "event_like_links": []
@@ -173,7 +173,18 @@
         "large_inline_scripts": 0
       },
       "network_total": 1,
-      "network_endpoints": [],
+      "network_endpoints": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://tuwaiq.edu.sa/api/GetInitiativePublishesShorten/12/1?category=ac41152d-f228-8af4-8406-e0cda6df6c35&type=NORMAL",
+          "content_type": "application/json",
+          "resource_type": "document",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"pagination\":{\"offset\":0,\"limit\":12,\"total\":210,\"totalPages\":18},\"data\":[{\"id\":\"3c5a6325-4ed5-47cc-bcb0-724c4f20e2ee\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"معسكر التقنيات الحديثة والعوالم الافتراضية \",\"titleEn\":\"Modern Technologies and Virtual Worlds Bootcamp\",\"startDate\":\"2027-01-10T16:00:00+03:00\",\"endDate\":\"2027-02-25T21:00:00+03:00\",\"autoCloseRegistration\":false,\"isOpen\":true,\"isRegistrationOpen\":true,\"isRegistrationClosed\":false,\"logo\":null,\"outerImage\":\"images/kv3bzcuc.aj1.webp\",\"initiativeAgeName\":\"كبار\",\"initiativeCategoryName\":\"معسكر\",\"initiativeScopeImage\":\"images/mgpdsgmm.alx.png\",\"initiativeScopeName\":\"تطوير البرمجيات والتطبيقات\",\"locationName\":\"الرياض - المقر الرئيسي\",\"slug\":\"P1GW98vo\",\"registrationStartDate\":null,\"registrationEndDate\":\"2026-12-13T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\":false,\"price\":0.00,\"includesEmployees\":false,\"vat\":0.00,\"priceWithoutVat\":0.00},{\"id\":\"62feef69-e56b-410e-aaf6-a7daa2e470d1\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"معسكر استراتيجية الابتكار: الأدوات والأطر لتطوير الأعمال\",\"titleEn\":\" Innovation Strategy: Tools and Frameworks for Business Bootcamp\",\"startDate\":\"2027-01-13T18:00:00+03:00\",\"endDate\":\"2027-03-03T21:00:00+03:00\",\"autoCloseRegistration\":false,\"isOpen\":true,\"isRegistrationOpen\":true,\"isRegistrationClosed\":false,\"logo\":\"images/ufgoueiy.prd.png\",\"outerImage\":\"images/glopdj1m.rdu.jpg\",\"initiativeAgeName\":\"كبار\",\"initiativeCategoryName\":\"معسكر\",\"initiativeScopeImage\":\"images/fyslu0tm.5x3.png\",\"initiativeScopeName\":\"البرامج التنفيذية\",\"locationName\":\"الرياض - المقر الرئيسي\",\"slug\":\"A3ERaWJx\",\"registrationStartDate\":null,\"registrationEndDate\":\"2027-01-11T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\":true,\"price\":11915.00,\"incl"
+        }
+      ],
       "network_sample": [
         {
           "method": "GET",
@@ -183,13 +194,13 @@
           "resource_type": "document",
           "request_post_data": "",
           "response_shape": "json-like-invalid",
-          "preview": "{\"pagination\":{\"offset\":0,\"limit\":12,\"total\":202,\"totalPages\":17},\"data\":[{\"id\":\"855b49b5-f30f-425d-82a2-12cfb1b020e9\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"هولبيرتون - المسار التأسيسي\",\"startDate\":\"2027-01-03T00:00:00+03:00\",\"endDate\":\"2027-10-07T23:59:00+03:00\",\"autoCloseRegistration\":false,\"isOpen\":true,\"isRegistrationOpen\":true,\"isRegistrationClosed\":false,\"logo\":null,\"outerImage\":\"images/dpminwu4.sih.jpg\",\"initiativeAgeName\":\"كبار\",\"initiativeCategoryName\":\"معسكر\",\"initiativeScopeImage\":\"images/t0ib4qly.bms.png\",\"initiativeScopeName\":\"هندسة البرمجيات\",\"locationName\":\"الرياض - المقر الرئيسي\",\"slug\":\"j4Woqmq9\",\"registrationStartDate\":null,\"registrationEndDate\":\"2026-12-27T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":null,\"isPaid\":false,\"price\":0.00,\"includesEmployees\":false,\"vat\":0.00,\"priceWithoutVat\":0.00},{\"id\":\"e6d101b3-f492-454d-836c-87e113a2bc03\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"معسكر الجرائم السيبرانية والتحقيق الجنائي الرقمي المتقدم\",\"startDate\":\"2027-01-03T10:00:00+03:00\",\"endDate\":\"2027-04-08T15:00:00+03:00\",\"autoCloseRegistration\":false,\"isOpen\":true,\"isRegistrationOpen\":true,\"isRegistrationClosed\":false,\"logo\":null,\"outerImage\":\"images/w054t2ve.trb.webp\",\"initiativeAgeName\":\"كبار\",\"initiativeCategoryName\":\"معسكر\",\"initiativeScopeImage\":\"images/1x2x5g4e.hlo.png\",\"initiativeScopeName\":\"الأمن السيبراني \",\"locationName\":\"الرياض - المقر الرئيسي\",\"slug\":\"RkbJpLZO\",\"registrationStartDate\":null,\"registrationEndDate\":\"2026-12-13T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\":false,\"price\":0.00,\"includesEmployees\":false,\"vat\":0.00,\"priceWithoutVat\":0.00},{\"id\":\"3c5a6325-4ed5-47cc-bcb0-724c4f20e2ee\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"معسكر التقنيات الحديثة والعوالم الافتراض"
+          "preview": "{\"pagination\":{\"offset\":0,\"limit\":12,\"total\":210,\"totalPages\":18},\"data\":[{\"id\":\"3c5a6325-4ed5-47cc-bcb0-724c4f20e2ee\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"معسكر التقنيات الحديثة والعوالم الافتراضية \",\"titleEn\":\"Modern Technologies and Virtual Worlds Bootcamp\",\"startDate\":\"2027-01-10T16:00:00+03:00\",\"endDate\":\"2027-02-25T21:00:00+03:00\",\"autoCloseRegistration\":false,\"isOpen\":true,\"isRegistrationOpen\":true,\"isRegistrationClosed\":false,\"logo\":null,\"outerImage\":\"images/kv3bzcuc.aj1.webp\",\"initiativeAgeName\":\"كبار\",\"initiativeCategoryName\":\"معسكر\",\"initiativeScopeImage\":\"images/mgpdsgmm.alx.png\",\"initiativeScopeName\":\"تطوير البرمجيات والتطبيقات\",\"locationName\":\"الرياض - المقر الرئيسي\",\"slug\":\"P1GW98vo\",\"registrationStartDate\":null,\"registrationEndDate\":\"2026-12-13T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\":false,\"price\":0.00,\"includesEmployees\":false,\"vat\":0.00,\"priceWithoutVat\":0.00},{\"id\":\"62feef69-e56b-410e-aaf6-a7daa2e470d1\",\"academyTypeId\":null,\"academyType\":null,\"title\":\"معسكر استراتيجية الابتكار: الأدوات والأطر لتطوير الأعمال\",\"titleEn\":\" Innovation Strategy: Tools and Frameworks for Business Bootcamp\",\"startDate\":\"2027-01-13T18:00:00+03:00\",\"endDate\":\"2027-03-03T21:00:00+03:00\",\"autoCloseRegistration\":false,\"isOpen\":true,\"isRegistrationOpen\":true,\"isRegistrationClosed\":false,\"logo\":\"images/ufgoueiy.prd.png\",\"outerImage\":\"images/glopdj1m.rdu.jpg\",\"initiativeAgeName\":\"كبار\",\"initiativeCategoryName\":\"معسكر\",\"initiativeScopeImage\":\"images/fyslu0tm.5x3.png\",\"initiativeScopeName\":\"البرامج التنفيذية\",\"locationName\":\"الرياض - المقر الرئيسي\",\"slug\":\"A3ERaWJx\",\"registrationStartDate\":null,\"registrationEndDate\":\"2027-01-11T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\":true,\"price\":11915.00,\"incl"
         }
       ]
     },
     {
       "id": "saudi-pro-league-fixtures",
-      "probed_at": "2026-11-30T12:03:47.871Z",
+      "probed_at": "2026-12-20T22:55:26.679Z",
       "name": "Saudi Pro League Fixtures",
       "priority": 30,
       "url": "https://api.saudi-pro-league.pulselive.com/football/fixtures?comps=215&compSeasons=859&pageSize=100&statuses=C,U,L&sort=asc",
@@ -197,13 +208,13 @@
       "status": "error",
       "http_status": 0,
       "navigation_error": "page.goto: net::ERR_NAME_NOT_RESOLVED at https://api.saudi-pro-league.pulselive.com/football/fixtures?comps=215&compSeasons=859&pageSize=100&statuses=C,U,L&sort=asc\nCall log:\n  - navigating to \"https://api.saudi-pro-league.pulselive.com/football/fixtures?comps=215&compSeasons=859&pageSize=100&statuses=C,U,L&sort=asc\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 18989,
+      "duration_ms": 9791,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 0,
       "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/saudi-pro-league-fixtures-2026-11-30T11-56-37-836Z.html",
+      "html_snapshot": "data/raw/browser-probes/saudi-pro-league-fixtures-2026-12-20T22-48-24-223Z.html",
       "screenshot": "",
       "signals": {
         "has_next_data": false,
@@ -225,7 +236,7 @@
     },
     {
       "id": "saudi-space-agency-events",
-      "probed_at": "2026-11-30T12:03:53.721Z",
+      "probed_at": "2026-12-20T22:55:32.458Z",
       "name": "Saudi Space Agency Events",
       "priority": 32,
       "url": "https://ssa.gov.sa/APIGW/en/api/EventsSearch/SearchEvents",
@@ -233,14 +244,14 @@
       "status": "ok",
       "http_status": 405,
       "navigation_error": "",
-      "duration_ms": 5806,
+      "duration_ms": 5733,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 536,
       "html_bytes": 687,
-      "html_snapshot": "data/raw/browser-probes/saudi-space-agency-events-2026-11-30T11-56-37-836Z.html",
-      "screenshot": "data/raw/browser-probes/saudi-space-agency-events-2026-11-30T11-56-37-836Z.png",
+      "html_snapshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-20T22-48-24-223Z.html",
+      "screenshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-20T22-48-24-223Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -272,7 +283,7 @@
     },
     {
       "id": "moc-cultural-subportals",
-      "probed_at": "2026-11-30T12:06:10.391Z",
+      "probed_at": "2026-12-20T22:57:50.520Z",
       "name": "Ministry of Culture Commission Calendars",
       "priority": 37,
       "url": "https://music.moc.gov.sa/Cultural-Calendar",
@@ -280,13 +291,13 @@
       "status": "error",
       "http_status": 0,
       "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://music.moc.gov.sa/Cultural-Calendar\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 136631,
+      "duration_ms": 138022,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 0,
       "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/moc-cultural-subportals-2026-11-30T11-56-37-836Z.html",
+      "html_snapshot": "data/raw/browser-probes/moc-cultural-subportals-2026-12-20T22-48-24-223Z.html",
       "screenshot": "",
       "signals": {
         "has_next_data": false,
@@ -308,29 +319,110 @@
     },
     {
       "id": "qassim-chamber-events",
-      "probed_at": "2026-11-30T12:06:22.311Z",
+      "probed_at": "2026-12-20T22:57:56.721Z",
       "name": "Qassim Chamber Events",
       "priority": 60,
       "url": "https://tc.qcc.org.sa/",
-      "final_url": "https://tc.qcc.org.sa/",
+      "final_url": "https://tc.qcc.org.sa/events",
       "status": "ok",
-      "http_status": 403,
+      "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 11881,
-      "classification": "blocked-or-protected",
-      "next_action": "لا تلتف على الحماية؛ صنف المصدر partnership/API أو ابحث عن مسار رسمي.",
-      "title": "لحظة…",
-      "text_bytes": 371,
-      "html_bytes": 44894,
-      "html_snapshot": "data/raw/browser-probes/qassim-chamber-events-2026-11-30T11-56-37-836Z.html",
-      "screenshot": "data/raw/browser-probes/qassim-chamber-events-2026-11-30T11-56-37-836Z.png",
+      "duration_ms": 6160,
+      "classification": "rendered-html-candidates",
+      "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
+      "title": "إدارة التدريب - غرفة القصيم",
+      "text_bytes": 910,
+      "html_bytes": 11269,
+      "html_snapshot": "data/raw/browser-probes/qassim-chamber-events-2026-12-20T22-48-24-223Z.html",
+      "screenshot": "data/raw/browser-probes/qassim-chamber-events-2026-12-20T22-48-24-223Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
         "has_json_ld": false,
         "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": []
+        "date_snippets": [
+          "ي على الفعالية 14 ساعة من الآن الاثنين, ديسمبر 21 2026, 16:00 1448-07-12 دورة طرق الاعتراض على الأحكام عرض التفاصيل مبادئ أحكا",
+          "م نظام الشركات الفعالية انتهت الاثنين, ديسمبر 14 2026, 16:00 1448-07-05 دورة مبادئ أحكام نظام الشركات عرض التفاصيل الذكاء الا",
+          "وصناعة المحتوى الفعالية انتهت الاثنين, أكتوبر 19 2026, 16:30 1448-05-08 الذكاء الاصطناعي في التسويق وصناعة المحتوى عرض التفاص"
+        ],
+        "event_like_links": [
+          {
+            "text": "إستعراض الفعاليات",
+            "href": "https://tc.qcc.org.sa/events"
+          },
+          {
+            "text": "دورة طرق الاعتراض على الأحكام",
+            "href": "https://tc.qcc.org.sa/events/218"
+          },
+          {
+            "text": "عرض التفاصيل",
+            "href": "https://tc.qcc.org.sa/events/218"
+          },
+          {
+            "text": "مبادئ أحكام نظام الشركات",
+            "href": "https://tc.qcc.org.sa/events/217"
+          },
+          {
+            "text": "عرض التفاصيل",
+            "href": "https://tc.qcc.org.sa/events/217"
+          },
+          {
+            "text": "الذكاء الاصطناعي في التسويق وصناعة المحتوى",
+            "href": "https://tc.qcc.org.sa/events/216"
+          },
+          {
+            "text": "عرض التفاصيل",
+            "href": "https://tc.qcc.org.sa/events/216"
+          },
+          {
+            "text": "2",
+            "href": "https://tc.qcc.org.sa/events?page=2"
+          },
+          {
+            "text": "3",
+            "href": "https://tc.qcc.org.sa/events?page=3"
+          },
+          {
+            "text": "4",
+            "href": "https://tc.qcc.org.sa/events?page=4"
+          },
+          {
+            "text": "5",
+            "href": "https://tc.qcc.org.sa/events?page=5"
+          },
+          {
+            "text": "6",
+            "href": "https://tc.qcc.org.sa/events?page=6"
+          },
+          {
+            "text": "7",
+            "href": "https://tc.qcc.org.sa/events?page=7"
+          },
+          {
+            "text": "8",
+            "href": "https://tc.qcc.org.sa/events?page=8"
+          },
+          {
+            "text": "9",
+            "href": "https://tc.qcc.org.sa/events?page=9"
+          },
+          {
+            "text": "10",
+            "href": "https://tc.qcc.org.sa/events?page=10"
+          },
+          {
+            "text": "68",
+            "href": "https://tc.qcc.org.sa/events?page=68"
+          },
+          {
+            "text": "69",
+            "href": "https://tc.qcc.org.sa/events?page=69"
+          },
+          {
+            "text": "›",
+            "href": "https://tc.qcc.org.sa/events?page=2"
+          }
+        ]
       },
       "script_signals": {
         "next_data_scripts": 0,

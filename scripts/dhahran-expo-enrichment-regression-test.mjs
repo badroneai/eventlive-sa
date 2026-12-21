@@ -4,6 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('DHAHRAN_EXPO');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -18,7 +21,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const dhahranCatalog = catalogEvents.filter((event) => /Dhahran Expo Calendar/i.test(`${event.source_label || ''} ${event.source_url || ''}`));
 const enrichedCatalog = dhahranCatalog.filter((event) => event.program_outline?.provider === 'Dhahran Expo Calendar');
 
-assert.ok(dhahranCatalog.length >= 10, 'catalog must include multiple Dhahran Expo calendar rows');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('Dhahran Expo publishes at least ten calendar rows', () => assert.ok(dhahranCatalog.length >= 10, 'catalog must include multiple Dhahran Expo calendar rows'));
 assert.equal(enrichedCatalog.length, dhahranCatalog.length, 'Dhahran Expo calendar enrichment must cover every catalog row');
 
 for (const event of enrichedCatalog) {
@@ -108,4 +113,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.skipped, report.skipped.length, 'Dhahran enrichment skipped totals must match rows');
 }
 
-console.log(`dhahran-expo-enrichment-regression-test: ok enriched=${enrichedCatalog.length}`);
+console.log(`dhahran-expo-enrichment-regression-test: ok enriched=${enrichedCatalog.length} ${liveSummary()}`);

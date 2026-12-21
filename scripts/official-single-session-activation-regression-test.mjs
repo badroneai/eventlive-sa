@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('SINGLE_SESSION');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -15,7 +18,9 @@ const catalogEvents = JSON.parse(fs.readFileSync(catalogPath, 'utf8')).events ||
 const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events || [];
 const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
 
-assert.ok(report.totals.activated >= 10, 'single-session activation should cover a meaningful short-event batch');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('the catalog yields at least ten single-session activations', () => assert.ok(report.totals.activated >= 10, 'single-session activation should cover a meaningful short-event batch'));
 assert.equal(report.totals.activated, report.activated.length, 'activation total must match report rows');
 
 const activatedIds = new Set(report.activated.map((row) => row.id));
@@ -46,4 +51,4 @@ for (const id of forbiddenIds) {
   assert.equal(activatedIds.has(id), false, `${id} must not be activated by the single-session rule`);
 }
 
-console.log(`official-single-session-activation-regression-test: ok activated=${report.totals.activated}`);
+console.log(`official-single-session-activation-regression-test: ok activated=${report.totals.activated} ${liveSummary()}`);

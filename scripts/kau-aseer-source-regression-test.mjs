@@ -11,6 +11,9 @@ import {
   partitionSourceItems,
   sourceExtractors
 } from './collect-source-candidates.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('KAU_ASEER');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = (name) => fs.readFileSync(path.join(root, 'scripts', 'fixtures', name), 'utf8');
@@ -49,9 +52,13 @@ assert.ok(kauCandidates.every((candidate) => candidate.source_label === 'King Ab
 assert.ok(kauCandidates.every((candidate) => candidate.source_owner === 'King Abdulaziz University'));
 assert.ok(kauCandidates.every((candidate) => candidate.confidence === 'official'));
 assert.equal(kauCandidates.filter((candidate) => candidate.city === 'Jeddah' && new Date(candidate.starts_at) > referenceDate).length, 1);
+// Live catalog rows (advisory, AGENTS.md gate law 2): the extractor and source
+// identity are pinned on the fixed fixture pages above.
 const catalogKauEvents = catalog.events.filter((event) => event.source_label === 'King Abdulaziz University Events');
-assert.ok(catalogKauEvents.length >= 2, 'both live KAU rows must reach the catalog under the independent source identity');
-assert.ok(catalogKauEvents.every((event) => event.source_url.startsWith('https://kau.edu.sa/en/event/')));
+liveCheck('KAU rows reach the catalog under the independent source identity', () => {
+  assert.ok(catalogKauEvents.length >= 2, 'both live KAU rows must reach the catalog under the independent source identity');
+  assert.ok(catalogKauEvents.every((event) => event.source_url.startsWith('https://kau.edu.sa/en/event/')));
+});
 
 const aseerSource = registry.sources.find((source) => source.id === 'discover-aseer-events');
 const aseerHubHtml = fixture('discover-aseer-events-page.html');
@@ -69,9 +76,13 @@ const aseerFallback = await extractDiscoverAseerEvents(aseerHubHtml, { ...aseerS
 });
 assert.equal(aseerFallback.length, 1, 'season umbrella must remain when no real detail cards are available');
 assert.equal(aseerFallback[0].title, 'Summer Season 2026');
-assert.equal(catalog.events.some((event) => event.id === 'event-aseer-season'), false,
-  'the umbrella season must not remain after verified detail events reach the catalog');
-assert.ok(catalog.events.filter((event) => event.source_label === 'Discover Aseer Events' && event.source_url.includes('/experiences/')).length >= 31,
-  'verified Discover Aseer experience pages must reach the catalog');
+// Live catalog (advisory): the extractor falls back to the umbrella row by design when
+// Discover Aseer shows no verified cards (fixture above), so neither live outcome may block.
+liveCheck('Discover Aseer detail pages replace the umbrella season in the catalog', () => {
+  assert.equal(catalog.events.some((event) => event.id === 'event-aseer-season'), false,
+    'the umbrella season must not remain after verified detail events reach the catalog');
+  assert.ok(catalog.events.filter((event) => event.source_label === 'Discover Aseer Events' && event.source_url.includes('/experiences/')).length >= 31,
+    'verified Discover Aseer experience pages must reach the catalog');
+});
 
-console.log(`KAU_ASEER_SOURCE_REGRESSION_OK kau_events=${kauExtraction.items.length} kau_future_jeddah=${kauCandidates.filter((candidate) => new Date(candidate.starts_at) > referenceDate).length} aseer_detail_events=${aseerExperiences.length} aseer_fallback=${aseerFallback.length}`);
+console.log(`KAU_ASEER_SOURCE_REGRESSION_OK kau_events=${kauExtraction.items.length} kau_future_jeddah=${kauCandidates.filter((candidate) => new Date(candidate.starts_at) > referenceDate).length} aseer_detail_events=${aseerExperiences.length} aseer_fallback=${aseerFallback.length} ${liveSummary()}`);

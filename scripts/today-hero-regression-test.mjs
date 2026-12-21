@@ -101,6 +101,19 @@ function compositeOver(top, bottom) {
   };
 }
 
+
+// The hero meta is "<note> | <venue> | <city>": the city segment is the localized
+// label, and no segment is the raw (Latin) city when a label exists.
+function assertHeroMeta(text, row, label) {
+  const segments = String(text || '').split(' | ').map((part) => part.trim());
+  assert.ok(String(text || '').length > 0, `${label}: focusMeta must render hero meta text`);
+  assert.ok(
+    row.city === row.city_label || !segments.includes(row.city),
+    `${label}: hero meta must not contain the raw (Latin) city "${row.city}" when a localized city_label "${row.city_label}" is available. Got: "${text}"`
+  );
+  assert.ok(segments.includes(row.city_label), `${label}: hero meta must prefer the localized city_label "${row.city_label}". Got: "${text}"`);
+}
+
 const server = startServer();
 await once(server, 'listening');
 let browser;
@@ -139,15 +152,11 @@ try {
   await page.screenshot({ path: 'reports/pm-review/today-hero-ar-360-after.png', fullPage: false });
 
   // --- Defect 1: no bare-Latin city token when today.json has a city_label ---
-  assert.ok(result.focusMeta.text.length > 0, 'focusMeta must render hero meta text');
-  assert.ok(
-    !result.focusMeta.text.includes(focusRow.city) || focusRow.city === focusRow.city_label,
-    `hero meta must not contain the raw (Latin) city "${focusRow.city}" when a localized city_label "${focusRow.city_label}" is available. Got: "${result.focusMeta.text}"`
-  );
-  assert.ok(
-    result.focusMeta.text.includes(focusRow.city_label),
-    `hero meta must prefer the localized city_label "${focusRow.city_label}". Got: "${result.focusMeta.text}"`
-  );
+  // Asserted per " | " segment, not as a substring: a real venue may contain the
+  // city's name ("Riyadh Front"), and which record is in focus, and how its source
+  // words the venue, is third-party content (AGENTS.md gate law 2). The fixed
+  // fixtures below pin the writer on both venue shapes whatever is in focus today.
+  assertHeroMeta(result.focusMeta.text, focusRow, 'live focus');
 
   // --- Defect 2: focusTitle contrast >= 4.5:1 (WCAG AA, normal text) ---
   const titleFg = parseRgb(result.focusTitle.color);
@@ -165,7 +174,32 @@ try {
     `focusTitle (#focusTitle / .value) must clear WCAG AA contrast (>=4.5:1) against the hero-card background, got ${ratio.toFixed(2)}:1 (color=${result.focusTitle.color}, hero-card background=${result.heroCardBackground})`
   );
 
-  console.log(`TODAY_HERO_CITY_LABEL_OK meta="${result.focusMeta.text}"`);
+  // --- Fixed fixtures (blocking): the shipped page renders a focus row whose
+  // venue only repeats the city, and one whose venue contains the city name. ---
+  const template = { ...(todayFeed.queue || [])[0] || focusRow };
+  delete template.sessions;
+  const fixtureCases = [
+    ['venue repeats the city', 'Riyadh', false],
+    ['venue contains the city name', 'Riyadh Front Exhibition Center', true]
+  ];
+  for (const [label, venue, venueKept] of fixtureCases) {
+    const now = Date.now();
+    const row = { ...template, id: 'event-today-hero-fixture', file_slug: 'event-today-hero-fixture', slug: 'today-hero-fixture',
+      title: 'فعالية تجربة لبطاقة الآن', city: 'Riyadh', city_label: 'الرياض', venue, venue_address: '', status: 'upcoming',
+      event_kind: 'event', starts_at: new Date(now + 2 * 3600000).toISOString(), ends_at: new Date(now + 4 * 3600000).toISOString(),
+      minutes_to_start: 120, minutes_to_end: 240 };
+    const fixturePage = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true });
+    await fixturePage.route('**/today.json', (route) => route.fulfill({ status: 200, contentType: 'application/json; charset=utf-8',
+      body: JSON.stringify({ ...todayFeed, focus: row, queue: [row] }) }));
+    await fixturePage.goto(`http://127.0.0.1:${port}/today.html`, { waitUntil: 'domcontentloaded' });
+    await fixturePage.waitForFunction((title) => document.getElementById('focusTitle')?.textContent === title, row.title, { timeout: 10000 });
+    const meta = await fixturePage.evaluate(() => document.getElementById('focusMeta')?.textContent || '');
+    await fixturePage.close();
+    assertHeroMeta(meta, row, `fixture (${label})`);
+    assert.equal(meta.split(' | ').map((part) => part.trim()).includes(venue), venueKept, `fixture (${label}): venue "${venue}" ${venueKept ? 'must stay' : 'must not repeat the city'} in "${meta}"`);
+  }
+
+  console.log(`TODAY_HERO_CITY_LABEL_OK meta="${result.focusMeta.text}" fixtures=${fixtureCases.length}`);
   console.log(`TODAY_HERO_CONTRAST_OK ratio=${ratio.toFixed(2)}:1`);
   console.log('TODAY_HERO_OK');
 } finally {

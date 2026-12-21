@@ -1,10 +1,10 @@
 # Dhahran Expo Calendar Enrichment Report
 
-- generated_at: 2026-11-30T12:22:11.255Z
-- targets: 18
-- candidates: 7
-- enriched: 18
-- skipped: 0
+- generated_at: 2026-12-20T23:11:48.698Z
+- targets: 16
+- candidates: 0
+- enriched: 15
+- skipped: 1
 
 ## Enriched
 
@@ -20,13 +20,10 @@
 - Rotating Equipment Event - 2026-09-27T09:00:00+03:00 to 2026-09-29T18:00:00+03:00 - Aldrich Int’l LLC - features=6
 - World Firefighters Challenge - 2026-11-05T09:00:00+03:00 to 2026-11-13T18:00:00+03:00 - Saudi Aramco - features=6
 - Business Sector Annual Reception. - 2026-12-01T09:00:00+03:00 to 2026-12-01T18:00:00+03:00 - Sharqia Chamber - features=6
-- Consumer Trade Fair - 2026-12-02T09:00:00+03:00 to 2026-12-09T18:00:00+03:00 - Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibitions & Conferences - features=6
 - Dirayah Forum - 2026-12-05T09:00:00+03:00 to 2026-12-07T18:00:00+03:00 - Princess Seetah Bint Abdulaziz Award Association - features=6
-- EMTEC – The Environmental Management & Technology Exhibitions & Conference - 2026-12-07T09:00:00+03:00 to 2026-12-09T18:00:00+03:00 - AYM Events - features=6
 - PFL Mena Final - 2026-12-11T09:00:00+03:00 to 2026-12-11T18:00:00+03:00 - PFL Mena - features=6
-- Saudi Int’l Construction & Interior Design CIDEX 2026 - 2026-12-14T09:00:00+03:00 to 2026-12-17T18:00:00+03:00 - Creative XP - features=6
 - CTW Global KSA, Gulf 4P & Mach Tools - 2026-12-14T09:00:00+03:00 to 2026-12-17T18:00:00+03:00 - MIE Events DMCC Branch - features=6
 
 ## Skipped
 
-- none
+- event-consumer-trade-fair - preserved exact primary-source date/venue review; conflicting later evidence requires re-review

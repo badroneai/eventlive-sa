@@ -37,7 +37,19 @@ const authority = new Map(catalogQualityRegistry.identities.map(r=>[r.id,r]));
 const exceptions = new Map(catalogQualityRegistry.provenance_exceptions.map(r=>[r.id,r]));
 function equivalentVenue(r){return r.public_venue_registry_id||publicNameKey(r.venue);}
 function parsedTime(x){let d=Date.parse(x);return Number.isFinite(d)?d:null;}
-function signatureSessions(r){return (r.sessions||[]).map(s=>[parsedTime(s.starts_at),parsedTime(s.ends_at),publicNameKey(s.title),publicNameKey(s.room)].join('|')).sort().join('~');}
+// A session tells two records apart only if it says something the record does
+// not: an attendance window we inferred from the record's own start/end, or a
+// single session that restates the record (same window, same name), carries no
+// occurrence of its own. Without this, one listing seen once with its restated
+// session and once as a bare row (the catalog copy and the ended-events copy of
+// the same KAUST fixture, 2026-12-20 sync replay of run 50671653627) published
+// twice. Differently named sessions in one envelope still stay distinct.
+function restatesRecord(r,s){
+  if(s?.inferred===true||s?.session_type==='attendance-window')return true;
+  return parsedTime(s?.starts_at)===parsedTime(r.starts_at)&&parsedTime(s?.ends_at)===parsedTime(r.ends_at)&&
+    publicNameKey(s?.title||'')===publicNameKey(r.title||'');
+}
+function signatureSessions(r){return (r.sessions||[]).filter(s=>!restatesRecord(r,s)).map(s=>[parsedTime(s.starts_at),parsedTime(s.ends_at),publicNameKey(s.title),publicNameKey(s.room)].join('|')).sort().join('~');}
 export function publicOccurrenceKey(r){
   const start=parsedTime(r.starts_at),end=parsedTime(r.ends_at);
   if(start===null||end===null)return '';

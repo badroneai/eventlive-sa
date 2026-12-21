@@ -1,8 +1,8 @@
 # Visit Saudi Calendar Enrichment Report
 
-- generated_at: 2026-11-30T12:22:11.630Z
+- generated_at: 2026-12-20T23:11:49.075Z
 - targets: 50
-- candidates: 9
+- candidates: 15
 - enriched: 50
 - fetched: 49
 - images: 50
@@ -56,10 +56,10 @@
 - Kaif Farm - official-page-html - image=yes - features=7
 - UCI URBAN CYCLING WORLD CHAMPIONSHIPS - official-page-html - image=yes - features=7
 - Wagef! Nemr Live Comedy Show in Jeddah - official-page-html - image=yes - features=7
+- Food Experience at Bayfront - official-page-html - image=yes - features=7
 - Comedy Show by Mario Yazbeck in Riyadh - official-page-html - image=yes - features=7
 - Al Ahsa Esports Tournament - official-page-html - image=yes - features=7
 - Wagef! Momos Live in Jeddah - official-page-html - image=yes - features=7
-- The Innovation Driven Water Sustainability Conference - official-page-html - image=yes - features=7
 
 ## Fetch Failures
 

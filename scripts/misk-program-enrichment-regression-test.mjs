@@ -3,6 +3,9 @@ import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
 import { specificProgramTitle } from './misk-program-title.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('MISK');
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -17,7 +20,9 @@ const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events ||
 const miskCatalog = catalogEvents.filter((event) => /misk hub/i.test(`${event.source_label || ''} ${event.source_url || ''}`));
 const enrichedCatalog = miskCatalog.filter((event) => event.program_outline?.provider === 'Misk Hub');
 
-assert.ok(miskCatalog.length >= 5, 'catalog must include multiple Misk programs');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
+// The per-row checks below still block for every row that exists.
+liveCheck('Misk publishes at least five programmes', () => assert.ok(miskCatalog.length >= 5, 'catalog must include multiple Misk programs'));
 assert.ok(enrichedCatalog.length >= Math.min(5, miskCatalog.length), 'Misk official HTML enrichment must cover multiple program rows');
 
 // Per-row floor + corpus ratio (AGENTS.md law 2.7). Misk sometimes publishes a
@@ -101,4 +106,4 @@ if (fs.existsSync(reportPath)) {
   assert.equal(report.totals.enriched, report.enriched.length, 'Misk enrichment report totals must match rows');
 }
 
-console.log(`misk-program-enrichment-regression-test: ok enriched=${enrichedCatalog.length} overview=${withOverview.length} goals=${withGoals.length}`);
+console.log(`misk-program-enrichment-regression-test: ok enriched=${enrichedCatalog.length} overview=${withOverview.length} goals=${withGoals.length} ${liveSummary()}`);

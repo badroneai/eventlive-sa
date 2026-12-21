@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { resolveVenueLocation } from './venue-location-utils.mjs';
+import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+
+const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('VENUE_LOCATION');
 
 const registry = JSON.parse(fs.readFileSync('data/venue_registry.json', 'utf8'));
 assert.equal(registry.schema, 'eventlive.venue-registry.v1', 'venue registry schema must remain explicit');
@@ -33,7 +36,8 @@ assert.equal(resolveVenueLocation({ city: 'Jeddah', venue: 'Hayy Jameel', source
 const publicEvents = JSON.parse(fs.readFileSync('dist/events.json', 'utf8')).events || [];
 const active = publicEvents.filter((event) => event.status !== 'ended');
 const geocodedActive = active.filter((event) => Number.isFinite(Number(event.latitude)) && Number.isFinite(Number(event.longitude)));
-assert.ok(geocodedActive.length >= 50, 'verified registry must geocode a meaningful active event set');
+// Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many live rows qualify is advisory.
+liveCheck('at least fifty active events sit at a verified venue', () => assert.ok(geocodedActive.length >= 50, 'verified registry must geocode a meaningful active event set'));
 
 for (const event of geocodedActive) {
   assert.ok(event.location_registry_id || event.location_verification_method === 'event-source', `${event.id} coordinates must carry provenance`);
@@ -49,4 +53,4 @@ assert.ok(sample, 'a geocoded active event must exist');
 const sampleHtml = fs.readFileSync(path.join('dist', sample.detail_url.replace(/^\.\//, '')), 'utf8');
 assert.match(sampleHtml, /"@type":"GeoCoordinates"/, 'geocoded event structured data must expose GeoCoordinates');
 
-console.log(`VENUE_LOCATION_OK registry=${registry.venues.length} active_geocoded=${geocodedActive.length}`);
+console.log(`VENUE_LOCATION_OK registry=${registry.venues.length} active_geocoded=${geocodedActive.length} ${liveSummary()}`);

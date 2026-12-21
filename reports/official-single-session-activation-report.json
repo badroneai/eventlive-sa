@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-30T12:25:26.554Z",
+  "generated_at": "2026-12-20T23:15:04.124Z",
   "max_duration_hours": 8,
   "totals": {
-    "activated": 54,
-    "skipped_long": 23
+    "activated": 57,
+    "skipped_long": 31
   },
   "activated": [
     {
@@ -475,21 +475,48 @@
       "session_type": "official-community-session"
     },
     {
-      "id": "event-beast-house",
-      "title": "Beast House",
-      "source_label": "MDLBEAST Events",
-      "starts_at": "2026-12-04T21:00:00+03:00",
-      "ends_at": "2026-12-05T03:00:00+03:00",
-      "duration_hours": 6,
-      "session_type": "official-entertainment-session"
-    },
-    {
       "id": "event-kaust-bruker-x-ray-microscopy-workshop-2026",
       "title": "KAUST-Bruker X-ray Microscopy Workshop 2026",
       "source_label": "Saudi Universities and Technical Colleges",
       "starts_at": "2026-12-02T11:00:00+03:00",
       "ends_at": "2026-12-02T18:00:00+03:00",
       "duration_hours": 7,
+      "session_type": "official-community-session"
+    },
+    {
+      "id": "event-beast-house",
+      "title": "Beast House",
+      "source_label": "MDLBEAST Events",
+      "starts_at": "2026-12-24T21:00:00+03:00",
+      "ends_at": "2026-12-25T03:00:00+03:00",
+      "duration_hours": 6,
+      "session_type": "official-entertainment-session"
+    },
+    {
+      "id": "event-دورة-طرق-الاعتراض-على-الأحكام",
+      "title": "دورة طرق الاعتراض على الأحكام",
+      "source_label": "Qassim Chamber Events",
+      "starts_at": "2026-12-21T16:00:00+03:00",
+      "ends_at": "2026-12-21T18:00:00+03:00",
+      "duration_hours": 2,
+      "session_type": "official-business-workshop"
+    },
+    {
+      "id": "event-2027-kaust-community-badminton-singles-tournament",
+      "title": "2027 KAUST Community Badminton Singles Tournament",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "starts_at": "2027-01-08T17:00:00+03:00",
+      "ends_at": "2027-01-08T20:00:00+03:00",
+      "duration_hours": 3,
+      "session_type": "official-community-session"
+    },
+    {
+      "id": "event-save-the-date-for-flavors-of-nations-2027",
+      "title": "Save the date for Flavors of Nations 2027",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "starts_at": "2027-02-04T17:30:00+03:00",
+      "ends_at": "2027-02-04T22:00:00+03:00",
+      "duration_hours": 4.5,
       "session_type": "official-community-session"
     }
   ],
@@ -631,6 +658,54 @@
       "title": "Save the date",
       "source_label": "Saudi Universities and Technical Colleges",
       "duration_hours": 17.98
+    },
+    {
+      "id": "event-new-years-celebration-at-la-brasserie-terrace",
+      "title": "New Year's Celebration at La Brasserie Terrace",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 503.98
+    },
+    {
+      "id": "event-winter-camp-register-your-child-today",
+      "title": "Winter Camp – Register your child today",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 271
+    },
+    {
+      "id": "event-safaa-golf-club-winter-break-offer",
+      "title": "Safaa Golf Club Winter Break Offer",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 311.98
+    },
+    {
+      "id": "event-kausts-8th-annual-football-tournament",
+      "title": "KAUST’s 8th Annual Football Tournament",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 215.98
+    },
+    {
+      "id": "event-future-food-systems",
+      "title": "Future Food Systems",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 71.98
+    },
+    {
+      "id": "event-kaust-research-neuroscience-and-ai-symposium-2027",
+      "title": "KAUST Research Neuroscience and AI Symposium 2027",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 71.98
+    },
+    {
+      "id": "event-advances-in-date-palm-biotechnology",
+      "title": "Advances in Date Palm Biotechnology",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 71.98
+    },
+    {
+      "id": "event-kaust-rising-stars-in-ai-symposium-2027",
+      "title": "KAUST Rising Stars in AI Symposium 2027",
+      "source_label": "Saudi Universities and Technical Colleges",
+      "duration_hours": 71.98
     }
   ]
 }

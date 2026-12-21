@@ -1,8 +1,8 @@
 # EventLive Official Single-Session Activation
-- Generated at: 2026-11-30T12:25:26.554Z
+- Generated at: 2026-12-20T23:15:04.124Z
 - Max duration hours: 8
-- Activated: 54
-- Skipped long events: 23
+- Activated: 57
+- Skipped long events: 31
 
 | Source | Event | Duration | Type |
 |---|---|---:|---|
@@ -58,5 +58,8 @@
 | Saudi Universities and Technical Colleges | Climate, Risk and Sustainability: Connecting Science and Finance | 1h | official-community-session |
 | Saudi Universities and Technical Colleges | Save the Date: KAUST Community Open Day Returns on November 18 | 3h | official-community-session |
 | Saudi Universities and Technical Colleges | Barbecue Dinner Cruise | 1.5h | official-community-session |
-| MDLBEAST Events | Beast House | 6h | official-entertainment-session |
 | Saudi Universities and Technical Colleges | KAUST-Bruker X-ray Microscopy Workshop 2026 | 7h | official-community-session |
+| MDLBEAST Events | Beast House | 6h | official-entertainment-session |
+| Qassim Chamber Events | دورة طرق الاعتراض على الأحكام | 2h | official-business-workshop |
+| Saudi Universities and Technical Colleges | 2027 KAUST Community Badminton Singles Tournament | 3h | official-community-session |
+| Saudi Universities and Technical Colleges | Save the date for Flavors of Nations 2027 | 4.5h | official-community-session |

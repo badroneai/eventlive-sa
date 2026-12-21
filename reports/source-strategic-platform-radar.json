@@ -1,6 +1,6 @@
 {
   "schema": "eventlive.source-strategic-platform-radar.v1",
-  "generated_at": "2026-11-30T11:47:15.052Z",
+  "generated_at": "2026-12-20T22:37:46.884Z",
   "policy": {
     "allowed_use": "official source evidence refresh, API-surface mapping, partnership prioritization, extractor backlog decisions",
     "disallowed_use": "direct catalog publication without official confirmation and duplicate review"
@@ -60,9 +60,9 @@
       "page_hint_words": [],
       "asset_results": [
         {
-          "url": "https://eportal.scega.gov.sa/main-OFRWCT5J.js",
+          "url": "https://eportal.scega.gov.sa/main-5EJLFTZT.js",
           "status": 200,
-          "bytes": 226967,
+          "bytes": 227051,
           "classification": "reachable",
           "hint_urls": [
             "http://www.w3.org/2000/svg",
@@ -77,7 +77,7 @@
           ]
         },
         {
-          "url": "https://eportal.scega.gov.sa/chunk-JV2GF6U3.js",
+          "url": "https://eportal.scega.gov.sa/chunk-ASHGPAAC.js",
           "status": 200,
           "bytes": 402,
           "classification": "reachable",
@@ -85,7 +85,7 @@
           "hint_words": []
         },
         {
-          "url": "https://eportal.scega.gov.sa/chunk-HLGIC7IW.js",
+          "url": "https://eportal.scega.gov.sa/chunk-ZFQK6LXA.js",
           "status": 200,
           "bytes": 609,
           "classification": "reachable",
@@ -93,7 +93,7 @@
           "hint_words": []
         },
         {
-          "url": "https://eportal.scega.gov.sa/chunk-67IGOBLI.js",
+          "url": "https://eportal.scega.gov.sa/chunk-PP5ESQQ7.js",
           "status": 200,
           "bytes": 330,
           "classification": "reachable",
@@ -101,7 +101,7 @@
           "hint_words": []
         },
         {
-          "url": "https://eportal.scega.gov.sa/chunk-OZZADTNJ.js",
+          "url": "https://eportal.scega.gov.sa/chunk-ZYKGQPIK.js",
           "status": 200,
           "bytes": 28496,
           "classification": "reachable",
@@ -111,7 +111,7 @@
           "hint_words": []
         },
         {
-          "url": "https://eportal.scega.gov.sa/chunk-VNBECMMI.js",
+          "url": "https://eportal.scega.gov.sa/chunk-2YQD2LZU.js",
           "status": 200,
           "bytes": 24937,
           "classification": "reachable",
@@ -133,7 +133,7 @@
       "final_url": "https://nec.gov.sa/ar",
       "via": "fetch",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 129600,
+      "bytes": 130561,
       "title": "المركز الوطني للفعاليات",
       "classification": "protected",
       "error": "",
@@ -199,7 +199,7 @@
       "final_url": "https://www.visitsaudi.com/ar/saudi-calendar",
       "via": "fetch",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 95754,
+      "bytes": 90325,
       "title": "تقويم السعودية | تابع العطلات والفعاليات المميزة - الموقع الرسمي للسياحة السعودية",
       "classification": "reachable",
       "error": "",
@@ -256,17 +256,17 @@
         {
           "url": "https://www.visitsaudi.com/bin/api/v3/events?locale=ar",
           "status": 200,
-          "bytes": 54737,
+          "bytes": 73221,
           "classification": "reachable",
           "summary": {
             "parse_ok": true,
-            "item_count": 16,
+            "item_count": 22,
             "sample_titles": [
               "معرض اللغة العربية 28",
-              "مزاد نادي الصقور السعودي",
               "رحلة كثيب إلى بحيرة الأصفر",
               "موسم سباقات الرياض",
-              "بوليڤارد وورلد في موسم الرياض"
+              "بوليڤارد وورلد في موسم الرياض",
+              "المزارع الصغير في الأحساء"
             ]
           },
           "sample": "{\"code\":200,\"message\":\"success\",\"response\":{\"data\":[{\"type\":\"فعالية\",\"title\":\"معرض اللغة العربية 28\",\"freePaid\":\"paid\",\"bannerImages\":[{\"fileReference\":\"/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg\",\"mobileImageReference\":\"/con…"
@@ -274,17 +274,17 @@
         {
           "url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
           "status": 200,
-          "bytes": 57187,
+          "bytes": 75406,
           "classification": "reachable",
           "summary": {
             "parse_ok": true,
-            "item_count": 16,
+            "item_count": 22,
             "sample_titles": [
               "Arabic Language Exhibition 28",
-              "Saudi Falcons Club Auction",
               "Katheeb Trip to Al-Asfar Lake",
               "Riyadh Racing Season",
-              "BLVD World at Riyadh Season"
+              "BLVD World at Riyadh Season",
+              "The Little Farmer"
             ]
           },
           "sample": "{\"code\":200,\"message\":\"success\",\"response\":{\"data\":[{\"type\":\"EVENT\",\"title\":\"Arabic Language Exhibition 28\",\"freePaid\":\"paid\",\"bannerImages\":[{\"fileReference\":\"/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg\",\"mobileImageReference…"
@@ -303,7 +303,7 @@
       "final_url": "https://webook.com/ar/explore",
       "via": "fetch",
       "content_type": "text/html",
-      "bytes": 5018,
+      "bytes": 5059,
       "title": "",
       "classification": "protected",
       "error": "",
@@ -315,23 +315,23 @@
         "https://images.me.cmscloud.ai",
         "https://apps.apple.com/sa/app/webook-com-fun-things-to-do/id6468667896",
         "https://play.google.com/store/apps/details?id=com.webook.android",
-        "https://wbk-assets.webook.com/8.6/assets/index-ChwOvqDq.js",
-        "https://wbk-assets.webook.com/8.6/assets/vendor-CMb0R77e.js",
-        "https://wbk-assets.webook.com/8.6/assets/index-s4Jx__Eb.css",
-        "https://wbk-assets.webook.com/8.6/locales/en/common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/home.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/ui_common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/auth_common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/ticketing_common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/ticketing_event.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/contentful_common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/contentful_event.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/contentful_zone.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/contentful_business.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/currency_common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/payment_common.json",
-        "https://wbk-assets.webook.com/8.6/locales/en/subscription_common.json",
-        "https://webook.com/cdn-cgi/content?id=fXLcf1lmNTwKk2i65e_lIgRwEiTpvrTNu8rBISNPeD8-1796039243.707536-1.2.1.1-WdLpxWliyXywCCMpNuQIdJn8NNNAzFlH5x.Jx1hmoE18vs.OVGXjCCHRV7ihlYdy",
+        "https://wbk-assets.webook.com/8.91/assets/index-BGnMT2vs.js",
+        "https://wbk-assets.webook.com/8.91/assets/vendor-CMb0R77e.js",
+        "https://wbk-assets.webook.com/8.91/assets/index-DRcMplSv.css",
+        "https://wbk-assets.webook.com/8.91/locales/en/common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/home.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/ui_common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/auth_common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/ticketing_common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/ticketing_event.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/contentful_common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/contentful_event.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/contentful_zone.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/contentful_business.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/currency_common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/payment_common.json",
+        "https://wbk-assets.webook.com/8.91/locales/en/subscription_common.json",
+        "https://webook.com/cdn-cgi/content?id=3Mg9nzW.BaauKcwszBQsm1TxHQaaPc3xieR_MAu9u20-1797806274.8092897-1.2.1.1-LNMNGPYUF1hlgaqK0vnT5TQrOEElYqU0rNW03Gv2JbEt0tzOVSi28cylzrKezltc",
         "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
       ],
       "page_hint_words": [
@@ -435,9 +435,9 @@
       ],
       "asset_results": [
         {
-          "url": "https://www.evento.sa/main.b85e161d9e0db002.js",
+          "url": "https://www.evento.sa/main.9a527342aa767fbc.js",
           "status": 200,
-          "bytes": 1275750,
+          "bytes": 897724,
           "classification": "reachable",
           "hint_urls": [
             "https://evento.sa",
@@ -462,9 +462,9 @@
             "https://www.instagram.com/eventoapps/",
             "https://twitter.com/Eventoapps",
             "https://www.linkedin.com/company/eventoapps/",
-            "https://ec1ef391ba085aaf6b684307664771b6@o4509168864395264.ingest.de.sentry.io/4509345459863632",
-            "https://d0cc81192e8a4341022a29eaa0c07ef3@o4509168864395264.ingest.de.sentry.io/4509345462222928",
-            "https://g.co/ng/security#xss"
+            "https://g.co/ng/security#xss",
+            "https://www.evento.sa/assets/images/evento-logo.svg",
+            "https://www.evento.sa/assets/images/evento-logo-en.svg"
           ],
           "hint_words": [
             "event",

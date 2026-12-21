@@ -1,20 +1,20 @@
 {
   "schema": "eventlive.source-secondary-verification.v1",
-  "generated_at": "2026-11-30T12:18:11.764Z",
+  "generated_at": "2026-12-20T23:09:36.007Z",
   "source_candidates": "data/source_candidates.json",
   "source_ops_report": "reports/source-ops-report.json",
   "totals": {
-    "candidates_seen": 315,
-    "candidates_considered": 40,
+    "candidates_seen": 254,
+    "candidates_considered": 74,
     "promoted": 0,
     "official_evidence_promoted": 0,
     "official_programs_promoted": 0,
     "official_catalog_matches_promoted": 0,
-    "still_blocked": 40
+    "still_blocked": 74
   },
   "promoted": [],
   "still_blocked_by_reason": {
-    "not-secondary-verifiable": 18,
-    "needs-secondary-official-proof": 22
+    "not-secondary-verifiable": 44,
+    "needs-secondary-official-proof": 30
   }
 }

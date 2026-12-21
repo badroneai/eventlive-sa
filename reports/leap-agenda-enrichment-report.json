@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-11-30T12:23:39.587Z",
+  "generated_at": "2026-12-20T23:13:17.756Z",
   "agenda_url": "https://onegiantleap.com/our-2026-agenda?field_swapcard_session_day_value=all",
   "snapshot_path": "data/raw/source-snapshots/leap-2026-agenda-latest.html",
   "totals": {
     "catalog_targets": 1,
     "candidate_targets": 0,
     "sessions": 821,
+    "unlinked_sessions": 0,
     "rooms": 19,
     "tracks": 28
   },

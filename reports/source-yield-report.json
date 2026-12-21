@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:47:26.682Z",
+  "generated_at": "2026-12-20T22:37:58.078Z",
   "sources_attempted": 48,
   "productive_sources": 15,
   "zero_yield_sources": 33,
@@ -10,31 +10,31 @@
       "url": "https://www.visitsaudi.com/ar/saudi-calendar",
       "collector_url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-2026-11-30T11-47-26-682Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-2026-12-20T22-37-58-078Z.json",
       "signals": {
-        "bytes": 57234,
-        "json_rows": 16,
+        "bytes": 75476,
+        "json_rows": 22,
         "links": 0,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 0
       },
-      "extracted_raw": 16,
-      "future_complete": 16,
-      "capped_future_complete": 16,
+      "extracted_raw": 22,
+      "future_complete": 22,
+      "capped_future_complete": 22,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 16,
       "drop_reasons": {
-        "future-complete": 16
+        "future-complete": 22
       },
       "dropped_samples": [],
       "sample_titles": [
         "Arabic Language Exhibition 28",
-        "Saudi Falcons Club Auction",
         "Katheeb Trip to Al-Asfar Lake",
         "Riyadh Racing Season",
-        "BLVD World at Riyadh Season"
+        "BLVD World at Riyadh Season",
+        "The Little Farmer"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -105,34 +105,26 @@
       "url": "https://www.experiencealula.com/en/whats-on/events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/experience-alula-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/experience-alula-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 594037,
+        "bytes": 638509,
         "json_rows": 0,
-        "links": 324,
-        "json_ld_blocks": 1,
+        "links": 343,
+        "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 14
+        "date_like_tokens": 24
       },
-      "extracted_raw": 9,
-      "future_complete": 4,
-      "capped_future_complete": 4,
+      "extracted_raw": 4,
+      "future_complete": 3,
+      "capped_future_complete": 3,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 4,
       "drop_reasons": {
-        "future-complete": 4,
-        "past-date": 5
+        "future-complete": 3,
+        "past-date": 1
       },
       "dropped_samples": [
-        {
-          "title": "Summer Fruits Season in AlUla",
-          "reason": "past-date",
-          "raw_date_text": "Available from 16 July to 22 July 2026",
-          "converted_date": "2026-07-16T09:00:00+03:00 - 2026-07-22T18:00:00+03:00",
-          "city": "AlUla",
-          "url": "https://www.experiencealula.com/en/whats-on/events/summer-fruits-season-in-alula"
-        },
         {
           "title": "Desert X AlUla 2026",
           "reason": "past-date",
@@ -140,37 +132,12 @@
           "converted_date": "2026-01-16T09:00:00+03:00 - 2026-02-28T18:00:00+03:00",
           "city": "AlUla",
           "url": "https://www.experiencealula.com/en/whats-on/events/desert-x"
-        },
-        {
-          "title": "Tethered Hot Air Balloon Experience",
-          "reason": "past-date",
-          "raw_date_text": "6-15 Nov 2026",
-          "converted_date": "2026-11-06T09:00:00+03:00 - 2026-11-15T18:00:00+03:00",
-          "city": "AlUla",
-          "url": "https://www.experiencealula.com/en/whats-on/events/tethered-hot-air-balloon-experience"
-        },
-        {
-          "title": "FEI Endurance World Championship 2026",
-          "reason": "past-date",
-          "raw_date_text": "28 Nov 2026",
-          "converted_date": "2026-11-28T09:00:00+03:00 - 2026-11-28T18:00:00+03:00",
-          "city": "AlUla",
-          "url": "https://www.experiencealula.com/en/whats-on/events/fei-endurance-world-championship"
-        },
-        {
-          "title": "Leonid Meteor Shower at Jabal Ikmah",
-          "reason": "past-date",
-          "raw_date_text": "15 Nov 2026 | 20:00 – 00:00 | Free",
-          "converted_date": "2026-11-15T09:00:00+03:00 - 2026-11-15T18:00:00+03:00",
-          "city": "AlUla",
-          "url": "https://www.experiencealula.com/en/whats-on/events/leonid-meteor-shower-at-jabal-ikmah"
         }
       ],
       "sample_titles": [
-        "AlUla Half Marathon",
-        "AlUla Trail Race",
+        "AlUla Arts Festival",
         "Qissa bi Qissa (Swap a Story)",
-        "AlUla Tour"
+        "AlUla Trail Race"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -183,7 +150,7 @@
       "url": "https://mdlbeast.com/events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/mdlbeast-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/mdlbeast-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 381988,
         "json_rows": 0,
@@ -245,8 +212,8 @@
         }
       ],
       "sample_titles": [
-        "Unstable",
-        "Beast House"
+        "Beast House",
+        "Unstable"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -288,7 +255,7 @@
       "url": "https://www.investsaudi.sa/events",
       "collector_url": "https://investsaudi.sa/backend/wp-json/v3/events?time_frame=all",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/invest-saudi-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/invest-saudi-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 6078,
         "json_rows": 8,
@@ -360,26 +327,34 @@
       "url": "https://rfecc.sa/whats-on/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/rfecc-whats-on-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/rfecc-whats-on-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 144321,
+        "bytes": 150214,
         "json_rows": 0,
         "links": 81,
-        "json_ld_blocks": 1,
+        "json_ld_blocks": 3,
         "next_data_blocks": 0,
-        "date_like_tokens": 3
+        "date_like_tokens": 7
       },
       "extracted_raw": 20,
-      "future_complete": 2,
-      "capped_future_complete": 2,
+      "future_complete": 1,
+      "capped_future_complete": 1,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 2,
       "drop_reasons": {
-        "future-complete": 2,
-        "past-date": 18
+        "past-date": 19,
+        "future-complete": 1
       },
       "dropped_samples": [
+        {
+          "title": "Natural World Expo",
+          "reason": "past-date",
+          "raw_date_text": "",
+          "converted_date": "2026-12-12T09:00:00+03:00 - 2026-12-17T18:00:00+03:00",
+          "city": "Riyadh",
+          "url": "https://rfecc.sa/events/natural-world-expo/"
+        },
         {
           "title": "Global Sources Saudi Arabia Expo",
           "reason": "past-date",
@@ -411,18 +386,9 @@
           "converted_date": "2026-09-08T09:00:00+03:00 - 2026-09-10T18:00:00+03:00",
           "city": "Riyadh",
           "url": "https://rfecc.sa/events/fibo-2026/"
-        },
-        {
-          "title": "WTM Spotlight Riyadh",
-          "reason": "past-date",
-          "raw_date_text": "",
-          "converted_date": "2026-09-08T09:00:00+03:00 - 2026-09-10T18:00:00+03:00",
-          "city": "Riyadh",
-          "url": "https://rfecc.sa/events/wtm-2026/"
         }
       ],
       "sample_titles": [
-        "Natural World Expo",
         "China Homelife Saudi Arabia 2026"
       ],
       "zero_yield_reason": "",
@@ -479,7 +445,7 @@
       "capped_future_complete": 0,
       "active_limit": 0,
       "truncated_future_complete": 0,
-      "last_written": 15,
+      "last_written": 0,
       "drop_reasons": {},
       "dropped_samples": [],
       "sample_titles": [],
@@ -522,29 +488,72 @@
       "name": "Future Skills MCIT Catalogue",
       "url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
       "collector_url": "",
-      "status": "error",
-      "snapshot_path": "",
+      "status": "ok",
+      "snapshot_path": "data/raw/source-yield-snapshots/future-skills-catalog-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 0,
+        "bytes": 168919,
         "json_rows": 0,
-        "links": 0,
+        "links": 66,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 0
       },
-      "extracted_raw": 0,
+      "extracted_raw": 12,
       "future_complete": 0,
       "capped_future_complete": 0,
-      "active_limit": 0,
+      "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 0,
-      "drop_reasons": {},
-      "dropped_samples": [],
+      "drop_reasons": {
+        "past-date": 12
+      },
+      "dropped_samples": [
+        {
+          "title": "Introduction to APIs and Web Services",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ 27-09-2026 إلى 01-10-2026 لمدة 20 ساعات",
+          "converted_date": "2026-09-27T09:00:00+03:00 - 2026-10-01T18:00:00+03:00",
+          "city": "Online",
+          "url": "https://futureskills.mcit.gov.sa/ar/group/13067"
+        },
+        {
+          "title": "⁠Data Preparation & Cleaning Essentials",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ 13-09-2026 إلى 15-09-2026 لمدة 12 ساعات",
+          "converted_date": "2026-09-13T09:00:00+03:00 - 2026-09-15T18:00:00+03:00",
+          "city": "Online",
+          "url": "https://futureskills.mcit.gov.sa/ar/group/13064"
+        },
+        {
+          "title": "⁠Cloud Security and Compliance Fundamentals",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ 13-09-2026 إلى 15-09-2026 لمدة 12 ساعات",
+          "converted_date": "2026-09-13T09:00:00+03:00 - 2026-09-15T18:00:00+03:00",
+          "city": "Online",
+          "url": "https://futureskills.mcit.gov.sa/ar/group/13065"
+        },
+        {
+          "title": "⁠Data Science Foundations",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ 13-09-2026 إلى 16-09-2026 لمدة 16 ساعات",
+          "converted_date": "2026-09-13T09:00:00+03:00 - 2026-09-16T18:00:00+03:00",
+          "city": "Online",
+          "url": "https://futureskills.mcit.gov.sa/ar/group/13066"
+        },
+        {
+          "title": "⁠CCNP",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ 06-09-2026 إلى 10-09-2026 لمدة 20 ساعات",
+          "converted_date": "2026-09-06T09:00:00+03:00 - 2026-09-10T18:00:00+03:00",
+          "city": "Online",
+          "url": "https://futureskills.mcit.gov.sa/ar/group/13061"
+        }
+      ],
       "sample_titles": [],
-      "zero_yield_reason": "collector-error: The operation was aborted due to timeout",
+      "zero_yield_reason": "past-date:12",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": "The operation was aborted due to timeout"
+      "note": ""
     },
     {
       "id": "visit-saudi-seasons",
@@ -552,31 +561,31 @@
       "url": "https://www.visitsaudi.com/en/seasons",
       "collector_url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-seasons-2026-11-30T11-47-26-682Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-seasons-2026-12-20T22-37-58-078Z.json",
       "signals": {
-        "bytes": 57234,
-        "json_rows": 16,
+        "bytes": 75476,
+        "json_rows": 22,
         "links": 0,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 0
       },
-      "extracted_raw": 11,
-      "future_complete": 11,
-      "capped_future_complete": 11,
+      "extracted_raw": 14,
+      "future_complete": 14,
+      "capped_future_complete": 14,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 11,
       "drop_reasons": {
-        "future-complete": 11
+        "future-complete": 14
       },
       "dropped_samples": [],
       "sample_titles": [
-        "Saudi Falcons Club Auction",
         "Riyadh Racing Season",
         "BLVD World at Riyadh Season",
         "The Little Farmer",
-        "Palms Village in Al Ahsa"
+        "HBQH",
+        "The Groves"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -589,7 +598,7 @@
       "url": "https://code.mcit.gov.sa/en/our-programs",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/code-mcit-programs-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/code-mcit-programs-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 42936,
         "json_rows": 0,
@@ -647,7 +656,7 @@
       "url": "https://dhahranexpo.com.sa",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/dhahran-expo-calendar-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/dhahran-expo-calendar-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 475596,
         "json_rows": 0,
@@ -657,14 +666,13 @@
         "date_like_tokens": 0
       },
       "extracted_raw": 19,
-      "future_complete": 5,
-      "capped_future_complete": 5,
+      "future_complete": 0,
+      "capped_future_complete": 0,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 5,
       "drop_reasons": {
-        "past-date": 14,
-        "future-complete": 5
+        "past-date": 19
       },
       "dropped_samples": [
         {
@@ -708,14 +716,8 @@
           "url": "https://dhahranexpo.com.sa"
         }
       ],
-      "sample_titles": [
-        "Consumer Trade Fair",
-        "Business Sector Annual Reception",
-        "Dirayah Forum",
-        "PFL Mena Final",
-        "Saudi Int’l Construction & Interior Design “CIDEX 2026”"
-      ],
-      "zero_yield_reason": "",
+      "sample_titles": [],
+      "zero_yield_reason": "past-date:19",
       "attempts_documented": 0,
       "attempt_notes": [],
       "note": ""
@@ -726,24 +728,24 @@
       "url": "https://www.ithra.com/en/programme/2026",
       "collector_url": "https://zjvutjo7vx-dsn.algolia.net/1/indexes/programs/query",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/ithra-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/ithra-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 4123277,
+        "bytes": 4268958,
         "json_rows": 0,
         "links": 4,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 2368
+        "date_like_tokens": 2951
       },
-      "extracted_raw": 251,
-      "future_complete": 46,
-      "capped_future_complete": 46,
+      "extracted_raw": 250,
+      "future_complete": 38,
+      "capped_future_complete": 38,
       "active_limit": 200,
       "truncated_future_complete": 0,
-      "last_written": 40,
+      "last_written": 46,
       "drop_reasons": {
-        "past-date": 205,
-        "future-complete": 46
+        "past-date": 212,
+        "future-complete": 38
       },
       "dropped_samples": [
         {
@@ -791,8 +793,8 @@
         "Children's Museum",
         "In Praise of the Artisan",
         "Tafasahu: Make Room",
-        "Aramcorama Exhibit",
-        "Ithra Art Prize Exhibition"
+        "Tinkering Stations",
+        "Spot of Inspiration"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 2,
@@ -816,9 +818,9 @@
       "url": "https://sdaia.gov.sa/en/Sectors/academy/bootcamps/Pages/default.aspx",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-academy-programs-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-academy-programs-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 43367,
+        "bytes": 43353,
         "json_rows": 0,
         "links": 8,
         "json_ld_blocks": 0,
@@ -874,14 +876,14 @@
       "url": "https://www.jcci.org.sa/en/المعارض-والفعاليات",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/jcci-events-center-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/jcci-events-center-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 1386229,
+        "bytes": 1425775,
         "json_rows": 0,
-        "links": 287,
+        "links": 288,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 0
+        "date_like_tokens": 3
       },
       "extracted_raw": 13,
       "future_complete": 0,
@@ -1015,32 +1017,56 @@
       "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "collector_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-pdf-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-pdf-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 492025,
+        "bytes": 503812,
         "json_rows": 0,
-        "links": 2093,
+        "links": 2146,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 0
       },
-      "extracted_raw": 76,
-      "future_complete": 47,
-      "capped_future_complete": 47,
+      "extracted_raw": 94,
+      "future_complete": 32,
+      "capped_future_complete": 32,
       "active_limit": 120,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {
-        "past-date": 29,
-        "future-complete": 47
+        "past-date": 62,
+        "future-complete": 32
       },
       "dropped_samples": [
+        {
+          "title": "أكواريبيا",
+          "reason": "past-date",
+          "raw_date_text": "ابتداًءً من 23 أبريل",
+          "converted_date": "2026-04-23T00:00:00+03:00 - 2026-04-23T23:59:00+03:00",
+          "city": "Saudi Arabia",
+          "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+        },
         {
           "title": "األخطبوطية كيدز",
           "reason": "past-date",
           "raw_date_text": "25 سبتمبر - 27 نوفمبر",
           "converted_date": "2026-09-25T00:00:00+03:00 - 2026-11-27T23:59:00+03:00",
-          "city": "Aseer",
+          "city": "Saudi Arabia",
+          "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+        },
+        {
+          "title": "ُجُاّلا س يف الرياض",
+          "reason": "past-date",
+          "raw_date_text": "2 نوفمبر - 30 نوفمبر",
+          "converted_date": "2026-11-02T00:00:00+03:00 - 2026-11-30T23:59:00+03:00",
+          "city": "Saudi Arabia",
+          "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+        },
+        {
+          "title": "سيرك فونتانا",
+          "reason": "past-date",
+          "raw_date_text": "5 نوفمبر - 4 ديسمبر",
+          "converted_date": "2026-11-05T00:00:00+03:00 - 2026-12-04T23:59:00+03:00",
+          "city": "Saudi Arabia",
           "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
         },
         {
@@ -1048,40 +1074,16 @@
           "reason": "past-date",
           "raw_date_text": "19 نوفمبر - 28 نوفمبر",
           "converted_date": "2026-11-19T00:00:00+03:00 - 2026-11-28T23:59:00+03:00",
-          "city": "Aseer",
-          "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-        },
-        {
-          "title": "أبو سارة و سري الخالد يف ليالي الديرة الكوميدية",
-          "reason": "past-date",
-          "raw_date_text": "26 نوفمبر",
-          "converted_date": "2026-11-26T00:00:00+03:00 - 2026-11-26T23:59:00+03:00",
-          "city": "Aseer",
-          "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-        },
-        {
-          "title": "حفل أصيل هميم يف فوكالي الرياض",
-          "reason": "past-date",
-          "raw_date_text": "27 نوفمبر",
-          "converted_date": "2026-11-27T00:00:00+03:00 - 2026-11-27T23:59:00+03:00",
-          "city": "Aseer",
-          "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-        },
-        {
-          "title": "حفل صابر الرباعي يف فوكالي الرياض",
-          "reason": "past-date",
-          "raw_date_text": "27 نوفمبر",
-          "converted_date": "2026-11-27T00:00:00+03:00 - 2026-11-27T23:59:00+03:00",
-          "city": "Aseer",
+          "city": "Saudi Arabia",
           "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
         }
       ],
       "sample_titles": [
-        "سمار يف الرياض",
         "دكة نخل",
-        "بـــاور سالب",
-        "زوفا بوكسينج 13 & 14",
-        "ُجُالا س يف الرياض"
+        "سمار يف الرياض",
+        "الدويتو",
+        "العمدة",
+        "Six Kings Slam"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -1152,11 +1154,11 @@
       "url": "https://www.swa.gov.sa/en/events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/saudi-water-authority-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/saudi-water-authority-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 154061,
+        "bytes": 154104,
         "json_rows": 0,
-        "links": 81,
+        "links": 82,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 18
@@ -1181,41 +1183,31 @@
       "url": "https://www.kaust.edu.sa/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/saudi-university-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/saudi-university-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 92213,
+        "bytes": 92853,
         "json_rows": 0,
         "links": 183,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 1
       },
-      "extracted_raw": 8,
-      "future_complete": 7,
-      "capped_future_complete": 7,
+      "extracted_raw": 10,
+      "future_complete": 10,
+      "capped_future_complete": 10,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {
-        "future-complete": 7,
-        "past-date": 1
+        "future-complete": 10
       },
-      "dropped_samples": [
-        {
-          "title": "Building stronger connections with your child: Parent information session by KAUST Health",
-          "reason": "past-date",
-          "raw_date_text": "2026-11-30 11:00:00 2026-11-30 12:00:00",
-          "converted_date": "2026-11-30T11:00:00+03:00 - 2026-11-30T12:00:00+03:00",
-          "city": "Thuwal",
-          "url": "https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/637"
-        }
-      ],
+      "dropped_samples": [],
       "sample_titles": [
-        "Future Champs Run 2026",
-        "KAUST Padel Raffle 2026",
-        "KAUST-Bruker X-ray Microscopy Workshop 2026",
-        "Tidal Wave Winter Edition",
-        "Sunset in Motion: Yoga and Music"
+        "New Year's Celebration at La Brasserie Terrace",
+        "Winter Camp – Register your child today",
+        "Safaa Golf Club Winter Break Offer",
+        "2027 KAUST Community Badminton Singles Tournament",
+        "KAUST’s 8th Annual Football Tournament"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -1228,9 +1220,9 @@
       "url": "https://www.sfda.gov.sa/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/sfda-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/sfda-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 126530,
+        "bytes": 126520,
         "json_rows": 0,
         "links": 128,
         "json_ld_blocks": 0,
@@ -1257,7 +1249,7 @@
       "url": "https://riyadh.sa/en/events/all",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/riyadh-city-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/riyadh-city-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 83686,
         "json_rows": 0,
@@ -1286,9 +1278,9 @@
       "url": "https://sdaia.gov.sa/en/MediaCenter/Events/Pages/default.aspx",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-calendar-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-calendar-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 45497,
+        "bytes": 45501,
         "json_rows": 0,
         "links": 7,
         "json_ld_blocks": 0,
@@ -1315,14 +1307,14 @@
       "url": "https://makkahcci.org.sa/events",
       "collector_url": "https://makkahcci.org.sa/event/page/2?category=all&country=all&date=old&type=all",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/makkah-chamber-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/makkah-chamber-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 69102,
+        "bytes": 68748,
         "json_rows": 0,
-        "links": 77,
+        "links": 76,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 14
+        "date_like_tokens": 15
       },
       "extracted_raw": 10,
       "future_complete": 0,
@@ -1334,6 +1326,22 @@
         "past-date": 10
       },
       "dropped_samples": [
+        {
+          "title": "التجارة الإلكترونية: انطلق بمتجرك نحو النمو الرقمي",
+          "reason": "past-date",
+          "raw_date_text": "02/03/2026 إلى 03/03/2026 23:3 0:3",
+          "converted_date": "2026-03-02T23:03:00+03:00 - 2026-03-03T00:03:00+03:00",
+          "city": "Makkah",
+          "url": "https://makkahcci.org.sa/event/2026-03-02-2026-03-03-568/register"
+        },
+        {
+          "title": "التخطيط الذاتي وإدارة الأولويات لنجاح مشاريعك",
+          "reason": "past-date",
+          "raw_date_text": "02/03/2026 إلى 02/03/2026 22:3 23:3",
+          "converted_date": "2026-03-02T22:03:00+03:00 - 2026-03-02T23:03:00+03:00",
+          "city": "Makkah",
+          "url": "https://makkahcci.org.sa/event/2026-03-02-567/register"
+        },
         {
           "title": "التوسع الذكي: متى وكيف تكبر مشروعك؟",
           "reason": "past-date",
@@ -1357,22 +1365,6 @@
           "converted_date": "2026-02-28T23:02:00+03:00 - 2026-03-01T00:03:00+03:00",
           "city": "Makkah",
           "url": "https://makkahcci.org.sa/event/2026-02-28-2026-03-01-564/register"
-        },
-        {
-          "title": "كيف تبني البراند باستخدام الذكاء الاصطناعي",
-          "reason": "past-date",
-          "raw_date_text": "28/02/2026 إلى 28/02/2026 22:2 23:2",
-          "converted_date": "2026-02-28T22:02:00+03:00 - 2026-02-28T23:02:00+03:00",
-          "city": "Makkah",
-          "url": "https://makkahcci.org.sa/event/2026-02-28-563/register"
-        },
-        {
-          "title": "الانطلاقة القانونية الآمنة للمشاريع الريادية",
-          "reason": "past-date",
-          "raw_date_text": "27/02/2026 إلى 28/02/2026 23:2 0:2",
-          "converted_date": "2026-02-27T23:02:00+03:00 - 2026-02-28T00:02:00+03:00",
-          "city": "Makkah",
-          "url": "https://makkahcci.org.sa/event/2026-02-27-2026-02-28-562/register"
         }
       ],
       "sample_titles": [],
@@ -1387,7 +1379,7 @@
       "url": "https://eportal.scega.gov.sa/home",
       "collector_url": "https://eportal.scega.gov.sa/api/events/GetWithPaging?pageNumber=1&pageSize=500",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/scega-exhibitions-conferences-2026-11-30T11-47-26-682Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/scega-exhibitions-conferences-2026-12-20T22-37-58-078Z.json",
       "signals": {
         "bytes": 141,
         "json_rows": 0,
@@ -1444,29 +1436,51 @@
       "name": "Qassim Chamber Events",
       "url": "https://qcc.org.sa/events-list",
       "collector_url": "https://tc.qcc.org.sa/",
-      "status": "error",
-      "snapshot_path": "",
+      "status": "ok",
+      "snapshot_path": "data/raw/source-yield-snapshots/qassim-chamber-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 0,
+        "bytes": 11275,
         "json_rows": 0,
-        "links": 0,
+        "links": 22,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 0
+        "date_like_tokens": 3
       },
-      "extracted_raw": 0,
-      "future_complete": 0,
-      "capped_future_complete": 0,
-      "active_limit": 0,
+      "extracted_raw": 3,
+      "future_complete": 1,
+      "capped_future_complete": 1,
+      "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 0,
-      "drop_reasons": {},
-      "dropped_samples": [],
-      "sample_titles": [],
-      "zero_yield_reason": "collector-error: HTTP 403",
+      "drop_reasons": {
+        "future-complete": 1,
+        "past-date": 2
+      },
+      "dropped_samples": [
+        {
+          "title": "مبادئ أحكام نظام الشركات",
+          "reason": "past-date",
+          "raw_date_text": "الاثنين, ديسمبر 14 2026, 16:00",
+          "converted_date": "2026-12-14T16:00:00+03:00 - 2026-12-14T18:00:00+03:00",
+          "city": "Buraydah",
+          "url": "https://tc.qcc.org.sa/events/217"
+        },
+        {
+          "title": "الذكاء الاصطناعي في التسويق وصناعة المحتوى",
+          "reason": "past-date",
+          "raw_date_text": "الاثنين, أكتوبر 19 2026, 16:30",
+          "converted_date": "2026-10-19T16:30:00+03:00 - 2026-10-19T18:30:00+03:00",
+          "city": "Buraydah",
+          "url": "https://tc.qcc.org.sa/events/216"
+        }
+      ],
+      "sample_titles": [
+        "دورة طرق الاعتراض على الأحكام"
+      ],
+      "zero_yield_reason": "",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": "HTTP 403"
+      "note": ""
     },
     {
       "id": "abha-chamber-events",
@@ -1474,9 +1488,9 @@
       "url": "https://abhacci.org.sa/Events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/abha-chamber-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/abha-chamber-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 41581,
+        "bytes": 41902,
         "json_rows": 0,
         "links": 57,
         "json_ld_blocks": 0,
@@ -1546,9 +1560,9 @@
       "url": "https://ncci.org.sa/category/events/",
       "collector_url": "https://ncci.org.sa/wp-json/wp/v2/posts?categories=23&per_page=24&_embed=1",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/northern-borders-chamber-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/northern-borders-chamber-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 111243,
+        "bytes": 111101,
         "json_rows": 9,
         "links": 2,
         "json_ld_blocks": 0,
@@ -1610,7 +1624,7 @@
       "url": "https://www.tabukchamber.sa/",
       "collector_url": "https://www.tabukchamber.sa/activities",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/tabuk-chamber-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/tabuk-chamber-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 35173,
         "json_rows": 0,
@@ -1658,68 +1672,68 @@
       "url": "https://jazancci.org.sa/",
       "collector_url": "https://jazancci.org.sa/api/events/calendar/7/2026",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/jazan-chamber-events-2026-11-30T11-47-26-682Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/jazan-chamber-events-2026-12-20T22-37-58-078Z.json",
       "signals": {
-        "bytes": 8197,
-        "json_rows": 5,
+        "bytes": 19647,
+        "json_rows": 10,
         "links": 0,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 0
+        "date_like_tokens": 4
       },
-      "extracted_raw": 5,
+      "extracted_raw": 10,
       "future_complete": 0,
       "capped_future_complete": 0,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {
-        "past-date": 5
+        "past-date": 10
       },
       "dropped_samples": [
         {
-          "title": "التعريف بخدمات مراكز ناجز العدلية",
+          "title": "مفهوم وأهمية التقييم في القرار العقاري",
           "reason": "past-date",
-          "raw_date_text": "2026-11-02T08:00:00.000Z - 2026-11-02T11:00:00.000Z",
-          "converted_date": "2026-11-02T11:00:00+03:00 - 2026-11-02T14:00:00+03:00",
+          "raw_date_text": "2026-12-01T07:00:00.000Z - 2026-12-01T10:00:00.000Z",
+          "converted_date": "2026-12-01T10:00:00+03:00 - 2026-12-01T13:00:00+03:00",
           "city": "Jazan",
-          "url": "https://events.jazancci.org.sa/ar/events/altaryf-bkhdmat-mrakz-najz-aladlyh"
+          "url": "https://events.jazancci.org.sa/ar/events/mfhwm-wahmyh-altqyym-fy-alqrar-alaqary"
         },
         {
-          "title": "التعريف بلائحة نشاط النقل التعليمي",
+          "title": "حوكمة واستدامة المنشآت العائلية واستراتيجيات التعاقب",
           "reason": "past-date",
-          "raw_date_text": "2026-11-03T08:00:00.000Z - 2026-11-03T10:00:00.000Z",
-          "converted_date": "2026-11-03T11:00:00+03:00 - 2026-11-03T13:00:00+03:00",
+          "raw_date_text": "2026-12-10T07:00:00.000Z - 2026-12-10T10:00:00.000Z",
+          "converted_date": "2026-12-10T10:00:00+03:00 - 2026-12-10T13:00:00+03:00",
           "city": "Jazan",
-          "url": "https://events.jazancci.org.sa/ar/events/altaryf-blaehh-nshat-alnql-altalymy"
+          "url": "https://events.jazancci.org.sa/ar/events/hwkmh-wastdamh-almnshat-alaaelyh-wastratyjyat-altaaqb"
         },
         {
-          "title": "ورشة عمل التعريف بنظام إمدادات الطاقة، ونظام المواد البترولية والبتروكيماوية، ولائحته التنفيذية",
+          "title": "المعرض المصاحب لملتقى شراكات الأعمال 2026 (اليوم الأول - الفترة الأولى)",
           "reason": "past-date",
-          "raw_date_text": "2026-11-12T10:00:00.000Z - 2026-11-12T11:30:00.000Z",
-          "converted_date": "2026-11-12T13:00:00+03:00 - 2026-11-12T14:30:00+03:00",
+          "raw_date_text": "2026-12-17T13:00:00.000Z - 2026-12-17T15:00:00.000Z",
+          "converted_date": "2026-12-17T16:00:00+03:00 - 2026-12-17T18:00:00+03:00",
           "city": "Jazan",
-          "url": "https://events.jazancci.org.sa/ar/events/wrshh-aml-altaryf-bnzam-imdadat-altaqh-wnzam-almwad-albtrwlyh-walbtrwkymawyh-wlaehth-altnfythyh"
+          "url": "https://events.jazancci.org.sa/ar/events/almard-almsahb-lmltqa-shrakat-alaamal-2026-alywm-alawl-alftrh-alawla"
         },
         {
-          "title": "حماية المؤسسات في عصر التحول الرقمي",
+          "title": "المعرض المصاحب لملتقى شراكات الأعمال 2026 (اليوم الأول - الفترة الثانية)",
           "reason": "past-date",
-          "raw_date_text": "2026-11-18T10:04:00.000Z - 2026-11-18T13:04:00.000Z",
-          "converted_date": "2026-11-18T13:04:00+03:00 - 2026-11-18T16:04:00+03:00",
+          "raw_date_text": "2026-12-17T15:00:00.000Z - 2026-12-17T18:00:00.000Z",
+          "converted_date": "2026-12-17T18:00:00+03:00 - 2026-12-17T21:00:00+03:00",
           "city": "Jazan",
-          "url": "https://events.jazancci.org.sa/ar/events/hmayh-almossat-fy-asr-althwl-alrqmy-1"
+          "url": "https://events.jazancci.org.sa/ar/events/almard-almsahb-lmltqa-shrakat-alaamal-2026-alywm-alawl-alftrh-althanyh"
         },
         {
-          "title": "استراتيجيات النمو عبر snap chat & tiktok والذكاء الاصطناعي",
+          "title": "المعرض المصاحب لملتقى شراكات الأعمال 2026 (اليوم الثاني- الفترة الأولى)",
           "reason": "past-date",
-          "raw_date_text": "2026-11-25T14:00:00.000Z - 2026-11-25T17:00:00.000Z",
-          "converted_date": "2026-11-25T17:00:00+03:00 - 2026-11-25T20:00:00+03:00",
+          "raw_date_text": "2026-12-18T13:00:00.000Z - 2026-12-18T15:00:00.000Z",
+          "converted_date": "2026-12-18T16:00:00+03:00 - 2026-12-18T18:00:00+03:00",
           "city": "Jazan",
-          "url": "https://events.jazancci.org.sa/ar/events/astratyjyat-alnmw-abr-snap-chat-tiktok-walthkaa-alastnaay"
+          "url": "https://events.jazancci.org.sa/ar/events/almard-almsahb-lmltqa-shrakat-alaamal-2026-alywm-althany-alftrh-alawla"
         }
       ],
       "sample_titles": [],
-      "zero_yield_reason": "past-date:5",
+      "zero_yield_reason": "past-date:10",
       "attempts_documented": 0,
       "attempt_notes": [],
       "note": ""
@@ -1729,29 +1743,29 @@
       "name": "Najran Municipality Summer Events",
       "url": "https://www.najran.gov.sa/ar/News/AllNews",
       "collector_url": "",
-      "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/najran-municipality-summer-events-2026-11-30T11-47-26-682Z.html",
+      "status": "error",
+      "snapshot_path": "",
       "signals": {
-        "bytes": 133983,
+        "bytes": 0,
         "json_rows": 0,
-        "links": 45,
+        "links": 0,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 7
+        "date_like_tokens": 0
       },
       "extracted_raw": 0,
       "future_complete": 0,
       "capped_future_complete": 0,
-      "active_limit": 200,
+      "active_limit": 0,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {},
       "dropped_samples": [],
       "sample_titles": [],
-      "zero_yield_reason": "date/content signals exist but extractor returned no complete future rows",
+      "zero_yield_reason": "collector-error: HTTP 403",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": ""
+      "note": "HTTP 403"
     },
     {
       "id": "umm-al-qura-events",
@@ -1759,49 +1773,70 @@
       "url": "https://uqu.edu.sa/App/Events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/umm-al-qura-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/umm-al-qura-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 510640,
+        "bytes": 512141,
         "json_rows": 0,
         "links": 117,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 16
       },
-      "extracted_raw": 10,
-      "future_complete": 8,
-      "capped_future_complete": 8,
+      "extracted_raw": 9,
+      "future_complete": 2,
+      "capped_future_complete": 2,
       "active_limit": 40,
       "truncated_future_complete": 0,
-      "last_written": 4,
+      "last_written": 8,
       "drop_reasons": {
-        "future-complete": 8,
-        "past-date": 2
+        "past-date": 7,
+        "future-complete": 2
       },
       "dropped_samples": [
         {
-          "title": "متطلبات الاعتماد البرامجي والوثائق الاساسية",
+          "title": "هندسة المستقبل الأكاديمي",
           "reason": "past-date",
-          "raw_date_text": "تبدأ في: 2026/11/30 - 11:00 - صباحاً · 1 يوم",
-          "converted_date": "2026-11-30T11:00:00+03:00 - 2026-11-30T13:00:00+03:00",
-          "city": "Online",
-          "url": "https://uqu.edu.sa/App/Events/41406"
+          "raw_date_text": "تبدأ في: 2026/12/20 - 11:00 - صباحاً · 1 يوم",
+          "converted_date": "2026-12-20T11:00:00+03:00 - 2026-12-20T13:00:00+03:00",
+          "city": "Makkah",
+          "url": "https://uqu.edu.sa/App/Events/41478"
         },
         {
-          "title": "فعالية بعنوان برنامج هندسة الأثر الإعلامي النسخة الثانية",
+          "title": "حوكمة الامتثال الرقمي وسرية البيانات في بيئة العمل",
           "reason": "past-date",
-          "raw_date_text": "تبدأ في: 2026/11/30 - 10:00 - صباحاً · 1 يوم",
-          "converted_date": "2026-11-30T10:00:00+03:00 - 2026-11-30T12:00:00+03:00",
+          "raw_date_text": "تبدأ في: 2026/12/17 - 08:00 - صباحاً · 1 يوم",
+          "converted_date": "2026-12-17T08:00:00+03:00 - 2026-12-17T10:00:00+03:00",
           "city": "Makkah",
-          "url": "https://uqu.edu.sa/App/Events/41404"
+          "url": "https://uqu.edu.sa/App/Events/41476"
+        },
+        {
+          "title": "بناء منظومة الشواهد والأدلة",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ في: 2026/12/16 - 11:00 - صباحاً · 1 يوم",
+          "converted_date": "2026-12-16T11:00:00+03:00 - 2026-12-16T13:00:00+03:00",
+          "city": "Online",
+          "url": "https://uqu.edu.sa/App/Events/41475"
+        },
+        {
+          "title": "التوازن النفسي والصحي أثناء الاختبارات: عادات تعزز التركيز والأداء",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ في: 2026/12/16 - 06:00 - مساءً · 1 يوم",
+          "converted_date": "2026-12-16T18:00:00+03:00 - 2026-12-16T20:00:00+03:00",
+          "city": "Online",
+          "url": "https://uqu.edu.sa/App/Events/41473"
+        },
+        {
+          "title": "قلق الاختبارات: من التوتر الى الثقة والإنجاز",
+          "reason": "past-date",
+          "raw_date_text": "تبدأ في: 2026/12/14 - 06:00 - مساءً · 1 يوم",
+          "converted_date": "2026-12-14T18:00:00+03:00 - 2026-12-14T20:00:00+03:00",
+          "city": "Online",
+          "url": "https://uqu.edu.sa/App/Events/41471"
         }
       ],
       "sample_titles": [
-        "فعالية بعنوان أسبوع الأمن السيبراني",
-        "فعالية رياضية بعنوان ألعاب الشعوب",
-        "مراجعة توصيف البرنامج الأكاديمي",
-        "المعايير التخصصية والإطار الوطني للمؤهلات",
-        "ورشة عمل بعنوان الاستلال العلمي"
+        "أنا قدها: بين توقعات الآخرين وقدراتك خلال الاختبارات (مهارات التعامل مع الضغوط الاجتماعية وتعزيز الثقة بالقدرات)",
+        "طرق و استراتيجيات تدريس الطلبة ذوي اضطراب طيف التوحد و صعوبات التعلم"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -1814,35 +1849,25 @@
       "url": "https://www.qu.edu.sa/events/",
       "collector_url": "https://www.qu.edu.sa/events/",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/qassim-university-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/qassim-university-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 558843,
+        "bytes": 572999,
         "json_rows": 0,
-        "links": 136,
+        "links": 138,
         "json_ld_blocks": 1,
         "next_data_blocks": 0,
         "date_like_tokens": 14
       },
-      "extracted_raw": 2,
+      "extracted_raw": 1,
       "future_complete": 1,
       "capped_future_complete": 1,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {
-        "future-complete": 1,
-        "past-date": 1
+        "future-complete": 1
       },
-      "dropped_samples": [
-        {
-          "title": "الذكاء الاصطناعي الرشيد في البحث العلمي باستخدام LeapSpace – جزء 2",
-          "reason": "past-date",
-          "raw_date_text": "25 نوفمبر 2026 11:00 صباحًا",
-          "converted_date": "2026-11-25T11:00:00+03:00 - 2026-11-25T13:00:00+03:00",
-          "city": "Buraydah",
-          "url": "https://www.qu.edu.sa/events/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b4%d9%8a%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%a8%d8%ad%d8%ab-%d8%a7%d9%84%d8%b9%d9%84-2/"
-        }
-      ],
+      "dropped_samples": [],
       "sample_titles": [
         "استضافة مؤتمر IEEE MECOM 2027"
       ],
@@ -1857,14 +1882,14 @@
       "url": "https://ju.edu.sa/ar",
       "collector_url": "https://ju.edu.sa/ar",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/jouf-university-programs-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/jouf-university-programs-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 864091,
+        "bytes": 867370,
         "json_rows": 0,
-        "links": 514,
+        "links": 523,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 350
+        "date_like_tokens": 359
       },
       "extracted_raw": 1,
       "future_complete": 0,
@@ -1897,68 +1922,72 @@
       "url": "https://www.mcci.org.sa/Event/events",
       "collector_url": "https://services.mi.org.sa/api/events?PageNumber=1&PageSize=100",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/madinah-chamber-events-2026-11-30T11-47-26-682Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/madinah-chamber-events-2026-12-20T22-37-58-078Z.json",
       "signals": {
-        "bytes": 32077,
+        "bytes": 38162,
         "json_rows": 12,
-        "links": 14,
+        "links": 18,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 2
+        "date_like_tokens": 8
       },
       "extracted_raw": 12,
-      "future_complete": 0,
-      "capped_future_complete": 0,
+      "future_complete": 2,
+      "capped_future_complete": 2,
       "active_limit": 80,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {
-        "past-date": 12
+        "future-complete": 2,
+        "past-date": 10
       },
       "dropped_samples": [
         {
-          "title": "⁧‫ورشة عمل‬⁩ اشتراطات ومعايير الحصول على شهادة اعتماد المقاولين",
+          "title": "ورشة عمل: تنمية المهارات الإدارية والتشغيلية للمشروعات",
           "reason": "past-date",
-          "raw_date_text": "2026-09-01T18:00:00",
-          "converted_date": "2026-09-01T18:00:00+03:00 - 2026-09-01T20:00:00+03:00",
+          "raw_date_text": "2026-12-16T21:00:00",
+          "converted_date": "2026-12-16T21:00:00+03:00 - 2026-12-16T23:00:00+03:00",
           "city": "Madinah",
-          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=478"
+          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=515"
         },
         {
-          "title": "⁧‫ورشة عمل‬⁩ بالتعاون مع ⁦‪alibaba‬⁩ بعنوان:تصدير منتجات المدينة من المدينة إلى العالم",
+          "title": "ورشة عمل : تعزيز السلامة المرورية والوقاية من حرائق المركبات",
           "reason": "past-date",
-          "raw_date_text": "2026-08-31T18:00:00",
-          "converted_date": "2026-08-31T18:00:00+03:00 - 2026-08-31T20:00:00+03:00",
+          "raw_date_text": "2026-12-14T21:00:00",
+          "converted_date": "2026-12-14T21:00:00+03:00 - 2026-12-14T23:00:00+03:00",
           "city": "Madinah",
-          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=480"
+          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=497"
         },
         {
-          "title": "معسكر التخصصات الجامعية، لاكتشاف تخصصك والتعرّف على التخصصات والمجالات المهنية المتنوعة",
+          "title": "ملتقى آفاق السياحة والضيافة",
           "reason": "past-date",
-          "raw_date_text": "2026-08-24T18:00:00",
-          "converted_date": "2026-08-24T18:00:00+03:00 - 2026-08-24T20:00:00+03:00",
+          "raw_date_text": "2026-12-14T21:00:00",
+          "converted_date": "2026-12-14T21:00:00+03:00 - 2026-12-14T23:00:00+03:00",
+          "city": "Madinah",
+          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=514"
+        },
+        {
+          "title": "ورشة عمل بعنوان: برنامج إدارة المخاطر",
+          "reason": "past-date",
+          "raw_date_text": "2026-12-10T21:00:00",
+          "converted_date": "2026-12-10T21:00:00+03:00 - 2026-12-10T23:00:00+03:00",
+          "city": "Madinah",
+          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=482"
+        },
+        {
+          "title": "ورشة عمل :أبرز التحسينات والتحديثات على (GOSI أعمال)",
+          "reason": "past-date",
+          "raw_date_text": "2026-12-10T18:00:00",
+          "converted_date": "2026-12-10T18:00:00+03:00 - 2026-12-10T20:00:00+03:00",
           "city": "Online",
-          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=479"
-        },
-        {
-          "title": "ورشة عمل بعنوان:تطوير خدمات الضيافة والإعاشة",
-          "reason": "past-date",
-          "raw_date_text": "2026-08-04T21:00:00",
-          "converted_date": "2026-08-04T21:00:00+03:00 - 2026-08-04T23:00:00+03:00",
-          "city": "Madinah",
-          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=481"
-        },
-        {
-          "title": "برنامج الارشاد البيئي لنظام البيئة ولوائحه التنفيذية",
-          "reason": "past-date",
-          "raw_date_text": "2026-07-22T15:00:00",
-          "converted_date": "2026-07-22T15:00:00+03:00 - 2026-07-22T17:00:00+03:00",
-          "city": "Madinah",
-          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=475"
+          "url": "https://www.mcci.org.sa/Event/eventDetails?circular=483"
         }
       ],
-      "sample_titles": [],
-      "zero_yield_reason": "past-date:12",
+      "sample_titles": [
+        "لقاء: اللجنة الوطنية لخدمة ضيوف الرحمن التابعة لاتحاد الغرفة السعودية مع منتسبي القطاع",
+        "ورشة عمل: مكافحة جريمة الرشوة الأجنبية"
+      ],
+      "zero_yield_reason": "",
       "attempts_documented": 0,
       "attempt_notes": [],
       "note": ""
@@ -1969,7 +1998,7 @@
       "url": "https://mdc.almunawarah.sa/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/madinah-architecture-festival-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/madinah-architecture-festival-2026-12-20T22-37-58-078Z.html",
       "signals": {
         "bytes": 88593,
         "json_rows": 0,
@@ -1979,19 +2008,26 @@
         "date_like_tokens": 9
       },
       "extracted_raw": 1,
-      "future_complete": 1,
-      "capped_future_complete": 1,
+      "future_complete": 0,
+      "capped_future_complete": 0,
       "active_limit": 10,
       "truncated_future_complete": 0,
       "last_written": 1,
       "drop_reasons": {
-        "future-complete": 1
+        "past-date": 1
       },
-      "dropped_samples": [],
-      "sample_titles": [
-        "مهرجان المدينة المنورة الدولي للعمارة 2026"
+      "dropped_samples": [
+        {
+          "title": "مهرجان المدينة المنورة الدولي للعمارة 2026",
+          "reason": "past-date",
+          "raw_date_text": "10 December 2026",
+          "converted_date": "2026-12-10T09:00:00+03:00 - 2026-12-10T21:00:00+03:00",
+          "city": "Madinah",
+          "url": "https://mdc.almunawarah.sa/"
+        }
       ],
-      "zero_yield_reason": "",
+      "sample_titles": [],
+      "zero_yield_reason": "past-date:1",
       "attempts_documented": 0,
       "attempt_notes": [],
       "note": ""
@@ -2002,9 +2038,9 @@
       "url": "https://hayyjameel.org/whats-on/",
       "collector_url": "https://hayyjameel.org/whats-on-sitemap.xml",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/hayy-jameel-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/hayy-jameel-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 177866,
+        "bytes": 179495,
         "json_rows": 0,
         "links": 0,
         "json_ld_blocks": 0,
@@ -2023,10 +2059,10 @@
       "dropped_samples": [],
       "sample_titles": [
         "Jameel Library | Opening Programme: At the Edge of Renewal with the Khaleeji Women’s Library and Archive",
-        "Hayy Cinema | November 2026",
-        "Hayy Makers | Creative Night: New Year, New Vision",
-        "Hayy Arts | Made With Your Magic - Jeddah",
-        "Hayy Arts | Guided Exhibition Tour with the Curator of ‘Made With Your Magic - Jeddah’"
+        "Jameel Library | December Community Programmes",
+        "Hayy Cinema | December 2026",
+        "Hayy Explorers | December",
+        "Hayy Arts | Made With Your Magic - Jeddah"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -2039,9 +2075,9 @@
       "url": "https://informaconnect.com/",
       "collector_url": "https://informaconnect.com/sitemap-sites.xml",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/informa-connect-saudi-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/informa-connect-saudi-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 287005,
+        "bytes": 286892,
         "json_rows": 0,
         "links": 0,
         "json_ld_blocks": 0,
@@ -2094,9 +2130,9 @@
       "url": "https://kau.edu.sa/en/events",
       "collector_url": "https://kau.edu.sa/en/events",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/kau-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/kau-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 197454,
+        "bytes": 197157,
         "json_rows": 0,
         "links": 66,
         "json_ld_blocks": 1,
@@ -2123,26 +2159,50 @@
       "url": "https://saudicon.app/",
       "collector_url": "https://saudicon.app/sitemap-events.xml",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/saudicon-events-2026-11-30T11-47-26-682Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/saudicon-events-2026-12-20T22-37-58-078Z.html",
       "signals": {
-        "bytes": 609868,
+        "bytes": 615511,
         "json_rows": 0,
         "links": 0,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
         "date_like_tokens": 0
       },
-      "extracted_raw": 15,
-      "future_complete": 6,
-      "capped_future_complete": 6,
+      "extracted_raw": 40,
+      "future_complete": 4,
+      "capped_future_complete": 4,
       "active_limit": 40,
       "truncated_future_complete": 0,
       "last_written": 6,
       "drop_reasons": {
-        "past-date": 9,
-        "future-complete": 6
+        "past-date": 36,
+        "future-complete": 4
       },
       "dropped_samples": [
+        {
+          "title": "Artificial Intelligence & Technology in Service of the Holy Quran Conference (ATQC 2026)",
+          "reason": "past-date",
+          "raw_date_text": "2026-04-29 - 2026-04-30",
+          "converted_date": "2026-04-29T09:00:00+03:00 - 2026-04-30T18:00:00+03:00",
+          "city": "Riyadh",
+          "url": "https://saudicon.app/en/events/atqc"
+        },
+        {
+          "title": "مؤتمر الذكاء الاصطناعي والتقنية في خدمة القرآن الكريم",
+          "reason": "past-date",
+          "raw_date_text": "2026-04-29 - 2026-04-30",
+          "converted_date": "2026-04-29T09:00:00+03:00 - 2026-04-30T18:00:00+03:00",
+          "city": "Riyadh",
+          "url": "https://saudicon.app/ar/events/atqc"
+        },
+        {
+          "title": "2026年人工智能与技术服务古兰经大会（Artificial Intelligence & Technology in Service of the Holy Quran Conference (ATQC 2026)）",
+          "reason": "past-date",
+          "raw_date_text": "2026-04-29 - 2026-04-30",
+          "converted_date": "2026-04-29T09:00:00+03:00 - 2026-04-30T18:00:00+03:00",
+          "city": "Riyadh",
+          "url": "https://saudicon.app/zh/events/atqc"
+        },
         {
           "title": "القمة الرابعة للملاعب والابتكار الرياضي",
           "reason": "past-date",
@@ -2158,38 +2218,13 @@
           "converted_date": "2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00",
           "city": "Riyadh",
           "url": "https://saudicon.app/en/events/stadiums-and-sports-innovation-summit"
-        },
-        {
-          "title": "2026年第四届体育场馆与体育创新峰会（4th Stadiums and Sports Innovation Summit）",
-          "reason": "past-date",
-          "raw_date_text": "2026-05-18 - 2026-05-19",
-          "converted_date": "2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00",
-          "city": "Riyadh",
-          "url": "https://saudicon.app/zh/events/stadiums-and-sports-innovation-summit"
-        },
-        {
-          "title": "ملتقى الذكاء الاصطناعي في الرعاية الصحية 2026",
-          "reason": "past-date",
-          "raw_date_text": "2026-09-13 - 2026-09-14",
-          "converted_date": "2026-09-13T09:00:00+03:00 - 2026-09-14T18:00:00+03:00",
-          "city": "Riyadh",
-          "url": "https://saudicon.app/ar/events/ai-health-connect"
-        },
-        {
-          "title": "2026年医疗人工智能大会（AI Health Connect 2026）",
-          "reason": "past-date",
-          "raw_date_text": "2026-09-13 - 2026-09-14",
-          "converted_date": "2026-09-13T09:00:00+03:00 - 2026-09-14T18:00:00+03:00",
-          "city": "Riyadh",
-          "url": "https://saudicon.app/zh/events/ai-health-connect"
         }
       ],
       "sample_titles": [
-        "معرض جدة الدولي للزراعة والمنتجات الغذائية 2026",
-        "Agrofood Jeddah 2026",
-        "Agrofood Jeddah 2026（吉达国际农业与食品展）",
-        "معرض الطيران العام 2027",
-        "AERO Middle East x Sand & Fun 2027"
+        "Athlete 360 Summit 2027",
+        "قمة أثليت 360 للأداء الرياضي والصحة 2027",
+        "2027年Athlete 360运动表现与健康峰会（Athlete 360 Summit 2027）",
+        "المؤتمر الدولي للابتكار في الهندسة الجيوتقنية 2027"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
