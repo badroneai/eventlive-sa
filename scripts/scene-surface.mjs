@@ -82,7 +82,14 @@ export function attachScene(html, data, surface = Array.isArray(data) ? 'home' :
   // JSON arrays remain parseable by consumers validating inline script syntax.
   // English-only fields travel as an attribute: they are not rendered text, and an
   // Arabic page must not carry an untranslated English string in its script body.
-  const rows = surface === 'page' ? [] : detail ? [data] : data;
+  // The home board only asks the clock a yes/no question per event. Plain
+  // attendance windows never answer it, so they are not shipped (the detail
+  // page keeps every row: it pairs them with the agenda by index).
+  const rows = surface === 'page' ? [] : detail ? [data] : data.map(r => ({
+    ...r,
+    sessions: (r.sessions || []).filter(x => x.session_type !== 'attendance-window')
+      .map(({ sourced: ok, source, ...x }) => (ok ? { ...x, sourced: ok } : x))
+  }));
   const enKeys = ['titleEn', 'cityEn', 'venueEn', 'categoryEn'];
   const enAttr = JSON.stringify(rows.map(r => Object.fromEntries(enKeys.filter(k => r[k]).map(k => [k, r[k]]))))
     .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
