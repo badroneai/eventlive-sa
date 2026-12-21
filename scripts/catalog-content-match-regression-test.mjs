@@ -51,6 +51,17 @@ assert.equal(
   true,
   'an event summary is catalog content whatever it ends with'
 );
+// 2026-12-22: a venue name in the screen shell's embedded event data.
+const isVenueContent = buildCatalogContentMatcher([
+  { id: 'event-expo-a', title: 'Expo A', venue: 'واجهة الرياض للمعارض والمؤتمرات' },
+  { id: 'event-expo-b', title: 'Expo B', venue: 'عن بعد' },
+  { id: 'event-expo-c', title: 'Expo C', venue: 'المكان غير معلن', public_venue_unannounced: true },
+  { id: 'event-expo-d', title: 'Expo D', venue: 'المكان غير معلن' }
+]);
+assert.equal(isVenueContent('واجهة الرياض للمعارض والمؤتمرات'), true, 'a venue name is event data, not chrome');
+assert.equal(isVenueContent('عن بعد'), false, 'a short mode label stays chrome although events carry it as a venue');
+assert.equal(isVenueContent('المكان غير معلن'), false, 'our own pending-venue placeholder stays chrome');
+assert.equal(isVenueContent('الموقع: واجهة الرياض للمعارض والمؤتمرات'), false, 'a venue is matched whole, so chrome around it is still caught');
 // A truncated summary — the page may carry less than the catalog holds.
 assert.equal(
   isCatalogContent('Mixtape — Hip-Hop & RnB Night From 90s throwbacks to trap cuts'),
