@@ -8896,7 +8896,7 @@ function pruneExcludedPublicArtifacts(events) {
   return changed;
 }
 
-const SCENE_PLAIN_PAGES = new Set(['print.html', 'screen.html', 'signage.html']);
+const SCENE_PLAIN_PAGES = new Set(['print.html', 'screen.html', 'signage.html', 'event.html']);
 function decorateBrandHtml(html, filePath) {
   let next = normalizeBrandText(html);
   next = stripStandaloneWebSiteJsonLd(next, filePath);

@@ -77,7 +77,7 @@ html[data-scene=page] .actions :is(a.primary,button.primary){background:var(--sc
 html[data-scene=page] .cta-now{display:none!important}
 
 /* Containers and text that the legacy sheets colour on their own. */
-html[data-scene=page] main :is(h1,h2,h3,h4,.value){color:var(--sc-ink)!important}
+html[data-scene=page] :is(h1,h2,h3,h4,.value){color:var(--sc-ink)!important}
 html[data-scene=page] :is(.event-card,.event-card-body,.hero-card,.panel,.live-alert-panel,.alert-session,.alert-card,.update-card,.grid>article){
   background:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important;box-shadow:none!important
 }
@@ -101,3 +101,27 @@ html[data-scene=page] :is(.live-alert-center,.status-center,.saved-panel,.facet-
 html[data-scene=page] .fact{background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;border-radius:16px;box-shadow:none!important}
 html[data-scene=page] .fact :is(.label,.value){color:var(--sc-ink)!important}
 html[data-scene=page] .fact .label{color:var(--sc-sub)!important}
+html[data-scene=page] :is(.live-row,.live-row strong,.live-row span){background:transparent!important;color:var(--sc-ink)!important}
+html[data-scene=page] .live-row{border-color:var(--sc-line)!important}
+html[data-scene=page] .live-row span{color:var(--sc-sub)!important}
+
+/* Remaining legacy components. Each is a surface with its own hard-coded fill,
+   so give it the scene surface and let its text inherit the scene ink. */
+html[data-scene=page] :is(.deliverable,.step,.rule,.ops-link,.checklist,.mailbox,.insight-note,.panel,.countdown-card,.arrival-actions,
+  .sticky-live-inner,.network-state,.pill,.headline,.live-row,.panel-title,.signal,table,thead,tbody,tr,th,td){
+  background-color:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important;box-shadow:none!important
+}
+html[data-scene=page] :is(.deliverable,.step,.rule,.ops-link,.checklist,.mailbox,.insight-note,.panel,.countdown-card,.arrival-actions,.sticky-live-inner,.headline,.live-row,.signal,td,th)
+  :is(strong,b,span,p,li,code,div,h2,h3,label,time,em){color:inherit!important}
+html[data-scene=page] :is(small,.muted,.tiny-note,.phase-note,.hero-copy,.label,.pill,.network-state,.signal span,td .muted){color:var(--sc-sub)!important}
+html[data-scene=page] :is(td a,th a,.arrival-actions a,.sticky-live-inner a,.ops-link a,.mailbox a){color:var(--sc-tone)!important;background:transparent!important}
+html[data-scene=page] .arrival-actions :is(a.primary-action,a.primary,button){background:var(--sc-ink)!important;color:var(--sc-paper)!important;border-radius:99px}
+html[data-scene=page] :is(.arrival-actions button,.sticky-live-inner a){border:1px solid var(--sc-line)!important}
+html[data-scene=page] .arrival-actions a.primary-action{color:var(--sc-paper)!important}
+html[data-scene=page] .eyebrow,html[data-scene=page] .signal b{color:inherit}
+html[data-scene=page] .eyebrow{color:var(--sc-tone)!important}
+
+html[data-scene=page] :is(.arrival-item,.update-item,.checklist li,.live-row,.step>span:first-child){background-color:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
+html[data-scene=page] :is(.arrival-item,.update-item,.live-row) :is(.value,strong,h2,p,div,span){color:var(--sc-ink)!important}
+html[data-scene=page] :is(.arrival-item,.update-item,.live-row) :is(.label,.tiny-note,small){color:var(--sc-sub)!important}
+html[data-scene=page] .step>span:first-child{background-color:var(--sc-ink)!important;color:var(--sc-paper)!important}

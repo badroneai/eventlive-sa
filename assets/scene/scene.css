@@ -293,3 +293,6 @@ html[data-scene] :is(.cal-day,.cal-strip a,.cal-strip span.cal-day){background:v
 html[data-scene] .cal-day b{color:var(--sc-ink)!important}
 
 html.sc-pending body{visibility:hidden}
+html[data-scene=home] :is(.ongoing-strip p,.ongoing-strip .om,.ongoing-strip small){color:var(--sc-sub)!important}
+html[data-scene=home] .trust-band :is(strong,span,p,a,small){color:var(--sc-ink)!important}
+html[data-scene=home] .trust-band :is(p,small){color:var(--sc-sub)!important}
