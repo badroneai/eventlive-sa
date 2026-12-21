@@ -7,6 +7,15 @@ const ZONED_INSTANT = /T\d{2}:\d{2}[\d:.]*(?:Z|[+-]\d{2}:\d{2})$/i;
 
 export const weekendPage = 'saudi-events-weekend.html';
 
+// A stamp with a clock but no offset is Riyadh wall time. Date.parse would
+// read it in the machine's time zone, so CI (UTC) and a Riyadh laptop would
+// place the same event on different days.
+function riyadhMs(value) {
+  const text = String(value);
+  const unzoned = /T\d{2}:\d{2}/.test(text) && !ZONED_INSTANT.test(text);
+  return Date.parse(unzoned ? `${text}+03:00` : text);
+}
+
 // Work in calendar keys, not rolling 24h offsets from the time of day.
 export function nearestRiyadhWeekend(now) {
   const today = riyadhDateKey(now);
@@ -22,8 +31,8 @@ export function nearestRiyadhWeekend(now) {
 export function weekendOccurrenceDays(event, window, sessions = []) {
   if (event.status === 'ended') return [];
   const fallsOnWeekend = key => key === window.friday || key === window.saturday;
-  const startMs = Date.parse(event.starts_at);
-  const endMs = Date.parse(event.ends_at);
+  const startMs = riyadhMs(event.starts_at);
+  const endMs = riyadhMs(event.ends_at);
   if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs < startMs) return [];
   const dateOnly = DATE_ONLY_PRECISIONS.has(event.time_precision);
   const exact = hasSourcedClock(event) && ZONED_INSTANT.test(event.starts_at) && ZONED_INSTANT.test(event.ends_at);
@@ -43,7 +52,7 @@ export function weekendOccurrenceDays(event, window, sessions = []) {
   // A programme's date envelope does not establish a visitor occurrence.
   // The caller supplies only established sessions, never synthetic windows.
   return [...new Set(sessions.flatMap(session => {
-    const ms = Date.parse(session.starts_at);
+    const ms = riyadhMs(session.starts_at);
     if (!Number.isFinite(ms) || (timedPlacement && (ms < startMs || ms >= endMs))) return [];
     const key = riyadhDateKey(ms);
     return fallsOnWeekend(key) && key >= start && key <= end ? [key] : [];

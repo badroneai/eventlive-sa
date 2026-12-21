@@ -75,6 +75,23 @@ for (const unproven of [
   { ends_at: '2026-12-25T20:00:00+03:00' }
 ]) assert.deepEqual(weekendOccurrenceDays({ ...unknownOvernight, ...unproven }, originalWindow), []);
 
+// Placement must not depend on the machine's time zone.
+const machineZone = process.env.TZ;
+for (const zone of ['UTC', 'Asia/Riyadh', 'America/Los_Angeles']) {
+  process.env.TZ = zone;
+  assert.deepEqual(weekendOccurrenceDays({
+    ...unknownOvernight, starts_at: '2026-12-25T22:00:00', ends_at: '2026-12-25T23:00:00'
+  }, originalWindow), [originalWindow.friday], `unzoned Friday evening stays Friday under ${zone}`);
+  assert.deepEqual(weekendOccurrenceDays({
+    ...unknownOvernight, starts_at: '2026-12-25T21:00:00', ends_at: '2026-12-26T01:00:00'
+  }, originalWindow), [], `unzoned overnight stays unproven under ${zone}`);
+  assert.deepEqual(weekendOccurrenceDays({
+    ...overnight, starts_at: '2026-12-24T12:00:00+03:00', ends_at: '2026-12-26T00:00:00+03:00'
+  }, originalWindow, [{ starts_at: '2026-12-26T00:00:00' }]), [], `unzoned session at the exclusive end stays outside under ${zone}`);
+}
+if (machineZone === undefined) delete process.env.TZ;
+else process.env.TZ = machineZone;
+
 assert.deepEqual(weekendOccurrenceDays({
   ...overnight, time_precision: 'official-session-times', ends_at: '2026-12-26T20:59:59+03:00'
 }, originalWindow), [originalWindow.friday], '23h59m59s of sourced attendance still belongs to its start day');
