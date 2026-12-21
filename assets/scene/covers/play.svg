@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540" width="960" height="540">
+<path fill="#73d4d0" d="M0 0H960V540H0Z"/>
+<circle cx="349" cy="310" r="231" fill="#ffe693"/>
+<path fill="#fff8df" d="M0 394V270Q37 205 117 244Q170 254 176 334Q255 307 304 394ZM748 343Q747 282 796 265Q839 251 860 265Q863 154 960 173V343Z"/>
+<path fill="#3168a4" d="M0 411Q223 291 447 416Q674 552 960 266V540H0Z"/>
+<path fill="#292758" d="M0 359Q86 327 308 454Q624 623 960 358V540H0Z"/>
+<g fill="none" stroke="#44bcab" stroke-width="3">
+<path d="M-20 404Q106 397 355 538"/><path d="M-20 421Q106 409 355 547"/><path d="M-20 438Q106 421 355 556"/><path d="M-20 455Q106 433 355 565"/><path d="M-20 472Q106 445 355 574"/><path d="M-20 489Q106 457 355 583"/><path d="M-20 506Q106 469 355 592"/><path d="M-20 523Q106 481 355 601"/>
+</g>
+<path fill="none" stroke="#be305f" stroke-width="8" d="M374 363Q514 458 376 465T151 538"/>
+<path fill="#ff5e4b" d="M424 395L393 387L405 427L426 405L464 406L444 366ZM411 452L378 440L389 482L413 460L449 473L432 435ZM298 474L252 467L269 510L300 483L346 489L331 449Z"/>
+<g transform="translate(490 186) rotate(33)">
+<path fill="#ff6741" d="M0-180L171-48L0 212L-171-48Z"/>
+<path fill="#f43677" d="M0-180V-48H171ZM-171-48H0V212Z"/>
+<path fill="#342473" d="M0 155L-133-48H-84L0 83L86-48H134Z"/>
+<path fill="#fada70" d="M0-180L87-48H40L0-115L-39-48H-86Z"/>
+<circle cy="-48" r="54" fill="#fff0c5"/>
+<circle cy="-48" r="22" fill="#ff6741"/>
+</g>
+<path fill="none" stroke="#267794" stroke-width="4" d="M747 257Q764 377 624 366T517 490Q548 553 624 564"/>
+<path fill="#302661" d="M774 132L822 194L747 257L710 172Z"/>
+<path fill="#f5b544" d="M774 132L764 182L822 194ZM710 172L747 257L764 182Z"/>
+<path fill="#fff8d5" transform="translate(206 213) scale(0.775)" d="M0-40Q3-3 40 0Q3 3 0 40Q-3 3-40 0Q-3-3 0-40Z"/><path fill="#fff8d5" transform="translate(252 172) scale(0.4)" d="M0-40Q3-3 40 0Q3 3 0 40Q-3 3-40 0Q-3-3 0-40Z"/><path fill="#fff8d5" transform="translate(626 289) scale(0.7)" d="M0-40Q3-3 40 0Q3 3 0 40Q-3 3-40 0Q-3-3 0-40Z"/><path fill="#fff8d5" transform="translate(676 273) scale(0.325)" d="M0-40Q3-3 40 0Q3 3 0 40Q-3 3-40 0Q-3-3 0-40Z"/><path fill="#fff8d5" transform="translate(819 390) scale(0.85)" d="M0-40Q3-3 40 0Q3 3 0 40Q-3 3-40 0Q-3-3 0-40Z"/>
+</svg>

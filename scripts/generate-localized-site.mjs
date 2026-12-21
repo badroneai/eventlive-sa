@@ -1,4 +1,5 @@
 import { tantoraEnglish } from './tantora-source-correction.mjs';
+import { sceneEnglishEnd, sceneEnglishStart } from './scene-surface.mjs';
 import { heldEventSlugs, writeHeldEventRoutes } from './held-event-routes.mjs';
 import { loadUrlLedger } from './published-url-ledger.mjs';
 import crypto from 'node:crypto';
@@ -1243,7 +1244,20 @@ function rewriteRuntimeLiterals(source, relativePath) {
 }
 
 function translateRuntimeScripts($, relativePath) {
-  $('script:not([src]):not([type="application/ld+json"])').each((_, element) => {
+  // The English page shows the English fields. Drop the Arabic twin wherever an
+  // English value exists so no Arabic template text rides along in the data block.
+  $('script#sc-data').each((_, element) => {
+    try {
+      const extras = JSON.parse($(element).attr('data-en') || '[]');
+      const rows = JSON.parse($(element).html() || '[]');
+      rows.forEach((row, i) => {
+        const en = extras[i] || {};
+        for (const [ar, key] of [['city', 'cityEn'], ['category', 'categoryEn'], ['venue', 'venueEn']]) if (en[key]) row[ar] = '';
+      });
+      $(element).html(JSON.stringify(rows).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'));
+    } catch {}
+  });
+  $('script:not(#sc-data):not([src]):not([type="application/ld+json"])').each((_, element) => {
     let script = $(element).html() || '';
     const cacheKey = `${path.posix.dirname(relativePath)}\u0000${script}`;
     if (runtimeScriptCache.has(cacheKey)) {
@@ -1685,7 +1699,8 @@ function prepareArabic(html, relativePath) {
   return $.html();
 }
 
-function prepareEnglish(html, relativePath) {
+function prepareEnglish(arabicHtml, relativePath) {
+  const { html, scene } = sceneEnglishStart(arabicHtml);
   const $ = load(html, { decodeEntities: false });
   const guideDiscovery = relativePath === 'guides.html' ? englishGuideDiscovery($) : null;
   $('html').attr({ lang: 'en-SA', dir: 'ltr', 'data-locale': 'en-SA' });
@@ -1711,7 +1726,7 @@ function prepareEnglish(html, relativePath) {
   $('#eventlive-language-runtime').remove();
   $('body').append(languageRuntime('en-SA'));
   standardizeDisplayedNumbers($);
-  return translateSourceAttributionLabels($.html());
+  return sceneEnglishEnd(translateSourceAttributionLabels($.html()), scene);
 }
 
 // The source-attribution suffix is appended to an event's summary by the Arabic

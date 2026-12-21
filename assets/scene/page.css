@@ -1,0 +1,127 @@
+/* EventLive scene 01.2 / shared tokens for every visitor template except the
+   home board and the event detail. The legacy markup stays; its custom
+   properties are re-pointed at the scene tokens, so light and dark follow
+   the one theme switch and no page needs its own copy of this look. */
+html[data-scene=page]{
+  --bg:var(--sc-paper);--ink:var(--sc-ink);--muted:var(--sc-sub);--line:var(--sc-line);
+  --card:var(--sc-paper);--green:var(--sc-tone);--green-dark:var(--sc-ink);--live:var(--sc-signal);--gold:var(--sc-tone)
+}
+html[data-scene=page] body{font-family:var(--sc-font)}
+html[data-scene=page] :is(.wrap,main.wrap){width:min(1296px,calc(100% - clamp(32px,9vw,144px)))}
+html[data-scene=page] :is(.hero,.activation-hero){
+  background:var(--sc-paper)!important;color:var(--sc-ink)!important;padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,36px)!important;
+  border-block-end:1px solid var(--sc-line)
+}
+html[data-scene=page] .hero::before,html[data-scene=page] .hero::after{display:none!important}
+html[data-scene=page] h1{font:700 clamp(30px,4vw,56px)/1.3 var(--sc-head)!important;letter-spacing:0;margin:12px 0;color:var(--sc-ink);text-wrap:balance}
+html[data-scene=page] h2{font:700 clamp(21px,2vw,30px)/1.45 var(--sc-head);color:var(--sc-ink)}
+html[data-scene=page] .lead{color:var(--sc-sub)!important;font-size:clamp(15px,1.3vw,18px);max-width:70ch}
+/* One quiet, static mark with a text label. The wordmark in the header is the
+   only pulsing dot on the page. */
+html[data-scene=page] .eyebrow{color:var(--sc-tone)!important;font-weight:600;font-size:14px;gap:8px}
+html[data-scene=page] .live-dot{inline-size:6px;block-size:6px;background:var(--sc-signal);box-shadow:none;animation:none}
+html[data-scene=page] .signal-strip{gap:12px}
+html[data-scene=page] :is(.signal,.signal-check,.program-check,.attendance-fact,.facet-focus,.readiness,.session,.activation-card,.card,.chip){
+  background:var(--sc-paper)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;box-shadow:none!important
+}
+html[data-scene=page] :is(.card,.facet-focus,.readiness,.activation-card,.signal){border-radius:16px}
+html[data-scene=page] .signal b{font:700 clamp(20px,2vw,28px) var(--sc-head);color:var(--sc-ink)}
+html[data-scene=page] .signal span,html[data-scene=page] :is(.meta,.muted,.footer,.trust){color:var(--sc-sub)!important}
+html[data-scene=page] .chip{border-radius:99px}
+html[data-scene=page] .chip-live{background:var(--sc-tint)!important;color:var(--sc-ink)!important}
+html[data-scene=page] .cover{border-radius:16px 16px 0 0;background:var(--sc-tint)}
+html[data-scene=page] .card h3{text-align:start;font:700 clamp(18px,1.4vw,21px)/1.45 var(--sc-head)}
+html[data-scene=page] a:not(.cta):not(.btn):not(.primary):not(.sc-round):not(.brand){color:var(--sc-tone)}
+html[data-scene=page] :is(.cta,.btn,a.primary,button.primary,.status-card.primary a){
+  background:var(--sc-ink)!important;color:var(--sc-paper)!important;border-radius:99px;min-height:44px;font-weight:600
+}
+html[data-scene=page] .event-quick-actions a{border-color:var(--sc-line);background:var(--sc-paper);color:var(--sc-ink)}
+html[data-scene=page] :is(input,select,textarea){background:var(--sc-tint);color:var(--sc-ink);border:1px solid var(--sc-line);border-radius:14px;min-height:44px;font-family:var(--sc-font)}
+html[data-scene=page] table{color:var(--sc-ink)}
+html[data-scene=page] :is(th,td){border-color:var(--sc-line)!important}
+html[data-scene=page] :is(.breadcrumbs,.breadcrumbs strong,.breadcrumbs span){color:var(--sc-sub)!important}
+html[data-scene=page] :is(.footer-links a,.related-events a,.pill){display:inline-flex;align-items:center;min-height:44px}
+html[data-scene=page] .footer{padding-block:28px;background:none}
+html[data-scene=page] [class*=toolbar],html[data-scene=page] .filters{max-width:100%}
+html[data-scene=page] img,html[data-scene=page] table{max-width:100%}
+
+/* Second legacy family: the catalogue shell (events, search, archives) that
+   keeps its own token names and a dark hero. */
+html[data-scene=page]{--paper:var(--sc-paper);--soft:var(--sc-tint);--teal:var(--sc-tone);--brand-deep:var(--sc-ink);--brand-mid:var(--sc-ink);--shadow:none}
+html[data-scene=page] .hero::before,html[data-scene=page] .hero-lite::before{display:none}
+html[data-scene=page] :is(.hero,.hero-lite){background:var(--sc-paper)!important;color:var(--sc-ink)!important;border-block-end:1px solid var(--sc-line)!important}
+html[data-scene=page] .hero .eyebrow{background:none!important;border:0!important;padding:0!important;color:var(--sc-tone)!important}
+html[data-scene=page] .hero .lead{color:var(--sc-sub)!important}
+html[data-scene=page] :is(.metric,.hero .metric,.hero .fact,.hero-metrics .metric){
+  background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;box-shadow:none!important;border-radius:16px!important
+}
+html[data-scene=page] :is(.hero .label,.hero-lite .label,.hero-metrics .label,.label){color:var(--sc-sub)!important}
+html[data-scene=page] .hero-metrics .value,html[data-scene=page] .metric .value{color:var(--sc-ink)!important;font-family:var(--sc-head)}
+html[data-scene=page] :is(.status-center,.live-alert-center,.facet-nav,.saved-panel,.toolbar,.trust-item,.status-card,.catalog-note,.empty,.facet-row,.more-panel){
+  background:var(--sc-paper)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;box-shadow:none!important;border-radius:16px
+}
+html[data-scene=page] .status-card.primary{background:var(--sc-tint)!important}
+html[data-scene=page] .status-card.primary :is(.label,.meta){color:var(--sc-sub)!important}
+html[data-scene=page] .status-card.primary a{background:var(--sc-ink)!important;color:var(--sc-paper)!important}
+html[data-scene=page] .stats :is(span,a){background:var(--sc-tint)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
+html[data-scene=page] :is(.status,.status-live,.status-ongoing,.status-upcoming,.status-ended,.status-draft){
+  background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;font-weight:600
+}
+html[data-scene=page] .status-live::before{content:"";display:inline-block;inline-size:6px;block-size:6px;border-radius:50%;background:var(--sc-signal);margin-inline-end:6px}
+html[data-scene=page] .event-date-pill,html[data-scene=page] .date-tab{background:var(--sc-paper)!important;color:var(--sc-ink)!important;box-shadow:none!important;border:1px solid var(--sc-line)}
+html[data-scene=page] .title{font-family:var(--sc-head);color:var(--sc-ink)}
+html[data-scene=page] :is(.actions a,.actions button,.related a,.tags span,.btn-sm,.ghost,.plain){
+  background:var(--sc-paper)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important
+}
+html[data-scene=page] .actions :is(a.primary,button.primary){background:var(--sc-ink)!important;color:var(--sc-paper)!important}
+html[data-scene=page] .cta-now{display:none!important}
+
+/* Containers and text that the legacy sheets colour on their own. */
+html[data-scene=page] :is(h1,h2,h3,h4,.value){color:var(--sc-ink)!important}
+html[data-scene=page] :is(.event-card,.event-card-body,.hero-card,.panel,.live-alert-panel,.alert-session,.alert-card,.update-card,.grid>article){
+  background:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important;box-shadow:none!important
+}
+html[data-scene=page] .hero-card{background:var(--sc-tint)!important;border:1px solid var(--sc-line)!important;border-radius:16px}
+html[data-scene=page] :is(.card-body p,.event-card-body p,.meta,.event-org,.alert-copy,small,.alert-session small){color:var(--sc-sub)!important}
+html[data-scene=page] :is(.countdown,.hero-card .label,.hero-card .meta){color:var(--sc-sub)!important}
+html[data-scene=page] :is(.event-date-pill,.date-tab,.date-tab-part) :is(b,span,i,em){color:var(--sc-ink)!important}
+html[data-scene=page] :is(.alert-actions a,.panel a.cta,.tabs button){background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;border-radius:99px}
+html[data-scene=page] .tabs button.active,html[data-scene=page] .alert-actions a:first-child{background:var(--sc-ink)!important;color:var(--sc-paper)!important}
+html[data-scene=page] .mobile-site-menu nav a,html[data-scene=page] .more-panel a{background:var(--sc-paper)!important;color:var(--sc-ink)!important}
+html[data-scene=page] .mobile-site-menu nav a:hover{background:var(--sc-tint)!important}
+html[data-scene=page] .alert-eyebrow{background:var(--sc-tint)!important;color:var(--sc-tone)!important;border:1px solid var(--sc-line)!important}
+html[data-scene=page] :is(input::placeholder,textarea::placeholder){color:var(--sc-sub)}
+html[data-scene=page] :is(.facet-row,.facet-row strong,.facet-row a){background:transparent!important;color:var(--sc-ink)!important}
+html[data-scene=page] .status-card a{background:var(--sc-ink)!important;color:var(--sc-paper)!important}
+html[data-scene=page] :is(.article-card,.article-links a){background:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important;box-shadow:none!important}
+html[data-scene=page] :is(.wrap>p,main p.muted,.results-note){color:var(--sc-sub)!important}
+html[data-scene=page] :is(#eventSummary,.article-card p,.article-card li){color:var(--sc-sub)!important}
+html[data-scene=page] :is(.toolbar,.facet-nav,.saved-panel,.live-alert-center) :is(input,select,button,summary){background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;border-radius:14px}
+html[data-scene=page] :is(.live-alert-center,.status-center,.saved-panel,.facet-nav) :is(p,span,small,li,dd){color:var(--sc-sub)!important}
+html[data-scene=page] .fact{background:var(--sc-tint)!important;color:var(--sc-ink)!important;border:1px solid var(--sc-line)!important;border-radius:16px;box-shadow:none!important}
+html[data-scene=page] .fact :is(.label,.value){color:var(--sc-ink)!important}
+html[data-scene=page] .fact .label{color:var(--sc-sub)!important}
+html[data-scene=page] :is(.live-row,.live-row strong,.live-row span){background:transparent!important;color:var(--sc-ink)!important}
+html[data-scene=page] .live-row{border-color:var(--sc-line)!important}
+html[data-scene=page] .live-row span{color:var(--sc-sub)!important}
+
+/* Remaining legacy components. Each is a surface with its own hard-coded fill,
+   so give it the scene surface and let its text inherit the scene ink. */
+html[data-scene=page] :is(.deliverable,.step,.rule,.ops-link,.checklist,.mailbox,.insight-note,.panel,.countdown-card,.arrival-actions,
+  .sticky-live-inner,.network-state,.pill,.headline,.live-row,.panel-title,.signal,table,thead,tbody,tr,th,td){
+  background-color:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important;box-shadow:none!important
+}
+html[data-scene=page] :is(.deliverable,.step,.rule,.ops-link,.checklist,.mailbox,.insight-note,.panel,.countdown-card,.arrival-actions,.sticky-live-inner,.headline,.live-row,.signal,td,th)
+  :is(strong,b,span,p,li,code,div,h2,h3,label,time,em){color:inherit!important}
+html[data-scene=page] :is(small,.muted,.tiny-note,.phase-note,.hero-copy,.label,.pill,.network-state,.signal span,td .muted){color:var(--sc-sub)!important}
+html[data-scene=page] :is(td a,th a,.arrival-actions a,.sticky-live-inner a,.ops-link a,.mailbox a){color:var(--sc-tone)!important;background:transparent!important}
+html[data-scene=page] .arrival-actions :is(a.primary-action,a.primary,button){background:var(--sc-ink)!important;color:var(--sc-paper)!important;border-radius:99px}
+html[data-scene=page] :is(.arrival-actions button,.sticky-live-inner a){border:1px solid var(--sc-line)!important}
+html[data-scene=page] .arrival-actions a.primary-action{color:var(--sc-paper)!important}
+html[data-scene=page] .eyebrow,html[data-scene=page] .signal b{color:inherit}
+html[data-scene=page] .eyebrow{color:var(--sc-tone)!important}
+
+html[data-scene=page] :is(.arrival-item,.update-item,.checklist li,.live-row,.step>span:first-child){background-color:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
+html[data-scene=page] :is(.arrival-item,.update-item,.live-row) :is(.value,strong,h2,p,div,span){color:var(--sc-ink)!important}
+html[data-scene=page] :is(.arrival-item,.update-item,.live-row) :is(.label,.tiny-note,small){color:var(--sc-sub)!important}
+html[data-scene=page] .step>span:first-child{background-color:var(--sc-ink)!important;color:var(--sc-paper)!important}

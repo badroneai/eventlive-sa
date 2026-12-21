@@ -1,0 +1,144 @@
+/* Scoped to the actual event template. Preserve its reading order without JS. */
+html[data-scene="detail"] .event-detail {
+  --ink:var(--sc-ink); --green:var(--sc-tone); --muted:var(--sc-sub);
+  --line:var(--sc-line); --card:var(--sc-paper); --bg:var(--sc-paper);
+  --scd-width:min(1296px, calc(100% - clamp(32px, 9vw, 144px)));
+  background:var(--sc-paper); color:var(--sc-ink); font-family:var(--sc-font);
+}
+.scd-ready {scroll-padding-block:88px 100px}
+.scd-ready .event-detail .mobile-site-menu nav a {background:var(--sc-paper)}
+.scd-ready .event-detail .mobile-site-menu nav a:hover {background:var(--sc-tint)}
+.scd-ready .event-detail main {padding-bottom:0; overflow-wrap:anywhere}
+.scd-ready .event-detail :is(main,footer) .wrap {width:var(--scd-width);margin-inline:auto}
+.scd-ready .event-detail :is(.event-now-strip,.agenda-live-summary,.mobile-sticky-cta,
+  .event-hero-line,.event-hero-main>.eyebrow,.breadcrumbs,[data-session-status],
+  [data-section="related"] .readiness>span:first-child,
+  [data-section="related"] .readiness>h2+p) {display:none}
+/* The native evergreen copy and registration facts describe a visit that
+   can no longer be planned. Keep the official source and related events. */
+:is([data-detail-status="cancelled"],[data-detail-status="postponed"]) .event-detail
+  :is(.scd-range,.scd-location,.scd-map,[data-section="schedule"],[data-section="program"],
+    [data-section="practical"],[data-section="faq"]) {display:none!important}
+.scd-ready .event-detail .event-hero {
+  padding:clamp(16px,3.5vw,52px) 0; color:inherit; background:none; border:none
+}
+.scd-ready .event-detail .event-hero-in {
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:clamp(32px,5vw,72px); align-items:start
+}
+.scd-ready .event-detail .event-hero-media {position:relative;order:-1;max-width:none;min-width:0}
+.scd-ready .event-detail .event-hero-media .cover {
+  display:block; inline-size:100%; block-size:auto; max-height:none;
+  aspect-ratio:1.22; object-fit:cover; object-position:center; border-radius:16px;
+  background:var(--sc-tint); box-shadow:none
+}
+.scd-icon {display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scd-save {position:absolute;inset-block-start:10px;inset-inline-end:10px;display:grid;place-items:center}
+.scd-save .scd-icon {position:absolute;pointer-events:none;color:white}
+.scd-ready .event-detail .scd-save button.cta {
+  padding:0;min-height:44px;width:44px;height:44px;border-radius:50%;overflow:hidden;
+  background:rgb(12 14 16 / 70%);font-size:0;white-space:nowrap;border:1px solid #ffffff59
+}
+.scd-save .is-saved + .scd-icon svg {color:var(--sc-lime);fill:currentColor}
+.scd-when {flex:1;min-width:0}
+.scd-calendar,.scd-status {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.scd-calendar {justify-content:space-between}
+.scd-status {font-size:14px;line-height:1.6;margin-top:4px;color:var(--sc-ink);min-height:calc(14px*1.6)}
+.scd-state {display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.scd-time,.scd-hours {font-variant-numeric:tabular-nums;white-space:nowrap}
+.scd-time {font-size:13px;font-weight:400;color:var(--sc-sub)}
+.scd-ready .event-detail .event-hero h1 {
+  font:700 clamp(32px,4.2vw,60px)/1.27 var(--sc-head);margin:12px 0 28px;
+  color:inherit;letter-spacing:normal;text-wrap:balance
+}
+.scd-ready .event-detail .event-hero h1.scd-long {font-size:clamp(23px,2.5vw,42px)}
+.scd-info,.scd-location {display:flex;gap:14px;padding-block:16px;border-block-start:1px solid var(--sc-line);
+  align-items:start;font-size:clamp(15px,1.3vw,18px);font-weight:600;line-height:1.65}
+.scd-info .scd-icon,.scd-location .scd-icon {margin-top:4px;color:var(--sc-tone)}
+.scd-slot {color:var(--sc-sub);font-weight:400}
+.scd-slot:empty {display:none}
+.scd-ready .event-detail .event-hero-ctas {margin-top:8px}
+.scd-ready .event-detail main .cta {
+  border-radius:99px;background:var(--sc-ink);color:var(--sc-paper);
+  min-height:44px;padding:10px 18px;font-size:15px;font-weight:600;text-align:center
+}
+.scd-ready .event-detail .event-hero-ctas:empty {display:none}
+.scd-ready .event-detail .event-hero-main .cta-status {color:var(--sc-sub);font-size:13px}
+.scd-ready .event-detail:has(.scd-save button:not(:disabled):not(.is-saved)) .cta-status {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+}
+:is([data-detail-status="cancelled"],[data-detail-status="postponed"],[data-detail-status="ended"])
+  .event-detail :is(.scd-date,.event-hero-ctas,.scd-save,.cta-status,.event-quick-actions .scd-attend,[data-session-calendar]) {display:none!important}
+
+/* Native filters, schedule rows, programme, directions and source citation. */
+.scd-ready .event-detail .section {padding:0;background:none}
+.scd-ready .event-detail .section>.wrap {border-top:1px solid var(--sc-line);padding:32px 0}
+.scd-ready .event-detail .readiness {border:none;padding:0;margin:0;background:none;color:inherit}
+.scd-ready .event-detail h2 {font:700 clamp(22px,2vw,32px)/1.5 var(--sc-head);margin:0}
+.scd-ready .event-detail :is(.agenda-head p,.agenda-count,.session-speaker,.readiness p,.attendance-fact dt,.attendance-kicker,.footer) {
+  color:var(--sc-sub)
+}
+.scd-ready .event-detail :is(.chip,.agenda-day,.agenda-search,.agenda-room,.session,.program-check,.attendance-fact) {
+  background:var(--sc-paper);color:var(--sc-ink);min-width:0;border-color:var(--sc-line)
+}
+.scd-ready .event-detail :is(.session,.program-check) {padding:16px;border-radius:16px;box-shadow:none}
+.scd-ready .event-detail .session.scd-live {border-color:var(--sc-tone);background:var(--sc-tint)}
+.scd-ready .event-detail :is(.agenda-day,.agenda-room,.agenda-search) {min-height:44px;border-radius:22px;padding-inline:16px}
+.scd-ready .event-detail :is(.agenda-day[aria-pressed=true],.scd-action:hover) {
+  background:var(--sc-ink);border-color:var(--sc-ink);color:var(--sc-paper)
+}
+.scd-ready .event-detail :is(.agenda-head .eyebrow,.session-time,.scd-session,.session-source,.session-calendar) {
+  color:var(--sc-tone)
+}
+.scd-ready .event-detail :is(.agenda-days,.agenda-head,.session-top,.session .meta) {align-items:center}
+.scd-ready .event-detail .agenda-days {margin-block-start:16px}
+.scd-ready .event-detail .agenda-search::placeholder {color:var(--sc-sub);opacity:1}
+.scd-ready .event-detail .agenda-toolbar-single {grid-template-columns:minmax(0,1fr)}
+.scd-ready .event-detail .session .meta {margin-bottom:0}
+.scd-ready .event-detail :is(.session-source,.session-calendar,.footer-links a,.related-events a) {
+  display:inline-flex;align-items:center;min-height:44px
+}
+.scd-ready .event-detail .session-source {text-decoration:underline;text-underline-offset:4px}
+.scd-ready .event-detail .related-events {padding:0;list-style:none}
+.scd-ready .event-detail .related-events a {
+  display:block;padding-block:10px;border-bottom:1px solid var(--sc-line)
+}
+.scd-ready .event-detail .related-events a>b {display:block}
+.scd-ready .event-detail .related-events a>b+span {display:none}
+.scd-ready .event-detail .related-events .muted {white-space:nowrap;color:var(--sc-sub)}
+.scd-ready .event-detail .footer {color:var(--sc-sub)!important;padding-bottom:calc(110px + env(safe-area-inset-bottom));background:none}
+.scd-ready .event-detail [hidden] {display:none!important}
+
+/* One action set: the primary entry button in the hero, one compact row of tools
+   below, and print / QR once in the practical block. The native grid repeats the rest. */
+.scd-ready .event-detail .event-quick-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scd-ready .event-detail .event-quick-actions a:not([href*="/print.html"]):not([href*="/signage.html"]) {display:none}
+.scd-ready .event-detail .event-quick-actions .cta {background:none;color:var(--sc-ink);border:1px solid var(--sc-line);font-weight:500}
+.scd-ready .event-detail [data-section="source"] .meta {display:none}
+
+/* Each tool links to its existing native destination. */
+.scd-bar {position:fixed;inset:auto 0 0;z-index:50;background:var(--sc-paper);
+  color:var(--sc-ink);border-top:1px solid var(--sc-line);padding-bottom:env(safe-area-inset-bottom)}
+.scd-tools {width:var(--scd-width);margin:auto;display:flex;align-items:center;justify-content:flex-end;padding:14px 0;gap:8px}
+.scd-action {display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;font-size:15px;
+  padding:8px 16px;border-radius:99px;font-weight:600;color:inherit;text-decoration:none;flex:none}
+.scd-ready .event-detail .scd-date {background:var(--sc-ink);color:var(--sc-paper)}
+[data-theme=dark].scd-ready .event-detail .scd-date {background:var(--sc-lime);color:#141617}
+.scd-ready .event-detail :focus-visible {outline:3px solid var(--sc-tone);outline-offset:2px}
+@media(max-width:850px) {
+  .scd-ready .event-detail .event-hero-in {grid-template-columns:minmax(0,1fr);gap:18px}
+  .scd-ready .event-detail .event-hero-media .cover {aspect-ratio:16/9;max-height:290px}
+  .scd-ready .event-detail .event-hero h1 {margin:8px 0 16px;font-size:clamp(28px,8vw,35px)}
+  .scd-info,.scd-location {padding-block:11px;gap:10px}
+  .scd-ready .event-detail .event-hero-ctas {margin-top:4px}
+  .scd-ready .event-detail .event-hero {padding-bottom:24px}
+  .scd-ready .event-detail .section>.wrap {padding-block:22px}
+  .scd-ready .event-detail :is(.agenda-head,.session-top) {align-items:flex-start;flex-direction:column}
+  .scd-ready .event-detail .agenda-head {gap:4px}
+  .scd-tools {width:100%;padding:6px;gap:4px}
+  .scd-action {flex:1;flex-direction:column;padding:6px 2px;gap:4px;font-size:12px;
+    min-height:56px;line-height:1.4;text-align:center;border-radius:12px;white-space:nowrap}
+  .scd-date {flex-grow:1.4;min-width:max-content}
+}
+@media print {.scd-bar,.scd-save {display:none}}

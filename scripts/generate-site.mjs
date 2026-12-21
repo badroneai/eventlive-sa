@@ -1,3 +1,4 @@
+import { attachScene, installScene, sceneRecord } from './scene-surface.mjs';
 import { correctLegacyTantora, embedTantoraSavedSchedule, tantoraOfficial, tantoraRecurrence } from './tantora-source-correction.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import crypto from 'node:crypto';
@@ -83,6 +84,9 @@ const platformName = 'EventLive';
 const platformDomain = 'eventme.live';
 const siteUrl = `https://${platformDomain}`;
 const buildAt = new Date().toISOString();
+// Source cancellations can be overwritten by the computed catalog status.
+// Keep the override private to the visual projection.
+const sceneWithdrawals = new Map();
 const incrementalBuild = String(process.env.EVENTLIVE_INCREMENTAL_BUILD || '').toLowerCase() === 'true';
 const forceSeoRefresh = String(process.env.EVENTLIVE_FORCE_SEO_REFRESH || '').toLowerCase() === 'true';
 const includeDemoEvent = process.env.EVENTLIVE_INCLUDE_DEMO === '1';
@@ -163,6 +167,7 @@ const brandCss = `<style id="eventlive-brand-pulse">
 .brand-word { display: inline-flex; align-items: baseline; white-space: nowrap; letter-spacing: 0; }
 .brand-word .live-i { position: relative; display: inline-block; font-style: normal; line-height: .95; min-width: .18em; margin-inline: .01em; }
 .brand-word .live-i::after { content: ""; position: absolute; width: .24em; height: .24em; border-radius: 999px; background: #c4212b; top: -.16em; left: 50%; transform: translateX(-50%); animation: eventliveLiveDotPulse 5.6s ease-in-out infinite; }
+.live-dot { width: 6px; height: 6px; box-shadow: none; flex: none; }
 .brand-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-weight: 700; }
 .footer-links a { color: #0d6b52; }
@@ -1203,6 +1208,9 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   const statusEndsAt = latestSessionEnd && latestSessionEnd.at > new Date(raw.ends_at).getTime()
     ? latestSessionEnd.value
     : raw.ends_at;
+  if (/^(?:cancell?ed|postponed)$/i.test(raw.status || '')) {
+    sceneWithdrawals.set(raw.id || previous.id || fileSlug, raw.status);
+  }
   const status = sourceGroup === 'ended'
     ? { key: 'ended', label: 'منتهية' }
     : getEventRuntime({ ...raw, starts_at: raw.starts_at || previous.starts_at, ends_at: statusEndsAt || previous.ends_at, event_kind: kind }, Date.now()).status;
@@ -8888,6 +8896,7 @@ function pruneExcludedPublicArtifacts(events) {
   return changed;
 }
 
+const SCENE_PLAIN_PAGES = new Set(['print.html', 'screen.html', 'signage.html', 'event.html']);
 function decorateBrandHtml(html, filePath) {
   let next = normalizeBrandText(html);
   next = stripStandaloneWebSiteJsonLd(next, filePath);
@@ -8947,6 +8956,19 @@ function decorateBrandHtml(html, filePath) {
   next = protectTargetBlankLinks(next);
   if (!isOwnerOnlyPage(filePath) && !/privacy\.html/.test(next) && /<\/footer>/i.test(next)) {
     next = next.replace(/<\/footer>/i, `<nav class="footer-links" aria-label="روابط الثقة"><a href="./saudi-events-insights.html">نبض الفعاليات</a><a href="./about.html">عن المنصة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./source-rights.html">حقوق المصادر</a></nav></footer>`);
+  }
+  if (isHomeFile(filePath)) {
+    return attachScene(next, events.filter(e => !eventHasEnded(e, Date.parse(buildAt))).map(projectScene), 'home', { now: Date.parse(buildAt) });
+  }
+  if (path.dirname(filePath) === eventsDir && next.includes('<body class="event-detail">')) {
+    const row = sceneBySlug.get(path.basename(filePath, '.html').normalize('NFC'));
+    if (row) return attachScene(next, projectScene(row), 'detail', { now: Date.parse(buildAt) });
+  }
+  // Every other visitor template shares the scene chrome and tokens. Redirect
+  // stubs, owner-only pages and full-screen display modes keep their own shell.
+  if (!isOwnerOnlyPage(filePath) && !SCENE_PLAIN_PAGES.has(path.basename(filePath)) &&
+      !/http-equiv="refresh"/i.test(next) && /<header class="(?:topbar|site-head)"/.test(next)) {
+    return attachScene(next, null, 'page');
   }
   return next;
 }
@@ -9044,6 +9066,12 @@ for (const [alias, primary] of qualityBuiltEvents.qualityAliases || []) {
   if (!curatedDuplicates.redirects.has(alias)) curatedDuplicates.redirects.set(alias, primary);
 }
 const events = curatedDuplicates.events;
+const sceneBySlug = new Map(events.map(e => [e.file_slug.normalize('NFC'),e]));
+function projectScene(e) {
+  const row = sceneRecord(e, resolveEventTitleEn(e), enTitleExactMap());
+  if (sceneWithdrawals.has(e.id)) row.status = sceneWithdrawals.get(e.id);
+  return row;
+}
 // An exact reviewed route rename, not another record or a title-based merge.
 const renamedTantora = events.find(event =>
   event.id === tantoraOfficial.id && event.file_slug === tantoraOfficial.canonicalFileSlug && tantoraRecurrence(event));
@@ -9091,7 +9119,10 @@ if (fs.existsSync(savedEventsPage)) {
 }
 writeMethodologyPage(events);
 writeOrganizerIntakePage();
-for (const event of eventDetailsToRender) renderEventDetail(event);
+for (const event of eventDetailsToRender) {
+  renderEventDetail(event);
+  changedEventSlugs.add(event.file_slug.normalize('NFC'));
+}
 // Keep established per-event JSON/calendar URLs for reviewed aliases. The
 // HTML is replaced by the guarded canonical redirect below.
 for (const alias of curatedDuplicates.retainedAliases) renderEventDetail(alias);
@@ -9200,11 +9231,12 @@ const patched = walkFiles(distDir)
     if (relativePath.startsWith('en/')) return false;
     if (isHeldEventRoute(relativePath, heldPublicEventPaths)) return false;
     if (!incrementalBuild) return true;
-    if (relativePath.startsWith('events/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
+    if (relativePath.startsWith('events/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)).normalize('NFC'));
     if (relativePath.startsWith('assets/event-covers/')) return changedEventSlugs.has(path.basename(relativePath, path.extname(relativePath)));
     return true;
   })
   .filter(patchFile);
+installScene(distDir);
 // Operational snapshots are evidence, not event feeds: copy after generic
 // catalog pruning/branding so null fields and source wording remain intact.
 syncPublicSourceSnapshots(root);
