@@ -20,6 +20,22 @@ const clock = v => typeof v === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v
 const normalize = v => String(v ?? '').normalize('NFKC').toLowerCase()
   .replace(/[أإآ]/gu,'ا').replace(/ى/gu,'ي').replace(/[\p{M}ـ]/gu,'')
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// These exact token repairs are for matching historical PDF titles only; never rewrite source text.
+const titleKey = v => normalize(v).split(' ').map(x=>({عيل:'علي',يف:'في',االطفال:'الاطفال'})[x]??x).join(' ');
+const datePart = value => typeof value==='string'&&dated(value.slice(0,10))?value.slice(0,10):null;
+function dateOverlaps(row, existing) {
+  const first=datePart(existing.starts_at), last=datePart(existing.ends_at)??first;
+  if(!first || !last || last<first)return false;
+  if(row.dates?.length)return row.dates.some(day=>first<=day&&day<=last);
+  const start=row.dates_calendar_range?.start, end=row.dates_calendar_range?.end;
+  return Boolean(start&&end&&first<=end&&last>=start);
+}
+function matchingTitles(row,catalog) {
+  const names=new Set([row.title_ar,...(row.title_aliases??[])].map(titleKey).filter(Boolean));
+  return [...catalog.values()].filter(e=>dateOverlaps(row,e)&&
+    [e.title,e.title_ar,e.title_original].some(v=>names.has(titleKey(v))))
+    .map(e=>({id:e.id,city:e.city,relation:e.city===row.city?'same_city':'cross_city_review'}));
+}
 
 function official(value) {
   try {
@@ -72,22 +88,40 @@ function eventReview(row, catalog) {
   if (row.opening_date || row.race_night_date) assert(range?.start===row.opening_date &&
     range?.end===row.race_night_date && row.opening_date<row.race_night_date, k+': incorrect day split');
 
-  if (row.action === 'correct') {
-    assert(row.match_ids.length===1 && row.proposed_edit?.calendar_mode && range?.start && range.end, k+': missing exact correction');
-    const current = catalog.get(row.match_ids[0]);
-    assert(current.city===row.city && current.starts_at?.slice(0,10)===range.start &&
-      current.ends_at?.slice(0,10)===range.end && current.source_url===row.source_url &&
-      (!row.proposed_edit.assert_venue || row.proposed_edit.assert_venue===current.venue), k+': existing identity drift');
-    return { ...row, current:{id:current.id, source_url:current.source_url, venue:current.venue,
-      time_precision:current.time_precision ?? null, session_count:current.sessions?.length ?? 0,
-      duration_label:current.duration_label ?? null} };
+  if(row.title_aliases)assert(Array.isArray(row.title_aliases)&&row.title_aliases.every(x=>typeof x==='string'&&x.trim()),k+': invalid title alias');
+  const title_overlap_matches=matchingTitles(row,catalog);
+  const current = row.match_ids.length===1?catalog.get(row.match_ids[0]):null;
+  if(row.match_guard){
+    const g=row.match_guard;
+    assert(current&&current.city===g.city&&current.venue===g.venue&&current.source_url===g.source_url&&
+      datePart(current.starts_at)===g.start&&datePart(current.ends_at)===g.end&&
+      title_overlap_matches.some(x=>x.id===current.id),k+': explicit former identity drift');
   }
-  assert(!row.proposed_edit, k+': only exact existing matches can propose correction');
-  if (row.action==='candidate') assert(row.match_ids.length===0 && row.venue && (range?.start&&range.end || row.dates?.length), k+': insufficient reviewable candidate');
-  const name = normalize(row.title_ar);
-  const sameLocalName = [...catalog.values()].filter(r => r.city===row.city &&
-    [r.title,r.title_ar,r.title_original].some(t=>normalize(t)===name));
-  return { ...row, same_local_title_ids:sameLocalName.map(r=>r.id) };
+  if(row.public_surface_review)assert(current&&row.match_guard&&row.public_surface_review.status==='held_noindex_both_locales'&&
+    row.public_surface_review.must_preserve_hold===true&&row.public_surface_review.promote_with_this_review===false,
+    k+': held public surface must remain noindex');
+  const shape = current?{id:current.id,city:current.city,source_url:current.source_url,venue:current.venue,
+    start_date:datePart(current.starts_at),end_date:datePart(current.ends_at),
+    time_precision:current.time_precision??null,session_count:current.sessions?.length??0,
+    duration_label:current.duration_label??null}:null;
+  if (row.action === 'correct') {
+    assert(current&&row.proposed_edit?.calendar_mode&&range?.start&&range.end,k+': missing exact correction');
+    if(row.match_guard) assert(row.proposed_edit.set_city===row.city&&row.proposed_edit.set_venue===row.venue&&
+      row.proposed_edit.set_source_url===row.source_url,k+': proposed location correction disagrees with evidence');
+    else assert(current.city===row.city&&datePart(current.starts_at)===range.start&&datePart(current.ends_at)===range.end&&
+      current.source_url===row.source_url&&(!row.proposed_edit.assert_venue||row.proposed_edit.assert_venue===current.venue),
+      k+': existing identity drift');
+    return {...row,current:shape,title_overlap_matches};
+  }
+  assert(!row.proposed_edit,k+': only exact existing matches can propose correction');
+  if(row.source_comparison)assert(row.action==='hold'&&current&&row.match_guard&&
+    row.source_comparison.current_catalog_end===shape.end_date&&row.source_comparison.organizer_end===range.end&&
+    official(row.source_comparison.organizer_ar_url),k+': invalid hold comparison');
+  if(row.action==='candidate') {
+    assert(row.match_ids.length===0&&row.venue&&(range?.start&&range.end||row.dates?.length),k+': insufficient reviewable candidate');
+    assert(title_overlap_matches.length===0,k+': possible existing overlap, hold and reconcile rather than add');
+  }
+  return {...row,...(shape?{current:shape}:{}),title_overlap_matches};
 }
 
 function placesReview(row, places) {

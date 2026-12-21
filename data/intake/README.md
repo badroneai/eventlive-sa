@@ -54,10 +54,10 @@ current catalog ID, city, source, and date range. It does not emit candidate
 records usable by auto-publish and has no apply mode. Review the official
 evidence URL for each row before making any production data change.
 
-- 28 evidence rows: 12 bounded event candidates, six programme/venue records
-  (not attendance sessions), ten holds (conflicting source, missing fact, or
-  unresolved identity). A candidate is not a proven new public start.
-- Five exact existing event IDs with proposed calendar/display corrections.
+- 28 evidence rows: nine bounded event candidates, six programme/venue records
+  (not attendance sessions), twelve holds, and one exact existing-record
+  correction (the AlUla Ibn Battuta tour mislabelled as Jeddah). A candidate is not a proven new public start.
+- Five further exact existing event IDs with proposed calendar/display corrections.
   Hegra's 32 sessions are kept; the proposed display duration is 90 minutes.
   Programme date envelopes must not be confused with timed occurrences or ICS.
 - 28 heritage proposals: 15 exact matches, one probable match, eight distinct
@@ -69,6 +69,15 @@ evidence URL for each row before making any production data change.
 - For the two confirmed next editions, the previous catalog ID is a relation,
   not an update to the old record. Cityscape Global is a postponement of the
   same edition, not a third record.
+
+Exact title or explicitly recorded alias plus overlapping dates checks all
+cities. Cross-city hits block a new candidate, not confirm sameness or merge
+records. The unrelated Makkah Ibn Battuta talk is not the AlUla tour. A separate
+children's tour in AlUla is held on its existing ID: the organizer lists
+19 December–30 January (Saturday 16:00 Arabic or 17:00 English); the catalog
+ends 27 March. Both exact legacy IDs resolve to under-review, noindex pages
+in Arabic and English; this review must not lift either hold. The Riyadh Marathon race day is confirmed, but its race venue is
+not; the iktva row has neither dates nor venue confirmed in the source read.
 
 The existing agent-lead intake path and its independent evidence and explicit
 timestamp gates have not changed. The orphan attendance indicator and weekend

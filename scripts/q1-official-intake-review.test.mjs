@@ -20,7 +20,7 @@ test('actual CLI previews 33 rows and 28 places without changing inventories', (
   assert.equal(output.public_delta,0);
   assert.equal(output.no_writes,true);
   assert.equal(output.observed_at,null);
-  assert.deepEqual(output.event_counts,{candidate:12,correct:5,hold:10,program:6});
+  assert.deepEqual(output.event_counts,{candidate:9,correct:6,hold:12,program:6});
   assert.deepEqual(output.heritage_counts,{exact:15,probable:1,distinct:8,hold:4});
 });
 test('CLI has no apply or write mode', () => {
@@ -30,9 +30,10 @@ test('CLI has no apply or write mode', () => {
   assert.ok(exit?.status);
   assert.match(String(exit.stderr),/Preview only/);
 });
-test('five corrections are exact existing ids, never candidates',()=>{
+test('six corrections are exact existing ids, never candidates',()=>{
   assert.deepEqual(current.events.filter(r=>r.action==='correct').map(r=>r.current.id),[
-    'event-hegra-childrens-tour','event-winter-at-tantora','event-alula-arts-festival','event-alula-trail-race','event-saudi-cup-2027']);
+    'event-hegra-childrens-tour','event-winter-at-tantora','event-عىل-خطى-ابن-بطوطة',
+    'event-alula-arts-festival','event-alula-trail-race','event-saudi-cup-2027']);
   const hegra=current.events.find(r=>r.key==='hegra-childrens-tour');
   assert.equal(hegra.current.duration_label,'2 hours');
   assert.equal(hegra.current.session_count,32);
@@ -74,4 +75,40 @@ test('heritage preserves related-only and guards Hima source field',()=>{
   const rain=current.heritage.find(r=>r.key==='hejaz-railway-corridor');
   assert.equal(rain.match_id,null);assert.equal(rain.related_ids.length,2);
   assert.throws(()=>evaluate((p,h,r)=>{r.places.cities.flatMap(c=>c.places).find(x=>x.id==='najran-hima-rock-art').official_link='other'}),/place correction identity drift/);
+});
+
+test('real wrong-city records match across cities by repaired title and date overlap',()=>{
+  const ibn=current.events.find(r=>r.key==='ibn-battuta-alula');
+  assert.equal(ibn.action,'correct');
+  assert.deepEqual(ibn.title_overlap_matches,[{id:'event-عىل-خطى-ابن-بطوطة',city:'Jeddah',relation:'cross_city_review'}]);
+  assert.equal(ibn.current.city,'Jeddah');
+  assert.equal(ibn.proposed_edit.set_city,'AlUla');
+  assert.equal(ibn.proposed_edit.set_venue,'AlUla Oasis Farm');
+  const child=current.events.find(r=>r.key==='old-town-childrens-tour');
+  assert.equal(child.action,'hold');
+  assert.deepEqual(child.title_overlap_matches,[{id:'event-ُجولة-األطفال-يف-البلدة-القديمة',city:'Jeddah',relation:'cross_city_review'}]);
+  assert.equal(child.current.end_date,'2027-03-27');
+  assert.equal(child.source_comparison.organizer_end,'2027-01-30');
+  for(const r of [ibn,child]) assert.equal(r.public_surface_review.promote_with_this_review,false);
+  assert.throws(()=>evaluate(p=>{p.rows.find(r=>r.key==='ibn-battuta-alula').public_surface_review.must_preserve_hold=false}),/held public surface must remain noindex/);
+});
+test('cross-city overlap rejects new candidates, but not different editions or unrelated titles',()=>{
+  const row=(p)=>p.rows.find(r=>r.key==='foodex-saudi-15');
+  const add=(r,id,city,title,starts_at,ends_at)=>r.events.events.push({id,city,title,starts_at,ends_at});
+  assert.throws(()=>evaluate((p,h,r)=>add(r,'event-duplicate-other-city','Jeddah',row(p).title_ar,
+    '2027-01-27T09:00:00+03:00','2027-01-27T10:00:00+03:00')),/possible existing overlap/);
+  assert.doesNotThrow(()=>evaluate((p,h,r)=>{
+    add(r,'event-old-edition-other-city','Abha',row(p).title_ar,'2026-01-27T09:00:00+03:00','2026-01-27T10:00:00+03:00');
+    add(r,'event-unrelated-title-other-city','Jeddah','فوديكس: فعالية مختلفة في موضوع آخر','2027-01-27T09:00:00+03:00','2027-01-27T10:00:00+03:00');
+  }));
+  assert.throws(()=>evaluate((p,h,r)=>{
+    r.events.events.find(z=>z.id==='event-عىل-خطى-ابن-بطوطة').ends_at='2027-03-01T00:00:00+03:00';
+  }),/explicit former identity drift/);
+});
+test('unconfirmed official dates and venues are held, not inferred',()=>{
+  const iktva=current.events.find(r=>r.key==='iktva-forum');
+  assert.equal(iktva.action,'hold'); assert.equal(iktva.dates_calendar_range,null); assert.equal(iktva.venue,null);
+  const race=current.events.find(r=>r.key==='riyadh-marathon-6');
+  assert.equal(race.action,'hold'); assert.equal(race.venue,null);
+  assert.deepEqual(race.dates_calendar_range,{start:'2027-02-06',end:'2027-02-06'});
 });

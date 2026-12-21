@@ -235,8 +235,8 @@
     {
       "key": "ibn-battuta-alula",
       "title_ar": "على خطى ابن بطوطة في العلا",
-      "action": "candidate",
-      "reason": "recurring_hours",
+      "action": "correct",
+      "reason": "existing_same_tour_wrong_city_and_venue",
       "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta",
       "city": "AlUla",
       "dates_calendar_range": {
@@ -244,7 +244,9 @@
         "end": "2027-01-16"
       },
       "venue": "AlUla Oasis Farm",
-      "match_ids": [],
+      "match_ids": [
+        "event-عىل-خطى-ابن-بطوطة"
+      ],
       "weekly": {
         "days": [
           5,
@@ -252,21 +254,70 @@
         ],
         "opens": "16:30",
         "closes": "18:00"
+      },
+      "title_aliases": [
+        "على خطى ابن بطوطة",
+        "In The Footsteps of Ibn Battuta"
+      ],
+      "match_guard": {
+        "city": "Jeddah",
+        "venue": "جدة",
+        "start": "2026-12-18",
+        "end": "2027-01-16",
+        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      },
+      "proposed_edit": {
+        "calendar_mode": "verified-recurring-occurrences-only",
+        "set_city": "AlUla",
+        "set_venue": "AlUla Oasis Farm",
+        "set_ar_title": "على خطى ابن بطوطة",
+        "set_source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta",
+        "suppress_catalog_window_as_session": true
+      },
+      "public_surface_review": {
+        "status": "held_noindex_both_locales",
+        "must_preserve_hold": true,
+        "promote_with_this_review": false
       }
     },
     {
       "key": "old-town-childrens-tour",
       "title_ar": "جولة أطفال البلدة القديمة",
       "action": "hold",
-      "reason": "bilingual_hours_conflict",
+      "reason": "existing_wrong_city_and_end_date_conflict",
       "source_url": "https://www.experiencealula.com/en/whats-on/old-town-childrens-tour",
       "city": "AlUla",
       "dates_calendar_range": {
         "start": "2026-12-19",
         "end": "2027-01-30"
       },
-      "venue": null,
-      "match_ids": []
+      "venue": "AlUla Old Town",
+      "match_ids": [
+        "event-ُجولة-األطفال-يف-البلدة-القديمة"
+      ],
+      "title_aliases": [
+        "جولة الأطفال في البلدة القديمة",
+        "Old Town Children's Tour"
+      ],
+      "match_guard": {
+        "city": "Jeddah",
+        "venue": "جدة",
+        "start": "2026-12-19",
+        "end": "2027-03-27",
+        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      },
+      "source_comparison": {
+        "current_catalog_end": "2027-03-27",
+        "organizer_end": "2027-01-30",
+        "organizer_ar_url": "https://www.experiencealula.com/ar/whats-on/old-town-childrens-tour",
+        "organizer_en_confirmed_same_end": true,
+        "schedule_note": "Saturday 16:00 Arabic / 17:00 English, 45 minutes; not one daily occurrence."
+      },
+      "public_surface_review": {
+        "status": "held_noindex_both_locales",
+        "must_preserve_hold": true,
+        "promote_with_this_review": false
+      }
     },
     {
       "key": "ithra-food-festival-2",
@@ -327,15 +378,12 @@
     {
       "key": "iktva-forum",
       "title_ar": "منتدى اكتفاء",
-      "action": "candidate",
-      "reason": "date_only",
+      "action": "hold",
+      "reason": "official_dates_and_venue_not_visible",
       "source_url": "https://forum.iktva.sa/",
       "city": "Dhahran",
-      "dates_calendar_range": {
-        "start": "2027-01-11",
-        "end": "2027-01-14"
-      },
-      "venue": "Dhahran Expo",
+      "dates_calendar_range": null,
+      "venue": null,
       "match_ids": []
     },
     {
@@ -476,15 +524,15 @@
     {
       "key": "riyadh-marathon-6",
       "title_ar": "ماراثون الرياض: النسخة السادسة",
-      "action": "candidate",
-      "reason": "race_not_festival",
+      "action": "hold",
+      "reason": "race_venue_not_confirmed_on_organizer_page",
       "source_url": "https://sportsforall.com.sa/riyadh-marathon-2027/",
       "city": "Riyadh",
       "dates_calendar_range": {
         "start": "2027-02-06",
         "end": "2027-02-06"
       },
-      "venue": "The Venue",
+      "venue": null,
       "match_ids": []
     },
     {
