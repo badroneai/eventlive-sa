@@ -173,6 +173,18 @@ html[data-scene="detail"] .event-detail {
   .scd-ready .event-detail .program-lists {gap:16px}
 }
 
+
+/* FAQ: question/answer rows on hairlines instead of one card per question. */
+.scd-ready .event-detail .event-faq h2 {margin-block-end:10px}
+.scd-ready .event-detail .event-faq .grid {display:block}
+.scd-ready .event-detail .event-faq .program-check {
+  padding:14px 0;border:0;border-block-start:1px solid var(--sc-line);border-radius:0;background:none;box-shadow:none}
+.scd-ready .event-detail .event-faq .program-check:first-child {border-block-start:0;padding-block-start:4px}
+.scd-ready .event-detail .event-faq .program-check>b {display:block;margin:0 0 4px;font-size:16px;font-weight:600;line-height:1.5}
+.scd-ready .event-detail .event-faq .program-check>p {margin:0;font-size:15px;line-height:1.7;color:var(--sc-sub)}
+.scd-ready .event-detail .event-faq .readiness>span {font-size:13px}
+.scd-ready .event-detail [data-section="source"] .readiness p {margin:0 0 8px;font-size:14px;line-height:1.7}
+
 /* iPhone refinement: controls stay 44px to touch but look calm. One radius scale
    (pills 99px, fields 12px, cards 16px) and one 1px border weight. */
 @media(max-width:850px) {

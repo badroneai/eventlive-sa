@@ -2624,14 +2624,19 @@ function eventNowStripHtml(event) {
 // here, inside the unified "معلومات عملية" card — deliberately using a
 // distinct class (practical-fact, not attendance-fact) so the pre-existing
 // four-item attendance-fact count assertion stays meaningful.
-function eventPracticalOutlineFactsHtml(outline = {}, registrationDeadline = '') {
+function eventPracticalOutlineFactsHtml(outline = {}, registrationDeadline = '', shownDescription = '') {
   const facts = [
     outline.duration_text ? ['المدة', outline.duration_text] : null,
     registrationDeadline ? ['إغلاق التسجيل', /^\d{4}-\d{2}-\d{2}$/.test(registrationDeadline)
       ? formatEventDate({ time_precision: 'date-only-defaulted' }, registrationDeadline + 'T00:00:00+03:00')
       : formatDate(registrationDeadline)] : null,
     outline.provider ? ['المزود', outline.provider] : null
-  ].filter(Boolean);
+  ].filter(Boolean).filter(([, value]) => {
+    // A fact that is the description (or sits inside it) is already shown once above.
+    const fold = (text) => String(text || '').toLowerCase().replace(/[\s\u200c-\u200f\u202a-\u202e\u2066-\u2069.,;:!?،؛\-–—"'«»()]+/g, '');
+    const folded = fold(value);
+    return !(folded && shownDescription && fold(shownDescription).includes(folded));
+  });
   if (!facts.length) return '';
   return `<dl class="attendance-facts practical-facts">${facts.map(([label, value]) => `<div class="attendance-fact practical-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`;
 }
@@ -2892,7 +2897,7 @@ function renderEventDetail(event) {
   const programOutline = (sourceDescription || outlineLists.length)
     ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج"><h2>محاور البرنامج</h2>${proseSourceLine}${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}${outlineLists.length ? `<div class="program-lists">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}</article></div></section>`
     : '';
-  const practicalFacts = eventPracticalOutlineFactsHtml(outline, registrationDeadline);
+  const practicalFacts = eventPracticalOutlineFactsHtml(outline, registrationDeadline, sourceDescription);
   const lastUpdated = event.seo_modified_at || event.verified_at || buildAt;
   const mtNote = event.content_translated
     ? '<p class="muted" data-mt-note>ترجمة آلية: عُرض محتوى هذه الصفحة مترجمًا تلقائيًا عن لغة المصدر وقد يتضمن أخطاء — النص الأصلي متاح عبر رابط المصدر الرسمي.</p>'
@@ -7938,7 +7943,7 @@ html[data-scene] .screen .topbar {
   max-height:3em; overflow:hidden; overflow-wrap:anywhere;
 }
 .screen .countdown {
-  font:700 clamp(36px,5vw,96px)/1.05 var(--sc-head); color:var(--sc-tone); font-variant-numeric:tabular-nums;
+  font:700 clamp(36px,5vw,96px)/1.35 var(--sc-head); color:var(--sc-tone); font-variant-numeric:tabular-nums;
 }
 .screen .countdown:empty { display:none; }
 .screen .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(2px,1vh,12px); }
