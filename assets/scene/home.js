@@ -106,7 +106,8 @@
   const drawer = document.createElement('div');
   drawer.className = 'sc-drawer';
   drawer.id = 'sc-search';
-  drawer.hidden = true;
+  // The search field stays on the page (a labelled searchbox, reachable without a
+  // tap); the header icon moves focus to it.
   drawer.append(search);
   const searchDate = one('#homeSearchDate',drawer);
   function labelDate(input) {
@@ -121,23 +122,18 @@
     labelDate(searchDate);
     searchDate.addEventListener('change',()=>labelDate(searchDate));
   }
-  function openSearch(open) {
-    drawer.hidden = !open;
-    if (open) {
-      filters.classList.remove('sc-expanded');
-      more.setAttribute('aria-expanded','false');
-    }
-    ui.search.setAttribute('aria-expanded',open);
-    if (open) one('#homeSearch')?.focus();
-  }
-  ui.search.onclick = event => { event.preventDefault(); openSearch(drawer.hidden); };
+  ui.search.onclick = event => {
+    event.preventDefault();
+    drawer.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+    one('#homeSearch')?.focus({ preventScroll: true });
+  };
   const more = one('.sc-refine',filters);
   more.onclick = () => more.setAttribute('aria-expanded',filters.classList.toggle('sc-expanded'));
-  drawer.addEventListener('keydown',event => { if (event.key==='Escape') {openSearch(false);ui.search.focus();} });
+  drawer.addEventListener('keydown',event => { if (event.key==='Escape') {document.activeElement?.blur();ui.search.focus();} });
   // Detach the original board as one unit so an old board timer cannot
   // change the selected event or assign the group badge to a different slide.
   hero.replaceChildren(lens,filters,drawer);
-  if (location.hash==='#search') openSearch(true);
+  if (location.hash==='#search') one('#homeSearch')?.focus();
   const cue = document.createElement('div');
   cue.className = 'sc-cue';
   filters.before(cue);

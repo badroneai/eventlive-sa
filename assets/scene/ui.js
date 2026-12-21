@@ -4,6 +4,10 @@
   const node = document.getElementById('sc-data');
   if (!node || !window.SceneClock) return;
   const data = JSON.parse(node.textContent);
+  try {
+    // English-only fields are an attribute (see scene-surface.mjs); merge by row.
+    JSON.parse(node.dataset.en || '[]').forEach((extra, i) => Object.assign(data[i] || {}, extra));
+  } catch {}
   const surface = node.dataset.surface;
   const home = surface==='home';
   const en = root.lang.startsWith('en');

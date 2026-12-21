@@ -1243,6 +1243,19 @@ function rewriteRuntimeLiterals(source, relativePath) {
 }
 
 function translateRuntimeScripts($, relativePath) {
+  // The English page shows the English fields. Drop the Arabic twin wherever an
+  // English value exists so no Arabic template text rides along in the data block.
+  $('script#sc-data').each((_, element) => {
+    try {
+      const extras = JSON.parse($(element).attr('data-en') || '[]');
+      const rows = JSON.parse($(element).html() || '[]');
+      rows.forEach((row, i) => {
+        const en = extras[i] || {};
+        for (const [ar, key] of [['city', 'cityEn'], ['category', 'categoryEn'], ['venue', 'venueEn']]) if (en[key]) row[ar] = '';
+      });
+      $(element).html(JSON.stringify(rows).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'));
+    } catch {}
+  });
   $('script:not(#sc-data):not([src]):not([type="application/ld+json"])').each((_, element) => {
     let script = $(element).html() || '';
     const cacheKey = `${path.posix.dirname(relativePath)}\u0000${script}`;

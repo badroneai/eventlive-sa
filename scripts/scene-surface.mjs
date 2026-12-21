@@ -80,14 +80,21 @@ export function attachScene(html, data, surface = Array.isArray(data) ? 'home' :
   if (surface === 'page' && !/<\/head>/i.test(clean)) return clean;
   const detail = surface === 'detail';
   // JSON arrays remain parseable by consumers validating inline script syntax.
-  const json = JSON.stringify(surface === 'page' ? [] : detail ? [data] : data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+  // English-only fields travel as an attribute: they are not rendered text, and an
+  // Arabic page must not carry an untranslated English string in its script body.
+  const rows = surface === 'page' ? [] : detail ? [data] : data;
+  const enKeys = ['titleEn', 'cityEn', 'venueEn', 'categoryEn'];
+  const enAttr = JSON.stringify(rows.map(r => Object.fromEntries(enKeys.filter(k => r[k]).map(k => [k, r[k]]))))
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const plain = rows.map(r => Object.fromEntries(Object.entries(r).filter(([k]) => !enKeys.includes(k))));
+  const json = JSON.stringify(plain).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
   const css = name => `<link rel="stylesheet" href="/assets/scene/${name}.css">`;
   const js = name => `<script defer src="/assets/scene/${name}.js"></script>`;
   // The detail template is rebuilt by script. Keep it unpainted until that is done
   // (never longer than 2.5 s, and never without JavaScript) so nothing visible shifts.
   const hold = detail ? `<script>document.documentElement.classList.add('sc-pending');setTimeout(function(){document.documentElement.classList.remove('sc-pending')},2500)</script>` : '';
   const block = `<!--scene:start-->${hold}${css('scene')}${detail ? css('detail') : surface === 'page' ? css('page') : ''}
-<script id="sc-data" type="application/json" data-surface="${surface}">${json}</script>
+<script id="sc-data" type="application/json" data-surface="${surface}" data-en="${enAttr}">${json}</script>
 ${js('clock')}${js('ui')}${surface === 'page' ? '' : js(detail ? 'detail' : 'home')}<!--scene:end-->`;
   return clean.replace(/<\/head>/i, () => block + '\n</head>');
 }
