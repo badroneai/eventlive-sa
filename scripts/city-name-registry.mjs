@@ -62,6 +62,11 @@ export const CITY_NAME_REGISTRY = Object.freeze([
   { en: 'Riyadh Al Khabra', ar: 'رياض الخبراء', slug: 'riyadh-al-khabra' },
   { en: 'Al Badai', ar: 'البدائع', slug: 'al-badai' },
   { en: 'Jubail', ar: 'الجبيل', slug: 'jubail' },
+  // Region / governorate keys that arrive on records without a registry entry
+  // used to render their English key on Arabic pages. Label-only: the slugs match
+  // the pages that already exist (slugify of the key).
+  { en: 'Eastern Province', ar: 'المنطقة الشرقية', slug: 'eastern-province' },
+  { en: 'Al Jouf', ar: 'الجوف', slug: 'al-jouf' },
   { en: 'Nationwide', ar: 'على مستوى المملكة', slug: 'nationwide' },
   { en: 'Global', ar: 'دولي', slug: 'global' },
   { en: 'Online', ar: 'عن بعد', slug: 'online' },

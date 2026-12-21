@@ -29,46 +29,8 @@ html[data-scene=page][data-sc-utility=signage] .event-url {
   overflow-wrap:anywhere;
 }
 
-/* The kiosk uses the same tokens, not the browsing toolbar/runtime. Preserve
-   the existing 100vh/short-display geometry and its own clock/focus/queue. */
-html[data-scene=kiosk] .screen {
-  background:var(--sc-paper); color:var(--sc-ink);
-}
-html[data-scene=kiosk] .screen .topbar {
-  padding:12px clamp(18px,2.4vw,36px)!important;
-}
-@media (max-height:820px) {
-  html[data-scene=kiosk] .screen .topbar {
-    padding:8px clamp(16px,2vw,28px)!important;
-  }
-}
-html[data-scene=kiosk] .screen :is(.focus,.side,.queue-item,.qr-panel) {
-  background:var(--sc-paper); border-color:var(--sc-line); box-shadow:none;
-}
-html[data-scene=kiosk] .screen :is(.queue-item,.qr-panel,.eyebrow,.live-alert,.chip) {
-  background:var(--sc-tint); border-color:var(--sc-line); color:var(--sc-ink);
-}
-html[data-scene=kiosk] .screen :is(.focus h1,.side h2,.clock) {
-  font-family:var(--sc-head); color:var(--sc-ink);
-}
-html[data-scene=kiosk] .screen .countdown,
-html[data-scene=kiosk] .screen .chip.live { color:var(--sc-tone); }
-html[data-scene=kiosk] .screen :is(.focus-meta,.queue-item span:not(.chip),.qr-panel span,.live-alert small,.status-line,.footer,.brand span) {
-  color:var(--sc-sub);
-}
-html[data-scene=kiosk] .screen :is(.brand strong,.live-alert span) {
-  background:transparent; color:var(--sc-ink);
-}
-html[data-scene=kiosk] .screen .brand .mark {
-  background:var(--sc-ink); color:var(--sc-paper);
-}
-html[data-scene=kiosk] .screen .actions a {
-  background:var(--sc-paper); color:var(--sc-ink); border-color:var(--sc-line);
-  border-radius:999px;
-}
-html[data-scene=kiosk] .screen .actions a.primary {
-  background:var(--sc-lime); color:#141617; border-color:var(--sc-lime);
-}
+/* The fullscreen kiosk (screen.html) carries its own Scene-token stylesheet, inlined by
+   patchScreenPage() in scripts/generate-site.mjs (style#eventlive-screen-fit). */
 
 @media print {
   html[data-scene=page][data-sc-utility=print] { color-scheme:light; }

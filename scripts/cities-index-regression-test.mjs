@@ -52,4 +52,42 @@ assert.ok(jsonLd.some((item) => item['@type'] === 'Dataset' && item.url === 'htt
 const itemList = jsonLd.find((item) => item['@type'] === 'ItemList');
 assert.equal(itemList?.numberOfItems, payload.cities_count, 'cities ItemList must advertise all city entries');
 
+// Display labels (Badr, 2026-12-21): an Arabic page never shows a Latin-only city
+// label, and «السعودية» + «على مستوى المملكة» are ONE row (counts summed), as are
+// «Saudi Arabia» + «Nationwide» on the English pages. «عن بعد» stays its own row.
+const hasArabic = (text) => /[\u0600-\u06ff]/.test(text);
+const stripTags = (value) => value.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+const cityLabelsOn = (page) => [...page.matchAll(/<a\b[^>]*href="(?:\.\/|\/)?cities\/[^"#?]+\.html"[^>]*>([\s\S]*?)<\/a>/g)]
+  .map((match) => stripTags(match[1])).filter(Boolean);
+const arabicListingPages = ['cities.html', 'saudi-events-insights.html', 'events.html', 'index.html'];
+for (const page of arabicListingPages) {
+  const text = fs.readFileSync(path.join(distDir, page), 'utf8');
+  for (const label of cityLabelsOn(text)) {
+    // City links whose text is a card title are longer sentences; the rule is for
+    // bare city labels, i.e. a pure Latin string.
+    assert.ok(hasArabic(label) || !/^[A-Za-z][A-Za-z .'-]*$/.test(label), `${page}: Arabic page shows Latin-only city label "${label}"`);
+  }
+  assert.ok(!/>\s*(?:Eastern Province|Al Jouf)\s*</.test(text), `${page}: Arabic page shows a Latin region key as visible text`);
+}
+for (const city of payload.cities) {
+  assert.ok(hasArabic(city.label), `cities.json: label "${city.label}" must be Arabic`);
+}
+assert.ok(!payload.cities.some((city) => city.slug === 'saudi-arabia'), 'cities.json: «السعودية» must be merged into the nationwide row');
+assert.equal(payload.cities.filter((city) => city.label === 'على مستوى المملكة').length, 1, 'cities.json: one nationwide row');
+assert.ok(payload.cities.some((city) => city.slug === 'online'), 'عن بعد stays its own row');
+const insights = JSON.parse(fs.readFileSync(path.join(distDir, 'saudi-events-insights.json'), 'utf8'));
+const topCities = insights.top_cities || insights.insights?.top_cities || [];
+assert.equal(topCities.filter((row) => row.label === 'على مستوى المملكة').length, 1, 'insights: one nationwide row');
+assert.ok(!topCities.some((row) => /saudi-arabia/.test(row.url)), 'insights: no separate «السعودية» row');
+assert.ok(topCities.every((row) => hasArabic(row.label)), 'insights: every city label is Arabic');
+const nationwide = payload.cities.find((city) => city.slug === 'nationwide');
+const nationwideActive = events.filter((event) => ['nationwide', 'saudi-arabia'].includes(event.city_slug || '') && event.status !== 'ended').length;
+if (nationwide && nationwideActive) assert.equal(nationwide.upcoming_or_active, nationwideActive, 'nationwide row sums both national keys');
+const enCities = path.join(distDir, 'en', 'cities.html');
+if (fs.existsSync(enCities)) {
+  const labels = cityLabelsOn(fs.readFileSync(enCities, 'utf8'));
+  assert.equal(labels.filter((label) => /^Nationwide$/i.test(label)).length, 1, 'en/cities.html: one Nationwide row');
+  assert.ok(!labels.some((label) => /^Saudi Arabia$/i.test(label)), 'en/cities.html: no separate Saudi Arabia row');
+}
+
 console.log(`cities-index-regression-test: ok cities=${payload.cities_count}`);
