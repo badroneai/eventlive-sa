@@ -9,7 +9,10 @@ const read=p=>fs.readFileSync('dist/'+p,'utf8');
 const marker='eventlive-card-design';
 const ar=read('events.html'),en=read('en/events.html');
 assert.equal(refineCatalogCards(ar),ar,'idempotent catalog structure');
-const corrupt=ar.replace("Number(event.official_sessions_count) + ' جلسة</span>'","Number(event.official_sessions_count) + ' fake</span>'");
+// v2 (events-page-redesign.mjs) replaces the whole legacy card template, so the
+// fail-closed fixture removes the v2 marker: refine must then demand the legacy shell.
+assert.match(ar,/eventlive-card-v2 BEGIN/,'events.html carries the v2 card template');
+const corrupt=ar.replace('eventlive-card-v2 BEGIN','eventlive-card-v2 GONE');
 assert.notEqual(corrupt,ar,'negative fixture must mutate the expected card structure');
 assert.throws(()=>refineCatalogCards(corrupt),/catalog card shell changed/,'fail closed when catalog structure is unexpectedly changed');
 for(const page of ['index.html','en/index.html','events.html','en/events.html','this-week.html','en/this-week.html','cities/riyadh.html','en/cities/riyadh.html']){
@@ -41,16 +44,15 @@ for (const page of ['index.html','en/index.html','this-week.html','en/this-week.
  });
 }
 assert.ok(disclosureChecks>10);
-assert.match(ar,/evc-cover-note.{0,100}غلاف توضيحي/);
-assert.match(en,/evc-cover-note.{0,100}Illustrative cover/);
+assert.match(ar,/UI\.note[\s\S]*\bnote:'غلاف توضيحي'[\s\S]*evc-cover-note[^\n]{0,60}UI\.note|\bnote:'غلاف توضيحي'[\s\S]*evc-cover-note[^\n]{0,60}UI\.note/);
+assert.match(en,/\bnote:'Illustrative cover'[\s\S]*evc-cover-note[^\n]{0,60}UI\.note/);
 assert.doesNotMatch(en,/evc-cover-note.{0,100}غلاف توضيحي/);
 for(const h of [ar,en]){
  assert.equal((h.match(/eventlive-card-status-v1 BEGIN/g)||[]).length,1);
  assert.equal((h.match(/eventlive-card-status-v1 END/g)||[]).length,1);
  assert.doesNotMatch(h,/event\.richness_score\s*\?/, 'no visitor-facing internal quality score');
  assert.doesNotMatch(h,/event\.sessions_count\s*\+[^\n]+event\.tracks_count/, 'no inferred count/zero operational noise');
- assert.match(h,/Number\(event\.official_sessions_count\s*\|\|\s*0\)\s*>\s*0/);
- assert.match(h,/data-save-event=/);assert.match(h,/calendarAction\s*\+/);assert.match(h,/directionsAction\s*\+/);
+ assert.match(h,/data-save-event=/);assert.match(h,/class="ev-ico" href=/);assert.match(h,/aria-label="' \+ UI\.addCal/);// compact card: 1 primary + 2 icon actions
 }
 const status=ar.match(/\/\* eventlive-card-status-v1 BEGIN \*\/([\s\S]*?)\/\* eventlive-card-status-v1 END \*\//)[1];
 const begin=Date.parse('2026-12-09T20:00:00+03:00');

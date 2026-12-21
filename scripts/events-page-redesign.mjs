@@ -53,7 +53,7 @@ body.events-browse #eventGrid .ev-media{position:relative;display:block;aspect-r
 body.events-browse #eventGrid .ev-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 body.events-browse #eventGrid .ev-media .ev-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 54px;text-align:center;color:#e8f5ee;font-weight:700;font-size:.95rem;line-height:1.4;background:linear-gradient(135deg,#0d6b52,#173f34)}
 body.events-browse #eventGrid .ev-media.noimg .ev-fallback{display:flex}
-body.events-browse #eventGrid .ev-media .ev-fallback small{font-weight:400;opacity:.8;font-size:.78rem}
+body.events-browse #eventGrid .ev-media .ev-fallback small{font-weight:400;color:#cfe8dc;opacity:1;font-size:.78rem}
 body.events-browse #eventGrid .ev-media .event-date-pill{position:absolute;top:8px;inset-inline-start:8px;z-index:2;padding:4px 8px;border-radius:9px;min-width:46px}
 body.events-browse #eventGrid .ev-media .event-date-pill b{font-size:1.05rem}
 body.events-browse #eventGrid .ev-media .event-date-pill span{font-size:.72rem}
@@ -104,7 +104,7 @@ body.events-browse .trust{margin-top:16px}
  body.events-browse .section-head{margin:8px 0;flex-wrap:nowrap}
  body.events-browse .section-head>div{flex:1;min-width:0}
  body.events-browse .sort-field>span{display:none}
- body.events-browse .sort-field select{max-width:150px}
+ body.events-browse .sort-field select{max-width:175px}
  body.events-browse #eventGrid .ev-media.gen img{display:none}
  body.events-browse #eventGrid .ev-media.gen .ev-fallback{display:flex;padding-bottom:26px}
  body.events-browse #eventGrid{grid-template-columns:1fr;gap:10px}
@@ -139,8 +139,8 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
         const where = [city, venue && venue !== city ? venue : ''].filter(Boolean).join(' · ');
         const precise = typeof hasRuntimeClock === 'function' && hasRuntimeClock(event.time_precision);
         const whenText = multiDayRangeLabel(event) || (precise ? fmtDateTime(event.starts_at) : fmtDay(event.starts_at));
-        const mode = event.attendance_mode === 'online' ? 'عن بعد' : event.attendance_mode === 'hybrid' ? 'هجين' : '';
-        const free = event.price_label === 'free' ? 'مجاني' : '';
+        const mode = event.attendance_mode === 'online' ? UI.online : event.attendance_mode === 'hybrid' ? UI.hybrid : '';
+        const free = event.price_label === 'free' ? UI.free : '';
         const chips = [categoryAr(event.category), free || mode].filter(Boolean).slice(0, 2).map((label) => '<span>' + escapeHTML(label) + '</span>').join('');
         const image = String(event.image_url || '');
         const generated = image.includes('/assets/event-covers/');
@@ -149,16 +149,16 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
           eventDatePillHtml(event, ended) + badge +
           (image ? '<img src="' + escapeHTML(image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.remove();" />' : '') +
           '<span class="ev-fallback"><span>' + escapeHTML(categoryAr(event.category)) + '</span><small>' + escapeHTML(city) + '</small></span>' +
-          (generated ? '<span class="evc-cover-note">غلاف توضيحي</span>' : '') + '</a>';
-        const calendar = event.ics_url ? '<a class="ev-ico" href="' + escapeHTML(event.ics_url) + '" aria-label="إضافة إلى التقويم" title="إضافة إلى التقويم">${CAL_SVG}</a>' : '';
+          (generated ? '<span class="evc-cover-note">' + UI.note + '</span>' : '') + '</a>';
+        const calendar = event.ics_url ? '<a class="ev-ico" href="' + escapeHTML(event.ics_url) + '" aria-label="' + UI.addCal + '" title="' + UI.addCal + '">${CAL_SVG}</a>' : '';
         return '<article class="event-card ev2" data-event-start="' + escapeHTML(event.starts_at || '') + '" data-event-end="' + escapeHTML(event.ends_at || event.starts_at || '') + '" data-event-status="' + escapeHTML(status.key) + '">' +
           cover +
           '<div class="ev-body"><div class="ev-where">' + escapeHTML(where) + '</div>' +
           '<h3 dir="auto"><a href="' + escapeHTML(detailHref) + '">' + escapeHTML(event.title) + '</a></h3>' +
           '<div class="ev-when">' + escapeHTML(whenText) + '</div>' +
           '<div class="ev-chips">' + chips + '</div>' +
-          '<div class="ev-actions"><a class="primary" href="' + escapeHTML(detailHref) + '">التفاصيل</a>' + calendar +
-          '<button type="button" class="ev-ico ev-save" data-save-event="' + escapeHTML(event.id) + '" aria-label="حفظ في سجلي" aria-pressed="false" title="حفظ في سجلي">${SAVE_SVG}</button></div></div>' +
+          '<div class="ev-actions"><a class="primary" href="' + escapeHTML(detailHref) + '">' + UI.details + '</a>' + calendar +
+          '<button type="button" class="ev-ico ev-save" data-save-event="' + escapeHTML(event.id) + '" aria-label="' + UI.save + '" aria-pressed="false" title="' + UI.save + '">${SAVE_SVG}</button></div></div>' +
         '</article>';
       }).join('');
       /* eventlive-card-v2 END */`;
@@ -166,6 +166,10 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
 const DATE_HELPERS = String.raw`    /* eventlive-events-v2 date helpers: Gregorian + Latin digits + Riyadh time on every device */
     const LOC = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en-SA-u-ca-gregory-nu-latn' : 'ar-SA-u-ca-gregory-nu-latn';
     const RIYADH = 'Asia/Riyadh';
+    const IS_EN = LOC.startsWith('en');
+    const UI = IS_EN
+      ? { details:'Details', addCal:'Add to calendar', save:'Save to my list', unsave:'Remove from my list', note:'Illustrative cover', pick:'Pick a date', filter:'Filters', more:'More', online:'Online', hybrid:'Hybrid', free:'Free', events:'events', showing:'showing' }
+      : { details:'التفاصيل', addCal:'إضافة إلى التقويم', save:'حفظ في سجلي', unsave:'إزالة من سجلي', note:'غلاف توضيحي', pick:'اختر التاريخ', filter:'تصفية', more:'المزيد', online:'عن بعد', hybrid:'هجين', free:'مجاني', events:'فعالية', showing:'يعرض' };
     function fmtDay(iso) {
       const date = new Date(iso);
       return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(LOC, { day:'numeric', month:'long', timeZone:RIYADH });
@@ -215,6 +219,8 @@ function rebuildMain(html, { cityLinks, categoryLinks }) {
 export function redesignEventsPage(html, { cityLinks, categoryLinks }) {
   let next = html;
   // ---- structure (A) ----
+  // the hero is not a second page banner (axe landmark-no-duplicate-banner): the site header is the only <header>
+  next = next.replace(/<(?:header|section) class="hero"(?: aria-label="[^"]*")?>([\s\S]*?)<\/(?:header|section)>/, '<section class="hero" aria-label="كل الفعاليات">$1</section>');
   next = rebuildMain(next, { cityLinks, categoryLinks });
   // ---- CSS ----
   next = next.replace(/\n  <style id="eventlive-events-v2">[\s\S]*?<\/style>/, '');
@@ -225,7 +231,8 @@ export function redesignEventsPage(html, { cityLinks, categoryLinks }) {
   let js = sm[0];
   // date helpers (D)
   if (!js.includes('eventlive-events-v2 date helpers: ')) js = js.replace('    let events = [];', () => DATE_HELPERS + '    let events = [];');
-  js = swapAll(js, "'ar-SA'", 'LOC');
+  // `typeof` guard keeps the shared status helper runnable on its own (the regression test evaluates it alone)
+  js = js.replace(/(?<!LOC === 'string' \? LOC : )'ar-SA'/g, "(typeof LOC === 'string' ? LOC : 'ar-SA')");
   js = js.split("{ dateStyle:'medium', timeStyle:'short' }").join("{ day:'numeric', month:'long', hour:'numeric', minute:'2-digit', timeZone:RIYADH }");
   js = js.split("{ day:'numeric', month:'long', timeZone:'Asia/Riyadh' }").join("{ day:'numeric', month:'long', timeZone:RIYADH }");
   js = js.split("{ day:'numeric' }").join("{ day:'numeric', timeZone:RIYADH }");
@@ -243,10 +250,10 @@ export function redesignEventsPage(html, { cityLinks, categoryLinks }) {
   }
   // summary line = count only
   js = js.replace(/controls\.summary\.textContent = catalogUnavailable\n(\s*)\? ('[^\n]*')\n\s*: [^\n]*;\n/, (m0, ind, msg) =>
-    "controls.summary.textContent = catalogUnavailable\n" + ind + '? ' + msg + "\n" + ind + ": rows.length + ' فعالية' + (visibleRows.length < rows.length ? ' · يعرض ' + visibleRows.length : '');\n");
-  js = js.replace(/controls\.loadMore\.textContent = 'عرض المزيد \(' \+ Math\.min\(pageSize, rows\.length - visibleRows\.length\) \+ '\)';/, "controls.loadMore.textContent = 'المزيد (' + Math.min(pageSize, rows.length - visibleRows.length) + ')';");
+    "controls.summary.textContent = catalogUnavailable\n" + ind + '? ' + msg + "\n" + ind + ": rows.length + ' ' + UI.events + (visibleRows.length < rows.length ? ' · ' + UI.showing + ' ' + visibleRows.length : '');\n");
+  js = js.replace(/controls\.loadMore\.textContent = 'عرض المزيد \(' \+ Math\.min\(pageSize, rows\.length - visibleRows\.length\) \+ '\)';/, "controls.loadMore.textContent = UI.more + ' (' + Math.min(pageSize, rows.length - visibleRows.length) + ')';");
   // filter drawer label + no node shuffling on mobile (A)
-  js = js.replace("summary.textContent = activeCount ? 'تصفية وترتيب (' + activeCount + ')' : 'تصفية وترتيب';", "summary.textContent = activeCount ? 'تصفية (' + activeCount + ')' : 'تصفية';\n      const dateText = document.getElementById('dateText');\n      if (dateText) { dateText.textContent = controls.day.value ? fmtDay(controls.day.value + 'T12:00:00+03:00') : 'اختر التاريخ'; dateText.parentNode.classList.toggle('has-value', Boolean(controls.day.value)); }");
+  js = js.replace("summary.textContent = activeCount ? 'تصفية وترتيب (' + activeCount + ')' : 'تصفية وترتيب';", "summary.textContent = activeCount ? UI.filter + ' (' + activeCount + ')' : UI.filter;\n      const dateText = document.getElementById('dateText');\n      if (dateText) { dateText.textContent = controls.day.value ? fmtDay(controls.day.value + 'T12:00:00+03:00') : UI.pick; dateText.parentNode.classList.toggle('has-value', Boolean(controls.day.value)); }");
   js = js.replace(/function prioritizeCatalogOnMobile\(\) \{[\s\S]*?\n    \}\n/, "function prioritizeCatalogOnMobile() {\n      if (mobileCatalogQuery.matches && filterDrawer) filterDrawer.removeAttribute('open');\n    }\n");
   // status center: drop internal ops counters + the third ops card (A)
   js = js.replace(/ongoingRows\.length \+ ' برنامج جارٍ \| ' \+\s*actionableRows\.length \+ ' تحتاج تفعيل جدول حي';/, "ongoingRows.length + ' برنامج جارٍ';");
