@@ -90,7 +90,7 @@ function resolveUnicodePath(base, relative) {
   return current;
 }
 
-function inspect(file, locale, direction, canonical, isRedirectStub = false) {
+function inspect(file, locale, direction, canonical, isNonCanonical = false) {
   assert.ok(fs.existsSync(file), `missing localized page: ${file}`);
   const source = fs.readFileSync(file, 'utf8');
   assert.ok(!source.includes('/en/en/'), `${file} contains a duplicated locale segment`);
@@ -121,8 +121,8 @@ function inspect(file, locale, direction, canonical, isRedirectStub = false) {
   for (const alternate of ['ar-SA', 'en-SA', 'x-default']) {
     assert.equal(
       $(`link[rel="alternate"][hreflang="${alternate}"]`).length,
-      isRedirectStub ? 0 : 1,
-      `${file} must have ${isRedirectStub ? 'no' : 'one'} ${alternate} alternate`
+      isNonCanonical ? 0 : 1,
+      `${file} must have ${isNonCanonical ? 'no' : 'one'} ${alternate} alternate`
     );
   }
   assert.equal($('.language-switch').length, 1, `${file} must have one language switch`);
@@ -160,20 +160,20 @@ function inspect(file, locale, direction, canonical, isRedirectStub = false) {
 
 for (const route of registry.routes) {
   const relative = route.key;
-  // hreflang stays self-referential (this page's twin is this page in the other
-  // language), but a duplicate event record canonicalises to its primary on
-  // BOTH surfaces — see scripts/event-canonical-aliases.mjs.
+  // Test both classes of non-canonical route: real redirect stubs and
+  // duplicate event records that still render a detail page.
   const canonicalRelative = canonicalEventPage(relative) || redirectTargetFor(relative) || relative;
   const arCanonical = `https://eventme.live/${canonicalRelative === 'index.html' ? '' : canonicalRelative}`;
   const enCanonical = `https://eventme.live/en/${canonicalRelative === 'index.html' ? '' : canonicalRelative}`;
   const arSelf = `https://eventme.live/${relative === 'index.html' ? '' : relative}`;
   const enSelf = `https://eventme.live/en/${relative === 'index.html' ? '' : relative}`;
   const isStub = Boolean(redirectTargetFor(relative));
-  const ar = inspect(resolveUnicodePath(dist, relative), 'ar-SA', 'rtl', arCanonical, isStub);
-  const en = inspect(resolveUnicodePath(path.join(dist, 'en'), relative), 'en-SA', 'ltr', enCanonical, isStub);
+  const isNonCanonical = isStub || canonicalRelative !== relative;
+  const ar = inspect(resolveUnicodePath(dist, relative), 'ar-SA', 'rtl', arCanonical, isNonCanonical);
+  const en = inspect(resolveUnicodePath(path.join(dist, 'en'), relative), 'en-SA', 'ltr', enCanonical, isNonCanonical);
   assert.equal(ar.$('.language-switch').attr('href'), route['en-SA']);
   assert.equal(en.$('.language-switch').attr('href'), route['ar-SA']);
-  if (!isStub) {
+  if (!isNonCanonical) {
     assert.equal(ar.$('link[hreflang="en-SA"]').attr('href'), enSelf);
     assert.equal(en.$('link[hreflang="ar-SA"]').attr('href'), arSelf);
   }

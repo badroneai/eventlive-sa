@@ -4,7 +4,7 @@
   "description": "مرجع حي للفعاليات والجداول أثناء الحضور.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f8f8",
@@ -19,9 +19,9 @@
   ],
   "shortcuts": [
     {
-      "name": "أقرب جدول حي",
-      "short_name": "الجدول الحي",
-      "url": "./event.html",
+      "name": "فعاليات اليوم",
+      "short_name": "فعاليات اليوم",
+      "url": "./today-events.html",
       "icons": [
         {
           "src": "./icon.svg",
@@ -58,54 +58,6 @@
       "name": "شاشة الحضور",
       "short_name": "الشاشة",
       "url": "./screen.html",
-      "icons": [
-        {
-          "src": "./icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "تفعيل الجداول",
-      "short_name": "التفعيل",
-      "url": "./activation.html",
-      "icons": [
-        {
-          "src": "./icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "جاهزية التشغيل",
-      "short_name": "الجاهزية",
-      "url": "./readiness.html",
-      "icons": [
-        {
-          "src": "./icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "فجوات تغطية المصادر",
-      "short_name": "الفجوات",
-      "url": "./source-coverage-gaps.html",
-      "icons": [
-        {
-          "src": "./icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "تغطية مناطق المملكة",
-      "short_name": "المناطق",
-      "url": "./regions.html",
       "icons": [
         {
           "src": "./icon.svg",

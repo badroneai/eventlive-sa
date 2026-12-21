@@ -47,7 +47,7 @@ export const CATEGORY_TAXONOMY = Object.freeze([
     label_en: 'Education & Training',
     aliases: [
       'learning', 'skills program', 'education training', 'workshop', 'summer program', 'application deadline',
-      'university event', 'public university event', 'Workshop, Explorers Thematic', 'academic event', 'training', 'Skills', 'دورة تدريبية',
+      'university event', 'public university event', 'Workshop, Explorers Thematic', 'Explorers Thematic, Workshop', 'academic event', 'training', 'Skills', 'دورة تدريبية',
       'ورش عمل', 'ورشة عمل'
     ]
   },
