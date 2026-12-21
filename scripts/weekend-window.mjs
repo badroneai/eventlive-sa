@@ -27,20 +27,24 @@ export function weekendOccurrenceDays(event, window, sessions = []) {
   if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs < startMs) return [];
   const dateOnly = DATE_ONLY_PRECISIONS.has(event.time_precision);
   const exact = hasSourcedClock(event) && ZONED_INSTANT.test(event.starts_at) && ZONED_INSTANT.test(event.ends_at);
+  // Unknown source precision is not a verified clock. Its stored, zoned
+  // interval can establish weekend placement without upgrading time trust.
+  const timedPlacement = exact || (event.time_precision === 'unknown' && endMs - startMs < DAY_MS
+    && ZONED_INSTANT.test(event.starts_at) && ZONED_INSTANT.test(event.ends_at));
   // A date-only source states civil dates, not the UTC placeholder clocks
-  // added by collectors. Exact intervals are half-open: end at Riyadh 00:00
+  // added by collectors. Timed intervals are half-open: end at Riyadh 00:00
   // does not make the following day an attendance date.
   const start = dateOnly ? event.starts_at.slice(0, 10) : riyadhDateKey(startMs);
-  const end = dateOnly ? event.ends_at.slice(0, 10) : riyadhDateKey(exact && endMs > startMs ? endMs - 1 : endMs);
+  const end = dateOnly ? event.ends_at.slice(0, 10) : riyadhDateKey(timedPlacement && endMs > startMs ? endMs - 1 : endMs);
   if (!start || !end) return [];
-  if (start === end || (exact && endMs - startMs < DAY_MS)) {
+  if (start === end || (timedPlacement && endMs - startMs < DAY_MS)) {
     return fallsOnWeekend(start) ? [start] : [];
   }
   // A programme's date envelope does not establish a visitor occurrence.
   // The caller supplies only established sessions, never synthetic windows.
   return [...new Set(sessions.flatMap(session => {
     const ms = Date.parse(session.starts_at);
-    if (!Number.isFinite(ms) || (exact && (ms < startMs || ms >= endMs))) return [];
+    if (!Number.isFinite(ms) || (timedPlacement && (ms < startMs || ms >= endMs))) return [];
     const key = riyadhDateKey(ms);
     return fallsOnWeekend(key) && key >= start && key <= end ? [key] : [];
   }))].sort();

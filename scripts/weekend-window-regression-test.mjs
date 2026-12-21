@@ -38,6 +38,43 @@ assert.deepEqual(weekendOccurrenceDays({ ...jeddah, ends_at: '' }, originalWindo
 const overnight = { time_precision: 'exact', starts_at: '2026-12-25T21:00:00+03:00', ends_at: '2026-12-26T01:00:00+03:00' };
 assert.deepEqual(weekendOccurrenceDays(overnight, originalWindow), [originalWindow.friday], 'known Friday overnight event belongs to Friday only');
 
+const unknownOvernight = { ...overnight, time_precision: 'unknown' };
+assert.deepEqual(weekendOccurrenceDays(unknownOvernight, originalWindow), [originalWindow.friday],
+  'stored Friday-to-Saturday interval with unknown precision must still place the event on Friday');
+assert.deepEqual(weekendOccurrenceDays({
+  ...unknownOvernight, starts_at: '2026-12-26T20:00:00+03:00', ends_at: '2026-12-27T00:00:00+03:00'
+}, originalWindow), [originalWindow.saturday], 'unknown Saturday ending at midnight belongs to Saturday only');
+assert.deepEqual(weekendOccurrenceDays({
+  ...unknownOvernight, starts_at: '2026-12-24T20:00:00+03:00', ends_at: '2026-12-25T00:00:00+03:00'
+}, originalWindow), [], 'unknown Thursday ending at Friday midnight must not spill into the weekend');
+
+const unknownProgramme = {
+  time_precision: 'unknown', starts_at: '2026-12-20T10:00:00+03:00', ends_at: '2026-12-26T00:00:00+03:00'
+};
+assert.deepEqual(weekendOccurrenceDays(unknownProgramme, originalWindow), [],
+  'long unknown programme still requires source-backed sessions');
+assert.deepEqual(weekendOccurrenceDays(unknownProgramme, originalWindow, [
+  { starts_at: '2026-12-26T17:00:00+03:00' }
+]), [originalWindow.saturday], 'unknown placeholder end clock cannot invalidate an official session on its end date');
+
+// Point-in-time fragment from data/events_catalog.json at 2ea4a6f6, not a live-data dependency.
+const hamaki = {
+  id: 'event-mohamed-hamaki-concert', time_precision: 'unknown',
+  starts_at: '2026-07-17T20:00:00+03:00', ends_at: '2026-07-18T00:00:00+03:00'
+};
+const hamakiWeekend = { friday: '2026-07-17', saturday: '2026-07-18' };
+assert.deepEqual(weekendOccurrenceDays(hamaki, hamakiWeekend), [hamakiWeekend.friday],
+  'catalogue concert with unknown precision and a midnight end');
+assert.deepEqual(weekendOccurrenceDays({ ...hamaki, status: 'ended' }, hamakiWeekend), [],
+  'retrospective replay does not return records marked ended');
+for (const unproven of [
+  { starts_at: '2026-12-25T21:00:00', ends_at: '2026-12-26T01:00:00' },
+  { ends_at: '2026-12-26T22:00:00+03:00' },
+  { ends_at: '2026-12-26T21:00:00+03:00' },
+  { ends_at: '2026-12-26T24:01:00+03:00' },
+  { ends_at: '2026-12-25T20:00:00+03:00' }
+]) assert.deepEqual(weekendOccurrenceDays({ ...unknownOvernight, ...unproven }, originalWindow), []);
+
 assert.deepEqual(weekendOccurrenceDays({
   ...overnight, time_precision: 'official-session-times', ends_at: '2026-12-26T20:59:59+03:00'
 }, originalWindow), [originalWindow.friday], '23h59m59s of sourced attendance still belongs to its start day');
