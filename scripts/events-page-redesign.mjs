@@ -63,7 +63,7 @@ body.events-browse #eventGrid .ev-badge.status-ended{background:var(--sc-tint,#e
 body.events-browse #eventGrid .evc-cover-note{position:absolute;inset-inline-end:8px;bottom:8px;z-index:2;margin:0;font-size:.7rem;padding:2px 6px}
 body.events-browse #eventGrid .ev-body{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;flex:1;min-width:0}
 body.events-browse #eventGrid .ev-where{font-size:.82rem;color:var(--sc-sub,#48635a);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.events-browse #eventGrid .ev-where a,html[data-scene=page] body.events-browse #eventGrid .ev-where a{color:inherit!important;text-decoration:none;font-weight:600}
+body.events-browse #eventGrid .ev-where a,html[data-scene=page] body.events-browse #eventGrid .ev-where a{display:inline!important;background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;border-radius:0;color:inherit!important;text-decoration:none;font-weight:600}
 body.events-browse #eventGrid .ev-body h3{margin:0;font-size:1.02rem;line-height:1.45;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
 body.events-browse #eventGrid .ev-body h3 a,html[data-scene=page] body.events-browse #eventGrid .ev-body h3 a{display:inline;background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;color:inherit!important;text-decoration:none;border-radius:0}
 body.events-browse #eventGrid .ev-when{font-size:.84rem;font-weight:700;color:var(--sc-ink,#173f34);line-height:1.4}
