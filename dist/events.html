@@ -560,6 +560,7 @@ body.events-browse #eventGrid .ev-badge.status-ended{background:var(--sc-tint,#e
 body.events-browse #eventGrid .evc-cover-note{position:absolute;inset-inline-end:8px;bottom:8px;z-index:2;margin:0;font-size:.7rem;padding:2px 6px}
 body.events-browse #eventGrid .ev-body{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;flex:1;min-width:0}
 body.events-browse #eventGrid .ev-where{font-size:.82rem;color:var(--sc-sub,#48635a);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.events-browse #eventGrid .ev-where a,html[data-scene=page] body.events-browse #eventGrid .ev-where a{color:inherit!important;text-decoration:none;font-weight:600}
 body.events-browse #eventGrid .ev-body h3{margin:0;font-size:1.02rem;line-height:1.45;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
 body.events-browse #eventGrid .ev-body h3 a,html[data-scene=page] body.events-browse #eventGrid .ev-body h3 a{display:inline;background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;color:inherit!important;text-decoration:none;border-radius:0}
 body.events-browse #eventGrid .ev-when{font-size:.84rem;font-weight:700;color:var(--sc-ink,#173f34);line-height:1.4}
@@ -622,7 +623,7 @@ body.events-browse .trust{margin-top:16px}
  body.events-browse .facet-links::-webkit-scrollbar{display:none}
 }
 </style>
-<meta property="og:updated_time" content="2026-12-21T12:40:05.588Z">
+<meta property="og:updated_time" content="2026-12-21T12:48:26.251Z">
   <meta name="author" content="EventLive">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style id="eventlive-brand-pulse">
@@ -880,7 +881,7 @@ article.card[data-event-start] a:focus-visible,.events-browse #eventGrid .event-
   <!-- Privacy-friendly analytics by self-hosted umami -->
 <script defer="" src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="f68b920a-155f-4134-a7b1-88bbede979df" data-domains="eventme.live"></script>
 <!--scene:start--><!--sc:preload--><link rel="preload" as="font" type="font/woff2" href="/assets/scene/manrope-latin.woff2" crossorigin=""><!--/sc:preload--><script>try{if(localStorage.getItem('eventlive-scene-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script><link rel="stylesheet" href="/assets/scene/scene.css"><link rel="stylesheet" href="/assets/scene/page.css">
-<script id="sc-data" type="application/json" data-surface="page" data-built="1797856849281" data-en="[]">[]</script>
+<script id="sc-data" type="application/json" data-surface="page" data-built="1797857355439" data-en="[]">[]</script>
 <script defer="" src="/assets/scene/clock.js"></script><script defer="" src="/assets/scene/ui.js"></script><!--scene:end-->
 <style id="eventlive-i18n-css">
 .language-switch{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 11px;border:1px solid var(--line,#dfe6df);border-radius:8px;background:#fff;color:var(--ink,#10231d);font-weight:700;font-size:.86rem;text-decoration:none;white-space:nowrap}
@@ -1583,7 +1584,7 @@ function renderEvents() {
         const calendar = event.ics_url ? '<a class="ev-ico" href="' + escapeHTML(event.ics_url) + '" aria-label="' + UI.addCal + '" title="' + UI.addCal + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 14v4M10 16h4"/></svg></a>' : '';
         return '<article class="event-card ev2" data-event-start="' + escapeHTML(event.starts_at || '') + '" data-event-end="' + escapeHTML(event.ends_at || event.starts_at || '') + '" data-event-status="' + escapeHTML(status.key) + '">' +
           cover +
-          '<div class="ev-body"><div class="ev-where">' + escapeHTML(where) + '</div>' +
+          '<div class="ev-body"><div class="ev-where"><a href="' + escapeHTML(event.city_url || './events.html') + '">' + escapeHTML(city) + '</a>' + (venue ? ' · ' + escapeHTML(venue) : '') + '</div>' +
           '<h3 dir="auto"><a href="' + escapeHTML(detailHref) + '">' + escapeHTML(event.title) + '</a></h3>' +
           '<div class="ev-when">' + escapeHTML(whenText) + '</div>' +
           '<div class="ev-chips">' + chips + '</div>' +

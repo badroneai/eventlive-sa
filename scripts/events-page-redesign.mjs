@@ -63,6 +63,7 @@ body.events-browse #eventGrid .ev-badge.status-ended{background:var(--sc-tint,#e
 body.events-browse #eventGrid .evc-cover-note{position:absolute;inset-inline-end:8px;bottom:8px;z-index:2;margin:0;font-size:.7rem;padding:2px 6px}
 body.events-browse #eventGrid .ev-body{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;flex:1;min-width:0}
 body.events-browse #eventGrid .ev-where{font-size:.82rem;color:var(--sc-sub,#48635a);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.events-browse #eventGrid .ev-where a,html[data-scene=page] body.events-browse #eventGrid .ev-where a{color:inherit!important;text-decoration:none;font-weight:600}
 body.events-browse #eventGrid .ev-body h3{margin:0;font-size:1.02rem;line-height:1.45;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
 body.events-browse #eventGrid .ev-body h3 a,html[data-scene=page] body.events-browse #eventGrid .ev-body h3 a{display:inline;background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;color:inherit!important;text-decoration:none;border-radius:0}
 body.events-browse #eventGrid .ev-when{font-size:.84rem;font-weight:700;color:var(--sc-ink,#173f34);line-height:1.4}
@@ -153,7 +154,7 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
         const calendar = event.ics_url ? '<a class="ev-ico" href="' + escapeHTML(event.ics_url) + '" aria-label="' + UI.addCal + '" title="' + UI.addCal + '">${CAL_SVG}</a>' : '';
         return '<article class="event-card ev2" data-event-start="' + escapeHTML(event.starts_at || '') + '" data-event-end="' + escapeHTML(event.ends_at || event.starts_at || '') + '" data-event-status="' + escapeHTML(status.key) + '">' +
           cover +
-          '<div class="ev-body"><div class="ev-where">' + escapeHTML(where) + '</div>' +
+          '<div class="ev-body"><div class="ev-where"><a href="' + escapeHTML(event.city_url || './events.html') + '">' + escapeHTML(city) + '</a>' + (venue ? ' · ' + escapeHTML(venue) : '') + '</div>' +
           '<h3 dir="auto"><a href="' + escapeHTML(detailHref) + '">' + escapeHTML(event.title) + '</a></h3>' +
           '<div class="ev-when">' + escapeHTML(whenText) + '</div>' +
           '<div class="ev-chips">' + chips + '</div>' +
