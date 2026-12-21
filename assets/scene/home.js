@@ -50,15 +50,19 @@
   const isSaved = e => Boolean(saved()[e.id]);
   const heart = e => `<button type="button" class="sc-fav" data-save="${esc(e.slug)}" aria-label="${esc(t('حفظ ','Save ') + title(e))}" aria-pressed="${isSaved(e)}">${icon('heart')}</button>`;
   const arrow = n => icon((n > 0) === en ? 'right':'left',19);
-  const lens = document.createElement('div');
+  // Adopt the prebuilt first slide in place: its photo is never detached, so the
+  // largest paint is the one from the HTML.
+  const built = one('section.hero > .sc-lens-static');
+  const lens = built || document.createElement('div');
   lens.className = 'sc-lens';
-  lens.innerHTML = `<div class="sc-reel"></div>
+  const glass = `${built ? '' : '<div class="sc-reel"></div>'}
     <div class="sc-glass sc-clock">${icon('time',16)}<span>${t('الرياض','Riyadh')}</span><time dir="ltr"></time></div>
     <div class="sc-glass sc-pager">
       <button aria-label="${t('السابق','Previous')}" data-cycle="-1">${arrow(-1)}</button>
       <span dir="ltr"></span>
       <button aria-label="${t('التالي','Next')}" data-cycle="1">${arrow(1)}</button>
     </div>`;
+  lens.insertAdjacentHTML('beforeend',glass);
   const reel = one('.sc-reel',lens);
   const savedNotice = document.createElement('div');
   savedNotice.className = 'sc-notice';
@@ -134,9 +138,10 @@
   // change the selected event or assign the group badge to a different slide.
   // The build already paints the first slide as plain HTML. Keep its image element
   // when the same slide is chosen, so the hero never repaints.
-  let paintedImg = one('.sc-lens-static .sc-reel > img',hero);
-  const paintedSlug = one('.sc-lens-static',hero)?.dataset.scHero;
-  hero.replaceChildren(lens,filters,drawer);
+  let paintedSlug = built?.dataset.scHero;
+  for (const child of [...hero.children]) if (child !== lens) child.remove();
+  if (!built) hero.append(lens);
+  hero.append(filters,drawer);
   if (location.hash==='#search') one('#homeSearch')?.focus();
   const cue = document.createElement('div');
   cue.className = 'sc-cue';
@@ -217,18 +222,19 @@
     if (lastSlide===key) return;
     lastSlide=key;
     const v = title(e);
-    reel.innerHTML = `${picture(e,true)}<div class="sc-copy">
+    const copy = `<div class="sc-copy">
       <div class="sc-state" data-live="${e.s.live}" role="status">${e.s.live?'':icon('time',16)}${text}</div>
       <h1 dir="auto" class="${v.length>22?'sc-long':''}">${esc(v)}</h1>
       <div class="sc-facts"><span>${icon('date',16)}${span(e)}</span>${city(e)?`<span>${icon('pin',16)}${esc(city(e))}</span>`:''}</div>
       <div class="sc-actions"><a class="sc-go" href="${url(e)}">${t('اكتشف الفعالية','Explore event')}${icon('next',18)}</a>${heart(e)}</div>
       </div>`;
-    const img = one('img',reel);
-    if (paintedImg && img && paintedSlug===e.slug) {
-      paintedImg.dataset.backup = e.fallback;
-      img.replaceWith(paintedImg);
-    }
-    paintedImg = null;
+    const painted = paintedSlug === e.slug && one(':scope > img',reel);
+    paintedSlug = null;
+    if (painted) {
+      painted.dataset.backup = e.fallback;
+      one(':scope > .sc-copy',reel).outerHTML = copy;
+    } else reel.innerHTML = picture(e,true) + copy;
+    lens.classList.remove('sc-lens-static');
   }
   all('[data-cycle]',lens).forEach(btn=>btn.onclick=()=>{
     if (!slides.length) return;
