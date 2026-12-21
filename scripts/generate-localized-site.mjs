@@ -1273,7 +1273,7 @@ function translateRuntimeScripts($, relativePath) {
         }
       });
     };
-    replaceAssignedJson(/(var searchData\s*=\s*)(\[[\s\S]*?\])(;\s*var input\s*=)/, (rows) => rows.map((row) => ({ ...row, c: exact[row.c] || row.c })));
+    replaceAssignedJson(/(var homeSearchCities\s*=\s*)(\[[^\n]*\])(;)/, (rows) => rows.map(([key, city]) => [key, exact[city] || city]));
     replaceAssignedJson(/(var ticker\s*=\s*)(\[[\s\S]*?\])(;)/, (rows) => rows.map((row) => ({ ...row, c: exact[row.c] || row.c })));
     replaceAssignedJson(/(const CITY_AR\s*=\s*)(\{[\s\S]*?\})(;)/, (cities) => {
       const localized = Object.fromEntries(Object.keys(cities).map((key) => [key, exact[cities[key]] || exact[key] || key]));
@@ -1986,6 +1986,12 @@ function main() {
 
   fs.writeFileSync(fingerprintPath, `${translationFingerprint}\n`);
   translateCatalog();
+  // Preserve the old inline search translation exactly: city exact-map first,
+  // then the normal runtime literal translation (including linked route rules).
+  const homeSearch = JSON.parse(fs.readFileSync(path.join(distDir, 'home-search.json'), 'utf8'));
+  const mappedHomeSearch = homeSearch.map((row) => ({ ...row, c: exact[row.c] || row.c }));
+  fs.writeFileSync(path.join(enDir, 'home-search.json'),
+    rewriteRuntimeLiterals(JSON.stringify(mappedHomeSearch), 'index.html'));
   copyTopLevelFeeds();
   writeEnglishManifest();
   localizeServiceWorker();

@@ -7087,7 +7087,7 @@ function activationRuntimeScript() {
 
 function activationPageShell({ fileName, title, description, body, extraCss = '' }) {
   const canonical = absoluteUrl(fileName);
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   ${baseHead({ title: `${title} | ${platformName}`, description, canonical })}
@@ -7113,6 +7113,12 @@ ${footer('./')}
 ${activationRuntimeScript()}
 </body>
 </html>`;
+  // The share page is deliberately outside this patch. The two print/signage
+  // utilities keep their markup and runtime and borrow the visitor shell.
+  const utility = fileName === 'print.html' ? 'print' : fileName === 'signage.html' ? 'signage' : '';
+  if (!utility) return html;
+  return attachScene(html.replace('<html ', `<html data-sc-utility="${utility}" `), null, 'page')
+    .replace('</head>', '  <link rel="stylesheet" href="/assets/scene/utility.css">\n</head>');
 }
 
 async function writeActivationUtilityPages() {
@@ -7361,6 +7367,129 @@ function patchBoardLiveCounterRuntime(html) {
   return html.includes(oldShowCardTail) ? html.replace(oldShowCardTail, newShowCardTail) : html;
 }
 
+// The retained homepage shell is a build input. Support both the original
+// inline block and the already-generated block on repeat/incremental builds.
+function patchHomeSearchIndex(html, searchData) {
+  const source = './home-search.json';
+  const cities = [...new Map(searchData.filter((row) => row.k).map((row) => [row.k, row.c]))];
+  const start = '/* eventlive-home-search-index:start */';
+  const end = '/* eventlive-home-search-index:end */';
+  const generated = [start, 'var searchData = null;',
+    `var homeSearchSource = ${scriptValue(source)};`,
+    `var homeSearchCities = ${scriptValue(cities)};`,
+    String.raw`      var input = document.getElementById('homeSearch');
+      var resultsEl = document.getElementById('searchResults');
+      function norm(v) {
+        return String(v || '').toLowerCase()
+          .replace(/[\u064B-\u0652]/g, '')
+          .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+          .replace(/\u0629/g, '\u0647')
+          .replace(/\u0649/g, '\u064A')
+          .replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ')
+          .trim();
+      }
+      function cityIntent(v) {
+        var q = norm(v);
+        var aliases = {
+          '\u0627\u0644\u062e\u0628\u0631': 'Khobar', '\u062e\u0628\u0631': 'Khobar', khobar: 'Khobar', 'al khobar': 'Khobar', alkobar: 'Khobar', alkhobar: 'Khobar',
+          '\u0627\u0644\u0631\u064a\u0627\u0636': 'Riyadh', riyadh: 'Riyadh',
+          '\u062c\u062f\u0647': 'Jeddah', jeddah: 'Jeddah',
+          '\u0627\u0644\u062f\u0645\u0627\u0645': 'Dammam', dammam: 'Dammam',
+          '\u0627\u0644\u0638\u0647\u0631\u0627\u0646': 'Dhahran', dhahran: 'Dhahran'
+        };
+        if (aliases[q]) return aliases[q];
+        for (var i = 0; i < searchData.length; i += 1) {
+          if (norm(searchData[i].c) === q || norm(searchData[i].k) === q) return searchData[i].k;
+        }
+        return '';
+      }
+      var cityScope = document.getElementById('homeSearchCity');
+      var dayScope = document.getElementById('homeSearchDate');
+      var anyCity = document.documentElement.lang.startsWith('en') ? 'All cities' : 'كل المدن';
+      cityScope.add(new Option(anyCity, ''));
+      homeSearchCities.slice().sort(function (a, b) { return a[1].localeCompare(b[1], document.documentElement.lang); })
+        .forEach(function (row) { cityScope.add(new Option(row[1], row[0])); });
+      function scopedSearchUrl() {
+        var params = new URLSearchParams();
+        if (input.value.trim()) params.set('q', input.value.trim());
+        if (cityScope.value) params.set('city', cityScope.value);
+        if (dayScope.value) params.set('day', dayScope.value);
+        return './events.html?' + params.toString();
+      }
+      var searchLoad, searchPending = false, searchQueued = false;
+      function loadHomeSearch() {
+        if (!searchLoad) {
+          searchLoad = fetch(homeSearchSource, { cache: 'no-cache', priority: 'low' }).then(function (response) {
+            if (!response.ok) throw new Error('Home search index unavailable');
+            return response.json();
+          }).then(function (rows) {
+            if (!Array.isArray(rows)) throw new Error('Invalid home search index');
+            searchData = rows;
+          }).catch(function () {
+            searchLoad = null; // Retry on the next interaction, not in a loop.
+          });
+        }
+        return searchLoad;
+      }
+      function showSearch(loaded) {
+        searchPending = true;
+        var q = norm(input.value.trim()).replace(/\s+/g, ' ');
+        if (q.length < 2 && !cityScope.value && !dayScope.value) { resultsEl.classList.remove('open'); resultsEl.innerHTML = ''; return; }
+        if (searchData === null && loaded !== true) {
+          resultsEl.classList.remove('open');
+          resultsEl.innerHTML = '';
+          if (!searchQueued) {
+            searchQueued = true;
+            loadHomeSearch().then(function () {
+              searchQueued = false;
+              if (searchPending) showSearch(true);
+            });
+          }
+          return;
+        }
+        var targetCity = searchData ? cityIntent(input.value) : '';
+        var hits = [];
+        for (var i = 0; searchData && i < searchData.length && hits.length < 6; i += 1) {
+          var row = searchData[i];
+          if (cityScope.value && row.k !== cityScope.value) continue;
+          if (dayScope.value && (!row.from || !row.to || dayScope.value < row.from || dayScope.value > row.to)) continue;
+          if (targetCity ? row.k === targetCity : (norm(row.t).indexOf(q) !== -1 || norm(row.c).indexOf(q) !== -1 || norm(row.a).indexOf(q) !== -1)) hits.push(row);
+        }
+        var searchUrl = scopedSearchUrl();
+        if (!hits.length) { resultsEl.innerHTML = '<a href="' + searchUrl + '">لا نتائج مباشرة — افتح البحث الكامل</a>'; }
+        else {
+          resultsEl.innerHTML = hits.map(function (row) {
+            return '<a href="' + row.u + '"><span>' + row.t + '</span><span class="s-meta">' + row.c + ' · ' + row.d + '</span></a>';
+          }).join('');
+        }
+        resultsEl.classList.add('open');
+      }
+      [input, cityScope, dayScope].forEach(function (field) { field.addEventListener('input', showSearch); });
+      document.addEventListener('click', function (evt) {
+        if (!evt.target.closest('.search-box')) {
+          searchPending = false;
+          resultsEl.classList.remove('open');
+        }
+      });
+      input.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Enter') {
+          evt.preventDefault();
+          window.location.href = scopedSearchUrl();
+        }
+      });
+      // Give the initial render a frame before starting a low-priority data
+      // request. A visitor who types sooner starts it immediately instead.
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { requestAnimationFrame(loadHomeSearch); });
+      }`,
+    end].join('\n      ');
+  const current = /\/\* eventlive-home-search-index:start \*\/[\s\S]*?\/\* eventlive-home-search-index:end \*\//;
+  const legacy = /var searchData = [\s\S]*?;\s*var input = document\.getElementById\('homeSearch'\);[\s\S]*?(?=\r?\n\r?\n      if \('serviceWorker' in navigator\))/;
+  const block = current.test(html) ? current : legacy;
+  if (!block.test(html)) throw new Error('Homepage search shell not found');
+  return html.replace(block, () => generated);
+}
+
 function patchHomePage(events) {
   const indexPath = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexPath)) return false;
@@ -7462,6 +7591,7 @@ function patchHomePage(events) {
   // capped to 120 rows — no separate live/future bucketing needed.
   const ticker = prioritized.slice(0, 120).map(homeTickerEvent);
   const searchData = events.map(homeSearchEvent);
+  fs.writeFileSync(path.join(distDir, 'home-search.json'), JSON.stringify(searchData));
   // WO-1: board mode is decided once, at build time, from `liveEvents` —
   // the client script only rotates the pre-baked cards below, it never
   // re-decides live vs. non-live mode itself (see the runtime script's
@@ -7507,9 +7637,6 @@ function patchHomePage(events) {
         </div>`)
     .replace(/<p>[\d,]+\s+فعالية من\s+[\d,]+\s+مصدرًا مسجلًا · آخر مزامنة:[^<]*<\/p>/, `<p>${events.length} فعالية من ${sourceCount} مصدرًا مسجلًا · آخر مزامنة: ${formatDate(buildAt)} بتوقيت الرياض</p>`)
     .replace(/var ticker = [\s\S]*?;\n\s*var cdD =/, `var ticker = ${scriptValue(ticker)};\n      var cdD =`)
-    .replace(/var searchData = [\s\S]*?;\n\s*var input =/, `var searchData = ${scriptValue(searchData)};\n      var input =`)
-    .replace('norm(row.c).indexOf(q) !== -1)) hits.push(row);', 'norm(row.c).indexOf(q) !== -1 || norm(row.a).indexOf(q) !== -1)) hits.push(row);')
-    .replace('var q = norm(input.value.trim());', "var q = norm(input.value.trim()).replace(/\\s+/g, ' ');")
     .replace(/<div class="board-single" id="boardSingle"[^>]*>/, boardSingleOpenTag)
     .replace(/<section class="board-live" id="boardLive"[^>]*>[\s\S]*?<\/section>/, homeBoardLiveSection(liveBoardCards))
     .replace(/<section class=\"h-section\" id=\"(?:tomorrow|week|month)\"[^>]*>[\s\S]*?<\/section>\s*/g, '')
@@ -7521,7 +7648,7 @@ function patchHomePage(events) {
       .replace(/(<div class="b-meta" id="boardMeta">)[\s\S]*?(<\/div>)/, `$1${escapeHtml(`${nextEvent.city_label || cityLabel(nextEvent.city)} · ${formatEventDate(nextEvent, nextEvent.starts_at)}`)}$2`)
       .replace(/(<a class="primary" id="boardCta" href=")[^"]*(")/, `$1${escapeHtml(compactEventUrl(nextEvent))}$2`);
   }
-  next = hideOwnerOnlyPublicLinks(enhanceHomeRuntime(next, events));
+  next = hideOwnerOnlyPublicLinks(enhanceHomeRuntime(patchHomeSearchIndex(next, searchData), events));
   next = patchBoardLiveCounterRuntime(next);
   next = patchHomeTickerClockRuntime(next);
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
@@ -8104,6 +8231,15 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         ? (data.screen_summary || ((signals.live_schedule_ready || 0) + ' فقرات | ' + (signals.upcoming || 0) + ' قادمة'))
         : (signals.events || 0) + ' فعالية في المنصة | ' + (signals.upcoming || 0) + ' قادمة | ' + (signals.ongoing_programs || 0) + ' برامج جارية | ' + (signals.live_schedule_ready || 0) + ' جدول حي جاهز';`)
     .replace(/async function refresh\(\) \{[\s\S]*?\n[ \t]*\}\n(?:[ \t]*\n)*[ \t]*refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
+  // Decorative only: do not attach the scene browsing runtime to the kiosk.
+  const kioskScene = `<!--scene-kiosk:start--><script>try{if(localStorage.getItem('eventlive-scene-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/scene/scene.css">
+<link rel="stylesheet" href="/assets/scene/utility.css"><!--scene-kiosk:end-->`;
+  next = next
+    .replace(/[ \t]*<!--scene-kiosk:start-->[\s\S]*?<!--scene-kiosk:end-->\s*/g, '')
+    .replace(/(<html\b[^>]*)(>)/i, (match, attrs) =>
+      /\sdata-scene=/.test(attrs) ? match : `${attrs} data-scene="kiosk" data-theme="dark">`)
+    .replace(/<\/head>/i, `  ${kioskScene}\n</head>`);
   if (next !== html) fs.writeFileSync(screenPath, next, 'utf8');
   return next !== html;
 }
@@ -8248,7 +8384,10 @@ self.addEventListener('fetch', (event) => {
   const pathname = '/' + relativePath;
   const english = pathname.startsWith('/en/') || pathname === '/en';
   const isNavigationRequest = event.request.mode === 'navigate' || event.request.headers.get('Accept')?.includes('text/html');
-  if (eventDownload(relativePath)) {
+  // The deferred search index is versioned by the site build, like the
+  // homepage itself. Follow the download policy: prefer a fresh response,
+  // retain an offline fallback, and never cache an HTML error as JSON.
+  if (eventDownload(relativePath) || /^(?:en\/)?home-search\.json$/.test(relativePath)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
@@ -8963,6 +9102,14 @@ function decorateBrandHtml(html, filePath) {
   if (path.dirname(filePath) === eventsDir && next.includes('<body class="event-detail">')) {
     const row = sceneBySlug.get(path.basename(filePath, '.html').normalize('NFC'));
     if (row) return attachScene(next, projectScene(row), 'detail', { now: Date.parse(buildAt) });
+  }
+  // The dynamic program keeps its existing runtime and links, but uses the
+  // visitor shell and a stylesheet scoped to its schedule controls.
+  if (path.basename(filePath) === 'event.html' && !isOwnerOnlyPage(filePath) &&
+      !/http-equiv="refresh"/i.test(next) && /<header class="site-head"/.test(next)) {
+    const style = '<link rel="stylesheet" href="/assets/scene/program.css" data-scene-program>';
+    return attachScene(next.replace(style, ''), null, 'page')
+      .replace(/<\/head>/i, () => style + '</head>');
   }
   // Every other visitor template shares the scene chrome and tokens. Redirect
   // stubs, owner-only pages and full-screen display modes keep their own shell.

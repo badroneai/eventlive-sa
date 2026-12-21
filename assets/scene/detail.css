@@ -126,6 +126,12 @@ html[data-scene="detail"] .event-detail {
 .scd-ready .event-detail .scd-date {background:var(--sc-ink);color:var(--sc-paper)}
 [data-theme=dark].scd-ready .event-detail .scd-date {background:var(--sc-lime);color:#141617}
 .scd-ready .event-detail :focus-visible {outline:3px solid var(--sc-tone);outline-offset:2px}
+/* The fields use the page background, so their border must identify the control. */
+.scd-ready .event-detail :is(.agenda-search,.agenda-room) {border-color:var(--sc-sub)}
+/* Keep a visible focus ring over either light or dark artwork. */
+.scd-ready .event-detail .scd-save button.cta:focus-visible {
+  outline-color:#101114;box-shadow:0 0 0 2px #fff;
+}
 @media(max-width:850px) {
   .scd-ready .event-detail .event-hero-in {grid-template-columns:minmax(0,1fr);gap:18px}
   .scd-ready .event-detail .event-hero-media .cover {aspect-ratio:16/9;max-height:290px}
