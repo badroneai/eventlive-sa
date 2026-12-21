@@ -156,7 +156,13 @@ try {
   // city's name ("Riyadh Front"), and which record is in focus, and how its source
   // words the venue, is third-party content (AGENTS.md gate law 2). The fixed
   // fixtures below pin the writer on both venue shapes whatever is in focus today.
-  assertHeroMeta(result.focusMeta.text, focusRow, 'live focus');
+  // The page picks its focus from the clock at view time; today.json's `focus` is
+  // the pick at build time. The two differ once an event starts or a Riyadh day
+  // turns between the build and this test, so check the row the page is showing.
+  const shownRow = [todayFeed.focus, ...(todayFeed.queue || [])]
+    .find((row) => row && row.title === result.focusTitle.text.trim());
+  assert.ok(shownRow, `live focus: the hero shows "${result.focusTitle.text}", which is not a today.json row`);
+  assertHeroMeta(result.focusMeta.text, shownRow, 'live focus');
 
   // --- Defect 2: focusTitle contrast >= 4.5:1 (WCAG AA, normal text) ---
   const titleFg = parseRgb(result.focusTitle.color);
