@@ -1,0 +1,562 @@
+{
+  "schema": "eventlive.q1-2027-official-intake-review.v1",
+  "status": "review-only",
+  "source_read_date": "2026-12-21",
+  "observed_at": null,
+  "timezone": "Asia/Riyadh",
+  "rows": [
+    {
+      "key": "blvd-world-rs",
+      "title_ar": "بوليفارد وورلد",
+      "action": "hold",
+      "reason": "existing_conflicting_range",
+      "source_url": "https://www.gea.gov.sa/ar/media-center/events/blvd-world/",
+      "city": "Riyadh",
+      "dates_calendar_range": null,
+      "venue": null,
+      "match_ids": [
+        "event-blvd-world-at-riyadh-season"
+      ]
+    },
+    {
+      "key": "madinah-winter",
+      "title_ar": "شتاء المدينة",
+      "action": "program",
+      "reason": "season_not_session",
+      "source_url": "https://spa.gov.sa/N2715537",
+      "city": "Madinah",
+      "dates_calendar_range": {
+        "start": "2026-11-01",
+        "end": null
+      },
+      "venue": null,
+      "match_ids": []
+    },
+    {
+      "key": "al-dirah-park",
+      "title_ar": "منتزه الديرة",
+      "action": "hold",
+      "reason": "start_not_proven",
+      "source_url": "https://riyadhseason.com/ar/?view=zones%2Faldirah-winter",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": null,
+        "end": "2027-02-06"
+      },
+      "venue": null,
+      "match_ids": []
+    },
+    {
+      "key": "al-dirah-winter",
+      "title_ar": "شتاء الديرة",
+      "action": "program",
+      "reason": "component_date_not_parent",
+      "source_url": "https://www.spa.gov.sa/N2708145",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2026-11-01",
+        "end": null
+      },
+      "venue": null,
+      "match_ids": []
+    },
+    {
+      "key": "the-groves-rs",
+      "title_ar": "ذا جروفز",
+      "action": "hold",
+      "reason": "closing_not_proven",
+      "source_url": "https://www.spa.gov.sa/N2721415",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2026-11-08",
+        "end": null
+      },
+      "venue": null,
+      "match_ids": [
+        "event-the-groves"
+      ]
+    },
+    {
+      "key": "khobar-season-2",
+      "title_ar": "موسم الخبر: النسخة الثانية",
+      "action": "hold",
+      "reason": "closing_conflict",
+      "source_url": "https://spa.gov.sa/N2714290",
+      "city": "Al-Khobar",
+      "dates_calendar_range": {
+        "start": "2026-11-13",
+        "end": null
+      },
+      "venue": null,
+      "match_ids": [
+        "event-khobar-season-opening-presented-by-ithra",
+        "event-khobar-season-opening"
+      ]
+    },
+    {
+      "key": "house-of-incense",
+      "title_ar": "بيت البخور",
+      "action": "candidate",
+      "reason": "recurring_hours",
+      "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-11-26",
+        "end": "2027-01-30"
+      },
+      "venue": "AlUla Old Town, Abu Alhasan Path",
+      "match_ids": [],
+      "weekly": {
+        "days": [
+          4,
+          5,
+          6
+        ],
+        "opens": "18:30",
+        "closes": "22:30"
+      }
+    },
+    {
+      "key": "hegra-childrens-tour",
+      "title_ar": "جولة الحِجر للأطفال",
+      "action": "correct",
+      "reason": "use_organizer_sessions",
+      "source_url": "https://www.experiencealula.com/en/whats-on/hegra-childrens-tour",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-11-27",
+        "end": "2027-01-16"
+      },
+      "venue": "Hegra Visitor Centre",
+      "match_ids": [
+        "event-hegra-childrens-tour"
+      ],
+      "weekly": {
+        "days": [
+          5,
+          6
+        ],
+        "starts": [
+          "09:00",
+          "11:00"
+        ],
+        "duration_minutes": 90
+      },
+      "proposed_edit": {
+        "assert_venue": "Hegra Visitor Centre",
+        "set_display_duration_minutes": 90,
+        "calendar_mode": "official-recurring-sessions-only",
+        "language_by_start": {
+          "09:00": "en",
+          "11:00": "ar"
+        }
+      }
+    },
+    {
+      "key": "agricultural-nursery",
+      "title_ar": "المشتل الزراعي",
+      "action": "program",
+      "reason": "operating_windows_not_bookings",
+      "source_url": "https://www.experiencealula.com/en/whats-on/agricultural-nursery",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-12-03",
+        "end": "2027-02-06"
+      },
+      "venue": null,
+      "match_ids": []
+    },
+    {
+      "key": "riyadh-farmers-market",
+      "title_ar": "سوق المزارعين بالرياض",
+      "action": "candidate",
+      "reason": "date_only",
+      "source_url": "https://www.spa.gov.sa/en/N2756436",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2026-12-16",
+        "end": "2027-01-30"
+      },
+      "venue": "Boulevard City",
+      "match_ids": []
+    },
+    {
+      "key": "winter-at-tantora",
+      "title_ar": "شتاء طنطورة",
+      "action": "correct",
+      "reason": "season_not_daily_event",
+      "source_url": "https://www.experiencealula.com/en/whats-on/festivals/winter-at-tantora",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-12-17",
+        "end": "2027-01-09"
+      },
+      "venue": null,
+      "match_ids": [
+        "event-winter-at-tantora"
+      ],
+      "proposed_edit": {
+        "calendar_mode": "program-dates-only",
+        "suppress_catalog_window_as_session": true,
+        "require_component_schedule": true
+      }
+    },
+    {
+      "key": "levels-dj-nights",
+      "title_ar": "ليالي LEVELS",
+      "action": "hold",
+      "reason": "verify_occurrence_dedup",
+      "source_url": "https://www.experiencealula.com/en/whats-on/levels-dj-nights",
+      "city": "AlUla",
+      "dates_calendar_range": null,
+      "venue": "Elephant Rock",
+      "match_ids": [],
+      "dates": [
+        "2026-12-18",
+        "2027-01-01",
+        "2027-01-16",
+        "2027-01-29"
+      ]
+    },
+    {
+      "key": "lemon-blossom",
+      "title_ar": "زهر الليمون في الواحة",
+      "action": "candidate",
+      "reason": "date_only",
+      "source_url": "https://www.experiencealula.com/en/whats-on/lemon-blossom-in-the-oasis",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-12-18",
+        "end": "2027-02-13"
+      },
+      "venue": "AlUla Oasis",
+      "match_ids": []
+    },
+    {
+      "key": "ibn-battuta-alula",
+      "title_ar": "على خطى ابن بطوطة في العلا",
+      "action": "candidate",
+      "reason": "recurring_hours",
+      "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-12-18",
+        "end": "2027-01-16"
+      },
+      "venue": "AlUla Oasis Farm",
+      "match_ids": [],
+      "weekly": {
+        "days": [
+          5,
+          6
+        ],
+        "opens": "16:30",
+        "closes": "18:00"
+      }
+    },
+    {
+      "key": "old-town-childrens-tour",
+      "title_ar": "جولة أطفال البلدة القديمة",
+      "action": "hold",
+      "reason": "bilingual_hours_conflict",
+      "source_url": "https://www.experiencealula.com/en/whats-on/old-town-childrens-tour",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-12-19",
+        "end": "2027-01-30"
+      },
+      "venue": null,
+      "match_ids": []
+    },
+    {
+      "key": "ithra-food-festival-2",
+      "title_ar": "مهرجان الطعام في إثراء: النسخة الثانية",
+      "action": "program",
+      "reason": "festival_not_workshops",
+      "source_url": "https://www.ithra.com/en/food-festival-ithra-open-call",
+      "city": "Dhahran",
+      "dates_calendar_range": {
+        "start": "2026-12-28",
+        "end": "2027-01-09"
+      },
+      "venue": "Ithra",
+      "match_ids": []
+    },
+    {
+      "key": "daimumah-reopening",
+      "title_ar": "إعادة افتتاح ديمومة",
+      "action": "program",
+      "reason": "venue_reopening_not_session",
+      "source_url": "https://www.spa.gov.sa/en/N2749167",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2026-12-31",
+        "end": null
+      },
+      "venue": "Daimumah",
+      "match_ids": []
+    },
+    {
+      "key": "alula-citrus-season",
+      "title_ar": "موسم الحمضيات",
+      "action": "program",
+      "reason": "season_not_daily_event",
+      "source_url": "https://www.experiencealula.com/en/places-to-go/almanshiyah-plaza",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2027-01-01",
+        "end": "2027-01-15"
+      },
+      "venue": "AlManshiyah Plaza",
+      "match_ids": []
+    },
+    {
+      "key": "medinah-marathon",
+      "title_ar": "ماراثون معالم المدينة",
+      "action": "hold",
+      "reason": "start_venue_not_proven",
+      "source_url": "https://medinahmarathon.com/en",
+      "city": "Madinah",
+      "dates_calendar_range": {
+        "start": "2027-01-08",
+        "end": "2027-01-09"
+      },
+      "venue": null,
+      "match_ids": []
+    },
+    {
+      "key": "iktva-forum",
+      "title_ar": "منتدى اكتفاء",
+      "action": "candidate",
+      "reason": "date_only",
+      "source_url": "https://forum.iktva.sa/",
+      "city": "Dhahran",
+      "dates_calendar_range": {
+        "start": "2027-01-11",
+        "end": "2027-01-14"
+      },
+      "venue": "Dhahran Expo",
+      "match_ids": []
+    },
+    {
+      "key": "kadim-al-sahir",
+      "title_ar": "حفل كاظم الساهر",
+      "action": "candidate",
+      "reason": "organizer_timed_program",
+      "source_url": "https://www.experiencealula.com/en/whats-on/kadim-al-sahir-concert-in-alula-2027",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2027-01-15",
+        "end": "2027-01-16"
+      },
+      "venue": "Thanaya",
+      "match_ids": [],
+      "scheduled_start": "2027-01-15T19:30:00+03:00",
+      "scheduled_end": "2027-01-16T01:00:00+03:00"
+    },
+    {
+      "key": "alula-arts-festival",
+      "title_ar": "مهرجان فنون العلا",
+      "action": "correct",
+      "reason": "festival_not_component",
+      "source_url": "https://www.experiencealula.com/en/whats-on/festivals/alula-arts-festival",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2027-01-15",
+        "end": "2027-02-06"
+      },
+      "venue": null,
+      "match_ids": [
+        "event-alula-arts-festival"
+      ],
+      "proposed_edit": {
+        "calendar_mode": "program-dates-only",
+        "suppress_catalog_window_as_session": true,
+        "require_component_schedule": true
+      }
+    },
+    {
+      "key": "ithra-farmers-market",
+      "title_ar": "سوق المزارعين في إثراء",
+      "action": "candidate",
+      "reason": "dates_not_continuous",
+      "source_url": "https://www.ithra.com/en/farmers-market-open-call",
+      "city": "Dhahran",
+      "dates_calendar_range": null,
+      "venue": "Ithra",
+      "match_ids": [],
+      "dates": [
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30",
+        "2027-02-06"
+      ]
+    },
+    {
+      "key": "alula-trail-race",
+      "title_ar": "سباق درب العلا",
+      "action": "correct",
+      "reason": "race_occurrence_not_midnight_envelope",
+      "source_url": "https://www.experiencealula.com/en/whats-on/events/alula-trail-race",
+      "city": "AlUla",
+      "dates_calendar_range": {
+        "start": "2027-01-21",
+        "end": "2027-01-22"
+      },
+      "venue": null,
+      "match_ids": [
+        "event-alula-trail-race"
+      ],
+      "proposed_edit": {
+        "calendar_mode": "verified-race-starts-only",
+        "suppress_catalog_window_as_session": true,
+        "separate_bib_pickup": true,
+        "require_race_start_and_meeting_point": true
+      }
+    },
+    {
+      "key": "foodex-saudi-15",
+      "title_ar": "فوديكس السعودية: النسخة الخامسة عشرة",
+      "action": "candidate",
+      "reason": "new_edition",
+      "source_url": "https://www.foodexsaudiexpo.com/en",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2027-01-26",
+        "end": "2027-01-28"
+      },
+      "venue": "The Arena Riyadh",
+      "match_ids": [],
+      "previous_catalog_id": "event-foodex-saudi"
+    },
+    {
+      "key": "cityscape-global-2026-rescheduled",
+      "title_ar": "سيتي سكيب العالمي: النسخة المؤجلة",
+      "action": "hold",
+      "reason": "two_existing_ids_same_edition",
+      "source_url": "https://cityscapeglobal.com/frequently-asked-questions",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2027-02-01",
+        "end": "2027-02-04"
+      },
+      "venue": "Riyadh Exhibition and Convention Centre, Malham",
+      "match_ids": [
+        "event-cityscape-global-2026",
+        "event-cityscape-global"
+      ],
+      "daily_hours": {
+        "opens": "12:00",
+        "closes": "22:00"
+      }
+    },
+    {
+      "key": "saudi-cup-2027",
+      "title_ar": "كأس السعودية لسباقات الخيل",
+      "action": "correct",
+      "reason": "opening_distinct_from_race",
+      "source_url": "https://jcsa.sa/en/saudi-cup/",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2027-02-05",
+        "end": "2027-02-06"
+      },
+      "venue": "King Abdulaziz Racecourse",
+      "match_ids": [
+        "event-saudi-cup-2027"
+      ],
+      "opening_date": "2027-02-05",
+      "race_night_date": "2027-02-06",
+      "proposed_edit": {
+        "calendar_mode": "verified-day-agenda-only",
+        "suppress_catalog_window_as_session": true,
+        "separate_opening_and_race_night": true
+      }
+    },
+    {
+      "key": "riyadh-marathon-6",
+      "title_ar": "ماراثون الرياض: النسخة السادسة",
+      "action": "candidate",
+      "reason": "race_not_festival",
+      "source_url": "https://sportsforall.com.sa/riyadh-marathon-2027/",
+      "city": "Riyadh",
+      "dates_calendar_range": {
+        "start": "2027-02-06",
+        "end": "2027-02-06"
+      },
+      "venue": "The Venue",
+      "match_ids": []
+    },
+    {
+      "key": "medinah-tolerance-conference",
+      "title_ar": "مؤتمر التعدد المذهبي والتسامح",
+      "action": "hold",
+      "reason": "deduplicate_postponed_edition",
+      "source_url": "https://iu.edu.sa/news144875-1",
+      "city": "Madinah",
+      "dates_calendar_range": {
+        "start": "2027-02-14",
+        "end": "2027-02-15"
+      },
+      "venue": "King Salman International Convention Centre",
+      "match_ids": []
+    },
+    {
+      "key": "saudi-arabia-f1-2027",
+      "title_ar": "جائزة السعودية الكبرى للفورمولا 1",
+      "action": "candidate",
+      "reason": "date_only_timezone_not_proven",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "city": "Jeddah",
+      "dates_calendar_range": {
+        "start": "2027-03-19",
+        "end": "2027-03-21"
+      },
+      "venue": "Jeddah Corniche Circuit",
+      "match_ids": [],
+      "previous_catalog_id": "ended-mdlbeast-events-formula-1-stc-saudi-arabian-grand-prix-2025-20250418-6642a478"
+    },
+    {
+      "key": "jeddah-construct",
+      "title_ar": "جدة كونستراكت",
+      "action": "candidate",
+      "reason": "date_only",
+      "source_url": "https://www.jeddahconstruct.com/",
+      "city": "Jeddah",
+      "dates_calendar_range": {
+        "start": "2027-03-22",
+        "end": "2027-03-24"
+      },
+      "venue": "Jeddah International Exhibition and Convention Centre",
+      "match_ids": []
+    },
+    {
+      "key": "cityscape-west-saudi",
+      "title_ar": "سيتي سكيب ويست السعودية",
+      "action": "candidate",
+      "reason": "date_only_separate_from_riyadh",
+      "source_url": "https://cityscapewestksa.com/",
+      "city": "Jeddah",
+      "dates_calendar_range": {
+        "start": "2027-03-29",
+        "end": "2027-03-31"
+      },
+      "venue": "Jeddah Superdome",
+      "match_ids": []
+    },
+    {
+      "key": "salwa-palace-projection",
+      "title_ar": "عرض إضاءة قصر سلوى",
+      "action": "hold",
+      "reason": "bilingual_hours_conflict",
+      "source_url": "https://www.diriyah.sa/en/things-to-do/events/salwa-palace-projection-show",
+      "city": "Diriyah",
+      "dates_calendar_range": {
+        "start": "2026-12-17",
+        "end": "2027-01-17"
+      },
+      "venue": "At-Turaif",
+      "match_ids": []
+    }
+  ]
+}

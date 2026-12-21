@@ -41,3 +41,35 @@ Use this folder for manual concierge operations.
   - Committed reference examples only.
 - `current-program.json`
   - Active working candidate for the team. This file is operational, not a demo artifact.
+
+## Q1 2027 official evidence and place reconciliation (review only)
+
+Run from repository root with Node 24:
+
+    node scripts/q1-official-intake-review.mjs
+    node --test scripts/q1-official-intake-review.test.mjs
+
+The preview is a local, read-only entry point: it binds each correction to the
+current catalog ID, city, source, and date range. It does not emit candidate
+records usable by auto-publish and has no apply mode. Review the official
+evidence URL for each row before making any production data change.
+
+- 28 evidence rows: 12 bounded event candidates, six programme/venue records
+  (not attendance sessions), ten holds (conflicting source, missing fact, or
+  unresolved identity). A candidate is not a proven new public start.
+- Five exact existing event IDs with proposed calendar/display corrections.
+  Hegra's 32 sessions are kept; the proposed display duration is 90 minutes.
+  Programme date envelopes must not be confused with timed occurrences or ICS.
+- 28 heritage proposals: 15 exact matches, one probable match, eight distinct
+  entities, four holds. Related IDs do not assert duplicate identity. One
+  proposal corrects Hima's UNESCO link on its exact existing identifier.
+- A date-only range describes its calendar, not midnight, opening hours, a
+  timed appointment, or an observed-at instant. No addition or publication is
+  performed; the difference in public starts is zero in this package.
+- For the two confirmed next editions, the previous catalog ID is a relation,
+  not an update to the old record. Cityscape Global is a postponement of the
+  same edition, not a third record.
+
+The existing agent-lead intake path and its independent evidence and explicit
+timestamp gates have not changed. The orphan attendance indicator and weekend
+page are outside this package.
