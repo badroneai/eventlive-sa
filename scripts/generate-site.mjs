@@ -7716,6 +7716,16 @@ function patchEventsBrowsePage(events) {
     officialSessions += Number(event.official_sessions_count || 0);
   }
 
+  // The browse page's catalog JSON carries the RAW source category («exhibition», «football match»…),
+  // while the loop above keys only the events' own values. Map every taxonomy alias to its Arabic
+  // label too, so an Arabic card never shows a raw English category (#154 review, point G).
+  for (const definition of CATEGORY_TAXONOMY) {
+    for (const alias of [definition.key, ...(definition.aliases || [])]) {
+      const aliasKey = String(alias || '').trim().toLowerCase();
+      if (aliasKey && !categoryMap[aliasKey]) categoryMap[aliasKey] = definition.label_ar;
+    }
+  }
+
   const sortedLinks = (links) => [...links.values()]
     .filter((item) => item.label && item.href)
     .sort((a, b) => a.label.localeCompare(b.label, 'ar'))
