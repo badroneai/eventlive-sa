@@ -136,8 +136,10 @@ const CARD_BLOCK = String.raw`/* eventlive-card-v2 BEGIN */
         const detailHref = event.detail_url || event.url || './events.html';
         const ended = status.key === 'ended';
         const city = cityAr(event.city);
-        const venue = /^online$/i.test(String(event.venue || '').trim()) ? '' : String(event.venue || '').trim();
-        const where = [city, venue && venue !== city ? venue : ''].filter(Boolean).join(' · ');
+        const venueRaw = /^online$/i.test(String(event.venue || '').trim()) ? '' : String(event.venue || '').trim();
+        // A venue that only repeats the city (e.g. «Riyadh» next to «الرياض») adds nothing.
+        const venue = (venueRaw && venueRaw !== city && venueRaw.toLowerCase() !== String(event.city || '').trim().toLowerCase()) ? venueRaw : '';
+        const where = [city, venue].filter(Boolean).join(' · ');
         const precise = typeof hasRuntimeClock === 'function' && hasRuntimeClock(event.time_precision);
         const whenText = multiDayRangeLabel(event) || (precise ? fmtDateTime(event.starts_at) : fmtDay(event.starts_at));
         const mode = event.attendance_mode === 'online' ? UI.online : event.attendance_mode === 'hybrid' ? UI.hybrid : '';
