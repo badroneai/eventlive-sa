@@ -49,6 +49,7 @@ const templateInputs = [
   'assets/fonts/eventlive/IBMPlexSans-Bold.woff2',
   'assets/fonts/eventlive/OFL-Arabic.txt',
   'scripts/riyadh-date-utils.mjs',
+  'scripts/weekend-window.mjs',
   'scripts/neutral-event-cover.mjs',
   'scripts/category-taxonomy.mjs',
   'scripts/generate-localized-site.mjs',

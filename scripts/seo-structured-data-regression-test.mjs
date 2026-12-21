@@ -24,7 +24,7 @@ const pages = [
   { file: 'source-coverage-gaps.html', minBlocks: 1, types: ['WebPage'] },
   { file: 'saudi-events-today.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'], minItems: 1 },
   { file: 'saudi-events-tomorrow.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'], minItems: 1 },
-  { file: 'saudi-events-weekend.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'], minItems: 1 },
+  { file: 'saudi-events-weekend.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'] },
   { file: 'saudi-events-this-month.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'], minItems: 1 },
   { file: 'riyadh-events-today.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'], minItems: 5 },
   { file: 'jeddah-events.html', minBlocks: 4, types: ['CollectionPage', 'ItemList', 'FAQPage'], minItems: 1 },

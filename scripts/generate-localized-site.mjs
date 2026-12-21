@@ -1,3 +1,4 @@
+import { weekendCopy, weekendPage } from './weekend-window.mjs';
 import { tantoraEnglish } from './tantora-source-correction.mjs';
 import { sceneEnglishEnd, sceneEnglishStart } from './scene-surface.mjs';
 import { heldEventSlugs, writeHeldEventRoutes } from './held-event-routes.mjs';
@@ -914,6 +915,35 @@ function rebuildEnglishEventFaq($, event) {
   });
 }
 
+function localizeEnglishWeekend($) {
+  const copy = weekendCopy.en;
+  const faq = $('.event-faq');
+  faq.find('.readiness > span').first().text(copy.faqIntro);
+  faq.find('h2').first().text(copy.faqTitle);
+  faq.find('.program-check').each((index, element) => {
+    const [question, answer] = copy.faq[index];
+    $(element).find('b').text(question);
+    $(element).find('p').text(answer);
+  });
+  $('script[type="application/ld+json"]').each((_, element) => {
+    const payload = JSON.parse($(element).html());
+    if (payload['@type'] !== 'FAQPage') return;
+    payload.inLanguage = 'en-SA';
+    payload.mainEntity = copy.faq.map(([name, text]) => ({
+      '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text }
+    }));
+    $(element).html(JSON.stringify(payload));
+  });
+  $('[data-weekend-range] > span').text(copy.range);
+  $('[data-weekend-card-label]').text(copy.cardDays);
+  $('[data-weekend-results-title]').text(copy.results);
+  $('[data-weekend-filter-label]').text(copy.city);
+  $('[data-weekend-empty]').text(copy.none);
+  $('[data-weekend-stale]').text(copy.stale);
+  $('[data-weekend-noscript]').text(copy.noScript);
+  $('#weekend-city option[value=""]').text(copy.all);
+}
+
 function applyEnglishContentOverrides($, relativePath, guideDiscovery) {
   if (relativePath === 'organizers.html') $('main').html(organizersMarkup());
   else if (relativePath === 'about.html') $('main').html(aboutMarkup());
@@ -1718,6 +1748,7 @@ function prepareEnglish(arabicHtml, relativePath) {
   translateStyleBlocks($);
   translateJsonLd($);
   applyEnglishContentOverrides($, relativePath, guideDiscovery);
+  if (relativePath === weekendPage) localizeEnglishWeekend($);
   applyCityPlacesEnglishOverride($, relativePath);
   localizeEnglishFooter($);
   rewriteEnglishAssetUrls($, relativePath);

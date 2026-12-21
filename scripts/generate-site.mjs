@@ -55,6 +55,7 @@ import { isLikelyImageAssetUrl, isRejectedImageAssetUrl, isSourcePageLikeImageUr
 import { OWNER_ONLY_PAGES, ownerOnlyLinkRegex } from './owner-only-pages.mjs';
 import { NOINDEX_PUBLIC_PAGES } from './noindex-public-pages.mjs';
 import { riyadhDateKey } from './riyadh-date-utils.mjs';
+import { activateWeekendFilter, nearestRiyadhWeekend, weekendCopy, weekendOccurrenceDays, weekendPage } from './weekend-window.mjs';
 import { hasSourcedClock, SOURCED_TIME_PRECISION } from './event-kind-utils.mjs';
 import { buildIndexNowDelta, mergeIndexNowBatchUrls, reconcileSeoPageState, reconcileStaticPageState } from './seo-discovery-utils.mjs';
 import { applyFreshnessClaims, maskFreshnessClaims } from './freshness-claim-utils.mjs';
@@ -6107,13 +6108,13 @@ function searchIntentPageConfigs(events) {
   const today = eventsForWindow(events, now, 24);
   const tomorrow = eventsForWindow(events, now + (24 * 60 * 60 * 1000), 24);
   const thisMonth = eventsForWindow(events, now, 31 * 24);
-  const weekend = active.filter((event) => {
-    const date = dateValue(event.starts_at);
-    if (!date) return false;
-    const diffDays = Math.floor((date.getTime() - now) / 86400000);
-    const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Asia/Riyadh' }).format(date);
-    return diffDays >= 0 && diffDays <= 21 && ['Fri', 'Sat'].includes(weekday);
+  const weekendWindow = nearestRiyadhWeekend(buildAt);
+  const weekend = active.flatMap(event => {
+    const days = weekendOccurrenceDays(event, weekendWindow, officialSessionRows(event));
+    return days.length ? [{ ...event, weekendDays: days }] : [];
   });
+  const weekendCities = [...new Map(active.filter(event => event.city)
+    .map(event => [citySlug(event.city), cityLabel(event.city)]))].sort(([, a], [, b]) => a.localeCompare(b, 'ar'));
   const cityMatches = (cityKey) => active.filter((event) => citySlug(event.city || '') === cityKey || event.city_slug === cityKey);
   const categoryMatches = (pattern) => active.filter((event) => pattern.test(`${event.category || ''} ${event.category_label || ''} ${event.title || ''} ${event.summary || ''}`));
   const ticketedMatches = active.filter((event) => event.ticket_url || event.registration_url || /تذاكر|احجز|سجل|ticket|register|registration/i.test(`${event.title || ''} ${event.summary || ''} ${event.price_label || ''}`));
@@ -6148,17 +6149,15 @@ function searchIntentPageConfigs(events) {
       related: [['فعاليات السعودية اليوم', './saudi-events-today.html'], ['هذا الأسبوع', './this-week.html'], ['كل الفعاليات', './events.html']]
     },
     {
-      file: 'saudi-events-weekend.html',
+      file: weekendPage,
       title: 'فعاليات السعودية نهاية الأسبوع',
       eyebrow: 'الويكند',
       h1: 'فعاليات السعودية نهاية الأسبوع',
       description: 'أقرب فعاليات نهاية الأسبوع في السعودية على EventLive، مناسبة لمن يبحث عن فعاليات الجمعة والسبت مع وقت حي ومصدر واضح.',
-      events: weekend.length ? weekend.slice(0, 36) : active.slice(0, 24),
-      faq: [
-        ['ما المقصود بنهاية الأسبوع؟', 'تتعامل EventLive مع الجمعة والسبت كنافذة نهاية الأسبوع داخل السعودية.'],
-        ['هل تشمل الصفحة الرياض وجدة والمدن الأخرى؟', 'نعم، تظهر أي فعالية منشورة تنطبق على نافذة نهاية الأسبوع من كل المدن المتوفرة.'],
-        ['هل هذه صفحة تذاكر؟', 'لا، هي صفحة اكتشاف وحضور؛ روابط التذاكر أو التسجيل تظهر عندما يوفرها المصدر.']
-      ],
+      events: weekend,
+      weekendWindow,
+      weekendCities,
+      faq: weekendCopy.ar.faq,
       related: [['فعاليات الرياض اليوم', './riyadh-events-today.html'], ['فعاليات جدة', './jeddah-events.html'], ['هذا الشهر', './saudi-events-this-month.html']]
     },
     {
@@ -6296,10 +6295,46 @@ function renderIntentEventList(rows = []) {
   return rows.slice(0, 24).map((event) => eventCard(event, './')).join('\n');
 }
 
+function renderWeekendResults(page) {
+  const { friday, saturday } = page.weekendWindow;
+  const copy = weekendCopy.ar;
+  const options = page.weekendCities.map(([slug, label]) => `<option value="${escapeHtml(slug)}">${escapeHtml(label)}</option>`).join('');
+  const results = page.events.map(event => {
+    const slug = escapeHtml(citySlug(event.city || ''));
+    const days = event.weekendDays.join(' ');
+    const matchedDates = event.weekendDays.map(day => `<time datetime="${day}" dir="ltr">${day}</time>`).join(' · ');
+    return eventCard(event, './')
+      .replace('<article class="card"', `<article class="card" data-weekend-city="${slug}" data-weekend-days="${days}"`)
+      .replace('<div class="card-body">', `<div class="card-body"><p><strong data-weekend-card-label>${copy.cardDays}</strong> ${matchedDates}</p>`);
+  }).join('\n');
+  return `<section class="section" data-weekend-results data-friday="${friday}" data-saturday="${saturday}"><div class="wrap">
+  <style>[data-weekend-results] [hidden]{display:none!important}[data-weekend-results] select{font:inherit;max-width:100%;padding:.4em .6em;margin-block:.5em}</style>
+  <h2 data-weekend-results-title>${copy.results}</h2>
+  <label for="weekend-city" data-weekend-filter-label>${copy.city}</label>
+  <select id="weekend-city" name="city"><option value="">${copy.all}</option>${options}</select>
+  <noscript data-weekend-noscript>${copy.noScript}</noscript>
+  <p aria-live="polite" data-weekend-empty${page.events.length ? ' hidden' : ''}>${copy.none}</p>
+  <p aria-live="polite" data-weekend-stale hidden>${copy.stale}</p>
+  <div class="grid">${results}</div>
+  </div></section>`;
+}
+
+function weekendFilterRuntime() {
+  return `<script id="eventlive-weekend-filter">
+  (() => {
+    ${riyadhDateKey.toString()}
+    ${nearestRiyadhWeekend.toString()}
+    (${activateWeekendFilter.toString()})(nearestRiyadhWeekend);
+  })();
+  </script>`;
+}
+
 function writeSearchIntentPages(events) {
   const pages = searchIntentPageConfigs(events);
   for (const page of pages) {
     const canonical = absoluteUrl(page.file);
+    const w = page.weekendWindow;
+    const range = w ? `<p data-weekend-range><span>${weekendCopy.ar.range}</span>: <time data-weekend-day="friday" datetime="${w.friday}" dir="ltr">${w.friday}</time> · <time data-weekend-day="saturday" datetime="${w.saturday}" dir="ltr">${w.saturday}</time></p>` : '';
     const faqs = page.faq.map(([question, answer]) => ({ question, answer }));
     const itemList = {
       '@context': 'https://schema.org',
@@ -6327,13 +6362,14 @@ function writeSearchIntentPages(events) {
 ${header('./')}
 <main>
   <nav class="breadcrumbs wrap" aria-label="مسار التنقل"><a href="./index.html">EventLive</a><span>/</span><a href="./guides.html">الأدلة</a><span>/</span><strong>${escapeHtml(page.title)}</strong></nav>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>${escapeHtml(page.eyebrow)}</span><h1>${escapeHtml(page.h1)}</h1><p class="lead">${escapeHtml(page.description)}</p><div class="signal-strip"><div class="signal"><span>فعاليات مطابقة</span><b>${page.events.length}</b></div><div class="signal"><span>آخر تحديث</span><b>${escapeHtml(formatDate(buildAt))}</b></div><div class="signal"><span>المنطقة الزمنية</span><b>Asia/Riyadh</b></div></div></div></section>
-  <section class="section"><div class="wrap"><h2>أقرب النتائج</h2><div class="grid">${renderIntentEventList(page.events)}</div></div></section>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>${escapeHtml(page.eyebrow)}</span><h1>${escapeHtml(page.h1)}</h1><p class="lead">${escapeHtml(page.description)}</p>${range}<div class="signal-strip"><div class="signal"><span>فعاليات مطابقة</span><b${w ? ' data-weekend-count aria-live="polite"' : ''}>${page.events.length}</b></div><div class="signal"><span>آخر تحديث</span><b>${escapeHtml(formatDate(buildAt))}</b></div><div class="signal"><span>المنطقة الزمنية</span><b>Asia/Riyadh</b></div></div></div></section>
+  ${w ? renderWeekendResults(page) : `<section class="section"><div class="wrap"><h2>أقرب النتائج</h2><div class="grid">${renderIntentEventList(page.events)}</div></div></section>`}
   ${renderFaqSection(faqs, 'أسئلة شائعة')}
   <section class="section"><div class="wrap"><article class="readiness"><h2>روابط متابعة مفيدة</h2><div class="activation-actions"><a class="cta" href="./today.html">انتقل للمنصة الحية</a>${page.related.map(([label, href]) => `<a class="cta" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join('')}</div></article></div></section>
 </main>
 ${footer('./')}
 ${liveRuntimeScript()}
+${w ? weekendFilterRuntime() : ''}
 </body>
 </html>`;
     writeText(path.join(distDir, page.file), html);
