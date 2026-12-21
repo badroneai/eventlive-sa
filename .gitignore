@@ -11,3 +11,6 @@ tmp-*.js
 workspaces/_csv-parser-regression/
 # Raw source snapshots are CI evidence (170MB+, 800+ files) — kept as workflow artifacts, never in git.
 data/raw/
+
+__pycache__/
+*.pyc

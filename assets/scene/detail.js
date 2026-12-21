@@ -129,14 +129,8 @@
     }
   }
 
-  // The venue is shown in the hero. An FAQ answer that repeats that exact text adds nothing.
-  if (place) {
-    for (const item of document.querySelectorAll('.event-faq .program-check')) {
-      if ((item.querySelector('p')?.textContent || '').includes(place)) item.hidden = true;
-    }
-    const faq = $('.event-faq');
-    if (faq && !faq.querySelector('.program-check:not([hidden])')) faq.hidden = true;
-  }
+  // FAQ items stay visible: they are also the page's FAQPage JSON-LD, and marked-up
+  // FAQ content must be visible to readers (review STOP, 2026-12-21).
 
   // Session chips used to rely on the parent's full window and an inclusive
   // end. Check each published slot with the same policy as the hero.
