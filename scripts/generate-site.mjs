@@ -8958,11 +8958,11 @@ function decorateBrandHtml(html, filePath) {
     next = next.replace(/<\/footer>/i, `<nav class="footer-links" aria-label="روابط الثقة"><a href="./saudi-events-insights.html">نبض الفعاليات</a><a href="./about.html">عن المنصة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./source-rights.html">حقوق المصادر</a></nav></footer>`);
   }
   if (isHomeFile(filePath)) {
-    return attachScene(next, events.filter(e => !eventHasEnded(e, Date.parse(buildAt))).map(projectScene));
+    return attachScene(next, events.filter(e => !eventHasEnded(e, Date.parse(buildAt))).map(projectScene), 'home', { now: Date.parse(buildAt) });
   }
   if (path.dirname(filePath) === eventsDir && next.includes('<body class="event-detail">')) {
     const row = sceneBySlug.get(path.basename(filePath, '.html').normalize('NFC'));
-    if (row) return attachScene(next, projectScene(row));
+    if (row) return attachScene(next, projectScene(row), 'detail', { now: Date.parse(buildAt) });
   }
   // Every other visitor template shares the scene chrome and tokens. Redirect
   // stubs, owner-only pages and full-screen display modes keep their own shell.

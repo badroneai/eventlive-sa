@@ -117,8 +117,8 @@ html[data-scene=home] :where(.sc-lens,.sc-filters,main.wrap,.sc-drawer) :where(b
 .sc-state,.sc-facts,.sc-facts span,.sc-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .sc-state{font-size:16px;line-height:1.45;font-weight:600}
 .sc-state .ic{color:var(--sc-lime)}
-html[data-scene=home] .sc-copy h1{color:white!important;text-align:start;max-width:none!important;margin:12px 0!important;font:750 clamp(43px,4.6vw,68px)/1.28 var(--sc-head)!important;letter-spacing:0!important;text-wrap:balance;text-shadow:0 2px 16px #0005;overflow-wrap:anywhere}
-html[data-scene=home] .sc-copy h1.sc-long{font-size:clamp(34px,3.15vw,50px)!important}
+html[data-scene=home] .sc-copy :is(h1,h2){color:white!important;text-align:start;max-width:none!important;margin:12px 0!important;font:750 clamp(43px,4.6vw,68px)/1.28 var(--sc-head)!important;letter-spacing:0!important;text-wrap:balance;text-shadow:0 2px 16px #0005;overflow-wrap:anywhere}
+html[data-scene=home] .sc-copy :is(h1,h2).sc-long{font-size:clamp(34px,3.15vw,50px)!important}
 .sc-facts{font-size:16px;gap:18px}
 .sc-actions{margin-top:22px;gap:12px}
 html[data-scene=home] .sc-go{display:inline-flex;align-items:center;justify-content:center;gap:18px;background:var(--sc-lime);color:#141617!important;font-weight:700;font-size:16px;padding:0 24px;min-height:50px;border-radius:30px}
@@ -191,8 +191,8 @@ html[data-scene=home] main .sc-card-end a{justify-content:space-between;min-heig
   .sc-clock{gap:6px;padding-inline:12px}
   .sc-pager span{min-width:48px}
   .sc-state{font-size:13px}
-  html[data-scene=home] .sc-copy h1{font-size:clamp(32px,9vw,42px)!important;margin:7px 0 9px!important}
-  html[data-scene=home] .sc-copy h1.sc-long{font-size:clamp(24px,6.7vw,32px)!important}
+  html[data-scene=home] .sc-copy :is(h1,h2){font-size:clamp(32px,9vw,42px)!important;margin:7px 0 9px!important}
+  html[data-scene=home] .sc-copy :is(h1,h2).sc-long{font-size:clamp(24px,6.7vw,32px)!important}
   .sc-facts{font-size:13px;gap:12px}
   .sc-facts span{gap:6px}
   .sc-actions{margin-top:16px}
@@ -292,7 +292,24 @@ html[data-scene=home] .sc-card .sc-badge.chip{display:block;background:#fff;colo
 html[data-scene] :is(.cal-day,.cal-strip a,.cal-strip span.cal-day){background:var(--sc-paper)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
 html[data-scene] .cal-day b{color:var(--sc-ink)!important}
 
-html.sc-pending body{visibility:hidden}
+/* First paint is final: the build ships the first slide, the filter and search
+   bars and the picks rail as plain HTML or as boxes of the measured size, and
+   the scripts fill them. Without scripting the original hero stays. */
+html[data-scene=home] .sc-ph{box-sizing:border-box}
+html[data-scene=home] .sc-ph-filters{min-height:68px;border-block:1px solid var(--sc-line)}
+html[data-scene=home] .sc-ph-drawer{min-height:157px;border-block-end:1px solid var(--sc-line)}
+html[data-scene=home] .sc-ph-extra{min-height:calc(260px + 46vw)}
+@media(min-width:761px){
+  html[data-scene=home] .sc-ph-filters{min-height:72px}
+  html[data-scene=home] .sc-ph-drawer{min-height:99px}
+  html[data-scene=home] .sc-ph-extra{min-height:calc(725px + 75.7vw)}
+}
+@media(min-width:1001px){html[data-scene=home] .sc-ph-extra{min-height:850px}}
+.sc-lens-static .sc-state{min-height:calc(16px*1.45)}
+@media(scripting:enabled){html[data-scene=home] section.hero>.hero-in{display:none}}
+@media(scripting:none){html[data-scene=home] :is(.sc-lens-static,.sc-ph){display:none}}
+/* Shelves below the first screen are laid out and their images fetched on demand. */
+html[data-scene=home] main>:is(.h-section,.ongoing-strip,.trust-band):not(.sc-extra){content-visibility:auto;contain-intrinsic-size:auto 560px}
 html[data-scene=home] :is(.ongoing-strip p,.ongoing-strip .om,.ongoing-strip small){color:var(--sc-sub)!important}
 html[data-scene=home] .trust-band :is(strong,span,p,a,small){color:var(--sc-ink)!important}
 html[data-scene=home] .trust-band :is(p,small){color:var(--sc-sub)!important}

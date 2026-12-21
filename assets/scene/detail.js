@@ -38,25 +38,29 @@
   }
   const title = hero.querySelector('h1');
   const name = (en ? event.titleEn : event.title) || title.textContent;
-  title.textContent = name;
+  // The build already renders the final layout (heading, photo, date block and
+  // action row); this script only adopts it and fills the clock-dependent parts.
+  if (title.textContent !== name) title.textContent = name;
   title.dir = 'auto';
   if (name.length > 55) title.classList.add('scd-long');
   const cover = media.querySelector('img');
   if (cover && event.cover) {
-    cover.addEventListener('error', () => {
+    const fallBack = () => {
       if (event.fallback) {
         cover.src = event.fallback;
         cover.alt = '';
       }
-    }, { once: true });
-    cover.src = event.cover;
+    };
+    cover.addEventListener('error', fallBack, { once: true });
+    if (cover.complete && cover.naturalWidth === 0 && cover.getAttribute('src')) fallBack();
+    if (cover.getAttribute('src') !== event.cover) cover.src = event.cover;
     cover.alt = event.photo ? name : '';
     cover.width = 960;
     cover.height = 540;
     cover.fetchPriority = 'high';
   }
   const save = hero.querySelector('[data-attendance-save]');
-  if (save) {
+  if (save && !media.querySelector('.scd-save')) {
     // The native handler rewrites the button's text when saved. Keep that text
     // as its accessible name, and draw the heart as a sibling.
     const badge = make('div', 'scd-save');
@@ -65,44 +69,50 @@
   }
   // Keep one status and its hours together. The title leads on entry
   // from both a card and a direct link, without a second photo badge.
-  const row = make('div', 'scd-status');
-  row.setAttribute('role', 'status');
-  row.setAttribute('aria-atomic', 'true');
-  const status = make('strong', 'scd-state');
-  const time = make('time', 'scd-time');
-  const info = make('div', 'scd-info');
-  const when = make('div', 'scd-when');
-  const calendar = make('div', 'scd-calendar');
-  const start = Date.parse(event.starts_at), end = Date.parse(event.ends_at);
-  if (Number.isFinite(start) && end >= start) {
-    const range = dates.formatRange(start, end);
-    calendar.append(make('strong', 'scd-range', en ? range : range.replace(/\s*–\s*/g, ' إلى ')));
-  }
-  calendar.append(time);
-  const slot = make('span', 'scd-slot');
-  row.append(status, slot);
-  when.append(calendar, row);
-  info.append(icon('date'), when);
-  title.after(info);
+  let status = $('.scd-state'), time = $('.scd-time'), slot = $('.scd-slot');
   const city = (en ? event.cityEn : event.city) || '';
   const venue = (en ? event.venueEn : event.venue) || '';
   const place = venue && (en || !/[a-z]/i.test(venue)) ? venue : '';
   const location = place && place.includes(city) ? place : [city, place].filter(Boolean).join(' · ');
-  if (location) {
-    const where = make('div', 'scd-location');
-    where.append(icon('pin'), make('span', '', location));
-    info.after(where);
+  if (!status || !time || !slot) {
+    // No prebuilt shell (an older page): build the same one.
+    const row = make('div', 'scd-status');
+    row.setAttribute('role', 'status');
+    row.setAttribute('aria-atomic', 'true');
+    status = make('strong', 'scd-state');
+    time = make('time', 'scd-time');
+    const info = make('div', 'scd-info');
+    const when = make('div', 'scd-when');
+    const calendar = make('div', 'scd-calendar');
+    const start = Date.parse(event.starts_at), end = Date.parse(event.ends_at);
+    if (Number.isFinite(start) && end >= start) {
+      const range = dates.formatRange(start, end);
+      calendar.append(make('strong', 'scd-range', en ? range : range.replace(/\s*–\s*/g, ' إلى ')));
+    }
+    calendar.append(time);
+    slot = make('span', 'scd-slot');
+    row.append(status, slot);
+    when.append(calendar, row);
+    info.append(icon('date'), when);
+    title.after(info);
+    if (location) {
+      const where = make('div', 'scd-location');
+      where.append(icon('pin'), make('span', '', location));
+      info.after(where);
+    }
   }
 
   const actions = Array.from(document.querySelectorAll('.event-quick-actions a'));
-  const bar = make('nav', 'scd-bar');
+  const built = $('.scd-bar');
+  const bar = built || make('nav', 'scd-bar');
   bar.setAttribute('aria-label', t('أدوات الفعالية', 'Event tools'));
-  const tools = make('div', 'scd-tools');
-  bar.append(tools);
+  const tools = built ? built.querySelector('.scd-tools') : make('div', 'scd-tools');
+  if (!built) bar.append(tools);
   function addAction(anchor, key, label) {
     if (!anchor || anchor.getAttribute('aria-disabled') === 'true' ||
         !anchor.getAttribute('href') || anchor.getAttribute('href').startsWith('#') ||
         !['http:', 'https:'].includes(anchor.protocol)) return;
+    if (built) return;
     const link = anchor.cloneNode(false);
     link.className = 'scd-action scd-' + key;
     link.append(icon(key), make('span', '', label));
@@ -112,11 +122,20 @@
   addAction($('[data-section="source"] .meta a'), 'source', t('المصدر', 'Source'));
   addAction(actions.find(a => a.pathname.endsWith('/share.html')), 'share', t('مشاركة', 'Share'));
   addAction(actions.find(a => /^(الاتجاهات|Directions)$/i.test(a.textContent.trim())), 'map', t('الاتجاهات', 'Directions'));
-  if (tools.childElementCount) document.body.append(bar);
+  if (!built && tools.childElementCount) document.body.append(bar);
   for (const a of actions) {
     if (a.pathname.endsWith('.ics') || /^(الدخول أو التسجيل|Entry or registration)$/i.test(a.textContent.trim())) {
       a.classList.add('scd-attend');
     }
+  }
+
+  // The venue is shown in the hero. An FAQ answer that repeats that exact text adds nothing.
+  if (place) {
+    for (const item of document.querySelectorAll('.event-faq .program-check')) {
+      if ((item.querySelector('p')?.textContent || '').includes(place)) item.hidden = true;
+    }
+    const faq = $('.event-faq');
+    if (faq && !faq.querySelector('.program-check:not([hidden])')) faq.hidden = true;
   }
 
   // Session chips used to rely on the parent's full window and an inclusive

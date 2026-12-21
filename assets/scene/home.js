@@ -132,15 +132,25 @@
   drawer.addEventListener('keydown',event => { if (event.key==='Escape') {document.activeElement?.blur();ui.search.focus();} });
   // Detach the original board as one unit so an old board timer cannot
   // change the selected event or assign the group badge to a different slide.
+  // The build already paints the first slide as plain HTML. Keep its image element
+  // when the same slide is chosen, so the hero never repaints.
+  let paintedImg = one('.sc-lens-static .sc-reel > img',hero);
   hero.replaceChildren(lens,filters,drawer);
   if (location.hash==='#search') one('#homeSearch')?.focus();
   const cue = document.createElement('div');
   cue.className = 'sc-cue';
   filters.before(cue);
   const selected = {city:'',category:'',period:'',day:''};
-  const extra = document.createElement('section');
-  extra.className = 'sc-extra h-section';
-  main.prepend(extra);
+  // The build ships an empty reserved section; adopt it so nothing below moves.
+  let extra = one(':scope > .sc-extra',main);
+  if (extra) {
+    extra.classList.remove('sc-ph','sc-ph-extra');
+    extra.removeAttribute('aria-hidden');
+  } else {
+    extra = document.createElement('section');
+    extra.className = 'sc-extra h-section';
+    main.prepend(extra);
+  }
   const dateInput = one('input',filters);
   dateInput.min = day();
   labelDate(dateInput);
@@ -212,6 +222,11 @@
       <div class="sc-facts"><span>${icon('date',16)}${span(e)}</span>${city(e)?`<span>${icon('pin',16)}${esc(city(e))}</span>`:''}</div>
       <div class="sc-actions"><a class="sc-go" href="${url(e)}">${t('اكتشف الفعالية','Explore event')}${icon('next',18)}</a>${heart(e)}</div>
       </div>`;
+    const img = one('img',reel);
+    if (paintedImg && img && paintedImg.getAttribute('src')===img.getAttribute('src')) {
+      img.replaceWith(paintedImg);
+    }
+    paintedImg = null;
   }
   all('[data-cycle]',lens).forEach(btn=>btn.onclick=()=>{
     if (!slides.length) return;
