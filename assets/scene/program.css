@@ -1,0 +1,66 @@
+/* The program retains its live, filter, save and calendar runtime.
+   This overlay is loaded only for the dynamic event.html route. */
+html[data-scene=page] {
+  --surface:var(--sc-tint);--surface-strong:var(--sc-paper);
+  --night:var(--sc-ink);--teal-dark:var(--sc-tone);--brand:var(--sc-tone);
+  --brand-soft:var(--sc-tint);--soft-shadow:none;
+}
+html[data-scene=page] .app-shell {
+  color:var(--sc-ink);
+  overflow-wrap:anywhere;
+}
+html[data-scene=page] .app-shell .hero {min-height:0}
+html[data-scene=page] .app-shell :is(.hero-inner,.main) {
+  width:min(1296px,calc(100% - clamp(32px,9vw,144px)));
+}
+html[data-scene=page] .app-shell :is(.hero-inner,.hero-grid) {padding-block:0}
+html[data-scene=page] .app-shell .topbar {margin-block-end:clamp(20px,3vw,36px)}
+/* Keep the program navigation, without repeating the site header wordmark. */
+html[data-scene=page] .app-shell .topbar > .brand {display:none}
+html[data-scene=page] .app-shell .topbar .nav-links {display:flex!important}
+html[data-scene=page] .app-shell .sticky-live-bar {top:63px}
+html[data-scene=page] .app-shell .toolbar {
+  grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));
+  padding:12px;
+}
+html[data-scene=page] .app-shell .hero-copy {color:var(--sc-sub)}
+html[data-scene=page] .app-shell :is(.live-panel,.section,.schedule-card,.countdown-card,.arrival-card,.updates-card,.trust-card,.live-timeline-board,.timeline-item,.sticky-live-bar,.detail-status span) {
+  background:var(--sc-paper);color:var(--sc-ink);border-color:var(--sc-line);
+  box-shadow:none;backdrop-filter:none;
+}
+html[data-scene=page] .app-shell :is(.live-panel,.section,.schedule-card,.countdown-card,.arrival-card,.updates-card,.trust-card,.live-timeline-board) {border-radius:16px}
+html[data-scene=page] .app-shell :is(.nav-links a,.ghost-btn,.ics-btn,.save-btn,.segmented button,.arrival-actions a,.arrival-actions button,.jump-btn,.live-clock,.timeline-item) {
+  min-height:44px;border-color:var(--sc-line);background:var(--sc-tint);
+  color:var(--sc-ink);box-shadow:none;
+}
+html[data-scene=page] .app-shell :is(.primary-btn,.arrival-actions a.primary-action,.segmented button.active,.save-btn.saved,.sticky-live-inner) {
+  min-height:44px;background:var(--sc-ink);color:var(--sc-paper);
+  border-color:var(--sc-ink);box-shadow:none;
+}
+html[data-scene=page] .app-shell .sticky-live-inner a {color:var(--sc-paper)}
+html[data-scene=page] .app-shell :is(.pill,.state,.update-chip,.session-update-badge,.timeline-chip) {
+  min-height:26px;background:var(--sc-tint);color:var(--sc-ink);
+}
+html[data-scene=page] .app-shell :is(.timeline-item,.schedule-card).state-ended {opacity:1}
+html[data-scene=page] .app-shell :is(.timeline-item,.schedule-card).state-now::before {display:none}
+html[data-scene=page] .app-shell :is(.state-now .state,.timeline-item.state-now .timeline-chip)::before {
+  content:"";display:inline-block;flex:none;inline-size:6px;block-size:6px;
+  border-radius:50%;margin-inline-end:6px;background:var(--sc-signal);
+}
+html[data-scene=page] .app-shell :is(.timeline-item,.schedule-card).state-now {border-color:var(--sc-tone)}
+html[data-scene=page] .app-shell :is(.status-dot,.progress-bar) {background:var(--sc-tone)}
+html[data-scene=page] .app-shell .progress-track {background:var(--sc-line)}
+html[data-scene=page] .app-shell .time-block {border-left:0;border-inline-end:1px solid var(--sc-line);padding-inline:0 12px}
+html[data-scene=page] .app-shell :is(.timeline-item,.timeline-time) {text-align:start}
+html[data-scene=page] .app-shell :is(input,select,button,a):focus-visible {
+  outline:2px solid var(--sc-tone);outline-offset:2px;
+}
+@media (max-width:900px) {
+  html[data-scene=page] .app-shell .toolbar {grid-template-columns:minmax(0,1fr)}
+  html[data-scene=page] .app-shell .time-block {border-inline-end:0;padding-inline:0}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-scene=page] {scroll-behavior:auto}
+  html[data-scene=page] .app-shell :is(.progress-bar,.schedule-card) {transition:none}
+  html[data-scene=page] .app-shell .schedule-card:hover {transform:none}
+}

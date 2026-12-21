@@ -17,7 +17,7 @@ const directories = [
   ['audiences', 'audienceDirectoryRows', 'audienceDirectoryCard']
 ];
 const names = [
-  'escapeHtml', 'dateValue', 'formatShortDate', 'staticWhenText', 'runtimeAttrs',
+  'escapeHtml', 'displayCitySlug', 'displayCityLabel', 'dateValue', 'formatShortDate', 'staticWhenText', 'runtimeAttrs',
   ...directories.flatMap(([, rows, card]) => [rows, card])
 ];
 const functions = names.map((name) => {

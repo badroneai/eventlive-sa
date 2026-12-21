@@ -1,0 +1,48 @@
+/* Scene 01.2 for the two activation utilities and the fullscreen kiosk.
+   Keep the map/QR destinations, layout contracts and session engine intact. */
+html[data-scene=page][data-sc-utility] .activation-hero .eyebrow {
+  background:none; border:0; padding:0;
+}
+html[data-scene=page][data-sc-utility] .activation-hero .live-dot {
+  display:none;
+}
+html[data-scene=page][data-sc-utility] .activation-table {
+  background:var(--sc-paper); color:var(--sc-ink); border-color:var(--sc-line);
+}
+html[data-scene=page][data-sc-utility] .activation-table :is(th,td) {
+  text-align:start; overflow-wrap:anywhere;
+}
+html[data-scene=page][data-sc-utility] .activation-table th {
+  background:var(--sc-tint)!important;
+}
+html[data-scene=page][data-sc-utility] .activation-actions :is(a,button) {
+  background:var(--sc-lime)!important; color:#141617!important;
+}
+html[data-scene=page][data-sc-utility=signage] .activation-hero {
+  min-height:0;
+}
+html[data-scene=page][data-sc-utility=signage] .poster-qr {
+  display:block; width:min(320px,100%); margin-inline:auto;
+  padding:16px; border-radius:16px; background:#fff;
+}
+html[data-scene=page][data-sc-utility=signage] .event-url {
+  overflow-wrap:anywhere;
+}
+
+/* The fullscreen kiosk (screen.html) carries its own Scene-token stylesheet, inlined by
+   patchScreenPage() in scripts/generate-site.mjs (style#eventlive-screen-fit). */
+
+@media print {
+  html[data-scene=page][data-sc-utility=print] { color-scheme:light; }
+  html[data-scene=page][data-sc-utility=print] :is(body,.activation-hero,.activation-card,.signal,.activation-table,.activation-table th,.activation-table td) {
+    background:#fff!important; color:#151619!important; border-color:#b5b5b5!important;
+  }
+  html[data-scene=page][data-sc-utility=print] :is(h1,h2,b,strong,span,p,.lead,.eyebrow) { color:#151619!important; }
+  html[data-scene=page][data-sc-utility=print] :is(.topbar,.site-head,.footer,.activation-actions) { display:none!important; }
+  html[data-scene=page][data-sc-utility=print] .activation-hero { padding:0 0 16px!important; }
+  html[data-scene=page][data-sc-utility=print] .wrap { width:100%; }
+  html[data-scene=page][data-sc-utility=print] .activation-card { break-inside:avoid; }
+  html[data-scene=page][data-sc-utility=print] .activation-card .cover { max-block-size:54mm; object-fit:contain; }
+  html[data-scene=page][data-sc-utility=print] .activation-table thead { display:table-header-group; }
+  html[data-scene=page][data-sc-utility=print] .activation-table tr { break-inside:avoid; }
+}

@@ -2624,14 +2624,20 @@ function eventNowStripHtml(event) {
 // here, inside the unified "معلومات عملية" card — deliberately using a
 // distinct class (practical-fact, not attendance-fact) so the pre-existing
 // four-item attendance-fact count assertion stays meaningful.
-function eventPracticalOutlineFactsHtml(outline = {}, registrationDeadline = '') {
+function eventPracticalOutlineFactsHtml(outline = {}, registrationDeadline = '', shownDescription = '') {
   const facts = [
     outline.duration_text ? ['المدة', outline.duration_text] : null,
     registrationDeadline ? ['إغلاق التسجيل', /^\d{4}-\d{2}-\d{2}$/.test(registrationDeadline)
       ? formatEventDate({ time_precision: 'date-only-defaulted' }, registrationDeadline + 'T00:00:00+03:00')
       : formatDate(registrationDeadline)] : null,
     outline.provider ? ['المزود', outline.provider] : null
-  ].filter(Boolean);
+  ].filter(Boolean).filter(([, value]) => {
+    // A fact that is the description (or sits inside it) is already shown once above.
+    const fold = (text) => String(text || '').toLowerCase().replace(/[\s\u200c-\u200f\u202a-\u202e\u2066-\u2069.,;:!?،؛\-–—"'«»()]+/g, '');
+    const folded = fold(value);
+    // Very short values (under 8 folded characters) are kept: a containment test on them is too weak.
+    return !(folded && folded.length >= 8 && shownDescription && fold(shownDescription).includes(folded));
+  });
   if (!facts.length) return '';
   return `<dl class="attendance-facts practical-facts">${facts.map(([label, value]) => `<div class="attendance-fact practical-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`;
 }
@@ -2861,11 +2867,26 @@ function renderEventDetail(event) {
   const sessions = renderEventSessions(event, sessionsTitle, sessionsNote);
   const outline = event.program_outline || {};
   const sourceDescription = structuredPlainText(outline.official_description || event.description || '');
+  // The lists below are what the page does NOT already say. An item that is the
+  // description (or sits inside it), that restates a fact the page shows in its
+  // own blocks (city, category, cover image), or that is generic generated filler
+  // is dropped; a list left empty is dropped; a section left empty collapses.
+  const programFold = (value) => String(value || '').toLowerCase().replace(/[\s\u200c-\u200f\u202a-\u202e\u2066-\u2069.,;:!?،؛:·\-–—"'«»()]+/g, '');
+  const foldedDescription = programFold(sourceDescription);
+  const hollowOutlineItem = (item) => /^(?:تقديم .+ موثقة من مصدرها|توضيح الموعد والمدينة والموقع|ربط الفعالية برابط مصدرها|تتوفر صورة غلاف|التصنيف:|المدينة:)/.test(String(item).trim());
+  const seenOutlineItems = new Set();
   const outlineLists = [
     ['الأهداف', outline.goals],
     ['المميزات', outline.features],
     ['المتطلبات', outline.requirements]
-  ].filter(([, items]) => Array.isArray(items) && items.length);
+  ].map(([label, items]) => [label, (Array.isArray(items) ? items : []).filter((item) => {
+    const folded = programFold(item);
+    if (!folded || seenOutlineItems.has(folded) || hollowOutlineItem(item)) return false;
+    // Very short items (under 8 folded characters, e.g. «مجانًا») are kept: containment would be too weak a test.
+    if (folded.length >= 8 && foldedDescription && foldedDescription.includes(folded)) return false;
+    seenOutlineItems.add(folded);
+    return true;
+  })]).filter(([, items]) => items.length);
   const registrationDeadline = outline.registration_deadline || event.registration_deadline || '';
   // WO-6 section 4: program content only — duration/registration-close/
   // provider moved out to the unified practical-info card (section 5) so
@@ -2876,9 +2897,9 @@ function renderEventDetail(event) {
     ? `<p data-event-prose-citation><span>المصدر:</span> <a href="${escapeHtml(proseSourceUrl)}"><bdi>${escapeHtml(proseSource.name)}</bdi></a></p>`
     : '';
   const programOutline = (sourceDescription || outlineLists.length)
-    ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج"><h2>محاور البرنامج</h2>${proseSourceLine}${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}<div class="grid">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div></article></div></section>`
+    ? `<section class="section" data-section="program"><div class="wrap"><article class="readiness" aria-label="محاور البرنامج"><h2>محاور البرنامج</h2>${proseSourceLine}${sourceDescription ? `<p>${escapeHtml(sourceDescription)}</p>` : ''}${outlineLists.length ? `<div class="program-lists">${outlineLists.map(([label, items]) => `<div class="program-check"><b>${escapeHtml(label)}</b><ul>${items.slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}</article></div></section>`
     : '';
-  const practicalFacts = eventPracticalOutlineFactsHtml(outline, registrationDeadline);
+  const practicalFacts = eventPracticalOutlineFactsHtml(outline, registrationDeadline, sourceDescription);
   const lastUpdated = event.seo_modified_at || event.verified_at || buildAt;
   const mtNote = event.content_translated
     ? '<p class="muted" data-mt-note>ترجمة آلية: عُرض محتوى هذه الصفحة مترجمًا تلقائيًا عن لغة المصدر وقد يتضمن أخطاء — النص الأصلي متاح عبر رابط المصدر الرسمي.</p>'
@@ -3591,14 +3612,26 @@ function writeEventRedirectStubs(moved = new Map()) {
   return written;
 }
 
+// Display-only: the records tagged «Saudi Arabia» and «Nationwide» are the same
+// audience (the whole kingdom). Listings and counts show ONE row; both city pages
+// keep their URLs (a published URL may not die, law 10). No data is edited.
+// (Self-contained functions: scripts/directory-time-precision-regression-test.mjs
+// evaluates them in isolation.)
+function displayCitySlug(slug) {
+  return slug === 'saudi-arabia' || slug === 'nationwide' ? 'nationwide' : slug;
+}
+function displayCityLabel(event) {
+  return displayCitySlug(citySlug(event.city)) === 'nationwide' ? cityLabel('Nationwide') : cityLabel(event.city);
+}
+
 function cityDirectoryRows(events) {
   const groups = new Map();
   for (const event of events) {
-    const slug = citySlug(event.city);
+    const slug = displayCitySlug(citySlug(event.city));
     if (!groups.has(slug)) {
       groups.set(slug, {
         slug,
-        label: cityLabel(event.city),
+        label: displayCityLabel(event),
         url: `./cities/${slug}.html`,
         total_events: 0,
         upcoming_or_active: 0,
@@ -4558,9 +4591,9 @@ function buildSaudiEventsInsights(events = []) {
   const liveReady = active.filter((event) => event.live_schedule_ready).length;
   const cities = groupEventCounts(
     active,
-    (event) => event.city_slug || citySlug(event.city || ''),
-    (event) => event.city_label || cityLabel(event.city),
-    (event) => event.city_url || `./cities/${event.city_slug || citySlug(event.city || '')}.html`
+    (event) => displayCitySlug(event.city_slug || citySlug(event.city || '')),
+    (event) => (displayCitySlug(event.city_slug || citySlug(event.city || '')) === 'nationwide' ? cityLabel('Nationwide') : (event.city_label || cityLabel(event.city))),
+    (event) => `./cities/${displayCitySlug(event.city_slug || citySlug(event.city || ''))}.html`
   );
   const categories = groupEventCounts(
     active,
@@ -7087,7 +7120,7 @@ function activationRuntimeScript() {
 
 function activationPageShell({ fileName, title, description, body, extraCss = '' }) {
   const canonical = absoluteUrl(fileName);
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   ${baseHead({ title: `${title} | ${platformName}`, description, canonical })}
@@ -7113,6 +7146,12 @@ ${footer('./')}
 ${activationRuntimeScript()}
 </body>
 </html>`;
+  // The share page is deliberately outside this patch. The two print/signage
+  // utilities keep their markup and runtime and borrow the visitor shell.
+  const utility = fileName === 'print.html' ? 'print' : fileName === 'signage.html' ? 'signage' : '';
+  if (!utility) return html;
+  return attachScene(html.replace('<html ', `<html data-sc-utility="${utility}" `), null, 'page')
+    .replace('</head>', '  <link rel="stylesheet" href="/assets/scene/utility.css">\n</head>');
 }
 
 async function writeActivationUtilityPages() {
@@ -7361,6 +7400,129 @@ function patchBoardLiveCounterRuntime(html) {
   return html.includes(oldShowCardTail) ? html.replace(oldShowCardTail, newShowCardTail) : html;
 }
 
+// The retained homepage shell is a build input. Support both the original
+// inline block and the already-generated block on repeat/incremental builds.
+function patchHomeSearchIndex(html, searchData) {
+  const source = './home-search.json';
+  const cities = [...new Map(searchData.filter((row) => row.k).map((row) => [row.k, row.c]))];
+  const start = '/* eventlive-home-search-index:start */';
+  const end = '/* eventlive-home-search-index:end */';
+  const generated = [start, 'var searchData = null;',
+    `var homeSearchSource = ${scriptValue(source)};`,
+    `var homeSearchCities = ${scriptValue(cities)};`,
+    String.raw`      var input = document.getElementById('homeSearch');
+      var resultsEl = document.getElementById('searchResults');
+      function norm(v) {
+        return String(v || '').toLowerCase()
+          .replace(/[\u064B-\u0652]/g, '')
+          .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+          .replace(/\u0629/g, '\u0647')
+          .replace(/\u0649/g, '\u064A')
+          .replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ')
+          .trim();
+      }
+      function cityIntent(v) {
+        var q = norm(v);
+        var aliases = {
+          '\u0627\u0644\u062e\u0628\u0631': 'Khobar', '\u062e\u0628\u0631': 'Khobar', khobar: 'Khobar', 'al khobar': 'Khobar', alkobar: 'Khobar', alkhobar: 'Khobar',
+          '\u0627\u0644\u0631\u064a\u0627\u0636': 'Riyadh', riyadh: 'Riyadh',
+          '\u062c\u062f\u0647': 'Jeddah', jeddah: 'Jeddah',
+          '\u0627\u0644\u062f\u0645\u0627\u0645': 'Dammam', dammam: 'Dammam',
+          '\u0627\u0644\u0638\u0647\u0631\u0627\u0646': 'Dhahran', dhahran: 'Dhahran'
+        };
+        if (aliases[q]) return aliases[q];
+        for (var i = 0; i < searchData.length; i += 1) {
+          if (norm(searchData[i].c) === q || norm(searchData[i].k) === q) return searchData[i].k;
+        }
+        return '';
+      }
+      var cityScope = document.getElementById('homeSearchCity');
+      var dayScope = document.getElementById('homeSearchDate');
+      var anyCity = document.documentElement.lang.startsWith('en') ? 'All cities' : 'كل المدن';
+      cityScope.add(new Option(anyCity, ''));
+      homeSearchCities.slice().sort(function (a, b) { return a[1].localeCompare(b[1], document.documentElement.lang); })
+        .forEach(function (row) { cityScope.add(new Option(row[1], row[0])); });
+      function scopedSearchUrl() {
+        var params = new URLSearchParams();
+        if (input.value.trim()) params.set('q', input.value.trim());
+        if (cityScope.value) params.set('city', cityScope.value);
+        if (dayScope.value) params.set('day', dayScope.value);
+        return './events.html?' + params.toString();
+      }
+      var searchLoad, searchPending = false, searchQueued = false;
+      function loadHomeSearch() {
+        if (!searchLoad) {
+          searchLoad = fetch(homeSearchSource, { cache: 'no-cache', priority: 'low' }).then(function (response) {
+            if (!response.ok) throw new Error('Home search index unavailable');
+            return response.json();
+          }).then(function (rows) {
+            if (!Array.isArray(rows)) throw new Error('Invalid home search index');
+            searchData = rows;
+          }).catch(function () {
+            searchLoad = null; // Retry on the next interaction, not in a loop.
+          });
+        }
+        return searchLoad;
+      }
+      function showSearch(loaded) {
+        searchPending = true;
+        var q = norm(input.value.trim()).replace(/\s+/g, ' ');
+        if (q.length < 2 && !cityScope.value && !dayScope.value) { resultsEl.classList.remove('open'); resultsEl.innerHTML = ''; return; }
+        if (searchData === null && loaded !== true) {
+          resultsEl.classList.remove('open');
+          resultsEl.innerHTML = '';
+          if (!searchQueued) {
+            searchQueued = true;
+            loadHomeSearch().then(function () {
+              searchQueued = false;
+              if (searchPending) showSearch(true);
+            });
+          }
+          return;
+        }
+        var targetCity = searchData ? cityIntent(input.value) : '';
+        var hits = [];
+        for (var i = 0; searchData && i < searchData.length && hits.length < 6; i += 1) {
+          var row = searchData[i];
+          if (cityScope.value && row.k !== cityScope.value) continue;
+          if (dayScope.value && (!row.from || !row.to || dayScope.value < row.from || dayScope.value > row.to)) continue;
+          if (targetCity ? row.k === targetCity : (norm(row.t).indexOf(q) !== -1 || norm(row.c).indexOf(q) !== -1 || norm(row.a).indexOf(q) !== -1)) hits.push(row);
+        }
+        var searchUrl = scopedSearchUrl();
+        if (!hits.length) { resultsEl.innerHTML = '<a href="' + searchUrl + '">لا نتائج مباشرة — افتح البحث الكامل</a>'; }
+        else {
+          resultsEl.innerHTML = hits.map(function (row) {
+            return '<a href="' + row.u + '"><span>' + row.t + '</span><span class="s-meta">' + row.c + ' · ' + row.d + '</span></a>';
+          }).join('');
+        }
+        resultsEl.classList.add('open');
+      }
+      [input, cityScope, dayScope].forEach(function (field) { field.addEventListener('input', showSearch); });
+      document.addEventListener('click', function (evt) {
+        if (!evt.target.closest('.search-box')) {
+          searchPending = false;
+          resultsEl.classList.remove('open');
+        }
+      });
+      input.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Enter') {
+          evt.preventDefault();
+          window.location.href = scopedSearchUrl();
+        }
+      });
+      // Give the initial render a frame before starting a low-priority data
+      // request. A visitor who types sooner starts it immediately instead.
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { requestAnimationFrame(loadHomeSearch); });
+      }`,
+    end].join('\n      ');
+  const current = /\/\* eventlive-home-search-index:start \*\/[\s\S]*?\/\* eventlive-home-search-index:end \*\//;
+  const legacy = /var searchData = [\s\S]*?;\s*var input = document\.getElementById\('homeSearch'\);[\s\S]*?(?=\r?\n\r?\n      if \('serviceWorker' in navigator\))/;
+  const block = current.test(html) ? current : legacy;
+  if (!block.test(html)) throw new Error('Homepage search shell not found');
+  return html.replace(block, () => generated);
+}
+
 function patchHomePage(events) {
   const indexPath = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexPath)) return false;
@@ -7462,6 +7624,7 @@ function patchHomePage(events) {
   // capped to 120 rows — no separate live/future bucketing needed.
   const ticker = prioritized.slice(0, 120).map(homeTickerEvent);
   const searchData = events.map(homeSearchEvent);
+  fs.writeFileSync(path.join(distDir, 'home-search.json'), JSON.stringify(searchData));
   // WO-1: board mode is decided once, at build time, from `liveEvents` —
   // the client script only rotates the pre-baked cards below, it never
   // re-decides live vs. non-live mode itself (see the runtime script's
@@ -7507,9 +7670,6 @@ function patchHomePage(events) {
         </div>`)
     .replace(/<p>[\d,]+\s+فعالية من\s+[\d,]+\s+مصدرًا مسجلًا · آخر مزامنة:[^<]*<\/p>/, `<p>${events.length} فعالية من ${sourceCount} مصدرًا مسجلًا · آخر مزامنة: ${formatDate(buildAt)} بتوقيت الرياض</p>`)
     .replace(/var ticker = [\s\S]*?;\n\s*var cdD =/, `var ticker = ${scriptValue(ticker)};\n      var cdD =`)
-    .replace(/var searchData = [\s\S]*?;\n\s*var input =/, `var searchData = ${scriptValue(searchData)};\n      var input =`)
-    .replace('norm(row.c).indexOf(q) !== -1)) hits.push(row);', 'norm(row.c).indexOf(q) !== -1 || norm(row.a).indexOf(q) !== -1)) hits.push(row);')
-    .replace('var q = norm(input.value.trim());', "var q = norm(input.value.trim()).replace(/\\s+/g, ' ');")
     .replace(/<div class="board-single" id="boardSingle"[^>]*>/, boardSingleOpenTag)
     .replace(/<section class="board-live" id="boardLive"[^>]*>[\s\S]*?<\/section>/, homeBoardLiveSection(liveBoardCards))
     .replace(/<section class=\"h-section\" id=\"(?:tomorrow|week|month)\"[^>]*>[\s\S]*?<\/section>\s*/g, '')
@@ -7521,7 +7681,7 @@ function patchHomePage(events) {
       .replace(/(<div class="b-meta" id="boardMeta">)[\s\S]*?(<\/div>)/, `$1${escapeHtml(`${nextEvent.city_label || cityLabel(nextEvent.city)} · ${formatEventDate(nextEvent, nextEvent.starts_at)}`)}$2`)
       .replace(/(<a class="primary" id="boardCta" href=")[^"]*(")/, `$1${escapeHtml(compactEventUrl(nextEvent))}$2`);
   }
-  next = hideOwnerOnlyPublicLinks(enhanceHomeRuntime(next, events));
+  next = hideOwnerOnlyPublicLinks(enhanceHomeRuntime(patchHomeSearchIndex(next, searchData), events));
   next = patchBoardLiveCounterRuntime(next);
   next = patchHomeTickerClockRuntime(next);
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
@@ -7710,151 +7870,185 @@ function patchScreenPage() {
   };
   const html = fs.readFileSync(screenPath, 'utf8');
   const screenFitCss = `<style id="eventlive-screen-fit">
+/* Hall signage on the Scene tokens (scene.css): dark surface, SCManrope/SCAlex,
+   Latin digits. 1920x1080 is the design size; the same markup stacks on a phone. */
+/* The kiosk renders its content from script: the three Scene faces are preloaded
+   (link rel=preload) and the focus block reserves its height, which holds CLS low.
+   The faces themselves come from scene.css (font-display:swap). */
 html, body { width:100%; height:100%; overflow:hidden; }
 body > .site-head { display:none !important; }
-body { line-height:1.45; }
+body { line-height:1.45; font-family:var(--sc-font); }
 .screen {
   height:100vh;
+  height:100dvh;
   min-height:100vh;
   max-height:100vh;
   overflow:hidden;
-  grid-template-rows:72px minmax(0,1fr) 38px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  background:var(--sc-paper);
+  color:var(--sc-ink);
 }
-.screen .topbar,
-.screen .footer { padding:12px clamp(18px, 2.4vw, 36px); }
-.screen .topbar .brand .mark { width:42px; height:42px; }
-.screen .clock { font-size:clamp(28px, 3.2vw, 46px); }
+html[data-scene] .screen .topbar {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:clamp(10px,1.6vh,18px) clamp(18px,2.4vw,44px) !important;
+}
+.screen .brand { display:flex; align-items:center; gap:14px; min-width:0; color:inherit; text-decoration:none; }
+.screen .brand .mark {
+  display:grid; place-items:center; flex:none; inline-size:clamp(36px,2.6vw,52px); block-size:clamp(36px,2.6vw,52px);
+  border-radius:12px; background:var(--sc-ink); color:var(--sc-paper); font:700 clamp(13px,.95vw,17px)/1 var(--sc-head);
+}
+.screen .brand > span { display:grid; gap:2px; min-width:0; }
+.screen .brand strong { font:600 clamp(17px,1.5vw,28px)/1.3 var(--sc-head); color:var(--sc-ink); }
+.screen .brand > span > span { font:500 clamp(12px,.9vw,16px)/1.3 var(--sc-font); color:var(--sc-sub); }
+.screen .clock {
+  font:700 clamp(30px,3.4vw,64px)/1 var(--sc-head); color:var(--sc-ink);
+  font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate; white-space:nowrap;
+}
 .screen .stage {
-  min-height:0;
-  height:100%;
-  overflow:hidden;
-  grid-template-columns:minmax(0, 1.04fr) minmax(300px, .62fr);
-  gap:14px;
-  padding:0 clamp(18px, 2.4vw, 36px) 12px;
+  min-height:0; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);
+  gap:clamp(14px,1.6vw,32px);
+  padding:clamp(14px,2vh,32px) clamp(18px,2.4vw,44px);
 }
-.screen .focus,
-.screen .side { min-height:0; overflow:hidden; border-radius:14px; }
+.screen .focus, .screen .side {
+  min-height:0; overflow:hidden; border:1px solid var(--sc-line); border-radius:24px; box-shadow:none;
+}
 .screen .focus {
-  padding:clamp(18px, 2.4vw, 34px);
-  gap:clamp(8px, 1.1vw, 14px);
-  align-content:center;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  gap:clamp(10px,1.8vh,22px); padding:clamp(20px,3vw,64px); background:var(--sc-tint);
 }
+.screen .eyebrow {
+  display:inline-flex; align-items:center; margin:0; padding:4px 16px; border:1px solid var(--sc-line);
+  border-radius:99px; background:var(--sc-paper); color:var(--sc-ink);
+  font:600 clamp(14px,1.2vw,22px)/1.5 var(--sc-font);
+}
+.screen .eyebrow:empty { display:none; }
+.screen .live-alert {
+  display:grid; gap:4px; inline-size:100%; padding:12px 16px; border:1px solid var(--sc-line);
+  border-inline-start:4px solid var(--sc-signal); border-radius:12px; background:var(--sc-paper);
+}
+.screen .live-alert[hidden] { display:none; }
+.screen .live-alert span { color:var(--sc-signal); font:600 clamp(12px,1vw,18px)/1.4 var(--sc-font); }
+.screen .live-alert strong {
+  font:600 clamp(16px,1.5vw,28px)/1.35 var(--sc-head); color:var(--sc-ink);
+  max-height:2.7em; overflow:hidden;
+}
+.screen .live-alert small { font-size:clamp(12px,1vw,18px); line-height:1.4; color:var(--sc-sub); max-height:2.8em; overflow:hidden; }
 .screen .focus h1 {
-  font-size:clamp(30px, 4.1vw, 64px);
-  line-height:1.1;
-  max-height:2.25em;
+  margin:0; font:700 clamp(30px,4.4vw,84px)/1.15 var(--sc-head); letter-spacing:0; color:var(--sc-ink);
+  text-align:start; unicode-bidi:plaintext; overflow-wrap:anywhere; text-wrap:balance;
+  max-height:3.5em;
   overflow:hidden;
   display:-webkit-box;
   -webkit-line-clamp:2;
   -webkit-box-orient:vertical;
 }
 .screen .focus-meta {
-  font-size:clamp(17px, 1.55vw, 26px);
-  line-height:1.45;
-  max-height:2.9em;
-  overflow:hidden;
+  margin:0; font:500 clamp(17px,1.7vw,32px)/1.5 var(--sc-font); color:var(--sc-sub);
+  max-height:3em; overflow:hidden; overflow-wrap:anywhere;
 }
-.screen .countdown { font-size:clamp(38px, 6vw, 92px); line-height:1; }
-.screen .live-alert { padding:10px 12px; gap:4px; }
-.screen .live-alert strong {
-  font-size:clamp(16px, 1.5vw, 24px);
-  line-height:1.3;
-  max-height:2.6em;
-  overflow:hidden;
+.screen .countdown {
+  font:700 clamp(36px,5vw,96px)/1.35 var(--sc-head); color:var(--sc-tone); font-variant-numeric:tabular-nums;
 }
-.screen .live-alert small {
-  font-size:clamp(12px, 1vw, 16px);
-  line-height:1.35;
-  max-height:2.7em;
-  overflow:hidden;
+.screen .countdown:empty { display:none; }
+.screen .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(2px,1vh,12px); }
+.screen .actions a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 22px;
+  border:1px solid var(--sc-line); border-radius:99px; background:var(--sc-paper); color:var(--sc-ink);
+  font:600 clamp(14px,1.1vw,20px)/1.3 var(--sc-font); text-decoration:none;
 }
-.screen .actions { gap:8px; }
-.screen .actions a { min-height:38px; padding:8px 12px; }
-.screen .side { padding:16px; display:grid; grid-template-rows:auto minmax(0, 1fr) auto; gap:10px; }
-.screen .side h2 { font-size:clamp(20px, 1.8vw, 30px); margin:0 0 4px; }
-.screen .status-line { font-size:clamp(13px, 1vw, 16px); line-height:1.45; }
-.screen .queue { gap:8px; min-height:0; overflow:hidden; align-content:start; }
+.screen .actions a.primary { background:var(--sc-lime); border-color:var(--sc-lime); color:#141617; }
+.screen .side {
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:clamp(8px,1.4vh,16px);
+  padding:clamp(14px,1.6vw,32px); background:var(--sc-paper);
+}
+.screen .side h2 { margin:0 0 4px; font:700 clamp(20px,2vw,38px)/1.3 var(--sc-head); color:var(--sc-ink); }
+.screen .status-line { font-size:clamp(13px,1.05vw,20px); line-height:1.5; color:var(--sc-sub); }
+.screen .queue { display:grid; gap:clamp(8px,1.2vh,14px); min-height:0; overflow:hidden; align-content:start; }
 .screen .queue-item {
-  padding:9px 12px;
-  gap:3px;
-  min-height:0;
-  overflow:hidden;
-  align-content:center;
+  display:grid; gap:4px; min-height:0; overflow:hidden; align-content:center;
+  padding:clamp(9px,1.3vh,16px) clamp(12px,1.2vw,20px);
+  border:1px solid var(--sc-line); border-radius:16px; background:var(--sc-tint);
 }
 .screen .queue-item:nth-child(n+4) { display:none; }
 .screen .queue-item .chip {
-  min-height:26px;
-  padding:4px 10px;
-  font-size:clamp(11px, .82vw, 13px);
-  line-height:1;
-  justify-self:start;
+  justify-self:start; min-height:0; padding:2px 12px; border:1px solid var(--sc-line); border-radius:99px;
+  background:var(--sc-paper); color:var(--sc-ink);
+  font:600 clamp(11px,.95vw,17px)/1.5 var(--sc-font);
   white-space:nowrap;
 }
+.screen .queue-item .chip.live, .screen .queue-item .chip.ongoing { color:var(--sc-tone); }
 .screen .queue-item strong {
-  font-size:clamp(14px, 1.05vw, 19px);
-  line-height:1.45;
+  font:600 clamp(15px,1.5vw,28px)/1.4 var(--sc-head); color:var(--sc-ink);
   overflow:hidden;
   display:-webkit-box;
   -webkit-line-clamp:2;
   -webkit-box-orient:vertical;
-  text-wrap:balance;
+  text-wrap:balance; unicode-bidi:plaintext; text-align:start;
 }
 .screen .queue-item span:not(.chip) {
-  font-size:clamp(12px, .92vw, 15px);
-  line-height:1.45;
+  font-size:clamp(12px,1.05vw,20px);
+  line-height:1.5;
+  color:var(--sc-sub);
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
 .screen .qr-panel {
-  grid-template-columns:82px minmax(0, 1fr);
-  padding:10px;
-  gap:10px;
+  display:grid; grid-template-columns:clamp(64px,5.4vw,104px) minmax(0,1fr); align-items:center;
+  gap:14px; padding:10px; border:1px solid var(--sc-line); border-radius:16px; background:var(--sc-tint);
 }
-.screen .qr-panel img { width:82px; height:82px; border-radius:10px; padding:6px; }
-.screen .qr-panel strong { font-size:clamp(15px, 1.2vw, 20px); margin:0 0 2px; }
-.screen .qr-panel span,
-.screen .footer { font-size:clamp(11px, .95vw, 15px); }
+.screen .qr-panel img { inline-size:100%; block-size:auto; aspect-ratio:1; border-radius:10px; padding:6px; background:#fff; }
+.screen .qr-panel strong { display:block; margin:0 0 2px; font:600 clamp(14px,1.25vw,24px)/1.4 var(--sc-head); color:var(--sc-ink); }
+.screen .qr-panel span { display:block; font-size:clamp(11px,.9vw,16px); color:var(--sc-sub); direction:ltr; text-align:start; overflow-wrap:anywhere; }
+.screen .footer {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px;
+  margin:0; padding:clamp(6px,1vh,12px) clamp(18px,2.4vw,44px); border-top:1px solid var(--sc-line);
+  background:none; color:var(--sc-sub); font-size:clamp(11px,.95vw,16px);
+}
+.screen .footer-links { display:flex; gap:16px; margin:0; }
+/* brandCss paints .footer / .primary with !important for the light pages; the kiosk is on Scene tokens. */
+.screen .footer, .screen .footer span, .screen .footer-links a { color:var(--sc-sub) !important; text-decoration:none; }
+.screen .actions a.primary { background:var(--sc-lime) !important; border-color:var(--sc-lime) !important; color:#141617 !important; }
 @media (max-height: 820px) {
-  .screen { grid-template-rows:64px minmax(0,1fr) 32px; }
-  .screen .topbar,
-  .screen .footer { padding:8px clamp(16px, 2vw, 28px); }
-  .screen .stage { padding:0 clamp(16px, 2vw, 28px) 8px; }
+  .screen .stage { padding-block:10px; }
   .screen .side { grid-template-rows:auto minmax(0, 1fr); }
-  .screen .queue { align-content:stretch; }
-  .screen .queue-item { min-height:0; }
   .screen .queue-item:nth-child(n+3) { display:none; }
   .screen .qr-panel { display:none; }
+  .screen .footer-links { display:none; }
 }
 @media (max-width: 760px) {
-  html, body { overflow:hidden; }
-  .screen { grid-template-rows:62px minmax(0, 1fr) 34px; }
-  .screen .topbar { flex-direction:row; align-items:center; }
-  .screen .stage {
-    grid-template-columns:1fr;
-    grid-template-rows:minmax(0, 54%) minmax(0, 46%);
-    height:calc(100vh - 96px);
-    padding:0 12px 10px;
-    gap:10px;
-  }
-  .screen .focus { padding:14px; height:100%; min-height:0; }
-  .screen .side { padding:12px; height:100%; min-height:0; }
-  .screen .focus h1 { min-height:2.2em; }
-  .screen .focus-meta { min-height:2.9em; }
-  .screen .countdown { font-size:42px; min-height:1em; }
-  .screen .live-alert { min-height:78px; }
-  .screen .queue { min-height:160px; }
+  html, body { overflow:auto; height:auto; }
+  /* The stage is filled from script after first paint: reserve the focus block so the
+     queue and footer do not move when it arrives. */
+  .screen { height:auto; min-height:100vh; min-height:100dvh; max-height:none; overflow:visible; grid-template-rows:auto 1fr auto; }
+  html[data-scene] .screen .topbar { padding:10px 16px !important; }
+  .screen .clock { font-size:28px; }
+  .screen .stage { display:flex; flex-direction:column; height:auto; overflow:visible; gap:12px; padding:12px 16px; }
+  .screen .focus { padding:20px; border-radius:20px; gap:10px; min-height:400px; justify-content:flex-start; }
+  .screen .side { min-height:320px; }
+  .screen .focus h1 { font-size:28px; line-height:1.25; }
+  .screen .focus-meta { font-size:15px; }
+  .screen .countdown { font-size:36px; }
+  .screen .actions a { min-height:44px; padding:8px 16px; font-size:14px; }
+  .screen .side { display:block; padding:16px; border-radius:20px; }
+  .screen .side h2 { font-size:20px; }
+  .screen .queue { margin-top:12px; }
+  .screen .queue-item { padding:12px 14px; }
+  .screen .queue-item strong { font-size:16px; }
+  .screen .queue-item span:not(.chip) { font-size:13px; }
   .screen .queue-item:nth-child(n+3) { display:none; }
   .screen .qr-panel { display:none; }
-  .screen .actions a { min-height:34px; padding:7px 10px; font-size:12px; }
-  .screen .footer { padding:7px 12px; }
+  .screen .footer { padding:10px 16px; font-size:12px; }
+  .screen .footer-links { display:flex; }
 }
 body[data-screen-mode="event-screen"] .screen .side { grid-template-rows:auto minmax(0, 1fr); }
 body[data-screen-mode="event-screen"] .screen .queue { align-content:start; }
-body[data-screen-mode="event-screen"] .screen .queue-item { padding:8px 12px; }
 body[data-screen-mode="event-screen"] .screen .queue-item:nth-child(n+3) { display:grid; }
 body[data-screen-mode="event-screen"] .screen .queue-item:nth-child(n+5) { display:none; }
 body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !important; }
+@media (max-width: 760px) { body[data-screen-mode="event-screen"] .screen .queue-item:nth-child(n+3) { display:none; } }
 </style>`;
   const screenEventModeScript = String.raw`
     const screenParams = new URLSearchParams(window.location.search);
@@ -7869,13 +8063,15 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         .replace(/'/g, '&#39;');
     }
 
+    // Latin digits and the Gregorian calendar, Riyadh time: same as every other page.
+    const SCREEN_LOCALE = /^en(?:-|$)/i.test(document.documentElement.lang) ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn';
     function formatClock(date) {
-      return date.toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+      return date.toLocaleTimeString(SCREEN_LOCALE, { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Riyadh' });
     }
 
     function formatDate(iso) {
       const date = new Date(iso);
-      return Number.isNaN(date.getTime()) ? String(iso || '-') : date.toLocaleString('ar-SA', { dateStyle:'medium', timeStyle:'short' });
+      return Number.isNaN(date.getTime()) ? String(iso || '-') : date.toLocaleDateString(SCREEN_LOCALE, { day:'numeric', month:'long', timeZone:'Asia/Riyadh' }) + ' · ' + date.toLocaleTimeString(SCREEN_LOCALE, { hour:'numeric', minute:'2-digit', timeZone:'Asia/Riyadh' });
     }
 
     ${ARABIC_DAYS_LABEL_JS}
@@ -8027,10 +8223,15 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         }
       };
     }`;
-  const screenQueueRendererScript = String.raw`function renderQueueItem(event) {
+  const screenQueueRendererScript = String.raw`function isolateBidi(part) {
+      // FSI..PDI: each segment keeps its own direction, so a Latin date or venue never splits an Arabic run.
+      return '\u2068' + part + '\u2069';
+    }
+
+    function renderQueueItem(event) {
       const meta = event.kind === 'session'
-        ? [formatDate(event.starts_at), event.room || event.venue, event.track].filter(Boolean).join(' | ')
-        : [event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).join(' | ');
+        ? [formatDate(event.starts_at), event.room || event.venue, event.track].filter(Boolean).map(isolateBidi).join(' | ')
+        : [event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).map(isolateBidi).join(' | ');
       return '<article class="queue-item">' +
         '<span class="chip ' + escapeHTML(event.status || '') + '">' + escapeHTML(event.status_label || event.action_label || 'أولوية') + '</span>' +
         '<strong>' + escapeHTML(event.title) + '</strong>' +
@@ -8066,6 +8267,9 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
     .replace(/const fallbackToday = \{[\s\S]*?\};\n\s*const controls =/, `const fallbackToday = ${scriptValue(screenFallback)};\n    const controls =`)
     .replace(/"dateModified":"[^"]+"/g, `"dateModified":"${buildAt}"`)
     .replace(/<style id="eventlive-screen-fit">[\s\S]*?<\/style>\s*/g, '')
+    // The first, attribute-less stylesheet is the pre-Scene kiosk theme (its own
+    // palette and a Google Fonts @import): the Scene tokens replace it entirely.
+    .replace(/<style>\s*@import url\('https:\/\/fonts\.googleapis\.com[\s\S]*?<\/style>\s*/, '')
     .replace(/<\/head>/i, `  ${screenFitCss}\n</head>`)
     .replace(/\n\s*const screenParams = new URLSearchParams\(window\.location\.search\);[\s\S]*?\n\s*function renderQueueItem\(event\) \{/, '\n    function renderQueueItem(event) {')
     .replace(/\n\s*document\.body\.dataset\.screenMode = data\.mode \|\| 'platform';[\s\S]*?if \(screenQrPanel\) screenQrPanel\.hidden = data\.mode === 'event-screen';/g, '')
@@ -8073,10 +8277,10 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
     .replace(/<a href="\.\/today\.json">ملف الآن JSON<\/a>/g, '')
     .replace(/<a href="\.\/events\.json">[^<]*<\/a>/g, '')
     .replace(/\[event\.city, event\.venue, formatDate\(event\.starts_at\)\]\.filter\(Boolean\)\.join\(' \| '\)/g, "[event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).join(' | ')")
-    .replace(/\[focus\.city, focus\.venue, focus\.action_label\]\.filter\(Boolean\)\.join\(' \| '\)/g, "[focus.city_label || focus.city, focus.venue, focus.action_label].filter(Boolean).join(' | ')")
+    .replace(/\[(?:focus\.city_label \|\| )?focus\.city, focus\.venue, focus\.action_label\]\.filter\(Boolean\)\.join\(' \| '\)/g, "[focus.city_label || focus.city, focus.venue].filter(Boolean).map(function (part) { return '\\u2068' + part + '\\u2069'; }).join(' · ')")
     .replace(/\(signals\.actionable \|\| 0\) \+ ' أولوية قابلة للتصرف \| ' \+ \(signals\.live_schedule_ready \|\| 0\) \+ ' جدول حي جاهز \| ' \+ \(liveUpdates\.urgent \|\| 0\) \+ ' تحديث مهم'/g, "(signals.events || 0) + ' فعالية في المنصة | ' + (signals.upcoming || 0) + ' قادمة | ' + (signals.ongoing_programs || 0) + ' برامج جارية | ' + (signals.live_schedule_ready || 0) + ' جدول حي جاهز'")
     .replace(/let screenData = fallbackToday;\n/, `let screenData = fallbackToday;\n${screenEventModeScript}\n`)
-    .replace(/function renderQueueItem\(event\) \{[\s\S]*?\n    \}\n\n    function render\(data\) \{/, `${screenQueueRendererScript}\n\n    function render(data) {`)
+    .replace(/(?:function isolateBidi\(part\) \{[\s\S]*?\n\s*\}\n\s*)?function renderQueueItem\(event\) \{[\s\S]*?\n\s*\}\n\s*function render\(data\) \{/, `${screenQueueRendererScript}\n\n    function render(data) {`)
     .replace(/controls\.clock\.textContent = formatClock\(now\);/, `controls.clock.textContent = formatClock(now);
       document.body.dataset.screenMode = data.mode || 'platform';
       const screenSideTitle = document.querySelector('.screen .side h2');
@@ -8104,6 +8308,18 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         ? (data.screen_summary || ((signals.live_schedule_ready || 0) + ' فقرات | ' + (signals.upcoming || 0) + ' قادمة'))
         : (signals.events || 0) + ' فعالية في المنصة | ' + (signals.upcoming || 0) + ' قادمة | ' + (signals.ongoing_programs || 0) + ' برامج جارية | ' + (signals.live_schedule_ready || 0) + ' جدول حي جاهز';`)
     .replace(/async function refresh\(\) \{[\s\S]*?\n[ \t]*\}\n(?:[ \t]*\n)*[ \t]*refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
+  // Decorative only: do not attach the scene browsing runtime to the kiosk.
+  const kioskScene = `<!--scene-kiosk:start--><script>try{if(localStorage.getItem('eventlive-scene-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/assets/scene/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/scene/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/scene/readex-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/scene/scene.css">
+<link rel="stylesheet" href="/assets/scene/utility.css"><!--scene-kiosk:end-->`;
+  next = next
+    .replace(/[ \t]*<!--scene-kiosk:start-->[\s\S]*?<!--scene-kiosk:end-->\s*/g, '')
+    .replace(/(<html\b[^>]*)(>)/i, (match, attrs) =>
+      /\sdata-scene=/.test(attrs) ? match : `${attrs} data-scene="kiosk" data-theme="dark">`)
+    .replace(/<\/head>/i, `  ${kioskScene}\n</head>`);
   if (next !== html) fs.writeFileSync(screenPath, next, 'utf8');
   return next !== html;
 }
@@ -8248,7 +8464,10 @@ self.addEventListener('fetch', (event) => {
   const pathname = '/' + relativePath;
   const english = pathname.startsWith('/en/') || pathname === '/en';
   const isNavigationRequest = event.request.mode === 'navigate' || event.request.headers.get('Accept')?.includes('text/html');
-  if (eventDownload(relativePath)) {
+  // The deferred search index is versioned by the site build, like the
+  // homepage itself. Follow the download policy: prefer a fresh response,
+  // retain an offline fallback, and never cache an HTML error as JSON.
+  if (eventDownload(relativePath) || /^(?:en\/)?home-search\.json$/.test(relativePath)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
@@ -8963,6 +9182,14 @@ function decorateBrandHtml(html, filePath) {
   if (path.dirname(filePath) === eventsDir && next.includes('<body class="event-detail">')) {
     const row = sceneBySlug.get(path.basename(filePath, '.html').normalize('NFC'));
     if (row) return attachScene(next, projectScene(row), 'detail', { now: Date.parse(buildAt) });
+  }
+  // The dynamic program keeps its existing runtime and links, but uses the
+  // visitor shell and a stylesheet scoped to its schedule controls.
+  if (path.basename(filePath) === 'event.html' && !isOwnerOnlyPage(filePath) &&
+      !/http-equiv="refresh"/i.test(next) && /<header class="site-head"/.test(next)) {
+    const style = '<link rel="stylesheet" href="/assets/scene/program.css" data-scene-program>';
+    return attachScene(next.replace(style, ''), null, 'page')
+      .replace(/<\/head>/i, () => style + '</head>');
   }
   // Every other visitor template shares the scene chrome and tokens. Redirect
   // stubs, owner-only pages and full-screen display modes keep their own shell.

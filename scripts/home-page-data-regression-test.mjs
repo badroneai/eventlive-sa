@@ -91,7 +91,7 @@ function extractAssignedJson(variableName) {
 }
 
 const ticker = extractAssignedJson('ticker');
-const searchData = extractAssignedJson('searchData');
+const searchData = JSON.parse(fs.readFileSync(path.join(distDir, 'home-search.json'), 'utf8'));
 
 assert.equal(searchData.length, events.length, 'home search data must cover the full catalog');
 assert.equal(ticker.length, Math.min(120, upcoming.length), 'home ticker must be derived from upcoming events');
@@ -134,7 +134,7 @@ assert.equal(ongoingLinks.length, Math.min(5, upcoming.filter((event) => event.e
 const localePrefixes = ['', '/en'];
 const assets = new Map();
 for (const prefix of localePrefixes) {
-  for (const file of ['index.html', 'events.html', 'events-catalog.json']) {
+  for (const file of ['index.html', 'events.html', 'events-catalog.json', 'home-search.json']) {
     const route = `${prefix}/${file}`;
     assets.set(route, fs.readFileSync(path.join(distDir, route.slice(1))));
   }

@@ -309,7 +309,7 @@ html[data-scene=home] .sc-ph-extra{min-height:calc(260px + 46vw)}
 @media(scripting:enabled){html[data-scene=home] section.hero>.hero-in{display:none}}
 @media(scripting:none){html[data-scene=home] :is(.sc-lens-static,.sc-ph){display:none}}
 /* Shelves below the first screen are laid out and their images fetched on demand. */
-html[data-scene=home] main>:is(.h-section,.ongoing-strip,.trust-band):not(.sc-extra){content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* No content-visibility on home sections: iOS Safari keeps the line layout it measured before the web fonts swapped in, so Latin digits paint over Arabic words and the first word of a heading is pushed off screen (Badr, iPhone, 2026-12-21). */
 html[data-scene=home] :is(.ongoing-strip p,.ongoing-strip .om,.ongoing-strip small){color:var(--sc-sub)!important}
 html[data-scene=home] .trust-band :is(strong,span,p,a,small){color:var(--sc-ink)!important}
 html[data-scene=home] .trust-band :is(p,small){color:var(--sc-sub)!important}
