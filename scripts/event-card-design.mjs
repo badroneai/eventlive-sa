@@ -145,13 +145,16 @@ export function refineCatalogCards(html, clockHelpers) {
     if (input.indexOf(oldText)!==input.lastIndexOf(oldText)) throw new Error('Duplicate catalog card shell: ' + label);
     return input.replace(oldText,newText);
   }
-  let next = replaceOnce(replaceOnce(html,beforeRich,afterRich,'visitor badges'),beforeMetrics,afterMetrics,'visitor metrics');
+  // The v2 events page replaces this whole card template (scripts/events-page-redesign.mjs);
+  // once it is in place there is no legacy shell left to refine.
+  const cardV2 = html.includes('eventlive-card-v2 BEGIN');
+  let next = cardV2 ? html : replaceOnce(replaceOnce(html,beforeRich,afterRich,'visitor badges'),beforeMetrics,afterMetrics,'visitor metrics');
   const beforeCover = "<div class=\"meta\">' + escapeHTML(cityAr(event.city)) + ' | ' + cardDateHtml + '</div>";
   const afterCover = "<div class=\"meta\">' + escapeHTML(cityAr(event.city)) + ' | ' + cardDateHtml + (String(event.image_url || '').includes('/assets/event-covers/') ? '<span class=\"evc-cover-note\">' + 'غلاف توضيحي' + '</span>' : '') + '</div>";
-  next = replaceOnce(next,beforeCover,afterCover,'illustrative cover disclosure');
+  if (!cardV2) next = replaceOnce(next,beforeCover,afterCover,'illustrative cover disclosure');
   const beforeOrganizer = "(event.venue ? '<br /><span class=\"meta\">' + escapeHTML(event.venue) + '</span>' : '')";
   const afterOrganizer = "(event.venue && String(event.venue).trim() !== String(event.organizer || event.source_label || '').trim() ? '<br /><span class=\"meta\">' + escapeHTML(event.venue) + '</span>' : '')";
-  next = replaceOnce(next,beforeOrganizer,afterOrganizer,'duplicate organizer venue');
+  if (!cardV2) next = replaceOnce(next,beforeOrganizer,afterOrganizer,'duplicate organizer venue');
   if (!clockHelpers) return next;
   // The browse shell previously called a fallback collector clock "live".
   // Use the same published-clock helpers and 24 h bound as the site runtime.

@@ -156,6 +156,7 @@ fs.mkdirSync(coversDir, { recursive: true });
 const cityPlacesData = loadCityPlacesFile();
 const cityPlacesMap = cityPlacesBySlug(cityPlacesData);
 
+const { redesignEventsPage } = await import('./events-page-redesign.mjs');
 const { eventCardDesignCss, refineCatalogCards, isReviewedMismatchedCrop, coverIllustrationNote } = await import('./event-card-design.mjs');
 const brandVisual = '<span class="brand-word" aria-label="EventLive"><span class="brand-sr">EventLive</span><span aria-hidden="true">EventL<span class="live-i">ı</span>ve</span></span>';
 const brandCss = `<style id="eventlive-brand-pulse">
@@ -7715,20 +7716,23 @@ function patchEventsBrowsePage(events) {
     officialSessions += Number(event.official_sessions_count || 0);
   }
 
+  // The browse page's catalog JSON carries the RAW source category («exhibition», «football match»…),
+  // while the loop above keys only the events' own values. Map every taxonomy alias to its Arabic
+  // label too, so an Arabic card never shows a raw English category (#154 review, point G).
+  for (const definition of CATEGORY_TAXONOMY) {
+    for (const alias of [definition.key, ...(definition.aliases || [])]) {
+      const aliasKey = String(alias || '').trim().toLowerCase();
+      // Latin aliases only: an Arabic raw category already reads in Arabic, and an Arabic KEY would ship
+      // inside the English page's script (the localizer maps values, not keys; en-surface-sweep gate).
+      if (aliasKey && !/[\u0600-\u06FF]/.test(aliasKey) && !categoryMap[aliasKey]) categoryMap[aliasKey] = definition.label_ar;
+    }
+  }
+
   const sortedLinks = (links) => [...links.values()]
     .filter((item) => item.label && item.href)
     .sort((a, b) => a.label.localeCompare(b.label, 'ar'))
     .map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`)
     .join('');
-
-  const cityRow = `<div class="facet-row">
-        <strong>المدن</strong>
-        ${sortedLinks(cityLinks)}
-      </div>`;
-  const categoryRow = `<div class="facet-row">
-        <strong>التصنيفات</strong>
-        ${sortedLinks(categoryLinks)}
-      </div>`;
 
   let next = html
     .replace(/--live:#e5484d/g, '--live:#c4212b')
@@ -7740,10 +7744,6 @@ function patchEventsBrowsePage(events) {
     .replace(/<div class="label">(?:الجلسات المتاحة|الجلسات الرسمية)<\/div><div class="value">[^<]*<\/div>/, `<div class="label">الجلسات الرسمية</div><div class="value">${officialSessions}</div>`)
     .replace(/<div class="label">المدن<\/div><div class="value">[^<]*<\/div>/, `<div class="label">المدن</div><div class="value">${cityLinks.size}</div>`)
     .replace(/<div class="label">(?:جداول حية جاهزة|أجندات متعددة الجلسات)<\/div><div class="value">[^<]*<\/div>/, `<div class="label">أجندات متعددة الجلسات</div><div class="value">${events.filter((event) => event.agenda_ready).length}</div>`)
-    .replace(
-      /<div class="facet-row">\s*<strong>المدن<\/strong>[\s\S]*?<\/div>\s*<div class="facet-row">\s*<strong>التصنيفات<\/strong>[\s\S]*?<\/div>/,
-      `${cityRow}\n      ${categoryRow}`
-    )
     .replace(/const CITY_AR = \{[\s\S]*?\};/, `const CITY_AR = ${scriptValue(cityMap)};`)
     .replace(/const CATEGORY_AR = \{[\s\S]*?\};/, `const CATEGORY_AR = ${scriptValue(categoryMap)};`)
     .replace(
@@ -7785,7 +7785,7 @@ function patchEventsBrowsePage(events) {
     // time_precision is not exact that time is 12:00 ص / 3:00 ص — a clock this
     // site never had. The same false precision the detail pages were cleared of.
     const when = dateValue(event.starts_at)
-      ? new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(dateValue(event.starts_at))
+      ? new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(dateValue(event.starts_at))
       : '';
     const where = event.city_label || cityLabel(event.city);
     return `<article class="card"><div class="card-body"><h2 class="title"><a href="${escapeHtml(href)}" dir="auto">${escapeHtml(event.title)}</a></h2><div class="meta"><span class="chip">${escapeHtml(where)}</span>${when ? `<span class="chip">${escapeHtml(when)}</span>` : ''}</div></div></article>`;
@@ -7834,6 +7834,7 @@ function patchEventsBrowsePage(events) {
   next = enhanceHomeRuntime(next, events);
   next = hideOwnerOnlyPublicLinks(next);
   next = refineCatalogCards(next, clockPrecisionRuntimeScript());
+  next = redesignEventsPage(next, { cityLinks: sortedLinks(cityLinks), categoryLinks: sortedLinks(categoryLinks) });
   if (next !== html) fs.writeFileSync(eventsPath, next, 'utf8');
   return next !== html;
 }

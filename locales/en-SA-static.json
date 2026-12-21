@@ -354,7 +354,6 @@
   "هل تنشر EventLive من مصادر غير موثوقة؟": "Does EventLive publish from unverified sources?",
   "المصادر الاكتشافية تستخدم للبحث فقط، أما النشر العام فيتطلب مصدرًا رسميًا أو شريكًا أو جهة منظِمة.": "Discovery sources are used for research only. Public publication requires an official source, partner, or organizer.",
   "انتقل للمنصة الحية": "Open the live platform",
-  "تصفح كل الفعاليات": "Browse all events",
   "مسارات بحث مباشرة": "Direct discovery paths",
   "فعاليات السعودية اليوم": "Saudi events today",
   "فعاليات الرياض اليوم والقادمة": "Riyadh events today and upcoming",
@@ -965,5 +964,12 @@
   "انتقلت هذه الفعالية إلى": "This event has moved to",
   "صفحتها الحالية": "its current page",
   "انتقلت هذه الصفحة إلى": "This page has moved to",
-  "نسختها الحالية": "its current version"
+  "نسختها الحالية": "its current version",
+  "الترتيب": "Sort",
+  "تصفية": "Filters",
+  "إضافة إلى التقويم": "Add to calendar",
+  "اختر التاريخ": "Pick a date",
+  "التاريخ (بتوقيت الرياض)": "Date (Riyadh time)",
+  "إزالة من سجلي": "Remove from my list",
+  "يعرض": "Showing"
 }

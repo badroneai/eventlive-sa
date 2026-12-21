@@ -42,7 +42,7 @@ try {
 
   await page.getByRole('searchbox', { name: 'بحث الفعاليات' }).press('Enter');
   await page.waitForURL(/events\.html\?q=/);
-  await page.waitForFunction(() => document.querySelector('#eventSummary')?.textContent?.includes('نتيجة مطابقة'));
+  await page.waitForFunction(() => /\d+ فعالية/.test(document.querySelector('#eventSummary')?.textContent || ''));
 
   const assertCatalogOnlyKhobar = async (label) => {
     const cards = page.locator('#eventGrid article');
