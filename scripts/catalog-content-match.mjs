@@ -13,10 +13,15 @@
 //               as chrome and blocked a PR. Two reasons at once: the matcher
 //               did not know alt text, and its containment check skips titles
 //               under 12 characters — this event's title is "CCNP", four.
+//   2026-12-22  a VENUE name, «واجهة الرياض للمعارض والمؤتمرات», was read as
+//               chrome once a Riyadh day turned and that event entered the screen
+//               shell's embedded data. It stopped the check on every branch.
 //
-// Both were real catalog content, and both cost a red pipeline. Extracted here so
+// All were real catalog content, and each cost a red pipeline. Extracted here so
 // the rule can be tested against the exact strings that defeated it, without a
 // build.
+
+import { PUBLIC_VENUE_UNANNOUNCED } from './public-catalog-quality.mjs';
 
 // Word joiners and bidi controls carry no meaning for a text comparison and are
 // invisible to whoever is reading the failure. 15 catalog records were measured
@@ -39,8 +44,13 @@ export function buildCatalogContentMatcher(events = []) {
   // Longer free text — summaries and alt text — matched by prefix, because the
   // page may truncate what the catalog holds in full.
   const prose = new Set();
+  // Venue names, matched whole. The floor keeps short labels that are also page
+  // chrome («عن بعد») out, and a pending venue is our own placeholder, not a name.
+  const venues = new Set();
 
   for (const event of events) {
+    const venue = normalizeForMatch(event?.venue);
+    if (venue.length >= 12 && !event.public_venue_unannounced && venue !== PUBLIC_VENUE_UNANNOUNCED.ar) venues.add(venue);
     for (const field of ['file_slug', 'id']) {
       if (event?.[field]) slugParts.push(String(event[field]));
     }
@@ -58,7 +68,7 @@ export function buildCatalogContentMatcher(events = []) {
   return function isCatalogContent(text) {
     const t = normalizeForMatch(text);
     if (!t) return false;
-    if (titles.has(t)) return true;
+    if (titles.has(t) || venues.has(t)) return true;
 
     for (const part of slugParts) {
       if (!part || part.length < 8) continue;

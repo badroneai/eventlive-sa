@@ -1,0 +1,219 @@
+{
+  "schema": "eventlive.heritage-official-review.v1",
+  "status": "review-only",
+  "source_read_date": "2026-12-21",
+  "rows": [
+    {
+      "key": "rijal-almaa",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6030/",
+      "match_id": "aseer-rijal-almaa",
+      "related_ids": []
+    },
+    {
+      "key": "jurash",
+      "status": "probable",
+      "source_url": "https://www.spa.gov.sa/w458620",
+      "match_id": "khamis-mushait-jarash-site",
+      "related_ids": []
+    },
+    {
+      "key": "al-ahsa-oasis",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/list/1563/",
+      "match_id": "al-ahsa-oasis",
+      "related_ids": []
+    },
+    {
+      "key": "zee-ain",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6031/",
+      "match_id": "al-baha-thee-ain",
+      "related_ids": []
+    },
+    {
+      "key": "qassim-heritage-visitor-center",
+      "status": "distinct",
+      "source_url": "https://www.alqassim.gov.sa/QassimTourism/DestinationDetails/91",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "farasan-islands",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6370/",
+      "match_id": "jazan-farasan-islands",
+      "related_ids": []
+    },
+    {
+      "key": "jazan-heritage-visitor-center",
+      "status": "distinct",
+      "source_url": "https://www.spa.gov.sa/N2381972",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "historic-jeddah",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/list/1361/",
+      "match_id": "jeddah-albalad-historic-jeddah",
+      "related_ids": []
+    },
+    {
+      "key": "hail-rock-art-serial-site",
+      "status": "distinct",
+      "source_url": "https://whc.unesco.org/en/list/1472/",
+      "match_id": null,
+      "related_ids": [
+        "hail-jabal-umm-sinman-rock-art"
+      ]
+    },
+    {
+      "key": "umm-sinman-visitor-center",
+      "status": "hold",
+      "source_url": "https://heritage.moc.gov.sa/en/Visitor-Center?id=8D0051D2301A43F9AE968C04BB133912",
+      "match_id": null,
+      "related_ids": [
+        "hail-jabal-umm-sinman-rock-art"
+      ]
+    },
+    {
+      "key": "faid-fort-visitor-center",
+      "status": "hold",
+      "source_url": "https://heritage.moc.gov.sa/en/Visitor-Center?id=EAFDC7BE81674BD88BB59B4DCE6D4702",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "hail-heritage-visitor-center",
+      "status": "distinct",
+      "source_url": "https://www.spa.gov.sa/N2510122",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "at-turaif",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/list/1329/",
+      "match_id": "diriyah-at-turaif",
+      "related_ids": []
+    },
+    {
+      "key": "masmak-fort",
+      "status": "exact",
+      "source_url": "https://www.spa.gov.sa/N2367553",
+      "match_id": "riyadh-masmak-fort",
+      "related_ids": []
+    },
+    {
+      "key": "saudi-national-museum",
+      "status": "exact",
+      "source_url": "https://www.visitsaudi.com/fr/riyadh/attractions/the-national-museum-of-saudi-arabia",
+      "match_id": "riyadh-national-museum",
+      "related_ids": []
+    },
+    {
+      "key": "munikh-castle-observatory",
+      "status": "hold",
+      "source_url": "https://heritage.moc.gov.sa/en/Visitor-Center?id=DA48DA00B96C42B1AE579AE92F570679",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "al-subaie-palace",
+      "status": "distinct",
+      "source_url": "https://www.spa.gov.sa/ar/172a2ddc28",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "al-rajajil-columns",
+      "status": "exact",
+      "source_url": "https://www.spa.gov.sa/N2291807",
+      "match_id": "sakaka-rajajil-columns",
+      "related_ids": []
+    },
+    {
+      "key": "sisera-site-visitor-center",
+      "status": "distinct",
+      "source_url": "https://www.spa.gov.sa/ar/w2744129",
+      "match_id": null,
+      "related_ids": [
+        "sakaka-zabal-castle"
+      ]
+    },
+    {
+      "key": "hegra",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/list/1293/",
+      "match_id": "alula-hegra",
+      "related_ids": []
+    },
+    {
+      "key": "alula-old-town",
+      "status": "exact",
+      "source_url": "https://www.experiencealula.com/en/places-to-go/alula-old-town",
+      "match_id": "alula-old-town",
+      "related_ids": []
+    },
+    {
+      "key": "elephant-rock",
+      "status": "exact",
+      "source_url": "https://www.experiencealula.com/en/places-to-go/elephant-rock",
+      "match_id": "alula-elephant-rock",
+      "related_ids": []
+    },
+    {
+      "key": "hejaz-railway-corridor",
+      "status": "distinct",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6026/",
+      "match_id": null,
+      "related_ids": [
+        "madinah-hijaz-railway-museum",
+        "tabuk-museum-hejaz-station"
+      ]
+    },
+    {
+      "key": "hima-cultural-area",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/list/1619/",
+      "match_id": "najran-hima-rock-art",
+      "related_ids": [],
+      "proposed_edit": {
+        "field": "official_link",
+        "old_source_url": "https://whc.unesco.org/en/list/1651/",
+        "new_source_url": "https://whc.unesco.org/en/list/1619/"
+      }
+    },
+    {
+      "key": "al-ukhdud",
+      "status": "exact",
+      "source_url": "https://www.spa.gov.sa/2348438",
+      "match_id": "najran-al-ukhdud",
+      "related_ids": []
+    },
+    {
+      "key": "al-faw-cultural-landscape",
+      "status": "distinct",
+      "source_url": "https://whc.unesco.org/en/list/1712/",
+      "match_id": null,
+      "related_ids": []
+    },
+    {
+      "key": "uruq-bani-maarid",
+      "status": "exact",
+      "source_url": "https://whc.unesco.org/en/list/1699/",
+      "match_id": "najran-uruq-bani-maarid",
+      "related_ids": []
+    },
+    {
+      "key": "yanbu-al-sour-district-visitor-center",
+      "status": "hold",
+      "source_url": "https://heritage.moc.gov.sa/en/Visitor-Center?id=854A790DED88492A89A41D4F7D7C845D",
+      "match_id": null,
+      "related_ids": [
+        "yanbu-historic-area"
+      ]
+    }
+  ]
+}
