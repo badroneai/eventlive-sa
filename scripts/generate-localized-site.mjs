@@ -1988,10 +1988,14 @@ function main() {
   translateCatalog();
   // Preserve the old inline search translation exactly: city exact-map first,
   // then the normal runtime literal translation (including linked route rules).
-  const homeSearch = JSON.parse(fs.readFileSync(path.join(distDir, 'home-search.json'), 'utf8'));
-  const mappedHomeSearch = homeSearch.map((row) => ({ ...row, c: exact[row.c] || row.c }));
-  fs.writeFileSync(path.join(enDir, 'home-search.json'),
-    rewriteRuntimeLiterals(JSON.stringify(mappedHomeSearch), 'index.html'));
+  // A minimal fixture dist (seo-clock, snippet-honesty) has no home-search.json.
+  const homeSearchPath = path.join(distDir, 'home-search.json');
+  if (fs.existsSync(homeSearchPath)) {
+    const homeSearch = JSON.parse(fs.readFileSync(homeSearchPath, 'utf8'));
+    const mappedHomeSearch = homeSearch.map((row) => ({ ...row, c: exact[row.c] || row.c }));
+    fs.writeFileSync(path.join(enDir, 'home-search.json'),
+      rewriteRuntimeLiterals(JSON.stringify(mappedHomeSearch), 'index.html'));
+  }
   copyTopLevelFeeds();
   writeEnglishManifest();
   localizeServiceWorker();

@@ -3613,12 +3613,13 @@ function writeEventRedirectStubs(moved = new Map()) {
 // Display-only: the records tagged «Saudi Arabia» and «Nationwide» are the same
 // audience (the whole kingdom). Listings and counts show ONE row; both city pages
 // keep their URLs (a published URL may not die, law 10). No data is edited.
-const NATIONWIDE_DISPLAY_SLUGS = new Set(['saudi-arabia', 'nationwide']);
+// (Self-contained functions: scripts/directory-time-precision-regression-test.mjs
+// evaluates them in isolation.)
 function displayCitySlug(slug) {
-  return NATIONWIDE_DISPLAY_SLUGS.has(slug) ? 'nationwide' : slug;
+  return slug === 'saudi-arabia' || slug === 'nationwide' ? 'nationwide' : slug;
 }
 function displayCityLabel(event) {
-  return NATIONWIDE_DISPLAY_SLUGS.has(citySlug(event.city)) ? cityLabel('Nationwide') : cityLabel(event.city);
+  return displayCitySlug(citySlug(event.city)) === 'nationwide' ? cityLabel('Nationwide') : cityLabel(event.city);
 }
 
 function cityDirectoryRows(events) {
@@ -4589,7 +4590,7 @@ function buildSaudiEventsInsights(events = []) {
   const cities = groupEventCounts(
     active,
     (event) => displayCitySlug(event.city_slug || citySlug(event.city || '')),
-    (event) => (NATIONWIDE_DISPLAY_SLUGS.has(event.city_slug || citySlug(event.city || '')) ? cityLabel('Nationwide') : (event.city_label || cityLabel(event.city))),
+    (event) => (displayCitySlug(event.city_slug || citySlug(event.city || '')) === 'nationwide' ? cityLabel('Nationwide') : (event.city_label || cityLabel(event.city))),
     (event) => `./cities/${displayCitySlug(event.city_slug || citySlug(event.city || ''))}.html`
   );
   const categories = groupEventCounts(
@@ -7869,6 +7870,11 @@ function patchScreenPage() {
   const screenFitCss = `<style id="eventlive-screen-fit">
 /* Hall signage on the Scene tokens (scene.css): dark surface, SCManrope/SCAlex,
    Latin digits. 1920x1080 is the design size; the same markup stacks on a phone. */
+/* The kiosk renders its content from script: a late font swap would move the whole
+   stage (measured CLS 0.23), so these three faces are preloaded and never swapped in late. */
+@font-face{font-family:SCManrope;src:url(/assets/scene/manrope-latin.woff2) format('woff2');font-weight:200 800;font-display:optional}
+@font-face{font-family:SCReadex;src:url(/assets/scene/readex-pro.woff2) format('woff2');font-weight:200 700;font-display:optional}
+@font-face{font-family:SCAlex;src:url(/assets/scene/alexandria.woff2) format('woff2');font-weight:200 900;font-display:optional}
 html, body { width:100%; height:100%; overflow:hidden; }
 body > .site-head { display:none !important; }
 body { line-height:1.45; font-family:var(--sc-font); }
@@ -8002,7 +8008,9 @@ html[data-scene] .screen .topbar {
   background:none; color:var(--sc-sub); font-size:clamp(11px,.95vw,16px);
 }
 .screen .footer-links { display:flex; gap:16px; margin:0; }
-.screen .footer-links a { color:var(--sc-sub); text-decoration:none; }
+/* brandCss paints .footer / .primary with !important for the light pages; the kiosk is on Scene tokens. */
+.screen .footer, .screen .footer span, .screen .footer-links a { color:var(--sc-sub) !important; text-decoration:none; }
+.screen .actions a.primary { background:var(--sc-lime) !important; border-color:var(--sc-lime) !important; color:#141617 !important; }
 @media (max-height: 820px) {
   .screen .stage { padding-block:10px; }
   .screen .side { grid-template-rows:auto minmax(0, 1fr); }
@@ -8012,11 +8020,14 @@ html[data-scene] .screen .topbar {
 }
 @media (max-width: 760px) {
   html, body { overflow:auto; height:auto; }
-  .screen { height:auto; min-height:100vh; max-height:none; overflow:visible; grid-template-rows:auto auto auto; }
+  /* The stage is filled from script after first paint: reserve the focus block so the
+     queue and footer do not move when it arrives. */
+  .screen { height:auto; min-height:100vh; min-height:100dvh; max-height:none; overflow:visible; grid-template-rows:auto 1fr auto; }
   html[data-scene] .screen .topbar { padding:10px 16px !important; }
   .screen .clock { font-size:28px; }
   .screen .stage { display:flex; flex-direction:column; height:auto; overflow:visible; gap:12px; padding:12px 16px; }
-  .screen .focus { padding:20px; border-radius:20px; gap:10px; }
+  .screen .focus { padding:20px; border-radius:20px; gap:10px; min-height:400px; justify-content:flex-start; }
+  .screen .side { min-height:320px; }
   .screen .focus h1 { font-size:28px; line-height:1.25; }
   .screen .focus-meta { font-size:15px; }
   .screen .countdown { font-size:36px; }
@@ -8294,6 +8305,9 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
     .replace(/async function refresh\(\) \{[\s\S]*?\n[ \t]*\}\n(?:[ \t]*\n)*[ \t]*refresh\(\);/, `${screenRefreshScript}\n\n    refresh();`);
   // Decorative only: do not attach the scene browsing runtime to the kiosk.
   const kioskScene = `<!--scene-kiosk:start--><script>try{if(localStorage.getItem('eventlive-scene-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/assets/scene/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/scene/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/scene/readex-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/scene/scene.css">
 <link rel="stylesheet" href="/assets/scene/utility.css"><!--scene-kiosk:end-->`;
   next = next
