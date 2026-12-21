@@ -1,6 +1,6 @@
 # MDLBEAST Enrichment Report
 
-- generated_at: 2026-12-20T23:13:15.947Z
+- generated_at: 2026-12-21T09:12:41.279Z
 - targets: 6
 - candidates: 2
 - enriched: 3
@@ -12,8 +12,8 @@
 ## Enriched
 
 - MDLBEAST Radio MixTape - official-next-data - image=yes - features=6
-- Unstable - official-next-data - image=yes - features=7
 - Beast House - official-next-data - image=yes - features=7
+- Unstable - official-next-data - image=yes - features=7
 
 ## Failures (previous outline preserved; new rows use calendar fallback)
 

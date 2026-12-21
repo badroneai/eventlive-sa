@@ -1,8 +1,8 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-20T23:26:58.092Z",
-  "pages_scanned": 2299,
-  "pages_with_arabic": 436,
+  "generated_at": "2026-12-21T09:26:55.321Z",
+  "pages_scanned": 2300,
+  "pages_with_arabic": 438,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
@@ -14,11 +14,11 @@
     },
     {
       "text": "../assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 45,
+      "pages": 46,
       "example": "events/event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال.html",
       "script": true
     }
   ],
   "recurring_total": 2,
-  "content_prose_lines": 1921
+  "content_prose_lines": 1937
 }

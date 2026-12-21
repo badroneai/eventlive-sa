@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T22:48:24.223Z",
+  "generated_at": "2026-12-21T09:03:56.741Z",
   "source_registry": "data/source_registry.json",
   "collection_report": "reports/source-collection-report.json",
   "output_dir": "data/raw/browser-probes",
@@ -7,18 +7,18 @@
     "selected_ids": [],
     "scope": "priority",
     "limit": 8,
-    "probed_this_run": 8,
-    "fresh_results_available": 8,
+    "probed_this_run": 3,
+    "fresh_results_available": 11,
     "wait_ms": 4500,
     "timeout_ms": 30000,
     "failure_cooldown_hours": 72
   },
   "methodology": "Browser-level probe inspired by cafe platform work: classify fetchability, hydration payloads, network APIs, structured HTML, rendered DOM, and policy-protected lanes before writing extractors.",
   "totals": {
-    "probed": 8,
+    "probed": 11,
     "browser_network_api": 1,
     "browser_hydration_payload": 0,
-    "rendered_html_candidates": 1,
+    "rendered_html_candidates": 3,
     "blocked_or_protected": 0,
     "policy_skipped": 0
   },
@@ -199,6 +199,100 @@
       ]
     },
     {
+      "id": "dhahran-expo-calendar",
+      "probed_at": "2026-12-21T09:04:11.380Z",
+      "name": "Dhahran Expo Calendar",
+      "priority": 22,
+      "url": "https://dhahranexpo.com.sa",
+      "final_url": "https://dhahranexpo.com.sa/",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 13443,
+      "classification": "rendered-html-candidates",
+      "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
+      "title": "Dhahran Expo",
+      "text_bytes": 5075,
+      "html_bytes": 496661,
+      "html_snapshot": "data/raw/browser-probes/dhahran-expo-calendar-2026-12-21T09-03-56-741Z.html",
+      "screenshot": "data/raw/browser-probes/dhahran-expo-calendar-2026-12-21T09-03-56-741Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [
+          "Event Date Organizer 1 Offer Home Expo 8 -11 Jan Saudi Aramco 2 Music Concert 29 Jan CreativeXP 3 Heavy Equipment Connect 2 – 4",
+          "any 5 Hala February Shopping Exhibition 6 – 15 February Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibition",
+          "2 Jun CreativeXP 11 Jewels of the World 23- 26 Jun MPP-ME LLC 12 Music Concert 3 July Creative XP 13 Music Concert 17 July Creativ",
+          "tute 17 Crafts & Handicrafts Exhibition 1 – 4 Sep Sharqia Chamber 18 Arabian and International Industries Exhibition 2 – 11 Sep I",
+          "nical Conference & Expo - STATEC Arabia 8 – 10 Sep Aldrich Int’l LLC 20 Music Concert 18 Sep Creative XP 21 The Egyptian Products",
+          "Exhibition 21 - 30 Sep Al-Baraa Muhammed Bin Abdullah Al-Duaij Establishment for Organizing Exhibition",
+          "s & Conferences 22 Wadaef Exhibition 27 – 29 Sep Sharqia Chamber 23 Rotating Equipment Event 28 -30 Sept. Aldrich Int’l LLC 24 P",
+          "rivate Event 7-8 Oct. Ashraq Development Company 25 Consumer Trade Fair 2-9 Dec Al-Baraa Muhammed Bi"
+        ],
+        "event_like_links": [
+          {
+            "text": "List of 2026 Events",
+            "href": "https://dhahranexpo.com.sa/#9"
+          },
+          {
+            "text": "List of 2025 Events",
+            "href": "https://dhahranexpo.com.sa/#8"
+          },
+          {
+            "text": "List of 2024 Events",
+            "href": "https://dhahranexpo.com.sa/#6"
+          },
+          {
+            "text": "List of 2023 Events",
+            "href": "https://dhahranexpo.com.sa/#5"
+          },
+          {
+            "text": "List of 2022 Events",
+            "href": "https://dhahranexpo.com.sa/#4"
+          },
+          {
+            "text": "List of 2021 Events",
+            "href": "https://dhahranexpo.com.sa/#3"
+          },
+          {
+            "text": "List of 2020 Events",
+            "href": "https://dhahranexpo.com.sa/#1"
+          },
+          {
+            "text": "List of 2019 Events",
+            "href": "https://dhahranexpo.com.sa/#2"
+          },
+          {
+            "text": "Workshops",
+            "href": "https://dhahranexpo.com.sa/venue-facilities-wokshops.aspx"
+          },
+          {
+            "text": "",
+            "href": "https://dhahranexpo.com.sa/venue-facilities-concourse.aspx"
+          },
+          {
+            "text": "Concourse",
+            "href": "https://dhahranexpo.com.sa/venue-facilities-concourse.aspx"
+          },
+          {
+            "text": "Organize Event",
+            "href": "https://dhahranexpo.com.sa/inquiry.aspx"
+          }
+        ]
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 0,
+      "network_endpoints": [],
+      "network_sample": []
+    },
+    {
       "id": "saudi-pro-league-fixtures",
       "probed_at": "2026-12-20T22:55:26.679Z",
       "name": "Saudi Pro League Fixtures",
@@ -299,6 +393,42 @@
       "html_bytes": 0,
       "html_snapshot": "data/raw/browser-probes/moc-cultural-subportals-2026-12-20T22-48-24-223Z.html",
       "screenshot": "",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [],
+        "event_like_links": []
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 0,
+      "network_endpoints": [],
+      "network_sample": []
+    },
+    {
+      "id": "riyadh-city-events",
+      "probed_at": "2026-12-21T09:04:18.011Z",
+      "name": "Riyadh City Events",
+      "priority": 51,
+      "url": "https://riyadh.sa/en/events/all",
+      "final_url": "https://riyadh.sa/en/events/all",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 6585,
+      "classification": "rendered-text-review",
+      "next_action": "راجع الصفحة يدويًا وحدد هل هي مصدر أدلة أم صفحة تعريفية فقط.",
+      "title": "وجهتكم إلى الرياض تتجدّد",
+      "text_bytes": 402,
+      "html_bytes": 84099,
+      "html_snapshot": "data/raw/browser-probes/riyadh-city-events-2026-12-21T09-03-56-741Z.html",
+      "screenshot": "data/raw/browser-probes/riyadh-city-events-2026-12-21T09-03-56-741Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -423,6 +553,51 @@
             "href": "https://tc.qcc.org.sa/events?page=2"
           }
         ]
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 0,
+      "network_endpoints": [],
+      "network_sample": []
+    },
+    {
+      "id": "madinah-architecture-festival",
+      "probed_at": "2026-12-21T09:04:29.396Z",
+      "name": "Madinah International Architecture Festival",
+      "priority": 84,
+      "url": "https://mdc.almunawarah.sa/",
+      "final_url": "https://mdc.almunawarah.sa/",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 11345,
+      "classification": "rendered-html-candidates",
+      "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
+      "title": "Madinah International Architecture Festival 2026",
+      "text_bytes": 15363,
+      "html_bytes": 91494,
+      "html_snapshot": "data/raw/browser-probes/madinah-architecture-festival-2026-12-21T09-03-56-741Z.html",
+      "screenshot": "data/raw/browser-probes/madinah-architecture-festival-2026-12-21T09-03-56-741Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [
+          "SITE Jabal Umm Nuthaylah FESTIVAL DATE 10 December 2026 TOTAL PRIZE POOL USD 430,000 TEAMS SELECTED 8 Global Teams VIEW STATUS EXPLORE",
+          "STAGE 01 Application Applications open 7 July 2026. Teams submit portfolio, CVs, methodology statement and motivation letter via t",
+          "portal. تقديم الطلبات تُفتح الطلبات في 7 يوليو 2026. يقدم كل فريق ملفه الإبداعي وسيره الذاتية وبيانه المنهجي وخطاب الدوافع عبر بواب",
+          "لمسابقة الإلكترونية. 6 Weeks · 7 Jul to 20 Aug 2026 2 STAGE 02 Verification & Selection Credential checks follow. The eight selecte",
+          "وتبدأ العمل فورًا. 3 Weeks · 20 Aug to 14 Sep 2026 3 STAGE 03 Design Submission All 8 teams work on a full, integrated design prop",
+          ",000 دولار أمريكي. 10 Weeks · 14 Sep to 23 Nov 2026 4 STAGE 04 Jury Evaluation The jury evaluates all 8 submissions. Each team pres",
+          "تيب أفضل ثلاثة فرق. 2 Weeks · 24 Nov to 7 Dec 2026 ★ STAGE 05: FINAL Madinah International Architecture Festival All 8 teams exhib",
+          "يُعلن عن الفائزين في حفل توزيع الجوائز. 10 December 2026 · Madinah FEES & PRIZES Prizes الرسوم والجوائز الجوائز 1ST PLACE, WINNER المركز"
+        ],
+        "event_like_links": []
       },
       "script_signals": {
         "next_data_scripts": 0,

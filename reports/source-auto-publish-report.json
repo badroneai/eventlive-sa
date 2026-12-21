@@ -1,35 +1,24 @@
 {
-  "published_at": "2026-12-20T23:09:36.186Z",
+  "published_at": "2026-12-21T09:08:26.807Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 254,
+  "candidates_seen": 255,
   "totals": {
-    "candidates_seen": 254,
-    "published": 33,
-    "linked_existing": 185,
+    "candidates_seen": 255,
+    "published": 2,
+    "linked_existing": 217,
     "blocked": 36,
     "duplicate_review_alerts": 4,
     "category_fallback_alerts": 0,
-    "reconciled": 218,
+    "reconciled": 219,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
   "category_fallback_alerts": [],
-  "duplicate_catalog_rows_removed": 2,
-  "duplicate_catalog_rows": [
-    {
-      "removed_event_id": "event-قصة-بقصة",
-      "kept_event_id": "event-qissa-bi-qissa-swap-a-story",
-      "reason": "action-url-semantic-match"
-    },
-    {
-      "removed_event_id": "event-ُجولة-األطفال-يف-الحِ-جر",
-      "kept_event_id": "event-hegra-childrens-tour",
-      "reason": "action-url-semantic-match"
-    }
-  ],
+  "duplicate_catalog_rows_removed": 0,
+  "duplicate_catalog_rows": [],
   "canonical_event_ids_remapped": 0,
   "canonical_event_id_remaps": [],
   "duplicate_review_alerts": [
@@ -108,169 +97,14 @@
   ],
   "published": [
     {
-      "candidate_id": "candidate-visit-saudi-seasons-hbqh-20261101-2a8ec1f5",
-      "event_id": "event-hbqh",
-      "title": "HBQH"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-food-experience-at-bayfront-20261112-4a3a2538",
-      "event_id": "event-food-experience-at-bayfront",
-      "title": "Food Experience at Bayfront"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-seasons-dana-bay-winter-20261112-dd549636",
-      "event_id": "event-dana-bay-winter",
-      "title": "Dana Bay Winter"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-seasons-live-show-at-salt-al-bahar-20261112-f5e55c14",
-      "event_id": "event-live-show-at-salt-al-bahar",
-      "title": "Live Show at Salt Al Bahar"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e",
       "event_id": "event-مكونات-البخور",
       "title": "مكونات البخور"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-ai-exhibition-20261201-323becb8",
-      "event_id": "event-ai-exhibition",
-      "title": "AI Exhibition"
-    },
-    {
-      "candidate_id": "candidate-hayy-jameel-events-jameel-library-december-community-programmes-20261201-723811c3",
-      "event_id": "event-jameel-library-december-community-programmes",
-      "title": "Jameel Library | December Community Programmes"
-    },
-    {
-      "candidate_id": "candidate-hayy-jameel-events-hayy-cinema-december-2026-20261201-e9191b91",
-      "event_id": "event-hayy-cinema-december-2026",
-      "title": "Hayy Cinema | December 2026"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-seasons-global-city-20261201-485710fc",
-      "event_id": "event-global-city",
-      "title": "Global City"
-    },
-    {
-      "candidate_id": "candidate-hayy-jameel-events-hayy-explorers-december-20261203-28e75e86",
-      "event_id": "event-hayy-explorers-december",
-      "title": "Hayy Explorers | December"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-new-years-celebration-at-la-brasserie-terrace-20261211-660f76cc",
-      "event_id": "event-new-years-celebration-at-la-brasserie-terrace",
-      "title": "New Year's Celebration at La Brasserie Terrace"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-طرق-و-استراتيجيات-تدريس-الطلبة-ذوي-اضطراب-طيف-التوحد-و-صعوبات-التعلم-20261216-28aae6e0",
-      "event_id": "event-طرق-و-استراتيجيات-تدريس-الطلبة-ذوي-اضطراب-طيف-التوحد-و-صعوبات-التعلم",
-      "title": "طرق و استراتيجيات تدريس الطلبة ذوي اضطراب طيف التوحد و صعوبات التعلم"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-winter-camp-register-your-child-today-20261220-6c60046a",
-      "event_id": "event-winter-camp-register-your-child-today",
-      "title": "Winter Camp – Register your child today"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-safaa-golf-club-winter-break-offer-20261221-bdb6e541",
-      "event_id": "event-safaa-golf-club-winter-break-offer",
-      "title": "Safaa Golf Club Winter Break Offer"
-    },
-    {
-      "candidate_id": "candidate-qassim-chamber-events-دورة-طرق-الاعتراض-على-الأحكام-20261221-9bd9f688",
-      "event_id": "event-دورة-طرق-الاعتراض-على-الأحكام",
-      "title": "دورة طرق الاعتراض على الأحكام"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال-20261221-7ff07c4c",
-      "event_id": "event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال",
-      "title": "أنا قدها: بين توقعات الآخرين وقدراتك خلال الاختبارات (مهارات التعامل مع الضغوط الاجتماعية وتعزيز الثقة بالقدرات)"
-    },
-    {
-      "candidate_id": "candidate-madinah-chamber-events-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية-20261221-06d993b9",
-      "event_id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
-      "title": "ورشة عمل: مكافحة جريمة الرشوة الأجنبية"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-roaming-kutubiya-20261224-b556aa25",
-      "event_id": "event-roaming-kutubiya",
-      "title": "Roaming Kutubiya"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-retro-musical-djs-20261228-3cade7db",
-      "event_id": "event-retro-musical-djs",
-      "title": "Retro Musical DJs"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-ramen-making-workshop-20261228-b6df1cfa",
-      "event_id": "event-ramen-making-workshop",
-      "title": "Ramen Making Workshop"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-steak-workshop-20261228-794d61ec",
-      "event_id": "event-steak-workshop",
-      "title": "Steak Workshop"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-pizza-workshop-20261228-7940139c",
-      "event_id": "event-pizza-workshop",
-      "title": "Pizza workshop"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-retro-burger-build-20261228-64e368ec",
-      "event_id": "event-retro-burger-build",
-      "title": "Retro Burger Build"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-seasons-20th-al-jouf-international-olive-festival-20270107-b6241465",
-      "event_id": "event-20th-al-jouf-international-olive-festival",
-      "title": "20th Al Jouf International Olive Festival"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-2027-kaust-community-badminton-singles-tournament-20270108-b2bbae7b",
-      "event_id": "event-2027-kaust-community-badminton-singles-tournament",
-      "title": "2027 KAUST Community Badminton Singles Tournament"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-candlelight-queen-vs-abba-20270115-19b3005d",
-      "event_id": "event-candlelight-queen-vs-abba",
-      "title": "Candlelight: Queen vs. ABBA"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-candlelight-the-best-of-fairuz-20270115-59898258",
-      "event_id": "event-candlelight-the-best-of-fairuz",
-      "title": "Candlelight: The Best of Fairuz"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-kausts-8th-annual-football-tournament-20270129-f171288c",
-      "event_id": "event-kausts-8th-annual-football-tournament",
-      "title": "KAUST’s 8th Annual Football Tournament"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-save-the-date-for-flavors-of-nations-2027-20270204-62d2265c",
-      "event_id": "event-save-the-date-for-flavors-of-nations-2027",
-      "title": "Save the date for Flavors of Nations 2027"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-future-food-systems-20270322-f0b4e716",
-      "event_id": "event-future-food-systems",
-      "title": "Future Food Systems"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-kaust-research-neuroscience-and-ai-symposium-2027-20270405-fa48e5f5",
-      "event_id": "event-kaust-research-neuroscience-and-ai-symposium-2027",
-      "title": "KAUST Research Neuroscience and AI Symposium 2027"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-advances-in-date-palm-biotechnology-20270426-993da1c5",
-      "event_id": "event-advances-in-date-palm-biotechnology",
-      "title": "Advances in Date Palm Biotechnology"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-kaust-rising-stars-in-ai-symposium-2027-20270510-81555501",
-      "event_id": "event-kaust-rising-stars-in-ai-symposium-2027",
-      "title": "KAUST Rising Stars in AI Symposium 2027"
+      "candidate_id": "candidate-umm-al-qura-events-قياس-الأداء-والتحسين-المستمر-20261222-ed0cfcd2",
+      "event_id": "event-قياس-الأداء-والتحسين-المستمر",
+      "title": "قياس الأداء والتحسين المستمر"
     }
   ],
   "linked_existing": [
@@ -671,6 +505,12 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-visit-saudi-seasons-hbqh-20261101-2a8ec1f5",
+      "event_id": "event-hbqh",
+      "title": "HBQH",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-seasons-the-little-farmer-20261101-6645360d",
       "event_id": "event-the-little-farmer",
       "title": "The Little Farmer",
@@ -686,7 +526,7 @@
       "candidate_id": "candidate-visit-saudi-seasons-the-groves-20261108-b7362f59",
       "event_id": "event-the-groves",
       "title": "The Groves",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-seasons-palms-village-in-al-ahsa-20261111-4f5a1576",
@@ -695,15 +535,33 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-visit-saudi-calendar-food-experience-at-bayfront-20261112-4a3a2538",
+      "event_id": "event-food-experience-at-bayfront",
+      "title": "Food Experience at Bayfront",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-seasons-dana-bay-winter-20261112-dd549636",
+      "event_id": "event-dana-bay-winter",
+      "title": "Dana Bay Winter",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-seasons-al-shubaily-grand-mall-winter-20261112-3cd56aae",
       "event_id": "event-dana-bay-winter",
       "title": "Al Shubaily Grand Mall Winter",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-ithra-events-printing-house-20261112-e56f4f89",
       "event_id": "event-printing-house",
       "title": "Printing House",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-seasons-live-show-at-salt-al-bahar-20261112-f5e55c14",
+      "event_id": "event-live-show-at-salt-al-bahar",
+      "title": "Live Show at Salt Al Bahar",
       "reason": "already linked to catalog event"
     },
     {
@@ -851,6 +709,24 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-visit-saudi-calendar-ai-exhibition-20261201-323becb8",
+      "event_id": "event-ai-exhibition",
+      "title": "AI Exhibition",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-jameel-library-december-community-programmes-20261201-723811c3",
+      "event_id": "event-jameel-library-december-community-programmes",
+      "title": "Jameel Library | December Community Programmes",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-hayy-cinema-december-2026-20261201-e9191b91",
+      "event_id": "event-hayy-cinema-december-2026",
+      "title": "Hayy Cinema | December 2026",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-ithra-events-on-this-carpet-20261201-2972e041",
       "event_id": "event-on-this-carpet",
       "title": "On This Carpet",
@@ -866,6 +742,12 @@
       "candidate_id": "candidate-ithra-events-marine-missions-20261201-5739b78e",
       "event_id": "event-marine-missions",
       "title": "Marine Missions",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-seasons-global-city-20261201-485710fc",
+      "event_id": "event-global-city",
+      "title": "Global City",
       "reason": "already linked to catalog event"
     },
     {
@@ -902,6 +784,12 @@
       "candidate_id": "candidate-ithra-events-ithras-kids-community-20261202-5aadcf19",
       "event_id": "event-ithras-kids-community",
       "title": "Ithra’s Kids Community",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-hayy-explorers-december-20261203-28e75e86",
+      "event_id": "event-hayy-explorers-december",
+      "title": "Hayy Explorers | December",
       "reason": "already linked to catalog event"
     },
     {
@@ -983,6 +871,12 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-saudi-university-events-new-years-celebration-at-la-brasserie-terrace-20261211-660f76cc",
+      "event_id": "event-new-years-celebration-at-la-brasserie-terrace",
+      "title": "New Year's Celebration at La Brasserie Terrace",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-hayy-jameel-events-hayy-arts-made-with-your-magic-jeddah-20261205-fb5181fc",
       "event_id": "event-hayy-arts-made-with-your-magic-jeddah",
       "title": "Hayy Arts | Made With Your Magic - Jeddah",
@@ -998,6 +892,12 @@
       "candidate_id": "candidate-ithra-events-chess-hub-20261215-4919439a",
       "event_id": "event-chess-hub",
       "title": "Chess Hub",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-طرق-و-استراتيجيات-تدريس-الطلبة-ذوي-اضطراب-طيف-التوحد-و-صعوبات-التعلم-20261216-28aae6e0",
+      "event_id": "event-طرق-و-استراتيجيات-تدريس-الطلبة-ذوي-اضطراب-طيف-التوحد-و-صعوبات-التعلم",
+      "title": "طرق و استراتيجيات تدريس الطلبة ذوي اضطراب طيف التوحد و صعوبات التعلم",
       "reason": "already linked to catalog event"
     },
     {
@@ -1037,6 +937,12 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-saudi-university-events-winter-camp-register-your-child-today-20261220-6c60046a",
+      "event_id": "event-winter-camp-register-your-child-today",
+      "title": "Winter Camp – Register your child today",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-rfecc-whats-on-china-homelife-saudi-arabia-2026-20261220-f2ff78ec",
       "event_id": "event-china-homelife-saudi-arabia-2026",
       "title": "China Homelife Saudi Arabia 2026",
@@ -1055,6 +961,12 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-saudi-university-events-safaa-golf-club-winter-break-offer-20261221-bdb6e541",
+      "event_id": "event-safaa-golf-club-winter-break-offer",
+      "title": "Safaa Golf Club Winter Break Offer",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-calendar-saudi-falcon-cup-20261221-dd540f33",
       "event_id": "event-saudi-falcon-cup",
       "title": "Saudi Falcon Cup",
@@ -1070,13 +982,31 @@
       "candidate_id": "candidate-ithra-events-childrens-museum-story-time-20261221-ada8b9db",
       "event_id": "event-childrens-museum-story-time",
       "title": "Children's Museum Story Time",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-ithra-events-childrens-art-studio-20261221-2bf92d17",
       "event_id": "event-childrens-art-studio",
       "title": "Children's Art Studio",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-qassim-chamber-events-دورة-طرق-الاعتراض-على-الأحكام-20261221-9bd9f688",
+      "event_id": "event-دورة-طرق-الاعتراض-على-الأحكام",
+      "title": "دورة طرق الاعتراض على الأحكام",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال-20261221-7ff07c4c",
+      "event_id": "event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال",
+      "title": "أنا قدها: بين توقعات الآخرين وقدراتك خلال الاختبارات (مهارات التعامل مع الضغوط الاجتماعية وتعزيز الثقة بالقدرات)",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-madinah-chamber-events-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية-20261221-06d993b9",
+      "event_id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
+      "title": "ورشة عمل: مكافحة جريمة الرشوة الأجنبية",
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-الدويتو-20261222-4a38d19e",
@@ -1088,7 +1018,7 @@
       "candidate_id": "candidate-ithra-events-champions-challenge-20261222-92484ae4",
       "event_id": "event-champions-challenge",
       "title": "Champions' Challenge",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-فروستي-الند-20261223-4a38d19e",
@@ -1100,7 +1030,7 @@
       "candidate_id": "candidate-madinah-chamber-events-لقاء-اللجنة-الوطنية-لخدمة-ضيوف-الرحمن-التابعة-لاتحاد-الغرفة-السعودية-مع--20261223-3e03a16a",
       "event_id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
       "title": "لقاء: اللجنة الوطنية لخدمة ضيوف الرحمن التابعة لاتحاد الغرفة السعودية مع منتسبي القطاع",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-العمدة-20261224-4a38d19e",
@@ -1109,10 +1039,16 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-ithra-events-roaming-kutubiya-20261224-b556aa25",
+      "event_id": "event-roaming-kutubiya",
+      "title": "Roaming Kutubiya",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-mdlbeast-events-beast-house-20261224-83049a2a",
       "event_id": "event-beast-house",
       "title": "Beast House",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-قاعة-عطور-اإلرث-20261226-4a38d19e",
@@ -1139,6 +1075,36 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-ithra-events-retro-musical-djs-20261228-3cade7db",
+      "event_id": "event-retro-musical-djs",
+      "title": "Retro Musical DJs",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-ramen-making-workshop-20261228-b6df1cfa",
+      "event_id": "event-ramen-making-workshop",
+      "title": "Ramen Making Workshop",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-steak-workshop-20261228-794d61ec",
+      "event_id": "event-steak-workshop",
+      "title": "Steak Workshop",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-pizza-workshop-20261228-7940139c",
+      "event_id": "event-pizza-workshop",
+      "title": "Pizza workshop",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-retro-burger-build-20261228-64e368ec",
+      "event_id": "event-retro-burger-build",
+      "title": "Retro Burger Build",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-الديفا-20261231-4a38d19e",
       "event_id": "event-الديفا",
       "title": "الديفا",
@@ -1148,7 +1114,7 @@
       "candidate_id": "candidate-mdlbeast-events-unstable-20261231-5647df2e",
       "event_id": "event-unstable",
       "title": "Unstable",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-أمن-المعلومات-في-الجبيل-بالتعاون-مع-كليات-الفي-20261231-c4b0ec06",
@@ -1211,9 +1177,21 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-visit-saudi-seasons-20th-al-jouf-international-olive-festival-20270107-b6241465",
+      "event_id": "event-20th-al-jouf-international-olive-festival",
+      "title": "20th Al Jouf International Olive Festival",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-riyadh-city-events-afc-asian-cup-saudi-arabia-2027-tickets-20270107-7c0e1015",
       "event_id": "event-afc-asian-cup-saudi-arabia-2027-tickets",
       "title": "AFC Asian Cup Saudi Arabia 2027™ Tickets",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-saudi-university-events-2027-kaust-community-badminton-singles-tournament-20270108-b2bbae7b",
+      "event_id": "event-2027-kaust-community-badminton-singles-tournament",
+      "title": "2027 KAUST Community Badminton Singles Tournament",
       "reason": "already linked to catalog event"
     },
     {
@@ -1226,6 +1204,18 @@
       "candidate_id": "candidate-experience-alula-events-alula-arts-festival-20270115-3e7c4732",
       "event_id": "event-alula-arts-festival",
       "title": "AlUla Arts Festival",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-candlelight-queen-vs-abba-20270115-19b3005d",
+      "event_id": "event-candlelight-queen-vs-abba",
+      "title": "Candlelight: Queen vs. ABBA",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-candlelight-the-best-of-fairuz-20270115-59898258",
+      "event_id": "event-candlelight-the-best-of-fairuz",
+      "title": "Candlelight: The Best of Fairuz",
       "reason": "already linked to catalog event"
     },
     {
@@ -1247,9 +1237,21 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-saudi-university-events-kausts-8th-annual-football-tournament-20270129-f171288c",
+      "event_id": "event-kausts-8th-annual-football-tournament",
+      "title": "KAUST’s 8th Annual Football Tournament",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-riyadh-city-events-24th-erra-annual-conference-20270201-f9b3d5e8",
       "event_id": "event-24th-erra-annual-conference",
       "title": "24th ERRA Annual Conference",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-saudi-university-events-save-the-date-for-flavors-of-nations-2027-20270204-62d2265c",
+      "event_id": "event-save-the-date-for-flavors-of-nations-2027",
+      "title": "Save the date for Flavors of Nations 2027",
       "reason": "already linked to catalog event"
     },
     {
@@ -1277,6 +1279,12 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-saudi-university-events-future-food-systems-20270322-f0b4e716",
+      "event_id": "event-future-food-systems",
+      "title": "Future Food Systems",
+      "reason": "already linked to catalog event"
+    },
+    {
       "candidate_id": "candidate-riyadh-city-events-asian-indoor-and-martial-arts-games-20261213-84722493",
       "event_id": "event-asian-indoor-and-martial-arts-games",
       "title": "Asian Indoor and Martial Arts Games",
@@ -1292,6 +1300,12 @@
       "candidate_id": "candidate-rfecc-whats-on-natural-world-expo-20261212-2c5b7d62",
       "event_id": "event-natural-world-expo",
       "title": "Natural World Expo",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-saudi-university-events-kaust-research-neuroscience-and-ai-symposium-2027-20270405-fa48e5f5",
+      "event_id": "event-kaust-research-neuroscience-and-ai-symposium-2027",
+      "title": "KAUST Research Neuroscience and AI Symposium 2027",
       "reason": "already linked to catalog event"
     },
     {
@@ -1316,6 +1330,18 @@
       "candidate_id": "candidate-riyadh-city-events-cphi-middle-east-20261214-48db5517",
       "event_id": "event-cphi-middle-east",
       "title": "CPHI Middle East",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-saudi-university-events-advances-in-date-palm-biotechnology-20270426-993da1c5",
+      "event_id": "event-advances-in-date-palm-biotechnology",
+      "title": "Advances in Date Palm Biotechnology",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-saudi-university-events-kaust-rising-stars-in-ai-symposium-2027-20270510-81555501",
+      "event_id": "event-kaust-rising-stars-in-ai-symposium-2027",
+      "title": "KAUST Rising Stars in AI Symposium 2027",
       "reason": "already linked to catalog event"
     },
     {

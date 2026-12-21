@@ -1,44 +1,16 @@
 # EventLive Visit Saudi Image Identity Report
 
-- generated_at: 2026-12-20T23:09:42.941Z
-- pdf_crop_assignments: 50
+- generated_at: 2026-12-21T09:08:33.745Z
+- pdf_crop_assignments: 22
 - verified: 19
-- struck: 31
+- struck: 3
 - slots_seen_this_cycle: 31
 
 ## Struck (fell back to generated cover)
 
-- معرض قلب البحر (visit-saudi-summer-2026-p084-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 84 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- معرض في تتبّع ذكريات غامرة (visit-saudi-summer-2026-p060-bottom-right.png) - slot-vacated - no dated card currently occupies page 60 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- مسار المشي بين معالم الحِ جر الجيولوجية (visit-saudi-summer-2026-p023-bottom-right.png) - slot-vacated - no dated card currently occupies page 23 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- مسار المشي بين معالم الحِ جر الجيولوُجية (visit-saudi-summer-2026-p038-top-left.jpg) - slot-vacated - no dated card currently occupies page 38 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- من البلدة القديمة إىل الواحة – تجربة الكتشاف التراث (visit-saudi-summer-2026-p038-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 38 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
 - موسم سباقات ميدان فروسية األحساًء (visit-saudi-summer-2026-p058-top-right.jpg) - identity-mismatch - page 58 top-right is now "معرض نادي الصقور السعودي"
 - سوالف الحي (visit-saudi-summer-2026-p053-top-right.jpg) - identity-mismatch - page 53 top-right is now "هبقة"
 - دكة نخل (visit-saudi-summer-2026-p004-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 4 bottom-right of https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1
-- ُجُالا س يف الرياض (visit-saudi-summer-2026-p005-top-left.jpg) - slot-vacated - no dated card currently occupies page 5 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- سيرك فونتانا (visit-saudi-summer-2026-p005-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 5 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- دخول مسائي حصري إلى دادان (visit-saudi-summer-2026-p039-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 39 bottom-right of https://www.experiencealula.com/en/whats-on/dadan-discoveries-exclusive-evening-access
-- مهرُجان الجاز يف ُجدة (visit-saudi-summer-2026-p083-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 83 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- بـــاور سالب (visit-saudi-summer-2026-p004-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 4 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- زوفا بوكسينج 13 & 14 (visit-saudi-summer-2026-p005-top-right.jpg) - slot-vacated - no dated card currently occupies page 5 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- كشف أسرار الحِ جر: اآلثار وحياة القدماًء (visit-saudi-summer-2026-p040-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 40 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- برنس العالم (visit-saudi-summer-2026-p007-top-right.jpg) - slot-vacated - no dated card currently occupies page 7 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- معرض الرياض الدولي للكتاب (visit-saudi-summer-2026-p007-top-left.jpg) - slot-vacated - no dated card currently occupies page 7 top-left of https://spa.gov.sa/N2740271
-- معرض وِرث الختامي (visit-saudi-summer-2026-p007-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 7 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- كور يونيتي العال (visit-saudi-summer-2026-p040-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 40 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- برنامج اليوغا (visit-saudi-summer-2026-p041-top-right.jpg) - slot-vacated - no dated card currently occupies page 41 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- بطولة الفنون القتالية (visit-saudi-summer-2026-p054-top-left.jpg) - slot-vacated - no dated card currently occupies page 54 top-left of https://pflmma.com/mena-season/2026
-- سباق الشرقية الدولي 2026 (visit-saudi-summer-2026-p054-top-right.jpg) - slot-vacated - no dated card currently occupies page 54 top-right of https://runningrace.com.sa/ar/race-info/
-- سك عىل والدك (visit-saudi-summer-2026-p007-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 7 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- معرض ثقل الذكريات (visit-saudi-summer-2026-p008-top-right.jpg) - slot-vacated - no dated card currently occupies page 8 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- فعالية اليوم العالمي للغة العربية (visit-saudi-summer-2026-p008-top-left.jpg) - slot-vacated - no dated card currently occupies page 8 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- ترايثلون وادي عشار (visit-saudi-summer-2026-p041-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 41 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- بطولة إي بري فورموال إي 2027 (visit-saudi-summer-2026-p084-top-right.jpg) - slot-vacated - no dated card currently occupies page 84 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- نصف ماراثون العا (visit-saudi-summer-2026-p024-bottom-left.png) - slot-vacated - no dated card currently occupies page 24 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- نصف ماراثون العال (visit-saudi-summer-2026-p041-bottom-left.jpg) - slot-vacated - no dated card currently occupies page 41 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- مهرجان تمور الاحساء المصنعة (visit-saudi-summer-2026-p033-bottom-left.png) - slot-vacated - no dated card currently occupies page 33 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
-- مهرُجان تمور األحساًء المصنعة (visit-saudi-summer-2026-p058-bottom-right.jpg) - slot-vacated - no dated card currently occupies page 58 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf
 
 ## Verified
 

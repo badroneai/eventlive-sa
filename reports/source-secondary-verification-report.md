@@ -1,13 +1,13 @@
 # EventLive Source Secondary Verification Report
 
-- generated_at: 2026-12-20T23:09:36.007Z
-- candidates_seen: 254
-- candidates_considered: 74
+- generated_at: 2026-12-21T09:08:26.620Z
+- candidates_seen: 255
+- candidates_considered: 35
 - promoted: 0
 - official_evidence_promoted: 0
 - official_programs_promoted: 0
 - official_catalog_matches_promoted: 0
-- still_blocked: 74
+- still_blocked: 35
 
 ## Promoted
 
@@ -16,6 +16,6 @@
 
 ## Still Blocked Summary
 
-- not-secondary-verifiable: 44
+- not-secondary-verifiable: 5
 - needs-secondary-official-proof: 30
 

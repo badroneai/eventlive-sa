@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:15:04.124Z",
+  "generated_at": "2026-12-21T09:15:11.547Z",
   "max_duration_hours": 8,
   "totals": {
     "activated": 57,
@@ -484,15 +484,6 @@
       "session_type": "official-community-session"
     },
     {
-      "id": "event-beast-house",
-      "title": "Beast House",
-      "source_label": "MDLBEAST Events",
-      "starts_at": "2026-12-24T21:00:00+03:00",
-      "ends_at": "2026-12-25T03:00:00+03:00",
-      "duration_hours": 6,
-      "session_type": "official-entertainment-session"
-    },
-    {
       "id": "event-دورة-طرق-الاعتراض-على-الأحكام",
       "title": "دورة طرق الاعتراض على الأحكام",
       "source_label": "Qassim Chamber Events",
@@ -500,6 +491,15 @@
       "ends_at": "2026-12-21T18:00:00+03:00",
       "duration_hours": 2,
       "session_type": "official-business-workshop"
+    },
+    {
+      "id": "event-beast-house",
+      "title": "Beast House",
+      "source_label": "MDLBEAST Events",
+      "starts_at": "2026-12-24T21:00:00+03:00",
+      "ends_at": "2026-12-25T03:00:00+03:00",
+      "duration_hours": 6,
+      "session_type": "official-entertainment-session"
     },
     {
       "id": "event-2027-kaust-community-badminton-singles-tournament",
@@ -642,12 +642,6 @@
       "duration_hours": 48
     },
     {
-      "id": "event-unstable",
-      "title": "Unstable",
-      "source_label": "MDLBEAST Events",
-      "duration_hours": 24
-    },
-    {
       "id": "event-soundstorm-26",
       "title": "SOUNDSTORM 26",
       "source_label": "MDLBEAST Events",
@@ -676,6 +670,12 @@
       "title": "Safaa Golf Club Winter Break Offer",
       "source_label": "Saudi Universities and Technical Colleges",
       "duration_hours": 311.98
+    },
+    {
+      "id": "event-unstable",
+      "title": "Unstable",
+      "source_label": "MDLBEAST Events",
+      "duration_hours": 24
     },
     {
       "id": "event-kausts-8th-annual-football-tournament",

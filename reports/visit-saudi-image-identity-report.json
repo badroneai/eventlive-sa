@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:09:42.941Z",
+  "generated_at": "2026-12-21T09:08:33.745Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,47 +9,12 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 50,
+    "pdf_crop_assignments": 22,
     "verified": 19,
-    "struck": 31,
+    "struck": 3,
     "slots_seen_this_cycle": 31
   },
   "struck": [
-    {
-      "id": "event-معرض-قلب-البحر",
-      "title": "معرض قلب البحر",
-      "file": "visit-saudi-summer-2026-p084-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 84 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-معرض-في-تتبّع-ذكريات-غامرة",
-      "title": "معرض في تتبّع ذكريات غامرة",
-      "file": "visit-saudi-summer-2026-p060-bottom-right.png",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 60 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوجية",
-      "title": "مسار المشي بين معالم الحِ جر الجيولوجية",
-      "file": "visit-saudi-summer-2026-p023-bottom-right.png",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 23 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-مسار-المشي-بين-معالم-الحِ-جر-الجيولوُجية",
-      "title": "مسار المشي بين معالم الحِ جر الجيولوُجية",
-      "file": "visit-saudi-summer-2026-p038-top-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 38 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-من-البلدة-القديمة-إىل-الواحة-تجربة-الكتشاف-التراث",
-      "title": "من البلدة القديمة إىل الواحة – تجربة الكتشاف التراث",
-      "file": "visit-saudi-summer-2026-p038-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 38 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
     {
       "id": "event-موسم-سباقات-ميدان-فروسية-األحساًء",
       "title": "موسم سباقات ميدان فروسية األحساًء",
@@ -74,167 +39,6 @@
       "file": "visit-saudi-summer-2026-p004-bottom-right.jpg",
       "reason": "slot-vacated",
       "detail": "no dated card currently occupies page 4 bottom-right of https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1"
-    },
-    {
-      "id": "event-ُجُالا-س-يف-الرياض",
-      "title": "ُجُالا س يف الرياض",
-      "file": "visit-saudi-summer-2026-p005-top-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 5 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-سيرك-فونتانا",
-      "title": "سيرك فونتانا",
-      "file": "visit-saudi-summer-2026-p005-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 5 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-دخول-مسائي-حصري-إىل-دادان",
-      "title": "دخول مسائي حصري إلى دادان",
-      "file": "visit-saudi-summer-2026-p039-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 39 bottom-right of https://www.experiencealula.com/en/whats-on/dadan-discoveries-exclusive-evening-access"
-    },
-    {
-      "id": "event-مهرُجان-الجاز-يف-ُجدة",
-      "title": "مهرُجان الجاز يف ُجدة",
-      "file": "visit-saudi-summer-2026-p083-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 83 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-بـــاور-سالب",
-      "title": "بـــاور سالب",
-      "file": "visit-saudi-summer-2026-p004-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 4 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-زوفا-بوكسينج-13-14",
-      "title": "زوفا بوكسينج 13 & 14",
-      "file": "visit-saudi-summer-2026-p005-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 5 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-كشف-أسرار-الحِ-جر-اآلثار-وحياة-القدماًء",
-      "title": "كشف أسرار الحِ جر: اآلثار وحياة القدماًء",
-      "file": "visit-saudi-summer-2026-p040-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 40 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-برنس-العالم",
-      "title": "برنس العالم",
-      "file": "visit-saudi-summer-2026-p007-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 7 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-معرض-الرياض-الدولي-للكتاب",
-      "title": "معرض الرياض الدولي للكتاب",
-      "file": "visit-saudi-summer-2026-p007-top-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 7 top-left of https://spa.gov.sa/N2740271"
-    },
-    {
-      "id": "event-معرض-وِرث-الختامي",
-      "title": "معرض وِرث الختامي",
-      "file": "visit-saudi-summer-2026-p007-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 7 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-كور-يونيتي-العال",
-      "title": "كور يونيتي العال",
-      "file": "visit-saudi-summer-2026-p040-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 40 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-برنامج-اليوغا",
-      "title": "برنامج اليوغا",
-      "file": "visit-saudi-summer-2026-p041-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 41 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-بطولة-الفنون-القتالية",
-      "title": "بطولة الفنون القتالية",
-      "file": "visit-saudi-summer-2026-p054-top-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 54 top-left of https://pflmma.com/mena-season/2026"
-    },
-    {
-      "id": "event-سباق-ماراثون-الشرقية-الدولي",
-      "title": "سباق الشرقية الدولي 2026",
-      "file": "visit-saudi-summer-2026-p054-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 54 top-right of https://runningrace.com.sa/ar/race-info/"
-    },
-    {
-      "id": "event-سك-عىل-والدك",
-      "title": "سك عىل والدك",
-      "file": "visit-saudi-summer-2026-p007-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 7 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-معرض-ثقل-الذكريات",
-      "title": "معرض ثقل الذكريات",
-      "file": "visit-saudi-summer-2026-p008-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 8 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-فعالية-اليوم-العالمي-للغة-العربية",
-      "title": "فعالية اليوم العالمي للغة العربية",
-      "file": "visit-saudi-summer-2026-p008-top-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 8 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-ترايثلون-وادي-عشار",
-      "title": "ترايثلون وادي عشار",
-      "file": "visit-saudi-summer-2026-p041-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 41 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-بطولة-إي-بري-فورموال-إي-2027",
-      "title": "بطولة إي بري فورموال إي 2027",
-      "file": "visit-saudi-summer-2026-p084-top-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 84 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-نصف-ماراثون-العا",
-      "title": "نصف ماراثون العا",
-      "file": "visit-saudi-summer-2026-p024-bottom-left.png",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 24 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-نصف-ماراثون-العال",
-      "title": "نصف ماراثون العال",
-      "file": "visit-saudi-summer-2026-p041-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 41 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-مهرجان-تمور-الاحساء-المصنعة",
-      "title": "مهرجان تمور الاحساء المصنعة",
-      "file": "visit-saudi-summer-2026-p033-bottom-left.png",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 33 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
-    },
-    {
-      "id": "event-مهرُجان-تمور-األحساًء-المصنعة",
-      "title": "مهرُجان تمور األحساًء المصنعة",
-      "file": "visit-saudi-summer-2026-p058-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 58 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     }
   ],
   "verified": [

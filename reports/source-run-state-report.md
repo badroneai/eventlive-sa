@@ -1,6 +1,6 @@
 # EventLive Source Run State
 
-Generated at: 2026-12-20T23:21:12.924Z
+Generated at: 2026-12-21T09:21:15.149Z
 
 ## Operating Rule
 
@@ -9,11 +9,11 @@ Raw collection is not publication. Every source run preserves evidence, separate
 ## Totals
 
 - Sources: 88
-- Attempted this run: 48
-- Deferred by adaptive cadence: 0
-- Productive: 15
-- Zero-yield: 23
-- Collector errors: 7
+- Attempted this run: 13
+- Deferred by adaptive cadence: 35
+- Productive: 10
+- Zero-yield: 2
+- Collector errors: 0
 - Persistent collector errors: 7
 - Probe blocked: 1
 - Auto-publish eligible source lanes: 12
