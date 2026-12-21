@@ -2635,7 +2635,8 @@ function eventPracticalOutlineFactsHtml(outline = {}, registrationDeadline = '',
     // A fact that is the description (or sits inside it) is already shown once above.
     const fold = (text) => String(text || '').toLowerCase().replace(/[\s\u200c-\u200f\u202a-\u202e\u2066-\u2069.,;:!?،؛\-–—"'«»()]+/g, '');
     const folded = fold(value);
-    return !(folded && shownDescription && fold(shownDescription).includes(folded));
+    // Very short values (under 8 folded characters) are kept: a containment test on them is too weak.
+    return !(folded && folded.length >= 8 && shownDescription && fold(shownDescription).includes(folded));
   });
   if (!facts.length) return '';
   return `<dl class="attendance-facts practical-facts">${facts.map(([label, value]) => `<div class="attendance-fact practical-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`;
@@ -2881,7 +2882,8 @@ function renderEventDetail(event) {
   ].map(([label, items]) => [label, (Array.isArray(items) ? items : []).filter((item) => {
     const folded = programFold(item);
     if (!folded || seenOutlineItems.has(folded) || hollowOutlineItem(item)) return false;
-    if (foldedDescription && foldedDescription.includes(folded)) return false;
+    // Very short items (under 8 folded characters, e.g. «مجانًا») are kept: containment would be too weak a test.
+    if (folded.length >= 8 && foldedDescription && foldedDescription.includes(folded)) return false;
     seenOutlineItems.add(folded);
     return true;
   })]).filter(([, items]) => items.length);
@@ -7870,11 +7872,9 @@ function patchScreenPage() {
   const screenFitCss = `<style id="eventlive-screen-fit">
 /* Hall signage on the Scene tokens (scene.css): dark surface, SCManrope/SCAlex,
    Latin digits. 1920x1080 is the design size; the same markup stacks on a phone. */
-/* The kiosk renders its content from script: a late font swap would move the whole
-   stage (measured CLS 0.23), so these three faces are preloaded and never swapped in late. */
-@font-face{font-family:SCManrope;src:url(/assets/scene/manrope-latin.woff2) format('woff2');font-weight:200 800;font-display:optional}
-@font-face{font-family:SCReadex;src:url(/assets/scene/readex-pro.woff2) format('woff2');font-weight:200 700;font-display:optional}
-@font-face{font-family:SCAlex;src:url(/assets/scene/alexandria.woff2) format('woff2');font-weight:200 900;font-display:optional}
+/* The kiosk renders its content from script: the three Scene faces are preloaded
+   (link rel=preload) and the focus block reserves its height, which holds CLS low.
+   The faces themselves come from scene.css (font-display:swap). */
 html, body { width:100%; height:100%; overflow:hidden; }
 body > .site-head { display:none !important; }
 body { line-height:1.45; font-family:var(--sc-font); }
@@ -8223,10 +8223,15 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         }
       };
     }`;
-  const screenQueueRendererScript = String.raw`function renderQueueItem(event) {
+  const screenQueueRendererScript = String.raw`function isolateBidi(part) {
+      // FSI..PDI: each segment keeps its own direction, so a Latin date or venue never splits an Arabic run.
+      return '\u2068' + part + '\u2069';
+    }
+
+    function renderQueueItem(event) {
       const meta = event.kind === 'session'
-        ? [formatDate(event.starts_at), event.room || event.venue, event.track].filter(Boolean).join(' | ')
-        : [event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).join(' | ');
+        ? [formatDate(event.starts_at), event.room || event.venue, event.track].filter(Boolean).map(isolateBidi).join(' | ')
+        : [event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).map(isolateBidi).join(' | ');
       return '<article class="queue-item">' +
         '<span class="chip ' + escapeHTML(event.status || '') + '">' + escapeHTML(event.status_label || event.action_label || 'أولوية') + '</span>' +
         '<strong>' + escapeHTML(event.title) + '</strong>' +
@@ -8272,10 +8277,10 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
     .replace(/<a href="\.\/today\.json">ملف الآن JSON<\/a>/g, '')
     .replace(/<a href="\.\/events\.json">[^<]*<\/a>/g, '')
     .replace(/\[event\.city, event\.venue, formatDate\(event\.starts_at\)\]\.filter\(Boolean\)\.join\(' \| '\)/g, "[event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).join(' | ')")
-    .replace(/\[(?:focus\.city_label \|\| )?focus\.city, focus\.venue, focus\.action_label\]\.filter\(Boolean\)\.join\(' \| '\)/g, "[focus.city_label || focus.city, focus.venue].filter(Boolean).join(' · ')")
+    .replace(/\[(?:focus\.city_label \|\| )?focus\.city, focus\.venue, focus\.action_label\]\.filter\(Boolean\)\.join\(' \| '\)/g, "[focus.city_label || focus.city, focus.venue].filter(Boolean).map(function (part) { return '\\u2068' + part + '\\u2069'; }).join(' · ')")
     .replace(/\(signals\.actionable \|\| 0\) \+ ' أولوية قابلة للتصرف \| ' \+ \(signals\.live_schedule_ready \|\| 0\) \+ ' جدول حي جاهز \| ' \+ \(liveUpdates\.urgent \|\| 0\) \+ ' تحديث مهم'/g, "(signals.events || 0) + ' فعالية في المنصة | ' + (signals.upcoming || 0) + ' قادمة | ' + (signals.ongoing_programs || 0) + ' برامج جارية | ' + (signals.live_schedule_ready || 0) + ' جدول حي جاهز'")
     .replace(/let screenData = fallbackToday;\n/, `let screenData = fallbackToday;\n${screenEventModeScript}\n`)
-    .replace(/function renderQueueItem\(event\) \{[\s\S]*?\n    \}\n\n    function render\(data\) \{/, `${screenQueueRendererScript}\n\n    function render(data) {`)
+    .replace(/(?:function isolateBidi\(part\) \{[\s\S]*?\n\s*\}\n\s*)?function renderQueueItem\(event\) \{[\s\S]*?\n\s*\}\n\s*function render\(data\) \{/, `${screenQueueRendererScript}\n\n    function render(data) {`)
     .replace(/controls\.clock\.textContent = formatClock\(now\);/, `controls.clock.textContent = formatClock(now);
       document.body.dataset.screenMode = data.mode || 'platform';
       const screenSideTitle = document.querySelector('.screen .side h2');

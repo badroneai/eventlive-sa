@@ -192,7 +192,9 @@ html[data-scene="detail"] .event-detail {
   .scd-ready .event-detail .event-hero-ctas .cta {min-width:min(100%,220px)}
   .scd-ready .event-detail .agenda-days {gap:8px;margin-block-start:12px;padding-block:2px;scrollbar-width:none}
   .scd-ready .event-detail .agenda-days::-webkit-scrollbar {display:none}
-  .scd-ready .event-detail .agenda-day {min-height:40px;padding:6px 14px;border-radius:99px;
+  /* 40px to the eye, 44px to the finger: the ::after extends the hit area without moving anything. */
+  .scd-ready .event-detail .agenda-day::after {content:"";position:absolute;inset:-2px 0}
+  .scd-ready .event-detail .agenda-day {position:relative;min-height:40px;padding:6px 14px;border-radius:99px;
     border-width:1px;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap}
   .scd-ready .event-detail :is(.agenda-search,.agenda-room) {min-height:44px;border-radius:12px;
     border-width:1px;padding-inline:14px;font-size:16px;line-height:1.4}
