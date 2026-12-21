@@ -170,9 +170,11 @@ export function detailPage(page, row, en, now = Date.now()) {
   const title = (en ? row.titleEn : row.title) || '';
   // Heading, photo and save button end up where the old script put them.
   if (!en && title) page = page.replace(/<h1\b[^>]*>[^<]*<\/h1>/, () => `<h1 dir="auto"${title.length > 55 ? ' class="scd-long"' : ''}>${esc(title)}</h1>`);
-  page = page.replace(/<div class="event-hero-media"><img class="cover" [^>]*>/, m => {
-    const alt = row.photo ? esc(title) : '';
-    return `<div class="event-hero-media"><img class="cover" src="${esc(row.cover)}" alt="${alt}" width="960" height="540" fetchpriority="high" data-backup="${esc(row.fallback)}">`;
+  // The photo keeps the generator's own alt text (translated per language); only
+  // its source, size and priority are set here, as the script used to do.
+  page = page.replace(/<div class="event-hero-media"><img class="cover" ([^>]*?)>/, (m, attrs) => {
+    const alt = /\balt="[^"]*"/.exec(attrs)?.[0] || 'alt=""';
+    return `<div class="event-hero-media"><img class="cover" src="${esc(row.cover)}" ${alt} width="960" height="540" fetchpriority="high" data-backup="${esc(row.fallback)}">`;
   });
   if (!/class="scd-save"/.test(page)) {
     let save = '';
@@ -223,7 +225,6 @@ export function sceneEnglishEnd(html, scene) {
   const name = row.titleEn || '';
   if (name) {
     html = html.replace(/<h1\b[^>]*>[^<]*<\/h1>/, () => `<h1 dir="auto"${name.length > 55 ? ' class="scd-long"' : ''}>${esc(name)}</h1>`);
-    html = html.replace(/(<div class="event-hero-media"><img class="cover" [^>]*?alt=")[^"]*(")/, (m, a, b) => a + (row.photo ? esc(name) : '') + b);
   }
   return html;
 }
