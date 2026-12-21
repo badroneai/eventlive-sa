@@ -78,12 +78,12 @@ html[data-scene] header :is(.more-panel,.mobile-site-menu nav) a{color:var(--sc-
 html[data-scene] header .grp{color:var(--sc-sub)}
 html[data-scene] footer{background:var(--sc-tint);color:var(--sc-sub);border-color:var(--sc-line)}
 html[data-scene] footer a{color:var(--sc-ink)}
-html[data-scene=home] footer :is(.foot-brand p,.copyright){color:var(--sc-sub);border-color:var(--sc-line)}
-html[data-scene=home] footer .foot-grid h4{color:var(--sc-ink)}
-html[data-scene=home] footer :is(.foot-grid,.footer-links) a{
+html[data-scene] footer :is(.foot-brand p,.copyright){color:var(--sc-sub);border-color:var(--sc-line)}
+html[data-scene] footer .foot-grid h4{color:var(--sc-ink)}
+html[data-scene] footer :is(.foot-grid,.footer-links) a{
   display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%
 }
-html[data-scene=home] footer .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding-inline:var(--sc-pad)}
+html[data-scene] footer .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding-inline:var(--sc-pad)}
 @media(max-width:760px){
   html[data-scene]{--sc-pad:16px}
   html[data-scene] header :is(.head-in,.nav){height:63px;gap:0!important;padding-inline:14px 6px!important}

@@ -4,13 +4,15 @@
   const node = document.getElementById('sc-data');
   if (!node || !window.SceneClock) return;
   const data = JSON.parse(node.textContent);
-  const home = node.dataset.surface==='home';
+  const surface = node.dataset.surface;
+  const home = surface==='home';
   const en = root.lang.startsWith('en');
   const t = (ar, eng) => en ? eng : ar;
   const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const qs = sel => document.querySelector(sel);
   const prefix = en ? '/en/' : '/';
-  const head = qs(home ? '.site-head .head-in' : '.topbar .nav');
+  // Two legacy header shells exist: the home/browse one and the topbar one.
+  const head = qs('.site-head .head-in') || qs('.topbar .nav');
   if (!head) return;
     const sym={
    close:'M5 5L19 19M19 5L5 19',next:'M5 12H19M12 5L19 12L12 19',chev:'M6 9L12 15L18 9',left:'M15 5L8 12L15 19',right:'M9 5L16 12L9 19',
@@ -29,10 +31,11 @@
   }
   const icon=(n,w=20)=>`<svg class="ic i-${n}" aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${sym[n]}"/></svg>`
   const themeKey = 'eventlive-scene-theme';
-  root.dataset.scene = home ? 'home' : 'detail';
+  root.dataset.scene = surface;
   let dark = true;
   try { dark = localStorage.getItem(themeKey) !== 'light'; } catch {}
   const brand = head.querySelector('.brand');
+  if (!brand) return;
   const small = brand.querySelector("small");
   // One outlined wordmark: the dot is centred on the i at x=158 in both directions.
   brand.setAttribute('aria-label','EventLive');
@@ -58,6 +61,17 @@
     word.querySelector('.sc-wave').remove();
     footerBrand.setAttribute('aria-label', 'EventLive');
     footerBrand.replaceChildren(word);
+  }
+  // A topbar page carries a second Now shortcut beside the language switch.
+  // Keep the destination reachable inside the menu instead.
+  if (surface === 'page') {
+    const shortcut = head.querySelector(':scope > a.cta[href$="today.html"]');
+    const nav = head.querySelector('.mobile-site-menu nav');
+    if (shortcut && nav) {
+      shortcut.classList.remove('cta');
+      shortcut.textContent = t('الآن', 'Now');
+      nav.prepend(shortcut);
+    }
   }
   const browse = head.querySelector('.head-nav');
   if (browse) {
@@ -91,5 +105,5 @@
     setTheme();
     try { localStorage.setItem(themeKey,root.dataset.theme); } catch {}
   };
-  window.SceneUI = {data:home ? data : data[0], t, icon, prefix, en, esc, search:bar.firstElementChild};
+  window.SceneUI = {data:surface==='detail' ? data[0] : data, t, icon, prefix, en, esc, search:bar.firstElementChild};
 })();

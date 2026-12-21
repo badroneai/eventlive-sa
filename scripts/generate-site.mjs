@@ -167,6 +167,7 @@ const brandCss = `<style id="eventlive-brand-pulse">
 .brand-word { display: inline-flex; align-items: baseline; white-space: nowrap; letter-spacing: 0; }
 .brand-word .live-i { position: relative; display: inline-block; font-style: normal; line-height: .95; min-width: .18em; margin-inline: .01em; }
 .brand-word .live-i::after { content: ""; position: absolute; width: .24em; height: .24em; border-radius: 999px; background: #c4212b; top: -.16em; left: 50%; transform: translateX(-50%); animation: eventliveLiveDotPulse 5.6s ease-in-out infinite; }
+.live-dot { width: 6px; height: 6px; box-shadow: none; flex: none; }
 .brand-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-weight: 700; }
 .footer-links a { color: #0d6b52; }
@@ -8895,6 +8896,7 @@ function pruneExcludedPublicArtifacts(events) {
   return changed;
 }
 
+const SCENE_PLAIN_PAGES = new Set(['print.html', 'screen.html', 'signage.html']);
 function decorateBrandHtml(html, filePath) {
   let next = normalizeBrandText(html);
   next = stripStandaloneWebSiteJsonLd(next, filePath);
@@ -8961,6 +8963,12 @@ function decorateBrandHtml(html, filePath) {
   if (path.dirname(filePath) === eventsDir && next.includes('<body class="event-detail">')) {
     const row = sceneBySlug.get(path.basename(filePath, '.html').normalize('NFC'));
     if (row) return attachScene(next, projectScene(row));
+  }
+  // Every other visitor template shares the scene chrome and tokens. Redirect
+  // stubs, owner-only pages and full-screen display modes keep their own shell.
+  if (!isOwnerOnlyPage(filePath) && !SCENE_PLAIN_PAGES.has(path.basename(filePath)) &&
+      !/http-equiv="refresh"/i.test(next) && /<header class="(?:topbar|site-head)"/.test(next)) {
+    return attachScene(next, null, 'page');
   }
   return next;
 }

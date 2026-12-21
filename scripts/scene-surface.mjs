@@ -71,17 +71,20 @@ export function sceneRecord(e, titleEn, translated = {}) {
   };
 }
 
-export function attachScene(html, data) {
+// surface: 'home' (data = all rows), 'detail' (data = one row) or 'page' (shared
+// chrome and tokens only, for every other public template; data stays empty).
+export function attachScene(html, data, surface = Array.isArray(data) ? 'home' : 'detail') {
   // The tracked home template may have already been decorated by a prior build.
   const clean = html.replace(/<!--scene:start-->[\s\S]*?<!--scene:end-->\s*/g, '');
-  if (!data || (Array.isArray(data) && !data.length)) return clean;
-  const detail = !Array.isArray(data);
+  if (surface !== 'page' && (!data || (Array.isArray(data) && !data.length))) return clean;
+  if (surface === 'page' && !/<\/head>/i.test(clean)) return clean;
+  const detail = surface === 'detail';
   // JSON arrays remain parseable by consumers validating inline script syntax.
-  const json = JSON.stringify(detail ? [data] : data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+  const json = JSON.stringify(surface === 'page' ? [] : detail ? [data] : data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
   const css = name => `<link rel="stylesheet" href="/assets/scene/${name}.css">`;
   const js = name => `<script defer src="/assets/scene/${name}.js"></script>`;
-  const block = `<!--scene:start-->${css('scene')}${detail ? css('detail') : ''}
-<script id="sc-data" type="application/json" data-surface="${detail ? 'detail':'home'}">${json}</script>
-${js('clock')}${js('ui')}${js(detail ? 'detail' : 'home')}<!--scene:end-->`;
+  const block = `<!--scene:start-->${css('scene')}${detail ? css('detail') : surface === 'page' ? css('page') : ''}
+<script id="sc-data" type="application/json" data-surface="${surface}">${json}</script>
+${js('clock')}${js('ui')}${surface === 'page' ? '' : js(detail ? 'detail' : 'home')}<!--scene:end-->`;
   return clean.replace(/<\/head>/i, () => block + '\n</head>');
 }

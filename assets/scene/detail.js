@@ -98,7 +98,6 @@
   const bar = make('nav', 'scd-bar');
   bar.setAttribute('aria-label', t('أدوات الفعالية', 'Event tools'));
   const tools = make('div', 'scd-tools');
-  tools.append(make('strong', 'scd-label', name));
   bar.append(tools);
   function addAction(anchor, key, label) {
     if (!anchor || anchor.getAttribute('aria-disabled') === 'true' ||
@@ -113,7 +112,7 @@
   addAction($('[data-section="source"] .meta a'), 'source', t('المصدر', 'Source'));
   addAction(actions.find(a => a.pathname.endsWith('/share.html')), 'share', t('مشاركة', 'Share'));
   addAction(actions.find(a => /^(الاتجاهات|Directions)$/i.test(a.textContent.trim())), 'map', t('الاتجاهات', 'Directions'));
-  if (tools.childElementCount > 1) document.body.append(bar);
+  if (tools.childElementCount) document.body.append(bar);
   for (const a of actions) {
     if (a.pathname.endsWith('.ics') || /^(الدخول أو التسجيل|Entry or registration)$/i.test(a.textContent.trim())) {
       a.classList.add('scd-attend');
@@ -158,6 +157,13 @@
     if (label) label.hidden = !valid;
     return { item, one, valid, chip };
   });
+  // The hero already names the venue. A session row that repeats the same
+  // place under it would show the event twice, so it keeps only a venue that differs.
+  const norm = v => (v || '').replace(/\s+/g, ' ').trim();
+  for (const chip of document.querySelectorAll('[data-session-item] .meta .chip')) {
+    const text = norm(chip.textContent);
+    if (text && [location, place, norm(event.venue), norm(event.venueEn)].some(v => v && norm(v) === text)) chip.hidden = true;
+  }
   const labels = {
     live: t('جارية الآن', 'Live now'),
     upcoming: t('قادمة', 'Upcoming'),

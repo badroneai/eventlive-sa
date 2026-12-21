@@ -113,8 +113,7 @@ html[data-scene="detail"] .event-detail {
 /* Each tool links to its existing native destination. */
 .scd-bar {position:fixed;inset:auto 0 0;z-index:50;background:var(--sc-paper);
   color:var(--sc-ink);border-top:1px solid var(--sc-line);padding-bottom:env(safe-area-inset-bottom)}
-.scd-tools {width:var(--scd-width);margin:auto;display:flex;align-items:center;padding:14px 0;gap:8px}
-.scd-label {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline-end:auto}
+.scd-tools {width:var(--scd-width);margin:auto;display:flex;align-items:center;justify-content:flex-end;padding:14px 0;gap:8px}
 .scd-action {display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;font-size:15px;
   padding:8px 16px;border-radius:99px;font-weight:600;color:inherit;text-decoration:none;flex:none}
 .scd-ready .event-detail .scd-date {background:var(--sc-ink);color:var(--sc-paper)}
@@ -131,7 +130,6 @@ html[data-scene="detail"] .event-detail {
   .scd-ready .event-detail :is(.agenda-head,.session-top) {align-items:flex-start;flex-direction:column}
   .scd-ready .event-detail .agenda-head {gap:4px}
   .scd-tools {width:100%;padding:6px;gap:4px}
-  .scd-label {display:none}
   .scd-action {flex:1;flex-direction:column;padding:6px 2px;gap:4px;font-size:12px;
     min-height:56px;line-height:1.4;text-align:center;border-radius:12px;white-space:nowrap}
   .scd-date {flex-grow:1.4;min-width:max-content}
