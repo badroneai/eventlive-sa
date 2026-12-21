@@ -1,4 +1,9 @@
 import { riyadhDateKey } from './riyadh-date-utils.mjs';
+import { hasSourcedClock } from './event-kind-utils.mjs';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const DATE_ONLY_PRECISIONS = new Set(['date-only', 'date-only-defaulted']);
+const ZONED_INSTANT = /T\d{2}:\d{2}[\d:.]*(?:Z|[+-]\d{2}:\d{2})$/i;
 
 export const weekendPage = 'saudi-events-weekend.html';
 
@@ -17,14 +22,28 @@ export function nearestRiyadhWeekend(now) {
 export function weekendOccurrenceDays(event, window, sessions = []) {
   if (event.status === 'ended') return [];
   const fallsOnWeekend = key => key === window.friday || key === window.saturday;
-  const start = event.starts_at ? riyadhDateKey(event.starts_at) : '';
-  const end = event.ends_at ? riyadhDateKey(event.ends_at) : '';
-  if (!start || !end || Date.parse(event.ends_at) < Date.parse(event.starts_at)) return [];
-  if (start === end) return fallsOnWeekend(start) ? [start] : [];
+  const startMs = Date.parse(event.starts_at);
+  const endMs = Date.parse(event.ends_at);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs < startMs) return [];
+  const dateOnly = DATE_ONLY_PRECISIONS.has(event.time_precision);
+  const exact = hasSourcedClock(event) && ZONED_INSTANT.test(event.starts_at) && ZONED_INSTANT.test(event.ends_at);
+  // A date-only source states civil dates, not the UTC placeholder clocks
+  // added by collectors. Exact intervals are half-open: end at Riyadh 00:00
+  // does not make the following day an attendance date.
+  const start = dateOnly ? event.starts_at.slice(0, 10) : riyadhDateKey(startMs);
+  const end = dateOnly ? event.ends_at.slice(0, 10) : riyadhDateKey(exact && endMs > startMs ? endMs - 1 : endMs);
+  if (!start || !end) return [];
+  if (start === end || (exact && endMs - startMs < DAY_MS)) {
+    return fallsOnWeekend(start) ? [start] : [];
+  }
   // A programme's date envelope does not establish a visitor occurrence.
   // The caller supplies only established sessions, never synthetic windows.
-  return [...new Set(sessions.map(session => session.starts_at ? riyadhDateKey(session.starts_at) : '')
-    .filter(key => fallsOnWeekend(key) && key >= start && key <= end))].sort();
+  return [...new Set(sessions.flatMap(session => {
+    const ms = Date.parse(session.starts_at);
+    if (!Number.isFinite(ms) || (exact && (ms < startMs || ms >= endMs))) return [];
+    const key = riyadhDateKey(ms);
+    return fallsOnWeekend(key) && key >= start && key <= end ? [key] : [];
+  }))].sort();
 }
 
 export const weekendCopy = {
@@ -37,7 +56,7 @@ export const weekendCopy = {
     faq: [
       ['ما المقصود بنهاية الأسبوع؟', 'نعرض أقرب جمعة وسبت بتوقيت الرياض. وفي يوم السبت تبقى نافذة نهاية الأسبوع الحالية.'],
       ['كيف أختار مدينة؟', 'اختر المدينة من قائمة التصفية. رابط الصفحة يحتفظ بالمدينة المختارة عند مشاركته.'],
-      ['هل تمتد الفعالية طوال اليوم؟', 'تحقق من تفاصيل الحضور والمصدر. لا نعدّ فترة البرنامج الممتد موعدًا للحضور ما لم تُحدّد جلسة خلال نهاية الأسبوع.']
+      ['هل تمتد الفعالية طوال اليوم؟', 'نعرض الموعد القصير الذي يمتد بعد منتصف الليل في يوم بدايته. البرنامج الممتد يحتاج جلسة محددة خلال نهاية الأسبوع.']
     ]
   },
   en: {
@@ -49,7 +68,7 @@ export const weekendCopy = {
     faq: [
       ['Which dates count as the weekend?', 'We show the nearest Friday and Saturday in Riyadh time. On Saturday, the current weekend still applies.'],
       ['How do I choose a city?', 'Choose a city in the filter. The page link keeps your selection when shared.'],
-      ['Does an event run all day?', 'Check the attendance details and official source. A multi-day programme does not count unless a session is scheduled during the weekend.']
+      ['Does an event run all day?', 'A short event ending after midnight is listed on the day it starts. A longer programme needs a scheduled weekend session.']
     ]
   }
 };

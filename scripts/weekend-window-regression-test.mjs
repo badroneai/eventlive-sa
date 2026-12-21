@@ -35,6 +35,49 @@ assert.deepEqual(weekendOccurrenceDays(umbrella, originalWindow, [midnight, jedd
 ]);
 assert.deepEqual(weekendOccurrenceDays({ ...jeddah, ends_at: '' }, originalWindow), []);
 
+const overnight = { time_precision: 'exact', starts_at: '2026-12-25T21:00:00+03:00', ends_at: '2026-12-26T01:00:00+03:00' };
+assert.deepEqual(weekendOccurrenceDays(overnight, originalWindow), [originalWindow.friday], 'known Friday overnight event belongs to Friday only');
+
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, time_precision: 'official-session-times', ends_at: '2026-12-26T20:59:59+03:00'
+}, originalWindow), [originalWindow.friday], '23h59m59s of sourced attendance still belongs to its start day');
+
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, ends_at: '2026-12-26T00:00:00+03:00'
+}, originalWindow), [originalWindow.friday], 'midnight end is excluded from the next day');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, starts_at: '2026-12-26T21:00:00+03:00', ends_at: '2026-12-27T00:00:00+03:00'
+}, originalWindow), [originalWindow.saturday], 'Sunday midnight is the end of the Saturday span');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, starts_at: '2026-12-24T21:00:00+03:00', ends_at: '2026-12-25T00:00:00+03:00'
+}, originalWindow), [], 'a Thursday ending at Friday midnight must not be promoted to Friday');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, starts_at: '2026-12-25T00:00:00+03:00', ends_at: '2026-12-26T00:00:00+03:00'
+}, originalWindow), [originalWindow.friday], 'whole Friday bounds end exclusively at Saturday midnight');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, starts_at: '2026-12-25T21:00:00+03:00', ends_at: '2026-12-26T21:00:00+03:00'
+}, originalWindow), [], 'a cross-calendar window of exactly 24 hours still needs occurrences');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, time_precision: 'exact-start-estimated-end'
+}, originalWindow), [], 'an invented end does not prove a timed overnight event');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, time_precision: 'date-only-defaulted'
+}, originalWindow), [], 'fallback clocks across two date-only days do not prove overnight attendance');
+assert.deepEqual(weekendOccurrenceDays({
+  time_precision: 'date-only-defaulted', starts_at: '2026-12-24T22:00:00Z', ends_at: '2026-12-24T23:59:00Z'
+}, originalWindow), [], 'UTC placeholder clocks must not turn a sourced Thursday date into a Friday');
+assert.deepEqual(weekendOccurrenceDays({
+  time_precision: 'date-only-defaulted', starts_at: '2026-12-25T00:00:00Z', ends_at: '2026-12-25T23:59:00Z'
+}, originalWindow), [originalWindow.friday], 'a date-only Friday stays Friday despite the UTC placeholder end');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, starts_at: '2026-12-25T18:00:00Z', ends_at: '2026-12-25T22:00:00Z'
+}, originalWindow), [originalWindow.friday], 'sourced UTC clocks convert to Riyadh before assigning the start day');
+assert.deepEqual(weekendOccurrenceDays({
+  ...overnight, starts_at: '2026-12-24T12:00:00+03:00', ends_at: '2026-12-26T00:00:00+03:00'
+}, originalWindow, [{ starts_at: '2026-12-26T00:00:00+03:00' }]), [],
+'a parent with an exclusive midnight end cannot admit a session starting exactly then');
+
+
 function auditHtml(html, expected, language) {
   const $ = load(html);
   const root = $('[data-weekend-results]');
@@ -80,7 +123,9 @@ function auditHtml(html, expected, language) {
   return { count, cities: root.find('[data-weekend-city]').toArray().map(card => $(card).attr('data-weekend-city')) };
 }
 
-if (process.argv[2] === '--against-html') {
+if (process.argv[2] === '--fixtures-only') {
+  console.log('Riyadh window and attendance fixtures PASS');
+} else if (process.argv[2] === '--against-html') {
   auditHtml(fs.readFileSync(process.argv[3], 'utf8'), originalWindow, 'en');
 } else {
   const html = ['ar', 'en'].map(language => fs.readFileSync(path.join('dist', language === 'en' ? 'en' : '', weekendPage), 'utf8'));
