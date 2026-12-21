@@ -1,0 +1,141 @@
+/* Home-only City Agenda. Keep the site's existing listing and brand structures. */
+html:root {
+  color-scheme: light;
+  --paper:#f5f1e8; --card:#fffcf6; --ink:#24251d; --muted:#55564b;
+  --line:#beb8a9; --brand:#794220; --brand-deep:#2d3227; --brand-soft:#f0eadc;
+  --agenda-accent:#9b3f21; --agenda-status:#e8ecb9;
+}
+html:root[data-agenda-theme="dark"] {
+  color-scheme: dark;
+  --paper:#1d201c; --card:#272c25; --ink:#eeeadd; --muted:#cecbbb;
+  --line:#838479; --brand:#f0b697; --brand-deep:#161b16; --brand-soft:#363b30;
+  --agenda-accent:#ffac89; --agenda-status:#434b2e;
+}
+body { background:var(--paper); color:var(--ink); }
+.site-head { background:var(--paper); }
+.site-head :is(.head-nav a,details.more > summary,.more-panel a) { color:var(--ink); }
+.site-head .more-panel { background:var(--card); }
+.site-head .cta-now { background:var(--brand-deep); color:#fff; box-shadow:none; }
+.site-head + .hero { background:var(--paper); color:var(--ink); border-block-end:1px solid var(--line); overflow:visible; }
+.site-head + .hero::before { content:none; }
+.site-head + .hero .hero-in { gap:clamp(18px,4vw,50px); padding-block:clamp(24px,4vw,62px); align-items:start; }
+.site-head + .hero .eyebrow { margin-block-end:8px; color:var(--agenda-accent); border:0; padding:0; font-weight:700; }
+.site-head + .hero h1 { color:var(--ink); font-size:clamp(2rem,4.8vw,4.3rem); line-height:1.1; }
+.site-head + .hero .lead { color:var(--muted); }
+.site-head + .hero .search-box :is(input,select) {
+  min-height:44px; background:var(--card); color:var(--ink); color-scheme:inherit !important;
+  border:1px solid var(--line); border-radius:7px;
+}
+.site-head + .hero .search-box input::placeholder { color:var(--muted); }
+.site-head + .hero .search-box .s-icon { top:22px; }
+.site-head + .hero .search-box .s-icon * { stroke:var(--ink); }
+.site-head + .hero .s-results { background:var(--card); border:1px solid var(--line); }
+.site-head + .hero .hero-ctas .ghost,.city-agenda-days a,#cityAgendaTheme {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:.34rem .78rem; color:var(--ink); background:var(--card);
+  border:1px solid var(--line); border-radius:7px;
+}
+#cityAgendaTheme { font:inherit; cursor:pointer; }
+#cityAgendaTheme[aria-pressed="true"], .city-agenda-days a[aria-current] {
+  background:var(--brand-deep); border-color:var(--line); color:#fff;
+}
+.site-head + .hero .hero-ctas .ghost:hover, .city-agenda-days a:hover { text-decoration:underline; }
+.city-agenda-days { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:14px 0; }
+.city-agenda-days a { font-weight:700; }
+.city-agenda-days time { font-variant-numeric:tabular-nums; }
+.site-head + .hero .board { background:var(--card); border:1px solid var(--line); box-shadow:none; border-radius:8px; }
+.site-head + .hero .board :is(h2,.cd-cell b,.board-stats b) { color:var(--ink); }
+.site-head + .hero .board :is(.board-label,.b-meta,.cd-cell span,.board-stats,.board-actions .plain) { color:var(--muted); }
+.site-head + .hero .board :is(.cd-cell,.board-live-arrow) { background:var(--brand-soft); border-color:var(--line); color:var(--ink); }
+.site-head + .hero .board :is(.board-live-nav,.board-stats) { border-color:var(--line); }
+.site-head + .hero .board .board-actions .primary { background:var(--brand-deep); color:#fff; }
+.site-head + .hero .board .board-live-dot::before { background:var(--line); }
+.site-head + .hero .board .board-live-dot.is-active::before { background:var(--agenda-accent); }
+
+.h-section[data-home-window] { background:var(--card); border-block-start:2px solid var(--ink); scroll-margin-top:80px; }
+.h-section[data-home-window] .h-section-head { padding:12px 16px; margin:0; border-block-end:1px solid var(--line); }
+.h-section[data-home-window] .card-row { display:block; overflow:visible; padding:0; }
+.h-section[data-home-window] .card-row .card {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(84px,12vw,132px);
+  width:100%; min-width:0 !important; max-width:none !important; margin:0; gap:12px;
+  align-items:center; background:var(--card); border:0; border-block-end:1px solid var(--line); border-radius:0;
+}
+.h-section[data-home-window] .card:hover { box-shadow:none; transform:none; background:var(--brand-soft); }
+.h-section[data-home-window] .card-row .cover { grid-column:2; grid-row:1; width:100%; aspect-ratio:1.08; margin:0; }
+.h-section[data-home-window] .card-row .cover img { object-fit:cover; }
+.h-section[data-home-window] .cover :is(.cover-cat,.chips) { display:none; }
+.h-section[data-home-window] .cover .date-tab {
+  inset-inline-start:4px; top:4px; padding:3px; color:var(--ink); background:var(--card); border-radius:4px;
+}
+.h-section[data-home-window] .cover .date-tab :is(b,span) { font-size:clamp(.55rem,1.4vw,.78rem); }
+.h-section[data-home-window] .card-body {
+  grid-column:1; grid-row:1; display:grid; align-items:start;
+  grid-template-columns:clamp(78px,11vw,135px) minmax(0,1fr);
+  column-gap:12px; row-gap:4px; padding-block:12px; padding-inline-start:12px;
+}
+.h-section[data-home-window] .card-body > :not(.city-agenda-clock) { grid-column:2; min-width:0; }
+.city-agenda-clock { grid-column:1; grid-row:1 / span 3; padding-inline-end:6px; border-inline-end:1px solid var(--line); }
+/* Actions span the whole card body, so «التفاصيل · التقويم · المصدر» sit on one row on phones. */
+.h-section[data-home-window] article.card[data-event-start] .card-body > .card-foot { grid-column:1 / -1; }
+.city-agenda-clock time { font-size:clamp(1rem,2.6vw,1.7rem); font-weight:800; font-variant-numeric:tabular-nums; display:block; white-space:nowrap; }
+.city-agenda-clock small { display:block; color:var(--muted); font-size:.72rem; }
+.city-agenda-clock .city-agenda-unconfirmed { display:inline-block; border-radius:4px; padding:2px 4px; color:var(--ink); background:var(--agenda-status); font-size:.74rem; }
+.h-section[data-home-window] .card h3 { display:block; min-height:0; font-size:clamp(.93rem,1.8vw,1.28rem); }
+.h-section[data-home-window] .card-meta { color:var(--muted); }
+.h-section[data-home-window] article.card[data-event-start] .card-foot { display:flex; flex-wrap:wrap; gap:4px 8px; margin:0; padding:0; }
+.h-section[data-home-window] article.card[data-event-start] .card-foot > a {
+  display:inline-flex; min-height:44px; align-items:center; color:var(--agenda-accent);
+  border:0; border-radius:0; background:none; padding:4px 0; font-weight:700;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.h-section[data-home-window] article.card[data-event-start] .card-foot > .trust { color:var(--muted); margin:0; padding:0; border:0; }
+.h-section[data-home-window] .empty-state { padding:16px; }
+:where(.city-agenda-days,#cityAgendaTheme,.h-section[data-home-window],.hero) :focus-visible,
+#cityAgendaTheme:focus-visible { outline:2px solid var(--agenda-accent); outline-offset:3px; }
+@media (max-width:580px) {
+  .site-head + .hero .hero-in { gap:16px; }
+  .h-section[data-home-window] .card-row .card { gap:5px; }
+  .h-section[data-home-window] .card-body { column-gap:6px; padding-inline-start:6px; }
+  .h-section[data-home-window] article.card[data-event-start] .card-foot > a { font-size:.72rem; }
+}
+
+/* Keep the existing chrome readable under both document themes. */
+html:root .site-head { background:var(--paper); }
+html:root .site-head :is(.burger > summary,.language-switch) { background:var(--card); color:var(--ink); }
+html:root .site-head .brand { color:var(--ink); }
+html:root .site-head .brand .mark { color:#fff; }
+.site-head + .hero .board :is(.board-live-count,.board-live-footer .plain) { color:var(--muted); }
+.h-section[data-home-window] article.card .cover .date-tab { background:var(--card) !important; }
+.h-section[data-home-window] article.card .cover .date-tab :is(b,span) { color:var(--ink); }
+.h-section[data-home-window] article.card :is(.card-meta,.card-foot .trust) { color:var(--muted) !important; }
+.h-section[data-home-window] article.card .card-when { background:var(--brand-soft); color:var(--muted); }
+.h-section[data-home-window] article.card h3 { text-align:start; }
+.h-section[data-home-window] article.card .card-foot .primary {
+  background:transparent !important; color:var(--agenda-accent) !important;
+}
+body .footer { color:var(--muted) !important; }
+body .footer-links a { color:var(--agenda-accent); }
+
+/* Keep the native mobile shelf, including its logical-start snap in RTL. */
+@media (max-width:920px) {
+  .h-section[data-home-window] .card-row {
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:0 16px 8px; scroll-padding-inline:16px;
+    overscroll-behavior-inline:contain;
+  }
+  .h-section[data-home-window] .card-row .card {
+    flex:0 0 min(82vw,320px); scroll-snap-align:start;
+  }
+}
+
+@media (max-width:640px) {
+  .site-head + .hero .hero-in { padding-block:14px 18px; gap:12px; }
+  .city-agenda-days { margin-block:6px; gap:4px; flex-wrap:nowrap; }
+  .city-agenda-days :is(a,#cityAgendaTheme) {
+    flex:1 1 0; min-width:0; padding-inline:3px; font-size:.79rem; text-align:center;
+  }
+}
+.h-section[data-home-window] .card-row:focus-visible {
+  outline:2px solid var(--agenda-accent);
+  outline-offset:-2px;
+}

@@ -6515,6 +6515,18 @@ function homeEventCard(event, shelfSlot = null) {
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
   }).format(shelfTime);
 
+  // Reuse the verified shelf slot. Only non-featured rows need a second
+  // display-only opening-time badge, and only when the source names the hour.
+  const agendaStart = !shelfClock && hasSourcedClock(event) && dateValue(event.starts_at);
+  const agendaClock = agendaStart
+    ? `<time datetime="${escapeHtml(event.starts_at)}" dir="ltr">${escapeHtml(new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
+      }).format(agendaStart))}</time><small>وقت البداية</small>`
+    // The card's own when-line already says «وقت غير مؤكد»; the clock column
+    // shows a neutral dash so the same words are not printed twice per card.
+    : '<span class="city-agenda-unconfirmed" aria-hidden="true">--:--</span><small>وقت البداية</small>';
+  const agendaSource = safeHref(event.evidence_url || event.source_url);
+
   return `<article class="card" data-event-start="${escapeHtml(displayEvent.starts_at || '')}" data-event-end="${escapeHtml(displayEvent.ends_at || displayEvent.starts_at || '')}" data-event-status="${escapeHtml(event.status || '')}">
         <a class="cover" href="${escapeHtml(detail)}" style="--c1:#4a1d4f;--c2:#7c3f84">
           <img src="${escapeHtml(image)}" alt="${escapeHtml(event.image_alt || event.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.cover').classList.add('noimg');this.remove();" />
@@ -6525,10 +6537,12 @@ function homeEventCard(event, shelfSlot = null) {
         <div class="card-body">
           <div class="card-meta">${escapeHtml(cardMetaLine(cityText, event.venue, whenMeta))}${shelfSlot ? '' : coverIllustrationNote(image)}</div>
           <h3><a dir="auto" href="${escapeHtml(detail)}">${escapeHtml(event.title)}</a></h3>
-          ${shelfClock ? `<div class="card-when"><time datetime="${escapeHtml(shelfSlot.start)}" dir="ltr">${escapeHtml(shelfClock)}</time></div>` : `<div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>`}
+          ${!shelfClock ? `<div class="city-agenda-clock">${agendaClock}</div>` : ''}
+          ${shelfClock ? `<div class="city-agenda-clock"><div class="card-when"><time datetime="${escapeHtml(shelfSlot.start)}" dir="ltr">${escapeHtml(shelfClock)}</time></div><small>وقت البداية</small></div>` : `<div class="card-when" data-live-time${cardWhenAttrs} ${runtimeAttrs(event)}>${escapeHtml(cardWhenText)}</div>`}
           <div class="card-foot">
             <a class="btn-sm primary" href="${escapeHtml(detail)}">التفاصيل</a>
             <a class="btn-sm" href="${escapeHtml(event.ics_url || (String(detail).endsWith('.html') ? `${detail.replace(/\\.html$/, '.ics')}` : `${detail}.ics`))}" aria-label="أضف للتقويم">التقويم</a>
+            ${agendaSource !== '#' ? `<a class="city-agenda-source" href="${escapeHtml(agendaSource)}">المصدر</a>` : ''}
             <span class="trust" title="المصدر: ${escapeHtml(trustSource)} · آخر تحقق: ${escapeHtml(formatDate(event.verified_at || event.updated_at))}">${escapeHtml(trustLabel)}</span>
           </div>
         </div>
