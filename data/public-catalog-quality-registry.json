@@ -76,6 +76,350 @@
       "alternateSource": "https://www.visitsaudi.com/en/destinations/al-ahsa",
       "action": "hold", "city": "Al Ahsa",
       "rationale": "مدينة الأحساء ثابتة. تاريخ 20 ديسمبر–3 مارس من جدول السياحة يتعارض مع إعلان الأمانة الخاص بنسخة 2027، ولا قرينة كافية لخلطهما أو نقل النهاية."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IlpUQUZkQ0JyK3FiejdBSU1jeXJ5NkE9PSIsInZhbHVlIjoib3FQUkFFbGFiVlhUSHJXV2RCak84QT09IiwibWFjIjoiMWQ3NTc3NzliNzU3MGFlMmU1MDJiNjZhYjJjZTYwOWQ3MmZmYWI5OGZjYWIzNDljZTZhYWM4ZGVlNjBjNjcyNiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41047",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-جودة-وسلامة-الغذاء-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImpnMUZjT3hEVGhXWXNvYzhDUnJ1RFE9PSIsInZhbHVlIjoiZ2ZkeDFsNFVSY09QeC9rd3hiNUhJdz09IiwibWFjIjoiNmVjZmY1ZWU5NThkODQ1NjA4NmIzMTZmNmQ2NDE2MmU0NDBkMzQwMjdkYTFkNTRkNWZhOTNlYzk0M2U1NDc3NiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41048",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-الآلي-لخارج",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Im4zdXo5YXlZVSs0VXB3MVV3T1FneUE9PSIsInZhbHVlIjoib2IxMm9EdVBSbGlGZ1MwV0FDaXdIQT09IiwibWFjIjoiMjVhYjQwNjAwMWI5MTYzZWZhMjI5OTc4OGNhNWVhMzEyNGUyYTMxZWNkYjkyMDJmNzE0MGUzYWU2MjkyN2RkZSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41049",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-المحاسبة-المالية-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Im9FaEJna2R2RUtUTkFXa3F5MzlhdWc9PSIsInZhbHVlIjoiMmRIQjJmclhsSG1PbW5QU1p2QVRSQT09IiwibWFjIjoiNWZmNzc3MmY3NGMxYWIxNGM0ZWM3MDQzYzBhMzgwZmZlYzliMzEzNDhlY2Q1NGYxY2Y0NzI3MDhhNjg2MDI4NSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41050",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-إدارة-الموارد-البشرية-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IlJqZlM3TEVaSFRid2I0UElQcUwvWmc9PSIsInZhbHVlIjoiOWxtWFBBNzI4b21FSFE4dVFXREdNdz09IiwibWFjIjoiNmU1M2QyOGFkZTIwN2U3MTFmNzg4YmM2MzM4OTliNDE2NWM4ZDhkYjYxZjgyNTc2MDM1YmRjZmJmYmEzMmRjMSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41051",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الأنظمة-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IkhpMHpnR0tyTENGOWxWYmFORitXMXc9PSIsInZhbHVlIjoiaWN5REdmeksrTmZOUFJpOG14UDMxQT09IiwibWFjIjoiMGRkOTJjYmNjZTkyMGQzNGIzZDU4NjYwNTIwZjMwNDc4OGVjNzUwN2I5ODU0YmIzNDc5NzA4MjVjM2VjODMwNyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41052",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التكنولوجيا-المالية-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Im9wYjdNbk5jYTBuKzAvVy9yc0I0aGc9PSIsInZhbHVlIjoiZjNXSG1aY2duVm5nU0lKdSs2M3Bydz09IiwibWFjIjoiNGNhZmM5MDI1NTNkOTdlY2NhMjYzNzg1OGViNGEwOGEzYWFmMDIzMjMyOGVlMTFhNjBmMDUyZDAwOTFlMWFkMyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41053",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقم",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IlV6SSt0SmYxYWdHUmlYNS95WjlsYnc9PSIsInZhbHVlIjoia2duNCt2ZWNFTk93S202bVdWTHI3UT09IiwibWFjIjoiMzUzMTM4NWNkMGRlMWViMjAwNWEwOGQwYjE4YWQ0MGEzM2Y4OGQ0ZGQ5Y2U3MGM2NDNkZTZjNmVkNTFkZTUyYyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41054",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IldHRXlCeXJucmZKVGVxWjEwS0ZVT1E9PSIsInZhbHVlIjoiTkIvR3J0N3lMQzNqalVxaVAwRXNGZz09IiwibWFjIjoiNzRhMTE5YWY2NDAyMjJkZTZkMjE2NWNkMjYyMDQ4ZWVjY2Y1YjliOGIzYjlkMmM3Y2Q3YTcyODk4Zjc3NGY0YyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41055",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الخدمة-الاجتماعية-في-رعاية-الأيت",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IlJac0tBMEhSTlZPNGt3WFhMSC9BQkE9PSIsInZhbHVlIjoiRnFtZzFaZC9JV2taSzdXNVc2MDRKUT09IiwibWFjIjoiNGQwNGQ1ZjEwMmVjNzU3ZjdiN2VjMjI2MDc2ZGU4MTJmZGJiNDVjMDBmZDc3MjY3MjI5ZGRjNzUyMjVhMTFiOSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41056",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الإدارة-الفندقية-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InRiRWh1TTFXNjgwdjdNenRXSnAwaHc9PSIsInZhbHVlIjoicHZhNHBEdEdIeTJJaDd6bU5zaDhuZz09IiwibWFjIjoiZTVmZmE2MzkzZTAwN2JlNjZkNDliNzgyODFmZTgzNDQ3ZDAzYjllOTRlODNkNzhhNmQyZGMzM2UxNjViOTgwMyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41057",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-مساعد-في-التربية-الخاصة-وإدارة-ا",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImNhY2dTQmZBOUV4bDNTVmhaeHdOK0E9PSIsInZhbHVlIjoiUlowTEZFUmtRTitNUGhPUHNCVXVIUT09IiwibWFjIjoiOTM3ZmY2N2NkNGUyOTUxYTQ4YzQzNDM2YzFmNmMzZmQwZWRjNmI5YjExMjhhNTNhNjMxMWM1YmMxYTdjOGM5YSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41058",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الإرشاد-السياحي-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InFSMTZ3a1UzM0lDT2FvbU1tUmVDaEE9PSIsInZhbHVlIjoiRVRIcmx1eXFBM3FIVGdjakdmY3Mrdz09IiwibWFjIjoiNGFhOWZlMjZiYzk0NDFjZTdmNTAxYzM5NGJhMmIxZjliNGE4MDQ5N2JmMTZkMzlhMjRhNjVjMTBlYmE3ZDU2MCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41059",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-الحشود-لخارج-مكة",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InFvSXZVTC9BNTVnZ0sxU0dpRXRjbUE9PSIsInZhbHVlIjoiczVJOUY3UkwycWlxbjhwMzRJd1dSQT09IiwibWFjIjoiZjFmMjA3ZmMyMzRmZjA4NGM1YmRmZGI3YjkwMDlkMGQxNDE2ZmIxNTVhZWM0YjNlZjNhOGJkNGNiMDJiOWU4YiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41060",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-اللوجستيات-وسلاسل-الإمداد",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InRtSm1rak5xdFZPSzUxaENHNXc3blE9PSIsInZhbHVlIjoibFVKaC9NeDNJM1JPMWpDSUcwTTJzZz09IiwibWFjIjoiMTVjNDE1ZTIyMjJlNDJhMTM1MzhjMTdlNTUzYmZlMTgyMjRiZWE0NTQxNDAxMzQ5NGZiY2Y1OWE1OGFhYTFiNiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41061",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الابتكار-في-ريادة-الأعمال-مع-ال",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IjVpMVlNWTQzWEVBRGh3NFJUMGRBK1E9PSIsInZhbHVlIjoibExSYmxnd3NsaXFxOHpDSXNJV1psUT09IiwibWFjIjoiOTEzZTdkNmI1Y2UwODNlYmQ4OGVhOWE5MDVkM2YxZjI5NTY0ZGFlOTUxNTU3NzliN2M1YjU2OGJmYTAzOTg3ZSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41062",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-المشاريع-مع-الشركاء",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InpCUndPRWFxREViYWRzckZNQVJabEE9PSIsInZhbHVlIjoiMWE1Z0xIV2RmMFZkTDZDcHB4bGtrZz09IiwibWFjIjoiZTE3YzMwNWZiOGI5ZjZjYTE2MThiMWU4NzY5YjU0MTEwNTFhODZhMWUxZjc4MzBhZDI5NDlkN2RmZjdiNzUzOSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41063",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-التسويق-التطبيقي-مع-الشركاء",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Im1HcEhkN0U2ajIwTURpSDFOWmVGaHc9PSIsInZhbHVlIjoiQ0ZITEZxZWptQ0FCNFQ0YVZTcXRlQT09IiwibWFjIjoiNjUxODAxOGRhY2UzOTQ5ZGI4ZjhjNTAwMDNlYzUwODE3OTNjNDBkMjFhM2Y1NDQ3OTEyNDUyOTNiZDIxODM3MSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41064",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-أمن-المعلومات-مع-الشركاء",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IjA1QkJVQ0VKZUxoeThIMGVzcUtadmc9PSIsInZhbHVlIjoiMTVjN0ZEd0E0T1U3Y0Y3S3M3Q0R0Zz09IiwibWFjIjoiYWQ3NzdjODU0Mzg5NTA4M2IyYWFmNDI2MjJlOTg0MTUwN2Y3OGU5N2Y3YjA3YTE1N2E3N2Q3ZWZjYWE4M2M5NiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41065",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-اللغة-الإنجليزية-المهنية-مع-الش",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IkFMNmI4WUErZVR5d2UxeFYvYmZhcFE9PSIsInZhbHVlIjoiNS9laTVWZ0ZUVlhxK1gvS3A2OFdoUT09IiwibWFjIjoiZTZhNWYzMjA2M2M0OGFiODIzZWEyM2Q0ZTI1NWU0ZjgwNDNiMWE3MDhkYjg0Yzg1ZGI0ZDM1ZTE0YTU1NzA3YyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41066",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-في-الجبيل-بالتعاون-مع-كلي",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Ik1SUXc5bTRoN1JEMWpMUER0SU96MHc9PSIsInZhbHVlIjoiWjJ3L3hPTWNUaE9CS3M2R0JybVNmZz09IiwibWFjIjoiZDFjZGVjZmI3OGYxMDk5ZjRhZWM4NDJkYjg4MzAxOGEzMmE4ZDA1NjY3MjhiMDU3YTllMWM1NWEwZmQ3MTllMCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/applied/App/Forms/",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقمية-حضوري-بالتع",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Ik5EcHZyMWZXTzVGclVhcG15Mys4U0E9PSIsInZhbHVlIjoiYm9nNThzNkFRV3RLMExpbEFvcUNsdz09IiwibWFjIjoiODUwZTZhNzA1NjM4ZmJiN2UyOGMzZDIzOTQzOWUxMmJjMTllOTVkYzY4NjE1ZmFlZDFiNTg3YjViNTdjNmY3NCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41075",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IkM2MkFPN09OOUg3clRBVkQ0ZTlrOHc9PSIsInZhbHVlIjoiaFRrWXlzd2tlVndTVitBWE1Vdk1vUT09IiwibWFjIjoiNGNlMTI5NzM2OWU5OTUzYWZhNWI2Njc3Y2E0NzJmYzJjYWI4YWZlMWE3ZDA4ZDBjNDE4YjI1MDU5Yzk5MzFiZSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41097",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImpDSXBWeE1EZ0lRY25LRGlncEViamc9PSIsInZhbHVlIjoiRVVTc3ZuSG5YaFlZa3pvcDdXT2hWQT09IiwibWFjIjoiMmM0OTFjMmRiMGQyNjc3MzM1NzY3MGJkYzZmODgzMDRlODM3ZWFjZjQwOTJmNmYxNmZmOWEzNjBkY2ZmNjU4MiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41094",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Ik5NWVY5YlI3S1FoVXlvZFRDd2JBN2c9PSIsInZhbHVlIjoibDhQUVhYeDdWeUQrYlJicitvZVhPUT09IiwibWFjIjoiNWU4OWI1M2MwODRjODkwZmFlMGZjMzA5NTEyNzk0MzMxZjY0NDljZmU1OTNkOGIwOWRmMTUxMDI5YzQzZWRiMyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41096",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InpJUnByTG5yTU0xYUpWVldUcC8zcFE9PSIsInZhbHVlIjoiLytkRjdydTRYUUsvMVJKMkNUT2R2Zz09IiwibWFjIjoiNzkwMGJiMjJiMGY3OWNhZDM0NGQwMTA0ODRlZmJjMDQ1MGI2MGIyZjJjOGE1YWZiY2M4Yzc5YWU4OGVlZDEyMCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41095",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IjVYRThqY2l3ZVRNWTJjSVBIaWNtTnc9PSIsInZhbHVlIjoiazRFWGVzZ1RhdUw2RENiVFlLRVAzZz09IiwibWFjIjoiZWJiY2FmNmU5NDE3NGRmOTBhOTQ4ZjRhODVhYTc2MzFiYjcxNDA5ZTcxMDdjYTg3OTVhYzUxMDFiMGY0MzRjZiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41093",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-تجربة-العميل-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IjFGM2NkazJXRmlPd2FidzMzNVk4Vmc9PSIsInZhbHVlIjoidlRDSDVzSVU3YWRYSmdBWkthdmN2QT09IiwibWFjIjoiM2I5ZTgyMmQyZTU4ZTBlYmMwZmVhYjQ0ZTBjYTZiODQxYjY3Y2M0ZjlmYTNhMTEyODllOGQzMWI0MDRjZjIzZSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41092",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-في-أمن-المعلومات-في-الجبيل-بالتعاون-مع-كليات-الفي",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Ikx6OENtUkg4U2tMd1FuRjgzbXRNR0E9PSIsInZhbHVlIjoiOTlpcnZ3N2NjdjZ5NnZvMjdrSkpJUT09IiwibWFjIjoiOWE1NmMwNTVmYmZlNmJiNDRkMzgyMjJkZWNlZmZkMmRmZmI1MGVkNjM0ZmJmZDc3ZTQ0ODRmYmJkY2NjOGQxNiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/applied/App/Forms/",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-تقنية-الطاقة-المتجددة-حضوري-بالتعاون-مع-معهد-الدر",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IkRhek9vZEtyMll5NWFuRk1ZaGdMZnc9PSIsInZhbHVlIjoicFVvR1FBSE4wRzF0SkR4ZVNYMkVzZz09IiwibWFjIjoiYWEyMGJhMDUwOGM0MGE5NzAyNjlmYTFmMmVjNWQwZDhiZjU0Mjk0YmI5N2ZkNGQ0ZjQ5ZTA4MWNjMjg0MTVkMCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41078",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-حضوري-بالتعاون-مع-معهد-الدراسات-",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IitUN1JHdHpYei9UT0pOM2xwclc2S1E9PSIsInZhbHVlIjoiSEZBOEUybVEvT01qNHJNdnFmT3U0UT09IiwibWFjIjoiMGIyZTk0YWVlZmY2NDRlYzNjNjllZTllOTdmMzY4MDBjMmYzYTRlOGEzOGNiYTAxZjNkOWIxMjE1MTYzNGFhZiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41077",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-حضوري-بالتعاون-مع-معهد-الدراس",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IjljWmtFQUJaVGZEaXRFbjFYUEJaREE9PSIsInZhbHVlIjoiRVNqbHREQzZ1bXBpNmtuUXlnNUxZdz09IiwibWFjIjoiNjJhOGMyOTViYjFlMDFkYzNhNTg2NjM2ZmZjM2Q0ODIwZWRkOGE0NWViYTJmNzYyNjQ4ZWNjYWQ1NTcwY2U0MyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41076",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-إدارة-المشاريع",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6InA2WS90b2VnTHZKM1dPejZnTWR6T3c9PSIsInZhbHVlIjoiSWdZc0M2M1NkMnhDZkEwemJ4SDJnQT09IiwibWFjIjoiODY3MGI3YjExNmVjZmEzYWZjYzMyYWNmOTg5ZDllYjM1ZDUxMmYwNTAxODc3MzYyZDUwMDNlNGM2NzZlNDAzMyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41083",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-الترشح-للدبلوم-المتوسط-في-المحاسبة-المالية-في-الجبيل-بالتعاون-مع-كليات-ا",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IkJRRGdiTFQ0SWRnR1QzdFpEWGczQWc9PSIsInZhbHVlIjoiNThJSStGR0d1Z0JpV1JnbGw5RDNTQT09IiwibWFjIjoiMjJmYTI5NTdmNWU0MmQ2MmI0ZDNlMThlZjcwMjcwYzM5NmRkZWVkM2Y0YTAxYjk3YmNiMmJiN2Y2M2RjNDU3ZCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/applied/App/Forms/",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-الإدارة-المكتبية",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImFaR1JhcFU4cjlHTWpmcklsaUNXVlE9PSIsInZhbHVlIjoiMkxJRUFLR2tGT3plQUxtbWRUUTluUT09IiwibWFjIjoiODNiZGRmMGY4NzdlZTZiYzAxMDU4ZTYwNjBkNjRmNDRiODFmZDg4ZDE0MjY4ZDEwYmUwMTk1NDFhODI5M2Y1MiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41037",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-رابط-التسجيل-والسداد-للدبلوم-المتوسط-في-المحاسبة-المالية-في-عنيزة-بالتعا",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImtmTS92WkNhN2ZIeENwTG1Fa1dreHc9PSIsInZhbHVlIjoibU95dCtvclBramFLSXhKbXZiYmhVdz09IiwibWFjIjoiMzQ1NzMwMGI4NDVkYjIwNmQ5NTI0OGUxYTE0ZmM4ZjJkNDg0NGUzYTMwYzkxOTQzMWU5ODllYmQwM2VjMjVkNiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41067",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-رابط-التسجيل-والسداد-للدبلوم-المشارك-في-الإدارة-الفندقية-في-عنيزة-بالتعا",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IisrUy9LY2pZTFNPay9vMVA5ZlR4QkE9PSIsInZhbHVlIjoidXQ4Tkgza3dBd2hyYnRXT21aQ1hIZz09IiwibWFjIjoiZTYxYjFiM2NiNjJjNDYwMDZiYjg2MzQ1MTRmZDczYTVhMGFmM2M1NWM2N2I3M2U3YmEzNjMyNzI0YTA2ZTU2MyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41068",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-متوسط-في-أمن-المعلومات",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6IlFNOTE3azlweGppNFFKQ2hDbkhLeWc9PSIsInZhbHVlIjoiTGpJVk96R1pKOWxZVmNHQXZITGZqUT09IiwibWFjIjoiNDFkZjgzNTEyYzk5ZTNiZjdhYTFkYTZhMjU4Nzg0NGM5YWJjM2Q2ZjA1Njg1ZDkyYTViMTBiNzVkZTZhZTRjOCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41042",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-متوسط-في-إدارة-الموارد-البشرية",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Im9qTFh3RmEyOFdGVnBFdkFheWduZVE9PSIsInZhbHVlIjoiaHd6WkZDV3hMMUdpUXNXZ0dzanNRQT09IiwibWFjIjoiOTkxZGIwZDBhNGI3MTdjMTZlMjNmOTM1ZTg3OGEzMTI3ZjI5YjBiYmQyZDg2Y2I5ZmUxNDZjYTY1M2JjYzA4OSIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41043",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-المتوسط-في-التكنولوجيا-المالية",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6Ik5tcE9RL052OWxzTzl0Zk9wdWE1aXc9PSIsInZhbHVlIjoiT0xXajZZRTcyR0JwMW80eDdid0xhUT09IiwibWFjIjoiMTY1ZDQxNjQxZDkyNDkwMjI0Mjk0NjllN2M4NmQzN2FmN2RmMzQxNGI5NWYwODQxMmYxZDBmMWRhOWM3NTlmOCIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41044",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-إدارة-المرافق",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImJTb2V2azI3LzdHWS9JSTJ4T2Izb3c9PSIsInZhbHVlIjoiSEtpVHVHbDlPL0d2WEZDc05DdEtWdz09IiwibWFjIjoiMjk5M2MwMjY1OGViYjI2Mzk2NTJmZDQ5NjE0NDRjYTFiM2VlZWYyNTc4YTU4NjY5YTJmMTMwY2QxNGNjOWM5YyIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41036",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-دبلوم-التحول-الرقمي",
+      "expectedSource": "https://uqu.edu.sa/App/Enrollments/register?event=eyJpdiI6ImtiZ0d5OHF5VWsvMUljbzc5NWxXMlE9PSIsInZhbHVlIjoid2xiUkdJcFR5Y3VLeEQ5TmNtSkF5UT09IiwibWFjIjoiYzE0MjJmM2JmM2E0NGE5NWMzZTkwODI0NTcxMzliYWRiMWE0MTE2ZmM2NzdlYjMxZDAzN2I3NTNhMzFkN2M3MiIsInRhZyI6IiJ9",
+      "confirmedSource": "https://uqu.edu.sa/App/Events/41038",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
+    },
+    {
+      "id": "event-safaa-golf-club-winter-break-offer",
+      "expectedSource": "https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/652",
+      "confirmedSource": "https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/652",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "صفحة نموذج تسجيل أو ترشح وسداد، وليست فعالية؛ لا يُعرض الصف كفعالية ولا يُعاد تسميته."
     }
   ],
   "provenance_exceptions": [
