@@ -875,10 +875,17 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       return String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
     }
 
-    function exportSavedCalendar() {
-      const rows = Object.values(readSavedEvents());
+    async function readEventFile(url) {
+      const response = await fetch(url, { cache: 'no-cache' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }
+
+    async function exportSavedCalendar() {
       const status = document.getElementById('calendarExportStatus');
       status.textContent = '';
+      const rows = await Promise.all(Object.values(readSavedEvents()).map((row) =>
+        globalThis.eventLiveRefreshSavedRecord ? globalThis.eventLiveRefreshSavedRecord(row, readEventFile) : row));
       const correctedId = 'event-منتصف-النهار-يف-طنطورة';
       if (!rows.some(row => row.id === correctedId)) return downloadCalendar(rows);
       const english = document.documentElement.lang.startsWith('en');
@@ -907,9 +914,10 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       if (!rows.length) return;
       const lines = ['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','METHOD:PUBLISH','PRODID:-//EventLive//My Events//AR','X-WR-CALNAME:EventLive | فعالياتي'];
       let eventCount = 0;
+      const withoutDate = [];
       rows.forEach((event) => {
         const boundaries = globalThis.eventLiveCalendarBoundaries?.(event, formatIcsDate) || [];
-        if (!boundaries.length) return;
+        if (!boundaries.length) { withoutDate.push(event.title); return; }
         eventCount++;
         const location = globalThis.eventLiveCalendarLocation?.(event) || '';
         lines.push(
@@ -925,6 +933,11 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
           'END:VEVENT'
         );
       });
+      if (withoutDate.length) {
+        document.getElementById('calendarExportStatus').textContent = document.documentElement.lang.startsWith('en')
+          ? 'Not added, because the source has not published a confirmed date: ' + withoutDate.join(', ')
+          : 'لم تُضف لأن المصدر لم ينشر موعدًا مؤكدًا: ' + withoutDate.join('، ');
+      }
       if (!eventCount) return;
       lines.push('END:VCALENDAR', '');
       const blob = new Blob([lines.join('\r\n')], { type:'text/calendar;charset=utf-8' });

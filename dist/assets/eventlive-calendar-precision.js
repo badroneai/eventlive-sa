@@ -38,5 +38,24 @@
       /\bOnline\b|عن بعد|افتراضي|افتراضية|تفاعلية مباشرة|أونلاين|اونلاين/i.test(legacyModeText))) return '';
     return [event.venue, event.city].filter(Boolean).join(' - ');
   };
+  // A record saved before these fields existed does not say what the source published about its time. Read them from
+  // the event's own file. A record that cannot be read stays as it is; the export then names it instead of dropping it.
+  const PRECISION_FIELDS = ['time_precision', 'date_precision', 'end_precision', 'public_calendar_start_date', 'attendance_mode'];
+  root.eventLiveRefreshSavedRecord = async function (record, readJson) {
+    if (record.time_precision !== undefined && record.attendance_mode !== undefined) return record;
+    const file = String(record.detail_url || '').match(/events\/([^/?#]+)\.html/);
+    if (!file) return record;
+    try {
+      const current = await readJson('/events/' + file[1] + '.json');
+      if (!current || current.id !== record.id) return record;
+      const refreshed = { ...record, starts_at: current.starts_at, ends_at: current.ends_at };
+      for (const field of PRECISION_FIELDS) {
+        if (current[field] === undefined) delete refreshed[field]; else refreshed[field] = current[field];
+      }
+      return refreshed;
+    } catch {
+      return record;
+    }
+  };
 
 })(globalThis);

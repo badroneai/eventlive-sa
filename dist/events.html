@@ -1275,6 +1275,7 @@ function eventSaveRecord(event) {
         date_precision: event.date_precision,
         public_calendar_start_date: event.public_calendar_start_date,
         end_precision: event.end_precision,
+        attendance_mode: event.attendance_mode ?? null,
         detail_url: event.detail_url,
         live_url: event.url || '',
         calendar_url: event.ics_url,

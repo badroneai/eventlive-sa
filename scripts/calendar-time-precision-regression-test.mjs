@@ -115,6 +115,21 @@ try {
       }
     }
   }
+  // Saved records: one kept from before the precision fields, one whose event file is gone, and one of unknown attendance.
+  const readFixtureJson = async (url) => JSON.parse(fs.readFileSync(path.join(tmp, 'dist', url), 'utf8'));
+  for (const [i, fixture] of fixtures.entries()) {
+    const { id, title, city, venue, starts_at, ends_at } = data[i];
+    const legacy = { id, title, city, venue, starts_at, ends_at, detail_url: `./events/${id}.html` };
+    const refreshed = await context.eventLiveRefreshSavedRecord(legacy, readFixtureJson);
+    assert.deepEqual(Array.from(context.eventLiveCalendarBoundaries(refreshed, browserInstant)), fixture[3], `an old saved record exports as its event does: ${id}`);
+    assert.equal(await context.eventLiveRefreshSavedRecord(refreshed, () => assert.fail('a complete record is not read again')), refreshed);
+  }
+  const gone = { id: 'gone', title: 'Gone', detail_url: './events/gone.html', starts_at: data[0].starts_at };
+  assert.equal(await context.eventLiveRefreshSavedRecord(gone, readFixtureJson), gone, 'an unreadable record is returned, so the export can name it');
+  assert.equal(context.eventLiveCalendarLocation({ city: 'Saudi Arabia', venue: '', attendance_mode: 'unknown' }), '');
+  const eventsPage = fs.readFileSync(path.join(root, 'dist/events.html'), 'utf8');
+  const saveRecord = vm.runInNewContext(`(${eventsPage.match(/function eventSaveRecord\(event\) \{[\s\S]*?\n    \}/)[0]})`);
+  assert.equal(saveRecord({ id: 'x', attendance_mode: 'unknown' }).attendance_mode, 'unknown', 'a saved record keeps the unknown attendance');
   const ics = fs.readFileSync(path.join(tmp, 'dist/events.ics'), 'utf8');
   const compact = JSON.parse(fs.readFileSync(path.join(tmp, 'dist/events-catalog.json'), 'utf8')).events;
   for (const { actual, date } of legacyDayRows) {
