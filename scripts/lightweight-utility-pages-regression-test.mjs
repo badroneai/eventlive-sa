@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { hasSourcedClock } from './event-kind-utils.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -131,6 +132,7 @@ const staticServer = await startStaticServer();
 const browser = await chromium.launch({ headless: true });
 const jsonResponses = [];
 let browserPages = 0;
+const clockChecks = [];
 try {
   for (const relativePath of pages) {
     const page = await browser.newPage();
@@ -152,22 +154,30 @@ try {
     await page.close();
   }
 
-  const beforePage = await browser.newPage();
-  await beforePage.addInitScript((fakeNow) => { Date.now = () => fakeNow; }, Date.parse(target.starts_at) - 60_000);
-  await beforePage.goto(`${staticServer.baseUrl}/share.html?event=${encodeURIComponent(target.file_slug)}`, { waitUntil: 'domcontentloaded' });
-  await beforePage.waitForFunction((title) => document.querySelector('[data-event-title]')?.textContent?.trim() === title, target.title);
-  const beforeStatus = (await beforePage.locator('[data-event-status]').first().textContent() || '').trim();
-  await beforePage.close();
-
-  const duringPage = await browser.newPage();
-  const start = Date.parse(target.starts_at);
-  const end = Date.parse(target.ends_at || target.starts_at);
-  await duringPage.addInitScript((fakeNow) => { Date.now = () => fakeNow; }, start + Math.min(60_000, Math.max(1, Math.floor((end - start) / 2))));
-  await duringPage.goto(`${staticServer.baseUrl}/share.html?event=${encodeURIComponent(target.file_slug)}`, { waitUntil: 'domcontentloaded' });
-  await duringPage.waitForFunction((title) => document.querySelector('[data-event-title]')?.textContent?.trim() === title, target.title);
-  const duringStatus = (await duringPage.locator('[data-event-status]').first().textContent() || '').trim();
-  await duringPage.close();
-  assert.notEqual(duringStatus, beforeStatus, 'utility status must change when the visitor clock crosses the event start');
+  // The share page follows the visitor's clock only for an event whose time the source published. For any other event it
+  // keeps the label of the last build, so a stored default hour is never read as «started» or «not started».
+  const statusAt = async (event, moment) => {
+    const page = await browser.newPage();
+    await page.addInitScript((fakeNow) => { Date.now = () => fakeNow; }, moment);
+    await page.goto(`${staticServer.baseUrl}/share.html?event=${encodeURIComponent(event.file_slug)}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction((title) => document.querySelector('[data-event-title]')?.textContent?.trim() === title, event.title);
+    const status = (await page.locator('[data-event-status]').first().textContent() || '').trim();
+    await page.close();
+    return status;
+  };
+  const usable = todayFeed.queue.filter((event) => event.file_slug && fs.existsSync(path.join(distDir, 'events', `${event.file_slug}.json`))
+    && Date.parse(event.ends_at || event.starts_at) - Date.parse(event.starts_at) > 120_000);
+  const sourcedClock = (event) => hasSourcedClock(JSON.parse(readDist(`events/${event.file_slug}.json`).toString('utf8')));
+  // Which kinds are in today's feed depends on today's events, so an absent kind is reported, not failed.
+  for (const [kind, event] of [['sourced', usable.find(sourcedClock)], ['unsourced', usable.find((row) => !sourcedClock(row))]]) {
+    if (!event) { clockChecks.push(`${kind}:none-today`); continue; }
+    const start = Date.parse(event.starts_at);
+    const before = await statusAt(event, start - 60_000);
+    const during = await statusAt(event, start + 60_000);
+    if (kind === 'sourced') assert.notEqual(during, before, 'utility status must change when the visitor clock crosses a published start');
+    else assert.equal(during, before, 'utility status must not follow a clock the source did not publish');
+    clockChecks.push(`${kind}:PASS`);
+  }
 } finally {
   await browser.close();
   await staticServer.close();
@@ -185,6 +195,6 @@ console.log(
   `LIGHTWEIGHT_UTILITY_PAGES_EVIDENCE pages=${pages.length}`
     + ` total_bytes=${totalBytes} max_bytes=${maxBytes}`
     + ` inline_catalogs=0 browser_pages=${browserPages}`
-    + ` json_responses=${jsonResponses.length} client_clock=PASS`
+    + ` json_responses=${jsonResponses.length} client_clock=${clockChecks.join(',')}`
 );
 console.log('LIGHTWEIGHT_UTILITY_PAGES_OK');

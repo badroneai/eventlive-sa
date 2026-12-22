@@ -73,6 +73,7 @@ function fixture(id, overrides, ended) {
     starts_at: at('10-01', '09:00:00'), ends_at: at('10-01'),
     ...overrides
   };
+  if (event.time_precision === 'date-only-defaulted') event.date_precision = 'explicit-date';
   fixtures.push({ event, ended });
   return event;
 }
@@ -186,9 +187,11 @@ try {
       const { $, schema } = assertEventSeoStatus(html, ended, locale, `${locale}/${event.id}`, event);
       const sourceClock = sourced.has(event.time_precision);
       const startClock = sourceClock || event.time_precision === 'exact-start-estimated-end';
-      assert.equal(schema.startDate, startClock ? event.starts_at : event.starts_at.slice(0, 10), `${locale}/${event.id}: no invented start clock`);
+      const legacyPublic = !event.time_precision || event.time_precision === 'unknown';
+      const hasExplicitDay = Boolean(event.date_precision) || ['date-only', 'day-range'].includes(event.time_precision);
+      assert.equal(schema.startDate, startClock ? event.starts_at : legacyPublic || hasExplicitDay ? event.starts_at.slice(0, 10) : undefined, `${locale}/${event.id}: no invented start clock`);
       if (event.sessions) assert.equal(Date.parse(schema.endDate), Date.parse(officialSession.ends_at), 'the latest official session still extends structured data');
-      else assert.equal(schema.endDate, sourceClock ? event.ends_at : event.ends_at.slice(0, 10), `${locale}/${event.id}: no invented end clock`);
+      else assert.equal(schema.endDate, sourceClock ? event.ends_at : hasExplicitDay || startClock ? event.ends_at.slice(0, 10) : undefined, `${locale}/${event.id}: no invented end clock`);
       if (locale === 'ar') {
         const publicJson = JSON.parse(fs.readFileSync(path.join(fixtureRoot, 'dist', 'events', `${event.id}.json`), 'utf8'));
         assert.equal(publicJson.schema_org.startDate, schema.startDate);

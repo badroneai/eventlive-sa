@@ -15,6 +15,12 @@ import { load } from 'cheerio';
 import { assertEventSeoStatus } from './seo-time-precision-regression-test.mjs';
 
 const root = process.cwd();
+// A reviewed English name is used under both digit spellings; an automatic one is not used under either, and then the
+// heading, the title and the description all name the source title.
+for (const [method, expectedHeading] of [
+  ['primary-source-name-review', 'Approval of the student club formation for the academic year 1448H'],
+  ['argos-mt', 'اعتماد تشكيل النادي الطلابي للعام الجامعي 1448هـ']
+]) {
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'eventlive-snippet-honesty-'));
 const id = 'event-snippet-honesty-hijri-digits';
 const titleAr = 'اعتماد تشكيل النادي الطلابي للعام الجامعي ١٤٤٨هـ';
@@ -30,7 +36,7 @@ try {
   };
   const trPath = path.join(tmp, 'data/content_translations.json');
   const tr = JSON.parse(fs.readFileSync(trPath, 'utf8'));
-  tr.entries['fixture-hijri-digits-title'] = { source: titleAr, source_lang: 'ar', target_lang: 'en', text: titleEn, method: 'fixture' };
+  tr.entries['fixture-hijri-digits-title'] = { source: titleAr, source_lang: 'ar', target_lang: 'en', text: titleEn, method };
   fs.writeFileSync(trPath, JSON.stringify(tr));
   fs.writeFileSync(path.join(tmp, 'data/events_catalog.json'), JSON.stringify({ events: [event] }));
   fs.writeFileSync(path.join(tmp, 'data/source_ended_events.json'), JSON.stringify({ ended_events: [] }));
@@ -46,9 +52,10 @@ try {
   }
   const html = fs.readFileSync(path.join(tmp, 'dist/en/events', `${id}.html`), 'utf8');
   const h1 = load(html)('main h1').first().text().trim();
-  assert.equal(h1, titleEn, 'the English heading must use the cached English title even when the source spells digits Arabic-Indic');
+  assert.equal(h1, expectedHeading, `the English heading for a ${method} name must not depend on how the source spells its digits`);
   assertEventSeoStatus(html, true, 'en', `en/${id}`, { title: titleAr });
-  console.log('SNIPPET_HONESTY_FIXTURE_OK 1/1 (Arabic-Indic digits in title: heading, title, description agree)');
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
+}
+console.log('SNIPPET_HONESTY_FIXTURE_OK 2/2 (Arabic-Indic digits in title: heading, title, description agree)');

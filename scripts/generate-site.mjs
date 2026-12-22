@@ -1,6 +1,9 @@
+import { officialEventTitleReview } from './official-event-title-review.mjs';
+import { fixedLineCacheText, reviewedTitleMap, isReviewedTitleMethod, reviewedReversePlaces } from './fixed-bilingual-lines.mjs';
 import { attachScene, installScene, sceneRecord } from './scene-surface.mjs';
 import { correctLegacyTantora, embedTantoraSavedSchedule, tantoraOfficial, tantoraRecurrence } from './tantora-source-correction.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
+import { applyReviewedEventEvidenceCorrection, suppressSourceAttendanceConflict, suppressDefaultedScheduleClock } from './reviewed-event-evidence-corrections.mjs';
 import crypto from 'node:crypto';
 import { renderNeutralCover } from './neutral-event-cover.mjs';
 import { sessionCalendarInfo, writeSessionCalendarFolder } from './session-calendar-pilot.mjs';
@@ -35,7 +38,7 @@ import { ARABIC_DAYS_LABEL_JS, DURATION_LABEL_RUNTIME_JS } from './duration-labe
 import { eventDateRangeLabel, isMultiDayEvent } from './event-date-range.mjs';
 import { canonicalEventSlug, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
 import { collapseCuratedPublicDuplicates } from './curated-public-duplicates.mjs';
-import { loadUrlLedger, reconcileUrlLedger, saveUrlLedger } from './published-url-ledger.mjs';
+import { eventIdentityKey, eventLedgerSlug, loadUrlLedger, reconcileUrlLedger, saveUrlLedger } from './published-url-ledger.mjs';
 import { buildTitleQualifiers, eventQualifierKey, withTitleQualifier } from './event-title-qualifier.mjs';
 import { canClaimLiveNow, canClaimLiveNowFor, classifyEventKind, eventKindLabel, getEventRuntime, LIVE_CLAIM_MAX_WINDOW_HOURS } from './event-kind-utils.mjs';
 import { decodeHtmlEntities } from './html-entities.mjs';
@@ -733,7 +736,7 @@ function formatDate(value) {
 }
 
 function formatEventDate(event, value = event.starts_at) {
-  if (hasSourcedClock(event)) return formatDate(value);
+  if (hasSourcedClock(event) || (value === event.starts_at && event.time_precision === 'exact-start-unknown-end')) return formatDate(value);
   const date = dateValue(value);
   if (!date) return 'لم يحدد الوقت';
   return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(date);
@@ -867,14 +870,8 @@ function coverContentSignature(event) {
 }
 
 // EN cover title resolution mirrors generate-localized-site.mjs's
-// `event.title_en = event.title_original || exact[event.title] || event.title`
-// exactly (locales/en-SA-static.json literal map + category labels + the
-// ar<->en content-translation cache), so the baked EN cover text can never
-// drift from the title an EN page actually renders. Duplicated here (not
-// imported) because this file may only touch generate-localized-site.mjs's
-// image/cover-URL handling, not its title_en assignment; the freshness
-// regression test (cover-content-freshness-regression-test.mjs) guards the
-// two resolutions staying in sync.
+// through reviewedTitleMap, so a generated EN cover does not push unreviewed title text.
+// The separate map below still translates generic scene metadata.
 let cachedEnTitleExactMap = null;
 function enTitleExactMap() {
   if (cachedEnTitleExactMap) return cachedEnTitleExactMap;
@@ -887,9 +884,9 @@ function enTitleExactMap() {
   const map = fs.existsSync(staticLocalePath) ? { ...JSON.parse(fs.readFileSync(staticLocalePath, 'utf8')) } : {};
   for (const category of CATEGORY_TAXONOMY) map[category.label_ar] = category.label_en;
   for (const entry of Object.values(contentTranslator.cache.entries || {})) {
-    if (!entry?.source || !entry?.text) continue;
+    if (!entry?.source || !entry?.text || !isReviewedTitleMethod(entry.method)) continue;
     const source = normalizeContentText(entry.source);
-    const translated = normalizeContentText(entry.text);
+    const translated = fixedLineCacheText(source, normalizeContentText(entry.text), entry.target_lang, entry.method);
     if (!source || !translated) continue;
     if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !map[translated]) map[translated] = source;
     else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !map[source]) map[source] = translated;
@@ -901,9 +898,13 @@ function enTitleExactMap() {
 // Must run AFTER contentTranslator.localizeEventProse(event, 'ar', ...) has
 // settled event.title/event.title_original for this build (same ordering
 // requirement as fallbackCover() above — see buildEvents()).
+let cachedReviewedTitleEn;
 function resolveEventTitleEn(event) {
-  const trimmedTitle = normalizeContentText(event.title);
-  return normalizeContentText(event.title_original || enTitleExactMap()[trimmedTitle] || event.title);
+  const original = normalizeContentText(event.title_original || event.title);
+  cachedReviewedTitleEn ??= reviewedTitleMap(contentTranslator.cache.entries, normalizeContentText);
+  const reviewed = officialEventTitleReview(event, event.source_url);
+  if (reviewed) return reviewed.title;
+  return original === tantoraOfficial.title ? tantoraOfficial.titleEn : (cachedReviewedTitleEn.get(original) || original);
 }
 
 function coverContentSignatureEn(titleEn, city) {
@@ -1049,7 +1050,7 @@ function enrichEventSummary(summary, event) {
   const parts = [
     clean,
     `${event.title} ضمن ${event.category_label || 'فعاليات السعودية'} في ${event.city_label || cityLabel(event.city)}.`,
-    `تبدأ الفعالية ${formatEventDate(event, event.starts_at)} وتنتهي ${formatEventDate(event, event.ends_at)} حسب البيانات المتاحة.`,
+    eventEndIsUnknown(event) ? `تبدأ الفعالية ${formatEventDate(event, event.starts_at)} ولم يُعلن وقت الانتهاء.` : `تبدأ الفعالية ${formatEventDate(event, event.starts_at)} وتنتهي ${formatEventDate(event, event.ends_at)} حسب البيانات المتاحة.`,
     event.live_schedule_ready
       ? 'تتوفر لها صفحة جدول حي تساعد الزائر على متابعة الحالة والوقت أثناء الحضور.'
       : 'تعرض الصفحة وقت الفعالية وموقعها ومصدرها وروابط التقويم والاتجاهات عند توفرها.',
@@ -1178,9 +1179,36 @@ function previousForReviewedEvent(raw, previous) {
   return revised;
 }
 
+// Preserve an already public Riyadh day, without reclassifying archived source
+// review state. An official source label alone does not establish the day.
+function publishedCalendarStartDate(raw, event, sourceGroup) {
+  if (!['unknown', 'date-only-defaulted'].includes(raw.time_precision || 'unknown')
+      || /^(?:cancell?ed|postponed)$/i.test(raw.status || '')
+      || !/^https?:\/\//i.test(raw.source_url || '') || !/^https?:\/\//i.test(raw.evidence_url || '')) return '';
+  const value = String(raw.starts_at || '');
+  const date = value.match(/^(\d{4}-\d{2}-\d{2})(?:$|T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$)/)?.[1];
+  if (!date || !dateValue(value) || dateValue(date)?.toISOString().slice(0, 10) !== date) return '';
+  if (sourceGroup === 'catalog') {
+    if (raw.date_precision || raw.approval_status !== 'published'
+        || !['approved-source', 'corroborated-source', 'organizer-confirmed'].includes(raw.source_confidence)) return '';
+  } else if (sourceGroup === 'ended') {
+    // Do not infer a day from month/partial/conflicting date precision. A
+    // retained historic URL must match exactly: canonical slug, title, city
+    // and date in the prior publication ledger; never a fuzzy match or new row.
+    if (raw.confidence !== 'official'
+        || (raw.date_precision && !['official-text', 'weekday-verified-poster-ocr'].includes(raw.date_precision))
+        || !riyadhDateKey(value) || riyadhDateKey(value) !== date
+        || previousUrlLedger.events[eventLedgerSlug(event)]?.identity !== eventIdentityKey(event)) return '';
+  } else return '';
+  return riyadhDateKey(value) || '';
+}
+
 function normalizeEvent(raw, sourceGroup, previousLookup) {
   raw = applyVerifiedCityProjection(decodeEventText(raw));
-  const previous = previousForReviewedEvent(raw, previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {});
+  const reviewed = applyReviewedEventEvidenceCorrection(suppressDefaultedScheduleClock(suppressSourceAttendanceConflict(raw)));
+  // Do not reintroduce discarded source claims from a previous generated build.
+  const previous = reviewed !== raw ? {} : previousForReviewedEvent(raw, previousLookup.byId.get(raw.id) || previousLookup.byIdentity.get(eventIdentity(raw)) || {});
+  raw = reviewed;
   raw = normalizeEventCategoryMetadata(normalizeEventCategoryWithFallback({
     ...raw,
     id: raw.id || previous.id,
@@ -1189,6 +1217,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   }, categoryFallbackAlerts));
   const sourceCity = raw.city || previous.city || raw.venue || raw.venue_address || 'Saudi Arabia';
   const normalizedCity = normalizeSaudiCity(sourceCity, sourceCity || 'Saudi Arabia');
+  const unknownMode = raw.attendance_mode === 'unknown';
   const slug = String(raw.slug || previous.slug || slugify(raw.title || raw.id)).normalize('NFC');
   const fileSlug = String(raw.file_slug || raw.id || previous.file_slug || slug).normalize('NFC');
   const normalizedCategory = normalizeEventCategory({
@@ -1226,7 +1255,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     ...previous,
     ...raw,
     city: normalizedCity,
-    venue: raw.venue || previous.venue || normalizedCity,
+    venue: unknownMode ? raw.venue || '' : raw.venue || previous.venue || normalizedCity,
     venue_address: raw.venue_address || previous.venue_address || raw.venue || normalizedCity
   }, venueRegistry);
   const venueCoordinates = tantoraRecurrence(raw) ? null : coordinatesQuery(venueLocation);
@@ -1245,8 +1274,8 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     organizer: raw.organizer || raw.source_owner || previous.organizer || 'جهة منظمة',
     city: normalizedCity,
     city_label: cityLabel(normalizedCity),
-    venue: raw.venue || previous.venue || normalizedCity,
-    venue_address: raw.venue_address || previous.venue_address || raw.venue || normalizedCity,
+    venue: unknownMode ? raw.venue || '' : raw.venue || previous.venue || normalizedCity,
+    venue_address: unknownMode ? raw.venue_address || '' : raw.venue_address || previous.venue_address || raw.venue || normalizedCity,
     category,
     raw_category: rawCategory,
     category_slug: catSlug,
@@ -1298,14 +1327,14 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     location_verified_at: venueLocation?.verified_at || '',
     location_evidence_url: venueLocation?.evidence_url || '',
     location_registry_id: venueLocation?.registry_id || '',
-    ...publicEventDirections({
+    ...(unknownMode ? { maps_url: '', directions_url: '' } : publicEventDirections({
       city: normalizedCity, cityLabel: cityLabel(normalizedCity),
       venue: raw.venue || previous.venue,
       venueAddress: raw.venue_address || previous.venue_address,
       coordinates: venueCoordinates,
       map: raw.maps_url || previous.maps_url,
       directions: raw.directions_url || previous.directions_url
-    }),
+    })),
     catalog_group: sourceGroup,
     richness_score: Number(raw.richness_score ?? previous.richness_score ?? 3)
   };
@@ -1324,7 +1353,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
     event.city_url = `./cities/${citySlug('Online')}.html`;
   }
   const hasDetailedSessions = Array.isArray(event.sessions) && event.sessions.length > 0;
-  const attendanceWindow = attendanceWindowForEvent(event);
+  const attendanceWindow = eventEndIsUnknown(event) ? null : attendanceWindowForEvent(event);
   event.attendance_window = attendanceWindow;
   event.attendance_window_ready = Boolean(attendanceWindow);
   event.schedule_quality = hasDetailedSessions
@@ -1354,6 +1383,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   // reusing this same generated-cover path and regenerate from the same stale
   // untranslated raw.title, so the drift never self-heals. Defer the actual
   // fallbackCover() call to buildEvents(), after translation has settled.
+  event.public_calendar_start_date = publishedCalendarStartDate(raw, event, sourceGroup);
   event.needs_generated_cover = !event.image_url || String(event.image_url).startsWith('/assets/event-covers/');
   event.generated_image = event.needs_generated_cover;
   return event;
@@ -2041,6 +2071,7 @@ function sessionAgendaScript() {
       var calendarLink = item.querySelector('[data-session-calendar]');
       if (calendarLink) calendarLink.hidden = start === null || now > start;
       item.classList.remove('is-live', 'is-ended');
+      if (start === null) { if (status) status.textContent = ''; return; }
       if (start !== null && end !== null && now >= start && now <= end) {
         item.classList.add('is-live');
         if (status) status.textContent = 'تجري الآن';
@@ -2125,8 +2156,10 @@ function attendanceFacts(event) {
     : event.registration_url
       ? 'رابط التسجيل متاح'
       : event.price_label || 'راجع المصدر قبل الحضور';
+  // EVENTLIVE-163: an unknown attendance is not shown at all, in either
+  // language; the row is omitted rather than labelled «غير محدد».
   const facts = [
-    ['نوع الحضور', online ? 'عن بعد' : 'حضوري'],
+    ...(event.attendance_mode === 'unknown' ? [] : [['نوع الحضور', online ? 'عن بعد' : 'حضوري']]),
     ['المصدر', event.trust_label || event.source_label || 'مصدر رسمي'],
     ['تفاصيل البرنامج', scheduleLabel],
     ['التسجيل والدخول', entryLabel]
@@ -2135,6 +2168,7 @@ function attendanceFacts(event) {
 }
 
 function eventLocationJsonLd(event, canonical) {
+  if (event.attendance_mode === 'unknown' && !event.venue) return undefined;
   if (isOnlineEvent(event)) {
     return {
       '@type': 'VirtualLocation',
@@ -2207,12 +2241,34 @@ function eventSchemaDescription(event = {}) {
 // Search consumers must not mistake collector bounds for verified clock times.
 // Google Event structured-data guidelines accept a date when its hour is unknown.
 // Keep the real end of an extending official session, but not a defaulted hour.
+function eventEndIsUnknown(event) {
+  return event.end_precision === 'unknown' || event.time_precision === 'exact-start-unknown-end' || event.date_precision === 'explicit-start-only';
+}
+
+function eventDateIsConfirmed(event) {
+  return ['date-only', 'day-range'].includes(event.time_precision) ||
+    ['explicit-date', 'explicit-range', 'explicit-date-range', 'explicit-day', 'explicit-start-only', 'day'].includes(event.date_precision);
+}
+
+function eventStartHasClock(event) {
+  return hasSourcedClock(event) || ['exact-start-estimated-end', 'exact-start-unknown-end'].includes(event.time_precision);
+}
+
+function sessionHasVerifiedClock(session, event) {
+  if (isInferredAttendanceWindow(session)) return hasSourcedClock(event) && !eventEndIsUnknown(event);
+  if (session.time_precision) return hasSourcedClock(session);
+  return hasSourcedClock(event) || (['official-program-session', 'official-session'].includes(session.session_type) && Boolean(session.source_url));
+}
+
 function eventSchemaDate(event, value, boundary) {
+  if (boundary === 'end' && eventEndIsUnknown(event)) return undefined;
   if (!value || !dateValue(value)) return undefined;
-  if (hasSourcedClock(event) || (boundary === 'start' && event.time_precision === 'exact-start-estimated-end')) return value;
   if (boundary === 'end' && officialSessionRows(event).some((session) =>
-    dateValue(session.ends_at || session.end_at)?.getTime() === dateValue(value).getTime()
+    sessionHasVerifiedClock(session, event) && dateValue(session.ends_at || session.end_at)?.getTime() === dateValue(value).getTime()
   )) return value;
+  if (event.public_calendar_start_date) return boundary === 'start' ? event.public_calendar_start_date : undefined;
+  if (!eventStartHasClock(event) && !eventDateIsConfirmed(event)) return undefined;
+  if (hasSourcedClock(event) || (boundary === 'start' && eventStartHasClock(event))) return value;
   return riyadhDateKey(value) || undefined;
 }
 
@@ -2250,12 +2306,14 @@ function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
     starts_at: event.starts_at,
     ends_at: event.ends_at,
     time_precision: event.time_precision || 'unknown',
+    ...(event.end_precision ? { end_precision: event.end_precision } : {}),
     ...(event.date_precision ? { date_precision: event.date_precision } : {}),
+    ...(event.public_calendar_start_date ? { public_calendar_start_date: event.public_calendar_start_date } : {}),
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
     event_kind_label: event.event_kind_label,
-    attendance_mode: online ? 'online' : 'in_person',
+    attendance_mode: event.attendance_mode === 'unknown' ? 'unknown' : online ? 'online' : 'in_person',
     live_schedule_ready: Boolean(event.live_schedule_ready),
     agenda_ready: Boolean(event.agenda_ready),
     official_sessions_count: Number(event.official_sessions_count || 0),
@@ -2281,8 +2339,8 @@ function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
       startDate: eventSchemaDate(event, event.starts_at, 'start'),
       endDate: eventSchemaDate(event, event.ends_at, 'end'),
       eventStatus: event.status === 'ended' ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
-      eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
-      location: eventLocationJsonLd(event, canonical),
+      eventAttendanceMode: event.attendance_mode === 'unknown' ? undefined : online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+      location: event.attendance_mode === 'unknown' && !event.venue ? undefined : eventLocationJsonLd(event, canonical),
       organizer: organizerJsonLdForEvent(event),
       performer: eventPerformerJsonLd(event),
       image: schemaImage ? [schemaImage] : undefined,
@@ -2315,7 +2373,7 @@ function eventPrimaryActionHtml(event, extraClass = '') {
   if (!isOnlineEvent(event) && (event.registration_url || event.ticket_url)) {
     return `<a class="${classAttr}" href="${escapeHtml(safeHref(event.registration_url || event.ticket_url))}">الدخول أو التسجيل</a>`;
   }
-  return `<a class="${classAttr}" href="${escapeHtml(icsHref)}">أضف للتقويم</a>`;
+  return icsEventBoundaries(event).length ? `<a class="${classAttr}" href="${escapeHtml(icsHref)}">أضف للتقويم</a>` : eventSourceLinkActionHtml(event);
 }
 
 // Deliberate CTA repeat for the practical-info card (section 5): the same
@@ -2330,13 +2388,13 @@ function eventEntryRepeatActionHtml(event) {
 }
 
 function eventDirectionsActionHtml(event) {
-  if (isOnlineEvent(event) || !event.directions_url) return '';
+  if (event.attendance_mode === 'unknown' || isOnlineEvent(event) || !event.directions_url) return '';
   return `<a class="cta" href="${escapeHtml(safeHref(event.directions_url))}">الاتجاهات</a>`;
 }
 
 function eventCalendarActionHtml(event) {
   const icsHref = String(event.ics_url || '').replace(/^\.\/events\//, './');
-  return `<a class="cta" href="${escapeHtml(icsHref)}">أضف للتقويم</a>`;
+  return icsEventBoundaries(event).length ? `<a class="cta" href="${escapeHtml(icsHref)}">أضف للتقويم</a>` : '';
 }
 
 function eventSourceLinkActionHtml(event) {
@@ -2483,14 +2541,16 @@ function sessionJsonLd(session = {}, event = {}, index = 0, canonical = '', sche
   return {
     '@type': 'Event',
     name: sessionTitle,
-    startDate: session.starts_at || session.start_at || event.starts_at,
-    endDate: session.ends_at || session.end_at || event.ends_at,
-    eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+    startDate: sessionHasVerifiedClock(session, event) && (session.starts_at || session.start_at)
+      ? session.starts_at || session.start_at : riyadhDateKey(session.starts_at || session.start_at || event.starts_at) || undefined,
+    endDate: sessionHasVerifiedClock(session, event) && (session.ends_at || session.end_at)
+      ? session.ends_at || session.end_at : (eventEndIsUnknown(event) ? undefined : riyadhDateKey(session.ends_at || session.end_at || event.ends_at) || undefined),
+    eventAttendanceMode: event.attendance_mode === 'unknown' ? undefined : online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: event.status === 'ended' || Date.parse(session.ends_at || session.end_at || '') < Date.parse(buildAt)
       ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
     location: online
       ? eventLocationJsonLd(event, canonical)
-      : { ...physicalLocation, name: room || event.venue },
+      : (physicalLocation ? { ...physicalLocation, name: room || event.venue } : undefined),
     organizer: organizerJsonLdForEvent(event),
     performer: eventPerformerJsonLd({ sessions: [session] }),
     image: schemaImage ? [schemaImage] : undefined,
@@ -2530,11 +2590,13 @@ function eventFaqItems(event) {
   return [
     {
       question: `متى تبدأ ${event.title}؟`,
-      answer: `تبدأ ${event.title} في ${formatEventDate(event, event.starts_at)} وتنتهي في ${formatEventDate(event, event.ends_at)} بتوقيت السعودية.`
+      answer: eventEndIsUnknown(event)
+        ? `تبدأ ${event.title} في ${formatEventDate(event, event.starts_at)} بتوقيت السعودية. لم يُعلن وقت الانتهاء.`
+        : `تبدأ ${event.title} في ${formatEventDate(event, event.starts_at)} وتنتهي في ${formatEventDate(event, event.ends_at)} بتوقيت السعودية.`
     },
     {
       question: `أين تقام ${event.title}؟`,
-      answer: isOnlineEvent(event)
+      answer: event.attendance_mode === 'unknown' && !event.venue ? 'لم يُعلن مكان الحضور أو طريقته. راجع المصدر.' : isOnlineEvent(event)
         ? `هذه فعالية عن بعد أو مرتبطة برابط حضور/تسجيل، وتعرض EventLive رابط المصدر عند توفره.`
         : `تقام الفعالية في ${city}${event.venue ? `، ${event.venue}` : ''}.`
     },
@@ -2601,13 +2663,16 @@ function renderEventSessions(event, sessionsTitle, sessionsNote) {
   const timeline = rows.map((session, index) => {
     const start = session.starts_at || session.start_at || '';
     const end = session.ends_at || session.end_at || start;
-    const day = String(start).slice(0, 10);
+    const day = riyadhDateKey(start);
+    const timed = sessionHasVerifiedClock(session, event);
+    const timeText = timed ? `من ${escapeHtml(formatSessionTime(start))} إلى ${escapeHtml(formatSessionTime(end))}`
+      : escapeHtml(day === riyadhDateKey(end) || eventEndIsUnknown(event) ? day : day + ' – ' + riyadhDateKey(end));
     const search = normalizeArabicSearch([session.title, session.session_title, session.speaker, session.room, session.track].filter(Boolean).join(' '));
     const sourceLink = session.source_url ? `<a class="session-source" href="${escapeHtml(safeHref(session.source_url))}" rel="noopener noreferrer">المصدر الرسمي</a>` : '';
-    const calendar = sessionCalendarInfo(event, session);
+    const calendar = timed ? sessionCalendarInfo(event, session) : null;
     const calendarLink = calendar && Date.parse(calendar.start) >= Date.parse(buildAt)
       ? `<a class="session-source" data-session-calendar href="./session-calendars/${calendar.key}.ics">أضف هذه الجلسة للتقويم (ليس حجزًا)</a>` : '';
-    return `<article class="session" id="${escapeHtml(sessionAnchor(session, index))}" data-session-item data-day="${escapeHtml(day)}" data-room="${escapeHtml(session.room || '')}" data-search="${escapeHtml(search)}" data-start="${escapeHtml(start)}" data-end="${escapeHtml(end)}"><div class="session-top"><div><b>${escapeHtml(session.title || session.session_title || 'جلسة')}</b>${session.speaker ? `<p class="session-speaker">${escapeHtml(session.speaker)}</p>` : ''}</div><time class="session-time" datetime="${escapeHtml(start)}">من ${escapeHtml(formatSessionTime(start))} إلى ${escapeHtml(formatSessionTime(end))}</time></div><div class="meta">${session.room ? `<span class="chip">${escapeHtml(session.room)}</span>` : ''}${session.track ? `<span class="chip">${escapeHtml(session.track)}</span>` : ''}<span class="session-status" data-session-status>${escapeHtml(staticSessionStatus(start, end))}</span>${sourceLink}${calendarLink}</div></article>`;
+    return `<article class="session" id="${escapeHtml(sessionAnchor(session, index))}" data-session-item data-day="${escapeHtml(day)}" data-room="${escapeHtml(session.room || '')}" data-search="${escapeHtml(search)}" data-start="${escapeHtml(timed ? start : '')}" data-end="${escapeHtml(timed ? end : '')}"><div class="session-top"><div><b>${escapeHtml(session.title || session.session_title || 'جلسة')}</b>${session.speaker ? `<p class="session-speaker">${escapeHtml(session.speaker)}</p>` : ''}</div><time class="session-time" datetime="${escapeHtml(timed ? start : day)}">${timeText}</time></div><div class="meta">${session.room ? `<span class="chip">${escapeHtml(session.room)}</span>` : ''}${session.track ? `<span class="chip">${escapeHtml(session.track)}</span>` : ''}<span class="session-status" data-session-status>${timed ? escapeHtml(staticSessionStatus(start, end)) : ''}</span>${sourceLink}${calendarLink}</div></article>`;
   }).join('');
   return `<section class="section" data-event-agenda data-section="schedule"><div class="wrap"><div class="agenda-head"><div><span class="eyebrow">برنامج موثق</span><h2>${sessionsTitle}</h2></div>${detailed ? `<p>${agendaSummary}</p>` : ''}</div>${sessionsNote}${toolbar}<div class="timeline">${timeline}</div></div></section>`;
 }
@@ -2846,7 +2911,8 @@ function renderEventDetail(event) {
   const monthYear = archiveMonthLabel(event.ends_at || event.starts_at);
   const statusPrefix = ended ? 'فعالية منتهية. ' : '';
   const venuePhrase = event.venue && String(event.venue).trim() !== String(city).trim() ? `الموقع: ${event.venue}. ` : '';
-  const description = `${statusPrefix}${event.title} ${placePhrase} من ${formatEventDate(event, event.starts_at)} إلى ${formatEventDate(event, event.ends_at)}. ${venuePhrase}${ended ? 'أرشيف موثق من المصدر الرسمي عبر EventLive.' : 'تحقق من المصدر والجدول الحي عبر EventLive.'}`;
+  const describedDates = eventEndIsUnknown(event) ? `يبدأ في ${formatEventDate(event, event.starts_at)}` : `من ${formatEventDate(event, event.starts_at)} إلى ${formatEventDate(event, event.ends_at)}`;
+  const description = `${statusPrefix}${event.title} ${placePhrase} ${describedDates}. ${venuePhrase}${ended ? 'أرشيف موثق من المصدر الرسمي عبر EventLive.' : 'تحقق من المصدر والجدول الحي عبر EventLive.'}`;
   const titleCore = withTitleQualifier(`${event.title} ${placePhrase}`, event.seo_title_qualifier);
   const seoTitle = ended
     ? `${titleCore} — منتهية${monthYear ? ` ${monthYear}` : ''} | EventLive`
@@ -2867,7 +2933,7 @@ function renderEventDetail(event) {
     ? '<p class="muted">هذه نافذة حضور أساسية مستنتجة من وقت بداية ونهاية الفعالية. عند توفر البرنامج التفصيلي ستظهر الجلسات والفقرات هنا.</p>'
     : '';
   const officialSessions = officialSessionRows(event);
-  const sessions = renderEventSessions(event, sessionsTitle, sessionsNote);
+  const sessions = eventEndIsUnknown(event) && event.schedule_quality === 'basic-window' ? '' : renderEventSessions(event, sessionsTitle, sessionsNote);
   const outline = event.program_outline || {};
   const sourceDescription = structuredPlainText(outline.official_description || event.description || '');
   // The lists below are what the page does NOT already say. An item that is the
@@ -2938,8 +3004,8 @@ function renderEventDetail(event) {
     // page it describes is worse than none: it is what Google reads first.
     endDate: eventSchemaDate(event, effectiveEventEndIso(event), 'end'),
     eventStatus: ended ? 'https://schema.org/EventCompleted' : 'https://schema.org/EventScheduled',
-    eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
-    location: eventLocationJsonLd(event, canonical),
+    eventAttendanceMode: event.attendance_mode === 'unknown' ? undefined : online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+    location: event.attendance_mode === 'unknown' && !event.venue ? undefined : eventLocationJsonLd(event, canonical),
     organizer: organizerJsonLdForEvent(event),
     performer: eventPerformerJsonLd(event),
     image: schemaImage ? [schemaImage] : undefined,
@@ -2994,20 +3060,23 @@ function icsText(value = '') {
     .replace(/;/g, '\\;');
 }
 
-// RFC 5545: DATE-valued DTSTART requires a DATE-valued, exclusive DTEND.
+// A confirmed DATE-valued end, if any, is represented as an exclusive DATE-valued DTEND.
 // The catalog's end-of-day sentinel is a runtime bound, not a sourced hour.
 function icsEventBoundaries(event) {
   const start = dateValue(event.starts_at);
   if (!start) return [];
-  const end = dateValue(event.ends_at);
+  const end = eventEndIsUnknown(event) ? null : dateValue(event.ends_at);
   if (hasSourcedClock(event)) {
     return [`DTSTART:${icsDate(start)}`, ...(end ? [`DTEND:${icsDate(end)}`] : [])];
   }
-  if (event.time_precision === 'exact-start-estimated-end') {
+  if (eventStartHasClock(event)) {
     return [`DTSTART:${icsDate(start)}`];
   }
+  if (event.public_calendar_start_date) return [`DTSTART;VALUE=DATE:${event.public_calendar_start_date.replace(/-/g, '')}`];
+  if (!eventDateIsConfirmed(event)) return [];
   const startDay = riyadhDateKey(start);
-  const endDay = end ? riyadhDateKey(end) : startDay;
+  if (eventEndIsUnknown(event)) return [`DTSTART;VALUE=DATE:${startDay.replace(/-/g, '')}`];
+  const endDay = end ? [riyadhDateKey(end), startDay].sort().at(-1) : startDay;
   // Date arithmetic in UTC on calendar-only keys avoids timezone/hour drift.
   const exclusiveEnd = new Date(Date.parse(`${endDay}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
   return [`DTSTART;VALUE=DATE:${startDay.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${exclusiveEnd.replace(/-/g, '')}`];
@@ -3022,6 +3091,10 @@ function renderIcsEvent(event) {
     : icsEventBoundaries(event);
   if (!boundaries.length) return '';
 
+  const mode = event.attendance_mode;
+  const location = mode === 'unknown' || mode === 'online' || (mode !== 'hybrid' && isOnlineEvent(event))
+    ? '' : (event.venue_address || event.venue || event.city || '');
+
   return [
     'BEGIN:VEVENT',
     `UID:${icsText(event.id)}@${platformDomain}`,
@@ -3029,7 +3102,7 @@ function renderIcsEvent(event) {
     ...boundaries,
     `SUMMARY:${icsText(event.title)}`,
     `DESCRIPTION:${icsText(recurrence ? event.summary + '\n' + recurrence.source : event.summary)}`,
-    `LOCATION:${icsText(event.venue_address || event.venue || event.city)}`,
+    ...(location ? [`LOCATION:${icsText(location)}`] : []),
     `URL:${absoluteUrl(event.detail_url)}`,
     'END:VEVENT'
   ].join('\n');
@@ -4264,6 +4337,7 @@ function writeCatalogFiles(events) {
     id: event.id,
     title: event.title,
     title_original: event.title_original,
+    official_title_review: officialEventTitleReview(event, event.source_url) ?? undefined,
     summary: event.summary,
     summary_original: event.summary_original,
     content_translated: event.content_translated,
@@ -4282,6 +4356,9 @@ function writeCatalogFiles(events) {
     starts_at: event.starts_at,
     ends_at: event.ends_at,
     time_precision: event.time_precision || 'unknown',
+    ...(event.date_precision ? { date_precision: event.date_precision } : {}),
+    ...(event.end_precision ? { end_precision: event.end_precision } : {}),
+    ...(event.public_calendar_start_date ? { public_calendar_start_date: event.public_calendar_start_date } : {}),
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -6599,6 +6676,9 @@ function compactActivationEvent(event) {
     venue_address: event.venue_address,
     starts_at: event.starts_at,
     ends_at: event.ends_at,
+    time_precision: event.time_precision || 'unknown',
+    date_precision: event.date_precision,
+    end_precision: event.end_precision,
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -6620,7 +6700,8 @@ function compactActivationEvent(event) {
       title: session.title || session.session_title || 'جلسة',
       starts_at: session.starts_at || session.start_at || '',
       ends_at: session.ends_at || session.end_at || '',
-      room: session.room || session.track || ''
+      room: session.room || session.track || '',
+      clock_verified: sessionHasVerifiedClock(session, event)
     }))
   };
 }
@@ -7047,10 +7128,10 @@ function activationRuntimeScript() {
     }
   }
   function abs(value) { return new URL(localUrl(value), location.href).href; }
-  function fmt(value) {
+  function fmt(value, timed) {
     var date = new Date(value || '');
     if (!Number.isFinite(date.getTime())) return 'لم يحدد الوقت';
-    return new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' }).format(date);
+    return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { dateStyle: 'medium', ...(timed ? { timeStyle: 'short' } : {}), timeZone: 'Asia/Riyadh' }).format(date);
   }
   ${DURATION_LABEL_RUNTIME_JS}
   function remaining(ms) {
@@ -7067,7 +7148,7 @@ function activationRuntimeScript() {
     var start = new Date(event.starts_at || '').getTime();
     var end = new Date(event.ends_at || event.starts_at || '').getTime();
     var now = Date.now();
-    if (!Number.isFinite(start)) return { label: 'وقت غير مؤكد', note: 'وقت غير مؤكد' };
+    if (!Number.isFinite(start) || !['exact', 'official-session-times'].includes(event.time_precision)) return { label: event.status_label || 'وقت غير مؤكد', note: 'راجع المصدر للوقت المؤكد' };
     if (now < start) return { label: 'قادمة', note: 'تبدأ بعد ' + remaining(start - now) };
     if (Number.isFinite(end) && now <= end) {
       return event.event_kind === 'program'
@@ -7108,7 +7189,7 @@ function activationRuntimeScript() {
       }
       sessions.forEach(function (session) {
         var row = document.createElement('tr');
-        [fmt(session.starts_at), session.title || 'جلسة', session.room || ''].forEach(function (value) {
+        [fmt(session.starts_at, session.clock_verified === true), session.title || 'جلسة', session.room || ''].forEach(function (value) {
           var cell = document.createElement('td');
           cell.textContent = value;
           row.appendChild(cell);
@@ -7127,8 +7208,10 @@ function activationRuntimeScript() {
     text('[data-event-summary]', event.summary);
     text('[data-event-city]', event.city_label);
     text('[data-event-venue]', event.venue_address || event.venue || event.city_label);
-    text('[data-event-start]', fmt(event.starts_at));
-    text('[data-event-end]', fmt(event.ends_at || event.starts_at));
+    var exact = ['exact', 'official-session-times'].includes(event.time_precision);
+    var endUnknown = event.end_precision === 'unknown' || event.date_precision === 'explicit-start-only' || event.time_precision === 'exact-start-unknown-end';
+    text('[data-event-start]', fmt(event.starts_at, exact || event.time_precision === 'exact-start-unknown-end'));
+    text('[data-event-end]', endUnknown ? 'لم يُعلن وقت الانتهاء' : fmt(event.ends_at || event.starts_at, exact));
     text('[data-event-status]', current.label);
     text('[data-event-time]', current.note);
     text('[data-event-source]', event.source_label || 'مصدر موثوق');
@@ -8107,9 +8190,11 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
       return date.toLocaleTimeString(SCREEN_LOCALE, { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Riyadh' });
     }
 
-    function formatDate(iso) {
+    function formatDate(iso, verifiedClock) {
       const date = new Date(iso);
-      return Number.isNaN(date.getTime()) ? String(iso || '-') : date.toLocaleDateString(SCREEN_LOCALE, { day:'numeric', month:'long', timeZone:'Asia/Riyadh' }) + ' · ' + date.toLocaleTimeString(SCREEN_LOCALE, { hour:'numeric', minute:'2-digit', timeZone:'Asia/Riyadh' });
+      if (Number.isNaN(date.getTime())) return String(iso || '-');
+      const day = date.toLocaleDateString(SCREEN_LOCALE, { day:'numeric', month:'long', timeZone:'Asia/Riyadh' });
+      return verifiedClock ? day + ' · ' + date.toLocaleTimeString(SCREEN_LOCALE, { hour:'numeric', minute:'2-digit', timeZone:'Asia/Riyadh' }) : day;
     }
 
     ${ARABIC_DAYS_LABEL_JS}
@@ -8167,7 +8252,11 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
     }
 
     function sessionToScreenItem(session, event, index) {
-      const status = windowStatus(session.starts_at || event.starts_at, session.ends_at || event.ends_at || session.starts_at);
+      const clockVerified = session.clock_verified === true ||
+        (!Object.hasOwn(session, 'clock_verified') && ['exact', 'official-session-times'].includes(event.time_precision));
+      const status = clockVerified
+        ? windowStatus(session.starts_at || event.starts_at, session.ends_at || event.ends_at || session.starts_at)
+        : {status: event.status === 'ended' ? 'ended' : 'upcoming', label: event.status_label || '', reason: ''};
       const room = screenVenueLabel(event, session.room);
       return {
         id: session.id || event.id + '-session-' + index,
@@ -8184,13 +8273,16 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         venue: room,
         room,
         track: session.track || '',
+        clock_verified: clockVerified,
         speaker: session.speaker || '',
         kind: 'session'
       };
     }
 
     function fallbackEventItem(event) {
-      const status = windowStatus(event.starts_at, event.ends_at);
+      const clockVerified = ['exact', 'official-session-times'].includes(event.time_precision);
+      const status = clockVerified ? windowStatus(event.starts_at, event.ends_at)
+        : {status: event.status === 'ended' ? 'ended' : 'upcoming', label: event.status_label || '', reason: ''};
       return {
         id: event.id,
         title: event.title,
@@ -8206,6 +8298,7 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
         venue: screenVenueLabel(event),
         room: screenVenueLabel(event),
         track: event.category_label || event.category || '',
+        clock_verified: clockVerified,
         kind: 'event'
       };
     }
@@ -8268,8 +8361,8 @@ body[data-screen-mode="event-screen"] .screen .qr-panel { display:none !importan
 
     function renderQueueItem(event) {
       const meta = event.kind === 'session'
-        ? [formatDate(event.starts_at), event.room || event.venue, event.track].filter(Boolean).map(isolateBidi).join(' | ')
-        : [event.city_label || event.city, event.venue, formatDate(event.starts_at)].filter(Boolean).map(isolateBidi).join(' | ');
+        ? [formatDate(event.starts_at, event.clock_verified === true), event.room || event.venue, event.track].filter(Boolean).map(isolateBidi).join(' | ')
+        : [event.city_label || event.city, event.venue, formatDate(event.starts_at, event.clock_verified === true)].filter(Boolean).map(isolateBidi).join(' | ');
       return '<article class="queue-item">' +
         '<span class="chip ' + escapeHTML(event.status || '') + '">' + escapeHTML(event.status_label || event.action_label || 'أولوية') + '</span>' +
         '<strong>' + escapeHTML(event.title) + '</strong>' +
@@ -9336,7 +9429,9 @@ function writeBrandIcon() {
   writeText(path.join(distDir, `${key}.txt`), `${key}\n`);
 }
 
+const previousUrlLedger = loadUrlLedger();
 const qualityBuiltEvents = buildEvents();
+const reviewedSceneVenue = reviewedReversePlaces(contentTranslator.cache.entries, normalizeContentText);
 const curatedDuplicates = collapseCuratedPublicDuplicates(
   qualityBuiltEvents,
   readJson('data/events_catalog.json', { events: [] }).events || []
@@ -9347,7 +9442,9 @@ for (const [alias, primary] of qualityBuiltEvents.qualityAliases || []) {
 const events = curatedDuplicates.events;
 const sceneBySlug = new Map(events.map(e => [e.file_slug.normalize('NFC'),e]));
 function projectScene(e) {
-  const row = sceneRecord(e, resolveEventTitleEn(e), enTitleExactMap());
+  const sceneLabels = enTitleExactMap();
+  const approvedVenue = reviewedSceneVenue(e.venue, 'Venue');
+  const row = sceneRecord(e, resolveEventTitleEn(e), approvedVenue ? { ...sceneLabels, [e.venue]: approvedVenue } : sceneLabels);
   if (sceneWithdrawals.has(e.id)) row.status = sceneWithdrawals.get(e.id);
   return row;
 }
@@ -9366,7 +9463,6 @@ for (const event of events) event.seo_title_qualifier = titleQualifiers.get(even
 // Which published URLs died, and which merely moved (see published-url-ledger.mjs).
 // Reconciled BEFORE the artifact removal below so the removal can be told which
 // of the slugs it is about to delete still have a live event behind them.
-const previousUrlLedger = loadUrlLedger();
 for (const [alias, target] of reviewedHeldAliases({
   exclusions: events.recordExclusions,
   previous: previousUrlLedger,

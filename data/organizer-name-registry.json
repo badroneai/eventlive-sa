@@ -1,0 +1,180 @@
+{
+  "schema": "eventlive.organizer-name-registry.v1",
+  "reviewed": "2026-12-22",
+  "basis": "Each entry is the public Arabic name the body uses for itself, reviewed name by name by the room. A name that is not certain is left out, and the page then shows the source spelling.",
+  "organizers": [
+    {
+      "ar": "مركز الملك عبدالعزيز الثقافي العالمي / إثراء",
+      "en": "King Abdulaziz Center for World Culture / Ithra"
+    },
+    {
+      "ar": "جامعة أم القرى",
+      "en": "Umm Al-Qura University"
+    },
+    {
+      "ar": "الهيئة السعودية للسياحة",
+      "en": "Saudi Tourism Authority"
+    },
+    {
+      "ar": "رابطة الدوري السعودي للمحترفين",
+      "en": "Saudi Pro League"
+    },
+    {
+      "ar": "الهيئة العامة للمعارض والمؤتمرات",
+      "en": "Saudi Conventions & Exhibitions General Authority"
+    },
+    {
+      "ar": "وزارة الاتصالات وتقنية المعلومات",
+      "en": "Ministry of Communications and Information Technology"
+    },
+    {
+      "ar": "أكاديمية طويق",
+      "en": "Tuwaiq Academy"
+    },
+    {
+      "ar": "الجامعات السعودية والكليات التقنية",
+      "en": "Saudi universities and technical colleges"
+    },
+    {
+      "ar": "الهيئة العامة للغذاء والدواء",
+      "en": "Saudi Food and Drug Authority"
+    },
+    {
+      "ar": "مؤسسة محمد بن سلمان (مسك)",
+      "en": "Mohammed bin Salman Foundation / Misk",
+      "aliases": [
+        "Prince Mohammed Bin Salman Foundation \"Misk\""
+      ]
+    },
+    {
+      "ar": "مؤسسة محمد بن سلمان (مسك) / Misk Hub",
+      "en": "Mohammed Bin Salman Foundation / Misk Hub"
+    },
+    {
+      "ar": "غرفة الشرقية",
+      "en": "Asharqia Chamber",
+      "aliases": [
+        "Sharqia Chamber"
+      ]
+    },
+    {
+      "ar": "جامعة الملك عبدالعزيز",
+      "en": "King Abdulaziz University"
+    },
+    {
+      "ar": "غرفة جازان",
+      "en": "Jazan Chamber of Commerce"
+    },
+    {
+      "ar": "وكالة الفضاء السعودية",
+      "en": "Saudi Space Agency"
+    },
+    {
+      "ar": "غرفة جدة",
+      "en": "Jeddah Chamber of Commerce / JCCI"
+    },
+    {
+      "ar": "غرفة مكة المكرمة",
+      "en": "Makkah Chamber of Commerce"
+    },
+    {
+      "ar": "غرفة القصيم",
+      "en": "Qassim Chamber of Commerce"
+    },
+    {
+      "ar": "غرفة الحدود الشمالية",
+      "en": "Northern Borders Chamber of Commerce"
+    },
+    {
+      "ar": "غرفة أبها",
+      "en": "Abha Chamber of Commerce"
+    },
+    {
+      "ar": "غرفة تبوك",
+      "en": "Tabuk Chamber of Commerce"
+    },
+    {
+      "ar": "هيئات وزارة الثقافة",
+      "en": "Ministry of Culture commissions"
+    },
+    {
+      "ar": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+      "en": "Monsha'at"
+    },
+    {
+      "ar": "الهيئة السعودية للمياه",
+      "en": "Saudi Water Authority"
+    },
+    {
+      "ar": "جامعة القصيم",
+      "en": "Qassim University"
+    },
+    {
+      "ar": "وزارة الرياضة",
+      "en": "Ministry of Sport"
+    },
+    {
+      "ar": "نادي سباقات الخيل",
+      "en": "Jockey Club of Saudi Arabia"
+    },
+    {
+      "ar": "أرامكو السعودية",
+      "en": "Saudi Aramco"
+    },
+    {
+      "ar": "الاتحاد السعودي للرياضات الإلكترونية || مؤسسة كأس العالم للرياضات الإلكترونية",
+      "en": "Saudi Esports Federation || Esports World Cup Foundation"
+    },
+    {
+      "ar": "نادي الصقور السعودي",
+      "en": "Saudi Falcons Club",
+      "aliases": [
+        "Saudi Falcon Club"
+      ]
+    },
+    {
+      "ar": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+      "en": "Saudi Data and Artificial Intelligence Authority (SDAIA)",
+      "aliases": [
+        "Saudi Data and AI Authority",
+        "SDAIA"
+      ]
+    },
+    {
+      "ar": "موسم الرياض",
+      "en": "Riyadh Season"
+    },
+    {
+      "ar": "الهيئة السعودية لتنظيم الكهرباء",
+      "en": "Saudi Electricity Regulatory Authority (SERA)"
+    },
+    {
+      "ar": "اللجنة المحلية المنظمة لكأس آسيا 2027",
+      "en": "Local Organizing Committee (LOC) for the AFC Asian Cup Saudi Arabia 2027"
+    },
+    {
+      "ar": "الهيئة السعودية للمقاولين",
+      "en": "Saudi Contractors Authority"
+    },
+    {
+      "ar": "نادي الطيران السعودي",
+      "en": "Saudi Aviation Club"
+    },
+    {
+      "ar": "الهيئة العامة للعقار",
+      "en": "Real Estate General Authority (REGA)"
+    },
+    {
+      "ar": "صندوق تنمية الموارد البشرية",
+      "en": "Human Resources Development Fund"
+    },
+    {
+      "ar": "اليونسكو",
+      "en": "UNESCO"
+    },
+    {
+      "ar": "هيئة الحكومة الرقمية | جامعة الأمم المتحدة | جامعة الأمير سلطان",
+      "en": "Digital Government Authority | United Nations University | Prince Sultan University"
+    }
+  ]
+}

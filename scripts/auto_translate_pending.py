@@ -12,6 +12,7 @@ report so the sync never breaks because of translation — untranslated rows
 simply stay in the visible pending backlog until the next run.
 """
 
+import html
 import json
 import re
 import sys
@@ -45,6 +46,59 @@ EMAIL_RUN = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+", re.IGNORECASE)
 PATH_TOKEN_RUN = re.compile(r"(^|\s)/\S+")
 DIGIT_RUN = re.compile(r"[0-9]+")
 PUNCT_SYMBOL_RUN = re.compile(r"[^\w\sء-ي]+", re.UNICODE)
+
+
+# Defense in depth for old pending reports: the build's exact dictionary
+# and reviewed title map, not Argos, own these values.
+FIXED_LABEL = re.compile(
+    r"^(?:الموعد|التاريخ|النافذة الزمنية(?: المعلنة)?|الوقت|المصدر|رابط المصدر|المنظم|الموقع|المكان|المدينة"
+    r"|التسجيل والدخول|الفعالية|date|time window|announced time window|time|source(?: link)?"
+    r"|organizer|venue|city|registration and admission|event)(?=\s*:|$)", re.IGNORECASE
+)
+PROTECTED_NAME = re.compile(r"(?<!\w)(?:[وفبكل])?(?:ابن|أبو|ابو|آل)\s+[ء-ي]+")
+DATE_SEMANTIC = re.compile(
+    r"^\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر"
+    r"|January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}(?=\s|$)"
+    r"|^\d{4}-\d{2}-\d{2}(?=[T\s]|$)", re.IGNORECASE
+)
+
+def pending_guard_key(value):
+    """Normalize as for a literal title match, not a fuzzy named-entity guess."""
+    plain = html.unescape(str(value or "")).translate(str.maketrans(
+        "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789", "\u061c\u200e\u200f"
+    ))
+    return " ".join(plain.split()).casefold()
+
+
+def indexed_event_titles(root):
+    titles = set()
+    for name in ("data/events_catalog.json", "data/source_ended_events.json", "data/source_candidates.json",
+                 "data/demo_program.json", "dist/events-catalog.json", "dist/en/events-catalog.json"):
+        path = root / name
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(payload, dict):
+            rows = [payload, payload.get("program"), *(payload.get("events") or payload.get("candidates") or [])]
+        else:
+            rows = payload
+        for row in rows:
+            if isinstance(row, dict):
+                titles.update(pending_guard_key(row.get(field)) for field in ("title", "title_original", "title_en", "title_ar", "program_title"))
+    titles.discard("")
+    return titles
+
+
+def is_guarded_pending(row, titles):
+    text = pending_guard_key(row.get("source"))
+    arabic = re.sub(r"[\u0640\u064b-\u065f\u0670]", "", text)
+    return bool(
+        # New report rows can carry explicit fields; old reports use catalog
+        # membership (raw and already generated data).
+        row.get("field") in {"title", "title_original", "title_en", "title_ar", "speaker"}
+        or text in titles or FIXED_LABEL.search(text) or DATE_SEMANTIC.search(text)
+        or (row.get("target_lang") == "en" and PROTECTED_NAME.search(arabic))
+    )
 
 
 def detect_lang(text):
@@ -193,9 +247,17 @@ def main():
         fail_soft("no pending report — run the site build first")
     report = json.loads(PENDING.read_text(encoding="utf-8"))
     pending = report.get("pending") or []
+    titles = indexed_event_titles(ROOT)
+    eligible = [row for row in pending if not is_guarded_pending(row, titles)]
+    guarded = len(pending) - len(eligible)
+    pending = eligible
+    # Before any soft skip (including an unavailable model), make sure
+    # a previous invocation's batch cannot be merged as this invocation.
+    for name in ("chunk-01.json", "chunk-01.out.json"):
+        (OUT_DIR / name).unlink(missing_ok=True)
     if not pending:
-        log("OK nothing pending")
-        sys.exit(0)
+        log(f"OK nothing pending for MT guarded={guarded}")
+        return
 
     try:
         import argostranslate.package
@@ -293,7 +355,7 @@ def main():
     handled = [row for row in pending if row["key"] in translated]
     chunk_in.write_text(json.dumps(handled, ensure_ascii=False, indent=1), encoding="utf-8")
     chunk_out.write_text(json.dumps(translated, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"OK translated={len(translated)} glossary_exact={glossary_hits} identity_skipped={identity_skipped} skipped={skipped} out={OUT_DIR}")
+    log(f"OK translated={len(translated)} glossary_exact={glossary_hits} identity_skipped={identity_skipped} guarded={guarded} skipped={skipped} out={OUT_DIR}")
 
 
 if __name__ == "__main__":

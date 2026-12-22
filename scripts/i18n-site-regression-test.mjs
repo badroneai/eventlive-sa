@@ -254,7 +254,7 @@ if (!venueLeakChecked) {
     [path.join(process.cwd(), 'scripts/i18n-embedded-venue-fixture-test.mjs')],
     { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
   assert.equal(fixture.status, 0, `Embedded venue-label fallback fixture failed:\n${fixture.stdout}\n${fixture.stderr}`);
-  assert.match(fixture.stdout, /I18N_EMBEDDED_VENUE_FIXTURE_OK 3\/3/);
+  assert.match(fixture.stdout, /I18N_EMBEDDED_VENUE_FIXTURE_OK 7\/7/);
   console.log(fixture.stdout.trim());
 }
 
