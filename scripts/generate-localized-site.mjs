@@ -1368,6 +1368,8 @@ function translateRuntimeScripts($, relativePath) {
       const rows = JSON.parse($(element).html() || '[]');
       rows.forEach((row, i) => {
         const en = extras[i] || {};
+        // An unannounced venue has no English twin in the data: say so in English instead of shipping the Arabic placeholder.
+        if (row.venue === PUBLIC_VENUE_UNANNOUNCED.ar) row.venue = PUBLIC_VENUE_UNANNOUNCED.en;
         for (const [ar, key] of [['city', 'cityEn'], ['category', 'categoryEn'], ['venue', 'venueEn']]) if (en[key]) row[ar] = '';
       });
       $(element).html(JSON.stringify(rows).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'));

@@ -89,6 +89,8 @@ const platformName = 'EventLive';
 const platformDomain = 'eventme.live';
 const siteUrl = `https://${platformDomain}`;
 const buildAt = new Date().toISOString();
+// One clock per build: statuses use the same instant that stamps generated_at.
+const buildNowMs = Date.parse(buildAt);
 // Source cancellations can be overwritten by the computed catalog status.
 // Keep the override private to the visual projection.
 const sceneWithdrawals = new Map();
@@ -1245,7 +1247,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   }
   const status = sourceGroup === 'ended'
     ? { key: 'ended', label: 'منتهية' }
-    : getEventRuntime({ ...raw, starts_at: raw.starts_at || previous.starts_at, ends_at: statusEndsAt || previous.ends_at, event_kind: kind }, Date.now()).status;
+    : getEventRuntime({ ...raw, starts_at: raw.starts_at || previous.starts_at, ends_at: statusEndsAt || previous.ends_at, event_kind: kind }, buildNowMs).status;
   const audiences = classifyAudiences({ ...previous, ...raw });
   const rawSessions = detailedSessionsFrom(raw.sessions);
   const previousSessions = detailedSessionsFrom(previous.sessions);

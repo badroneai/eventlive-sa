@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { buildCatalogContentMatcher, isImageResourceLiteral } from './catalog-content-match.mjs';
+import { PUBLIC_VENUE_UNANNOUNCED } from './public-catalog-quality.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'acorn';
@@ -346,6 +347,12 @@ for (const [text, pageSet] of styleLiteralOccurrences) {
   styleTemplateHits.push({ text: text.slice(0, 120), pages: pageSet.size, example: [...pageSet][0] });
 }
 recurring.sort((a, b) => b.pages - a.pages);
+
+// The publish run of 2026-12-22 18:55 failed on this phrase only because an event
+// with no announced venue had just become a top event of the home shell. Check it
+// on every run, so the result does not depend on the hour of the build.
+const unannouncedVenuePages = scriptLiteralOccurrences.get(PUBLIC_VENUE_UNANNOUNCED.ar);
+assert.equal(unannouncedVenuePages?.size || 0, 0, `the Arabic unannounced-venue placeholder is in the page data of ${unannouncedVenuePages?.size} English pages [e.g. ${[...(unannouncedVenuePages || [])][0]}]`);
 
 const report = {
   schema: 'eventlive.i18n-en-surface.v1',

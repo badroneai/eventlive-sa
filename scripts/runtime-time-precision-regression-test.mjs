@@ -203,7 +203,7 @@ function runTicker(script, rows, now = '2026-10-01T12:00:00+03:00') {
 }
 function staticStatus(event, now) {
   return vm.runInNewContext(`(${normalizeStatusExpression})`, {
-    ...clockContext(now), sourceGroup: 'catalog', raw: event, previous: {}, statusEndsAt: event.ends_at, kind: classifyEventKind(event), getEventRuntime
+    ...clockContext(now), buildNowMs: Date.parse(now), sourceGroup: 'catalog', raw: event, previous: {}, statusEndsAt: event.ends_at, kind: classifyEventKind(event), getEventRuntime
   });
 }
 function temporalMembership(script, precision, now) {
