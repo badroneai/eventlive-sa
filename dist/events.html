@@ -1019,6 +1019,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       <div class="trust-item"><strong>للمنظمين</strong><p>نحوّل ملف البرنامج إلى رابط حي وQR وحزمة نشر قابلة للاعتماد.</p></div>
     </section>
   </main>
+  <script src="/assets/eventlive-calendar-precision.js"></script>
   <script>
     /* eventlive-events-v2 date helpers: Gregorian + Latin digits + Riyadh time on every device */
     const LOC = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en-SA-u-ca-gregory-nu-latn' : 'ar-SA-u-ca-gregory-nu-latn';
@@ -1142,11 +1143,11 @@ function escapeHTML(value) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
-function fmtDate(iso) {
+function fmtDate(iso, precision) {
       const date = new Date(iso);
       return Number.isNaN(date.getTime())
         ? String(iso || '-')
-        : date.toLocaleString((typeof LOC === 'string' ? LOC : 'ar-SA'), { day:'numeric', month:'long', hour:'numeric', minute:'2-digit', timeZone:RIYADH });
+        : date.toLocaleString((typeof LOC === 'string' ? LOC : 'ar-SA'), { day:'numeric', month:'long', timeZone:RIYADH, ...(['exact','official-session-times','exact-start-unknown-end'].includes(precision) ? {hour:'numeric',minute:'2-digit'} : {}) });
     }
 // WO-7: single-source multi-day predicate + range label for this
     // page's client-rendered cards, ported by hand from
@@ -1270,6 +1271,9 @@ function eventSaveRecord(event) {
         category: event.category,
         starts_at: event.starts_at,
         ends_at: event.ends_at,
+        time_precision: event.time_precision || 'unknown',
+        date_precision: event.date_precision,
+        end_precision: event.end_precision,
         detail_url: event.detail_url,
         live_url: event.url || '',
         calendar_url: event.ics_url,
@@ -1321,7 +1325,10 @@ function downloadSavedCalendar(records) {
       const rows = Object.values(records).map(saved => {
         // Leave every other saved event unchanged. For this corrected legacy
         // record require current verified recurrence rather than a stale copy.
-        if (saved.id !== 'event-منتصف-النهار-يف-طنطورة') return saved;
+        if (saved.id !== 'event-منتصف-النهار-يف-طنطورة') {
+          const current = events.find(event => event.id === saved.id);
+          return current ? eventSaveRecord(current) : saved;
+        }
         const current = events.find(event => event.id === saved.id);
         return current?.calendar_recurrence ? { ...eventSaveRecord(current), calendar_recurrence: current.calendar_recurrence } : null;
       }).filter(Boolean).sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
@@ -1334,21 +1341,28 @@ function downloadSavedCalendar(records) {
         'PRODID:-//EventLive//Saved Events//AR',
         'X-WR-CALNAME:EventLive | سجل فعالياتي'
       ];
+      let eventCount = 0;
       rows.forEach((event) => {
+        const recurrence = event.calendar_recurrence?.rule === 'FREQ=DAILY;COUNT=8' ? event.calendar_recurrence : null;
+        const boundaries = recurrence ? ['DTSTART:' + formatIcsDateClient(recurrence.start), 'DTEND:' + formatIcsDateClient(recurrence.end)]
+          : globalThis.eventLiveCalendarBoundaries?.(event, formatIcsDateClient) || [];
+        if (!boundaries.length) return;
+        eventCount++;
+        const location = globalThis.eventLiveCalendarLocation?.(event) || '';
         lines.push(
           'BEGIN:VEVENT',
           'UID:' + escapeIcsClient(event.id) + '@eventme.live',
           'DTSTAMP:' + formatIcsDateClient(new Date().toISOString()),
-          'DTSTART:' + formatIcsDateClient(event.calendar_recurrence?.start || event.starts_at),
-          'DTEND:' + formatIcsDateClient(event.calendar_recurrence?.end || event.ends_at),
+          ...boundaries,
           ...(event.calendar_recurrence?.rule === 'FREQ=DAILY;COUNT=8' ? ['RRULE:' + event.calendar_recurrence.rule] : []),
           'SUMMARY:' + escapeIcsClient(event.title),
-          'LOCATION:' + escapeIcsClient([event.venue, event.city].filter(Boolean).join(' - ')),
+          ...(location ? ['LOCATION:' + escapeIcsClient(location)] : []),
           'DESCRIPTION:' + escapeIcsClient([event.organizer, event.category, event.live_schedule_ready ? 'الجدول الحي جاهز' : 'الجدول الحي قيد التفعيل'].filter(Boolean).join(' | ')),
           'URL:' + escapeIcsClient(event.detail_url || event.live_url || ''),
           'END:VEVENT'
         );
       });
+      if (!eventCount) return;
       lines.push('END:VCALENDAR', '');
       const blob = new Blob([lines.join('\r\n')], { type:'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1380,7 +1394,7 @@ function renderSavedEvents() {
         // computeStatus() does elsewhere on this page.
         const savedEndedMs = new Date(event.ends_at || event.starts_at).getTime();
         const savedIsEnded = !Number.isNaN(savedEndedMs) && savedEndedMs < Date.now();
-        const savedDateHtml = dateBadgeHtml(savedIsEnded, event, fmtDate(event.starts_at));
+        const savedDateHtml = dateBadgeHtml(savedIsEnded, event, fmtDate(event.starts_at, event.time_precision));
         return (
         '<article class="saved-item" data-event-start="' + escapeHTML(event.starts_at || '') + '" data-event-end="' + escapeHTML(event.ends_at || event.starts_at || '') + '" data-event-status="' + (savedIsEnded ? 'ended' : 'upcoming') + '">' +
           '<strong>' + escapeHTML(event.title) + '</strong>' +
@@ -1422,7 +1436,7 @@ function renderStatusCard(kind, title, event, fallback, primary = false) {
       const actionLabel = event.live_schedule_ready ? 'فتح الجدول' : 'التفاصيل والتفعيل';
       // WO-7: the status board's three highlight cards had the same
       // single-start-date-only gap as the main catalog grid.
-      const statusDateHtml = dateBadgeHtml(status.key === 'ended', event, fmtDate(event.starts_at));
+      const statusDateHtml = dateBadgeHtml(status.key === 'ended', event, fmtDate(event.starts_at, event.time_precision));
       return '<article class="status-card' + (primary ? ' primary' : '') + '" data-event-start="' + escapeHTML(event.starts_at || '') + '" data-event-end="' + escapeHTML(event.ends_at || event.starts_at || '') + '" data-event-status="' + escapeHTML(status.key) + '">' +
         '<div class="label">' + escapeHTML(kind) + ' | ' + escapeHTML(status.label) + '</div>' +
         '<strong>' + escapeHTML(event.title) + '</strong>' +

@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { translateFixedLine, fixedLineCacheText, hasProtectedArabicName, isReviewedTitleMethod } from './fixed-bilingual-lines.mjs';
 import { decodeHtmlEntities } from './html-entities.mjs';
 
 // Persistent translation memory for EVENT CONTENT (titles, summaries).
@@ -238,9 +239,11 @@ export function createContentTranslator() {
   const cache = loadContentTranslations();
   const pendingByKey = new Map();
 
-  function translate(value, targetLang, { trackPending = true } = {}) {
+  function translate(value, targetLang, { trackPending = true, titleField = false } = {}) {
     const text = normalizeContentText(value);
     if (!text) return { text: value, translated: false, needed: false, method: null };
+    const fixed = translateFixedLine(text, targetLang);
+    if (fixed !== null) return { text: fixed, translated: true, needed: true, method: 'fixed-bilingual-line' };
     // URLs, markup/subtitle junk, and numeric-dominant strings are not
     // translatable content — never register them as pending work.
     if (/^https?:\/\//i.test(text) || text.includes('{\\') || (text.match(/[A-Za-zء-ي]/g) || []).length < 4) {
@@ -250,11 +253,18 @@ export function createContentTranslator() {
     if (!sourceLang || sourceLang === targetLang) return { text: value, translated: false, needed: false, method: null };
     const key = contentTranslationKey(sourceLang, targetLang, text);
     const entry = cache.entries[key];
-    if (entry && normalizeContentText(entry.text)) {
+    if (titleField && !isReviewedTitleMethod(entry?.method)) {
+      return { text, translated: false, needed: true, method: null };
+    }
+    const safeCacheText = entry ? fixedLineCacheText(text, normalizeContentText(entry.text), targetLang, entry.method) : null;
+    if (safeCacheText) {
       // Return the normalized form, not entry.text: entries written before the
       // decode was added still hold escaped text, and re-translating them just
       // to strip an entity would be pointless churn.
-      return { text: normalizeContentText(entry.text), translated: true, needed: true, method: entry.method || 'unknown' };
+      return { text: safeCacheText, translated: true, needed: true, method: entry.method || 'unknown' };
+    }
+    if (targetLang === 'en' && hasProtectedArabicName(text)) {
+      return { text, translated: false, needed: true, method: null };
     }
     // Identity-pass (2026-08-01): URL/identifier-dominant strings whose
     // target rendering is the source text itself resolve instantly here and
@@ -292,6 +302,7 @@ export function createContentTranslator() {
   function localizeEventProse(event, targetLang, options = {}) {
     const summary = { applied: 0, translationApplied: false, machineApplied: false, leaks: 0 };
     const apply = (holder, field) => {
+      const fieldOptions = holder === event && field === 'title' ? { ...options, titleField: true } : options;
       const value = holder?.[field];
       if (typeof value !== 'string' || !value.trim()) return;
       const isPlace = DISPLAY_PLACE_FIELDS.has(field);
@@ -299,7 +310,7 @@ export function createContentTranslator() {
       // a separately named room can still take its reviewed cache entry.
       if (isPlace && event.public_venue_label_ar && [event.public_venue_label_ar,
         event.public_venue_label_en, event.venue].includes(value)) return;
-      const result = translate(value, targetLang, options);
+      const result = translate(value, targetLang, fieldOptions);
       // Track unlocalized place fields in the normal registry, but do not
       // let unreviewed machine prose transliterate a sourced place name.
       if (result.translated && (!isPlace || CURATED_PLACE_CACHE_METHODS.has(result.method))) {
@@ -307,12 +318,12 @@ export function createContentTranslator() {
         holder[field] = result.text;
         summary.applied += 1;
         summary.translationApplied = true;
-        if (result.method && result.method !== 'llm-agent') summary.machineApplied = true;
+        if (result.method && !['llm-agent', 'fixed-bilingual-line'].includes(result.method)) summary.machineApplied = true;
       } else if (result.needed) {
         summary.leaks += 1;
       }
       const original = holder[`${field}_original`] ?? holder[field];
-      translate(original, targetLang === 'ar' ? 'en' : 'ar', options);
+      translate(original, targetLang === 'ar' ? 'en' : 'ar', fieldOptions);
     };
     const applyList = (holder, field) => {
       const items = holder?.[field];
@@ -325,7 +336,7 @@ export function createContentTranslator() {
         if (result.translated) {
           summary.applied += 1;
           summary.translationApplied = true;
-          if (result.method && result.method !== 'llm-agent') summary.machineApplied = true;
+          if (result.method && !['llm-agent', 'fixed-bilingual-line'].includes(result.method)) summary.machineApplied = true;
           return result.text;
         }
         if (result.needed) summary.leaks += 1;

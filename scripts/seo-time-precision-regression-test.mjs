@@ -73,6 +73,7 @@ function fixture(id, overrides, ended) {
     starts_at: at('10-01', '09:00:00'), ends_at: at('10-01'),
     ...overrides
   };
+  if (event.time_precision === 'date-only-defaulted') event.date_precision = 'explicit-date';
   fixtures.push({ event, ended });
   return event;
 }

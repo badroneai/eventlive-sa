@@ -1977,8 +1977,8 @@ function baseCandidate(source, item, snapshotPath) {
     id,
     title: item.preserve_full_title ? stripTags(item.title).trim() : cleanTitle(item.title),
     organizer: item.organizer || source.owner,
-    city: item.city || source.cities?.[0] || 'Saudi Arabia',
-    venue: item.venue || item.city || source.cities?.[0] || 'Saudi Arabia',
+    city: item.attendance_mode === 'unknown' ? '' : item.city || source.cities?.[0] || 'Saudi Arabia',
+    venue: item.attendance_mode === 'unknown' ? '' : item.venue || item.city || source.cities?.[0] || 'Saudi Arabia',
     category: item.category || source.categories?.[0] || 'فعاليات',
     summary: item.summary || `مرشح مستخرج من ${source.name}. يحتاج مراجعة قبل نقله إلى الكتالوج العام.`,
     starts_at: item.starts_at,
@@ -1996,6 +1996,7 @@ function baseCandidate(source, item, snapshotPath) {
     publication_gate: item.publication_gate || source.candidate_gate || 'human-review',
     ...richFieldsFromItem({
       ...item,
+      ...(item.attendance_mode === 'unknown' ? { maps_url: undefined } : {}),
       richness_score: item.richness_score || calculateRichnessScore(item)
     }),
     ...(item.discovery_quality ? { discovery_quality: item.discovery_quality } : {}),
@@ -4388,33 +4389,50 @@ function uquClock(hourValue, minuteValue, period = '') {
 }
 
 function extractUmmAlQuraEventDetail(detailHtml, source, url) {
-  const text = stripTags(detailHtml);
+  const html = String(detailHtml).replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+  const text = stripTags(html);
   const title = cleanTitle(detailHtml.match(/<h1 class="text-2xl font-bold[^>]*>\s*([\s\S]*?)\s*<\/h1>/i)?.[1] || '');
   const startMatch = text.match(/تبدأ في:\s*(20\d{2})\/(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*-\s*(صباحاً|مساءً|صباحا|مساء|AM|PM)/i);
-  const durationDays = Math.max(1, Number(text.match(/المدة:\s*(\d+)\s*يوم/)?.[1] || 1));
+
   if (!title || !startMatch) return null;
   const clock = uquClock(startMatch[4], startMatch[5], startMatch[6]);
   if (!clock) return null;
   const startDate = `${startMatch[1]}-${String(startMatch[2]).padStart(2, '0')}-${String(startMatch[3]).padStart(2, '0')}`;
   const startsAt = `${startDate}T${clock}:00+03:00`;
-  const endDate = saudiDateOnlyOffset(startDate, durationDays - 1);
-  const endsAt = durationDays === 1 ? addHoursToSaudiDateTime(startsAt, 2) : `${endDate}T18:00:00+03:00`;
   const summary = stripTags(detailHtml.match(/<div\s+class="mb-8 text-base text-justify[^\"]*"[^>]*>\s*([\s\S]*?)\s*<\/div>/i)?.[1] || '');
   const registrationHref = detailHtml.match(/href="([^"]*\/App\/Enrollments\/register\?event=[^"]+)"/i)?.[1] || '';
   const imageCandidate = metaContent(detailHtml, 'og:image');
   const imageUrl = isUsefulImageUrl(imageCandidate) ? resolveUrl(imageCandidate, url) : '';
-  const attendanceMode = /عن بعد|افتراضي|online/i.test(text) ? 'online' : 'in-person';
-  const city = attendanceMode === 'online' ? 'Online' : 'Makkah';
-  const venue = attendanceMode === 'online' ? 'Online' : 'Umm Al-Qura University';
+  const officialText = [text, summary, metaContent(detailHtml, 'description'), metaContent(detailHtml, 'og:description'),
+    ...[...String(detailHtml).matchAll(/"eventAttendanceMode"\s*:\s*"([^"]+)"/gi)].map((match) => match[1])].filter(Boolean).join(' ');
+  const signal = officialText.normalize('NFKD').replace(/\p{M}/gu, '').replace(/ـ/g, '');
+  const remote = /عن\s*بعد|افتراضي|\b(?:online|remote|virtual|webinar|zoom|OnlineEventAttendanceMode)\b/i.test(signal);
+  const physical = /حضور[يى](?:ة|ا)?|وجاهي|في مقر|\b(?:in[ -]+person|on[ -]?site|offline|OfflineEventAttendanceMode)\b/i.test(signal);
+  const attendanceMode = remote ? (physical ? 'unknown' : 'online') : 'in-person';
+  const city = attendanceMode === 'in-person' ? 'Makkah' : attendanceMode === 'online' ? 'Online' : '';
+  const venue = attendanceMode === 'in-person' ? 'Umm Al-Qura University' : attendanceMode === 'online' ? 'Online' : '';
+  const digits = signal.replace(/[٠-٩۰-۹]/g, (d) => String(d.codePointAt(0) - (d <= '٩' ? 0x660 : 0x6f0)));
+  const words = { واحد: 1, واحدة: 1, اثنان: 2, اثنين: 2, ثلاث: 3, ثلاثة: 3, اربع: 4, اربعة: 4,
+    خمس: 5, خمسة: 5, ست: 6, ستة: 6, سبع: 7, سبعة: 7, ثمان: 8, ثمانية: 8, تسع: 9, تسعة: 9, عشر: 10, عشرة: 10 };
+  const durations = [...digits.matchAll(/(?:المدة\s*[:：]|(?:ل?مدة|تستمر|يمتد|على\s+مدار)\s+|\b(?:duration\s*:|for\s+))\s*(\d+|[ء-ي]+)\s*(?:يوم|ايام|days?\b)/gi)]
+    .map((match) => /^\d+$/.test(match[1]) ? Number(match[1]) : words[match[1]]).filter((value) => Number.isInteger(value) && value > 0);
+  const templateDuration = Number(digits.match(/المدة\s*[:：]\s*(\d+)\s*(?:يوم|ايام)/i)?.[1] || 0);
+  const durationConflict = new Set(durations).size > 1;
+  const durationDays = templateDuration || durations[0] || 1;
+  // The ingestion date contract requires a valid end timestamp. Equal start and
+  // end plus start-only precision is a structural sentinel, not a stated finish.
+  const endsAt = durationConflict ? startsAt : durationDays === 1
+    ? addHoursToSaudiDateTime(startsAt, 2)
+    : `${saudiDateOnlyOffset(startDate, durationDays - 1)}T18:00:00+03:00`;
   return {
     title,
     url,
     organizer: source.owner,
-    summary: summary.slice(0, 700) || `دورة أو فعالية رسمية من جامعة أم القرى في مكة المكرمة.`,
+    summary: summary.slice(0, 700) || `دورة أو فعالية رسمية من جامعة أم القرى.`,
     city,
     venue,
     category: 'education training',
-    raw_date_text: `${startMatch[0]} · ${durationDays} يوم`,
+    raw_date_text: durationConflict ? startMatch[0] : `${startMatch[0]} · ${durationDays} يوم`,
     starts_at: startsAt,
     ends_at: endsAt,
     ...(registrationHref ? { registration_url: resolveUrl(registrationHref, url) } : {}),
@@ -4423,9 +4441,9 @@ function extractUmmAlQuraEventDetail(detailHtml, source, url) {
     confidence: 'official',
     review_status: 'ready-for-review',
     publication_gate: 'duplicate-review',
-    verification_method: 'official-event-detail-explicit-start-duration',
-    date_precision: 'explicit-start-duration',
-    time_precision: 'exact-start-estimated-end',
+    verification_method: durationConflict ? 'official-event-detail-conflicting-duration' : 'official-event-detail-explicit-start-duration',
+    date_precision: durationConflict ? 'explicit-start-only' : 'explicit-start-duration',
+    time_precision: durationConflict ? 'date-only' : 'exact-start-estimated-end',
     language: 'ar',
     tags: ['Umm Al-Qura University', 'Makkah', 'training'],
     richness_score: calculateRichnessScore({ title, summary, city, venue, category: 'education training', image_url: imageUrl, registration_url: registrationHref, attendance_mode: attendanceMode, language: 'ar' })

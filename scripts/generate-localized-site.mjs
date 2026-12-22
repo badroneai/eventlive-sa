@@ -1,3 +1,4 @@
+import { fixedLineCacheText, translateFixedLine, hasProtectedArabicName, reviewedTitleMap } from './fixed-bilingual-lines.mjs';
 import { weekendCopy, weekendPage } from './weekend-window.mjs';
 import { tantoraEnglish } from './tantora-source-correction.mjs';
 import { sceneEnglishEnd, sceneEnglishStart } from './scene-surface.mjs';
@@ -109,7 +110,7 @@ const contentTranslations = loadContentTranslations();
 for (const entry of Object.values(contentTranslations.entries || {})) {
   if (!entry?.source || !entry?.text) continue;
   const source = normalizeContentText(entry.source);
-  const text = normalizeContentText(entry.text);
+  const text = fixedLineCacheText(source, normalizeContentText(entry.text), entry.target_lang, entry.method);
   if (!source || !text) continue;
   if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !exact[text]) exact[text] = source;
   else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !exact[source]) exact[source] = text;
@@ -129,8 +130,14 @@ const ownerOnly = OWNER_ONLY_PAGES;
 const catalogEnvelope = JSON.parse(fs.readFileSync(path.join(distDir, 'events-catalog.json'), 'utf8'));
 const catalogEvents = catalogEnvelope.events || [];
 const eventByPath = new Map(catalogEvents.map((event) => [String(event.detail_url || '').replace(/^\.\//, ''), event]));
+const reviewedTitleEn = reviewedTitleMap(contentTranslations.entries, normalizeContentText);
 for (const event of catalogEvents) {
-  event.title_en = normalizeContentText(event.title_original || exact[normalizeContentText(event.title)] || event.title);
+  const original = normalizeContentText(event.title_original || event.title);
+  event.title_en = tantoraEnglish[original] || reviewedTitleEn.get(original) || original;
+  // Curated event-title selection overrides any generic prose/cache alias.
+  for (const title of [event.title, original]) {
+    if (title) exact[normalizeContentText(title)] = event.title_en;
+  }
 }
 // Same rule, same complete catalog as the Arabic build (see
 // event-title-qualifier.mjs): a recurring event must not ship two pages with
@@ -486,6 +493,8 @@ function translateText(value = '', depth = 0) {
   const trailing = String(value).match(/\s*$/)?.[0] || '';
   let text = String(value).trim();
   if (!text) return value;
+  const fixedLine = translateFixedLine(text, 'en');
+  if (fixedLine !== null) return `${leading}${fixedLine}${trailing}`;
   if (exact[text]) {
     const mapped = exact[text];
     // Content-cache "originals" can themselves be mixed-language (an Arabic
@@ -496,6 +505,7 @@ function translateText(value = '', depth = 0) {
     }
     return `${leading}${mapped}${trailing}`;
   }
+  if (hasProtectedArabicName(text)) return value;
   if (depth < 3 && text.startsWith('· ')) return `${leading}· ${translateText(text.slice(2), depth + 1).trim()}${trailing}`;
   if (text.includes('،')) {
     const parts = text.split('،').map((part) => part.trim());
@@ -838,13 +848,17 @@ function insightsMarkup() {
   <section class="section"><div class="wrap"><div class="insight-note"><h2>How these numbers are calculated</h2><p>Counts come directly from EventLive public pages at build time. Active includes upcoming, ongoing, and live records. Completed events remain normal historical pages with their original dates. Internal candidates and blocked records are excluded.</p><p><a href="/saudi-events-insights.json">Open the JSON dataset</a> · <a href="./events.html">Browse all events</a></p></div></div></section>`;
 }
 
+function localizedEndIsUnknown(event) {
+  return event.end_precision === 'unknown' || event.date_precision === 'explicit-start-only' || event.time_precision === 'exact-start-unknown-end';
+}
+
 function formatEnglishEventDate(event, value = event.starts_at) {
   if (!value) return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   return new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Riyadh', day: '2-digit', month: '2-digit', year: 'numeric',
-    ...(hasSourcedClock(event) ? { hour: 'numeric', minute: '2-digit', hour12: true } : {})
+    ...((hasSourcedClock(event) || (value === event.starts_at && event.time_precision === 'exact-start-unknown-end')) ? { hour: 'numeric', minute: '2-digit', hour12: true } : {})
   }).format(date);
 }
 
@@ -867,11 +881,13 @@ function englishEventFaq(event) {
   return [
     {
       question: `When does ${title} start?`,
-      answer: `${title} starts on ${formatEnglishEventDate(event, event.starts_at)} and ends on ${formatEnglishEventDate(event, event.ends_at)}, Saudi time.`
+      answer: localizedEndIsUnknown(event)
+        ? `${title} starts on ${formatEnglishEventDate(event, event.starts_at)}, Saudi time. The end time has not been announced.`
+        : `${title} starts on ${formatEnglishEventDate(event, event.starts_at)} and ends on ${formatEnglishEventDate(event, event.ends_at)}, Saudi time.`
     },
     {
       question: `Where does ${title} take place?`,
-      answer: online
+      answer: event.attendance_mode === 'unknown' && !venue ? 'The venue and attendance method have not been announced. Check the official source.' : online
         ? 'This is an online event or one joined through an attendance/registration link; EventLive shows the source link when available.'
         : venue === PUBLIC_VENUE_UNANNOUNCED.en
           ? 'The venue has not been announced.'
@@ -1431,12 +1447,12 @@ function englishPlacePhrase(city = '') {
 function englishEventDescription(event, ended = eventHasEnded(event)) {
   // Match the visible heading's second-pass normalization of mixed-language
   // reverse-cache titles (e.g. an Arabic source label before an English name).
-  const title = translateText(event.title_en || event.title || '').trim();
+  const title = normalizeContentText(event.title_en || event.title);
   const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
   const rawVenue = event.venue ? (exact[event.venue] || event.venue) : '';
   const venue = rawVenue ? (stripEmbeddedLabel(rawVenue) || rawVenue) : '';
   const starts = formatEnglishEventDate(event, event.starts_at);
-  const ends = formatEnglishEventDate(event, event.ends_at);
+  const ends = localizedEndIsUnknown(event) ? '' : formatEnglishEventDate(event, event.ends_at);
   const when = starts && ends ? ` from ${starts} to ${ends}` : (starts ? ` on ${starts}` : '');
   const where = venue === PUBLIC_VENUE_UNANNOUNCED.en
     ? ' The venue has not been announced.'
@@ -1569,7 +1585,7 @@ function englishMeta($, relativePath) {
     // EventLive\u2026") that no dictionary entry can match. Rebuild the chrome in
     // English; the title text follows the autonomous content pipeline.
     const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
-    const fragment = `${translateText(event.title_en || event.title || '').trim()} ${englishPlacePhrase(city)}`.replace(/\s+/g, ' ').trim();
+    const fragment = `${normalizeContentText(event.title_en || event.title)} ${englishPlacePhrase(city)}`.replace(/\s+/g, ' ').trim();
     $('title').text(`${withTitleQualifier(fragment, enTitleQualifiers.get(eventQualifierKey(event)) || '')} | EventLive Saudi Arabia`);
   } else {
     const authoredTitle = englishSeoTitle(originalTitle, translateMetaText);

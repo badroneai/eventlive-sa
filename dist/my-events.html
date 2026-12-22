@@ -779,6 +779,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     </section>
   </main>
   <template id="tantoraSavedSchedule" data-schedule="null"></template>
+  <script src="/assets/eventlive-calendar-precision.js"></script>
   <script>
     const savedEventsKey = 'eventlive-saved-events';
     const controls = {
@@ -810,9 +811,9 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       localStorage.setItem(savedEventsKey, JSON.stringify(records));
     }
 
-    function fmtDate(iso) {
+    function fmtDate(iso, precision) {
       const date = new Date(iso);
-      return Number.isNaN(date.getTime()) ? String(iso || '-') : date.toLocaleString('ar-SA', { dateStyle:'medium', timeStyle:'short' });
+      return Number.isNaN(date.getTime()) ? String(iso || '-') : date.toLocaleString('ar-SA-u-ca-gregory', { dateStyle:'medium', timeZone:'Asia/Riyadh', ...(['exact', 'official-session-times', 'exact-start-unknown-end'].includes(precision) ? { timeStyle:'short' } : {}) });
     }
 
     // WO-7: single-source multi-day predicate + range label for this
@@ -893,7 +894,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
             typeof labels.venue !== 'string' || !labels.venue.trim()) throw new Error('unverified schedule');
         downloadCalendar(rows.map(row => row.id === correctedId
           ? { ...row, title: labels.title, city: schedule.city, venue: labels.venue,
-              starts_at: schedule.start, ends_at: schedule.end, recurrence: schedule.rule }
+              starts_at: schedule.start, ends_at: schedule.end, recurrence: schedule.rule, time_precision: 'official-session-times', date_precision: 'explicit-range', end_precision: undefined }
           : row));
       } catch {
         status.textContent = english
@@ -905,21 +906,26 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
     function downloadCalendar(rows) {
       if (!rows.length) return;
       const lines = ['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','METHOD:PUBLISH','PRODID:-//EventLive//My Events//AR','X-WR-CALNAME:EventLive | فعالياتي'];
+      let eventCount = 0;
       rows.forEach((event) => {
+        const boundaries = globalThis.eventLiveCalendarBoundaries?.(event, formatIcsDate) || [];
+        if (!boundaries.length) return;
+        eventCount++;
+        const location = globalThis.eventLiveCalendarLocation?.(event) || '';
         lines.push(
           'BEGIN:VEVENT',
           'UID:' + escapeIcs(event.id) + '@eventme.live',
           'DTSTAMP:' + formatIcsDate(new Date().toISOString()),
-          'DTSTART:' + formatIcsDate(event.starts_at),
-          'DTEND:' + formatIcsDate(event.ends_at),
+          ...boundaries,
           ...(event.recurrence === 'FREQ=DAILY;COUNT=8' ? ['RRULE:' + event.recurrence] : []),
           'SUMMARY:' + escapeIcs(event.title),
-          'LOCATION:' + escapeIcs([event.venue, event.city].filter(Boolean).join(' - ')),
+          ...(location ? ['LOCATION:' + escapeIcs(location)] : []),
           'DESCRIPTION:' + escapeIcs([event.organizer, event.category, event.live_schedule_ready ? 'الجدول الحي جاهز' : 'الجدول الحي قيد التفعيل'].filter(Boolean).join(' | ')),
           'URL:' + escapeIcs(event.detail_url || event.live_url || ''),
           'END:VEVENT'
         );
       });
+      if (!eventCount) return;
       lines.push('END:VCALENDAR', '');
       const blob = new Blob([lines.join('\r\n')], { type:'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -961,7 +967,7 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
         // WO-7: this view can include ended events (the "ended"/"all"
         // tabs), which stay archival and out of scope — the range only
         // replaces the bare start-date meta while the record isn't ended.
-        const cardDateHtml = dateBadgeHtml(savedState === 'ended', event, fmtDate(event.starts_at));
+        const cardDateHtml = dateBadgeHtml(savedState === 'ended', event, fmtDate(event.starts_at, event.time_precision));
         return (
         '<article class="event-card" data-event-start="' + escapeHTML(event.starts_at || '') + '" data-event-end="' + escapeHTML(event.ends_at || event.starts_at || '') + '" data-event-status="' + escapeHTML(savedState) + '">' +
           '<div class="label">' + escapeHTML(event.city || '') + ' | ' + cardDateHtml + '</div>' +

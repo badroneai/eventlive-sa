@@ -15,7 +15,6 @@ import {
   extractHayyJameelCards,
   extractHayyJameelDetail,
   extractHayyJameelEvents,
-  baseCandidate,
   extractSaudiconEvents,
   readableExcerpt,
   jazanApiEndpoint,
@@ -23,6 +22,7 @@ import {
   extractKaustEvents,
   extractKauEvents,
   extractMakkahChamberEvents,
+  baseCandidate,
   extractUmmAlQuraEventDetail,
   extractMocCalendarPayload,
   extractMonshaat,
@@ -571,6 +571,41 @@ assert.equal(uquEvent.starts_at, '2026-07-26T10:00:00+03:00');
 assert.equal(uquEvent.ends_at, '2026-07-27T18:00:00+03:00');
 assert.match(uquEvent.registration_url, /\/App\/Enrollments\/register/);
 assert.equal(extractUmmAlQuraEventDetail('<h1 class="text-2xl font-bold">خبر بلا موعد</h1>', { owner: 'UQU' }, 'https://uqu.edu.sa/App/Events/1'), null);
+
+// The committed catalog proves the identity, start, and old estimate, not
+// the raw detail HTML. Reconstruct the changed evidence fields in fixtures.
+const uquCatalog41485 = JSON.parse(fs.readFileSync(new URL('../data/events_catalog.json', import.meta.url), 'utf8')).events
+  .find(row => row.source_url === 'https://uqu.edu.sa/App/Events/41485');
+assert.ok(uquCatalog41485, 'keep the identified published case in scope');
+assert.equal(uquCatalog41485.starts_at, '2027-01-31T12:11:00+03:00');
+const qSource = { id: 'umm-al-qura-events', name: 'UQU', owner: 'Umm Al-Qura University', cities: ['Makkah'] };
+const qHtml = ({ field = '', description = '', meta = '' } = {}) => `
+  ${meta}
+  <h1 class="text-2xl font-bold mb-8">${uquCatalog41485.title}</h1>
+  <div class="mb-8 text-base text-justify text-gray-700"><p>${description}</p></div>
+  <span>طريقة الحضور:</span><span>${field}</span>
+  <span>المدة:</span><span>3 يوم/أيام</span>
+  <span>تبدأ في:</span><span>2027/01/31 - 12:11 - مساءً</span>`;
+const q = (options) => extractUmmAlQuraEventDetail(qHtml(options), qSource, uquCatalog41485.source_url);
+assert.equal(q({ field: 'عن بُعد' }).attendance_mode, 'online');
+assert.equal(q({ description: 'يُقدّم البرنامج عن بُعد.' }).attendance_mode, 'online');
+assert.equal(q({ meta: '<meta name="description" content="The programme is online.">' }).attendance_mode, 'online');
+assert.equal(q({ field: 'حضوري في مقر الجامعة' }).attendance_mode, 'in-person');
+const qConflict = q({ field: 'حضوري في مقر الجامعة', description: 'يُقدم عن بُعد لمدة ٤ أيام.' });
+assert.equal(qConflict.attendance_mode, 'unknown');
+assert.equal(qConflict.city, '');
+assert.equal(qConflict.venue, '');
+assert.equal(qConflict.starts_at, uquCatalog41485.starts_at);
+assert.equal(qConflict.ends_at, qConflict.starts_at, 'structural only, must not be presented as a known finish');
+assert.equal(qConflict.date_precision, 'explicit-start-only');
+assert.equal(qConflict.time_precision, 'date-only');
+assert.doesNotMatch(qConflict.raw_date_text, /18:00|3 يوم|4 أيام/);
+const qConflictCandidate = baseCandidate(qSource, { ...qConflict, maps_url: 'https://maps.example.invalid/fixture' }, '');
+assert.equal(qConflictCandidate.city, '', 'no location fallback on ambiguous attendance');
+assert.equal(qConflictCandidate.venue, '');
+assert.equal(qConflictCandidate.maps_url, undefined);
+assert.equal(q({ description: 'يُقدم عن بُعد لمدة أربعة أيام.' }).date_precision, 'explicit-start-only');
+assert.equal(q({ description: 'يُقدم عن بُعد لمدة 3 أيام.' }).date_precision, 'explicit-start-duration');
 
 const madinahChamberEvents = extractMadinahChamberPayload(JSON.stringify({
   data: [{
