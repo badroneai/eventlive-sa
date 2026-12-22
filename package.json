@@ -310,6 +310,7 @@
   "dependencies": {
     "acorn": "^8.17.0",
     "cheerio": "^1.1.2",
+    "domutils": "file:./vendor/domutils-compat",
     "intl-messageformat": "^10.7.18",
     "qrcode": "^1.5.4",
     "undici": "^7.30.1"
@@ -323,6 +324,7 @@
     "cheerio": {
       "css-what": "8.1.0"
     },
-    "parse5": "8.1.1"
+    "parse5": "8.1.1",
+    "domutils": "$domutils"
   }
 }

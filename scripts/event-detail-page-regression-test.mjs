@@ -93,8 +93,11 @@ for (const event of samples) {
   const faqPosition = html.indexOf('class="section event-faq"');
   assert.ok(faqPosition > html.indexOf('aria-label="معلومات عملية"'), `${event.detail_url} visitor FAQ must follow the practical-info card`);
   assert.ok(faqPosition < html.indexOf('</main>'), `${event.detail_url} visitor FAQ must remain the final section in the main content`);
-  if (html.includes('data-event-agenda')) {
-    assert.ok(faqPosition > html.indexOf('data-event-agenda'), `${event.detail_url} visitor FAQ must follow the live agenda`);
+  // The section itself, not the word: every page carries the agenda script, and an
+  // event whose source gives no sessions has no agenda section.
+  const agendaPosition = html.indexOf('<section class="section" data-event-agenda');
+  if (agendaPosition !== -1) {
+    assert.ok(faqPosition > agendaPosition, `${event.detail_url} visitor FAQ must follow the live agenda`);
   }
 
   const ld = jsonLdScripts(html);

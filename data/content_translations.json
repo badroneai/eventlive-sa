@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T09:38:52.748Z",
+  "generated_at": "2026-12-22T19:08:27.802Z",
   "entries": {
     "1f91543d6769d9abda47f221ba86f9f9ebf27443": {
       "source": "Skill Development Initiative",
@@ -104721,6 +104721,286 @@
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/649",
       "method": "identity-pass",
       "translated_at": "2026-12-22T09:37:00.617Z"
+    },
+    "cb46193f1f7cf8ef0808b06839e5b6152aba8a3b": {
+      "source": "برنامج محترف الامتثال لضوابط ومعايير التحول الرقمي",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Professional Program in Compliance with Digital Transformation Controls and Standards",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.789Z"
+    },
+    "ebfb35668b909689b15a5d833d3e87e64c98517a": {
+      "source": "Ithra Art Prize Exhibition",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض جائزة إثراء للفنون",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.798Z"
+    },
+    "d24001746874817bd5a353b41c806432ca1a1686": {
+      "source": "Wind Energy",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "طاقة الرياح",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.798Z"
+    },
+    "7fa9871a8f03144646d653432f5391ed63f0ff7f": {
+      "source": "Treasure Hunt",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "البحث عن الكنز",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.798Z"
+    },
+    "406f29f39369b79f5b929ff878d56e48beecaaf8": {
+      "source": "BLVD World at Riyadh Season",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "بوليڤارد وورلد",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "d680065a571b42acf16cc8976061b5b97544051b": {
+      "source": "Ithra Winter Season 2026",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "موسم شتاء إثراء 2026",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "9c070f35e36c3858fd505f7971de61155522a5d0": {
+      "source": "HBQH",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "هبقة",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "bf68ef7b81006040e4c72105054354739f26b2ab": {
+      "source": "Food Experience at Bayfront",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تجارب الطعام في باي فرونت",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "1a3f48511ab4f02cc6a294b24524f9fa9c95af62": {
+      "source": "Dana Bay Winter",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "شتوية الدانة باي",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "b9d2f493ecdaa8c49104a7b7d97d26b36fc7ec37": {
+      "source": "Live Show at Salt Al Bahar",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "عرض حي في سولت البحر",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "1a5e0c030a5edca2bc86e87def64c21741af60f1": {
+      "source": "AI Exhibition",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "معرض الذكاء الاصطناعي",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "57ec7a5a89fd6165860167bfe1aefd2058139dae": {
+      "source": "Jameel Library | December Community Programmes",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مكتبة جميل | البرامج المجتمعية لشهر ديسمبر",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "fb9024b3dbcea6d2141da92bcc67068e21224001": {
+      "source": "Hayy Cinema | December 2026",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "سينما حي | ديسمبر 2026",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "f9070ca33fd6b3f19a2a4b9da0e9e69dd952bdf0": {
+      "source": "Global City",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المدينة العالمية",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "77bada2404598e2420c2f431fd0bd3b64e2e1660": {
+      "source": "Hayy Explorers | December",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ديسمبر في مستكشفي حي",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "487351a43e86ef8db2568bcd47c54502b5c80b00": {
+      "source": "Misk x HUMAIN Traineeship Program (Future AI Builders)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "برنامج مسك × هيوماين للتدريب على رأس العمل (صُنّاع مستقبل الذكاء الاصطناعي)",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "98dea7e07a085363e773f393b5db2dbe656fd3e7": {
+      "source": "New Year's Celebration at La Brasserie Terrace",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "احتفال رأس السنة على تراس لا براسيري",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.799Z"
+    },
+    "7fc2fb22886eb6c9e29d83e82e4be317c0948bc0": {
+      "source": "IPO Readiness Program",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "برنامج الاستعداد للطرح العام الأولي",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "3ff380407223b6440a51101569037965a29d640f": {
+      "source": "Winter Camp – Register your child today",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "المخيم الشتوي للأطفال",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "3f50730a2a9226eb98db258e68afea8978c9a5a4": {
+      "source": "Roaming Kutubiya",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الكتبية الجوّالة",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "d17cc221f9d1ea340be0b5c34f2ba4c850da4d7b": {
+      "source": "Retro Musical DJs",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "عروض دي جي بطابع الريترو",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "5113230a37083febce8110f10cdf59aa2fd1f848": {
+      "source": "Ramen Making Workshop",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ورشة صناعة الرامن",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "c733e643603f8c6591b1ee2efcb5b1cbb9ee4686": {
+      "source": "Steak Workshop",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ورشة الستيك",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "e788d19e0870a214eeb7ebcb37da8a676995c326": {
+      "source": "Pizza workshop",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ورشة صناعة البيتزا",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "c8ff592e7dad9110f5bd4cd0005887cb87e42007": {
+      "source": "Retro Burger Build",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "تحضير برغر الريترو",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "146696c3142c8fbcc59f3dc5c4b25c2fe9062f0c": {
+      "source": "20th Al Jouf International Olive Festival",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "مهرجان زيتون الجوف الدولي في نسخته العشرين",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "ef7190f4924f5fa8270d6c6ae43033fdc903d000": {
+      "source": "2027 KAUST Community Badminton Singles Tournament",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "بطولة كاوست المجتمعية لفردي الريشة الطائرة 2027",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "6a63c73c7d17e973fa0a23b62f3aae2214609740": {
+      "source": "Candlelight: The Best of Fairuz",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "Candlelight: أفضل أعمال فيروز",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "c0850e2b14339b3a1821892513572a912e67fb24": {
+      "source": "KAUST’s 8th Annual Football Tournament",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "بطولة كاوست السنوية الثامنة لكرة القدم",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "b9baf6b91230b95cedbd566d400dacf954e89e6c": {
+      "source": "Save the date for Flavors of Nations 2027",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "نكهات الأمم 2027 (Flavors of Nations)",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "9aca5bf4c8f8d10238e650059778636f5015b2e5": {
+      "source": "Future Food Systems",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "نظم الغذاء المستقبلية",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "dd01d8e16309eea6dbbedba40116ce0db6c7c1b2": {
+      "source": "KAUST Research Neuroscience and AI Symposium 2027",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ملتقى كاوست لأبحاث علم الأعصاب والذكاء الاصطناعي",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "264dbae79b4dfae71560c8e3ccd30b471fdd2340": {
+      "source": "Advances in Date Palm Biotechnology",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "التطورات في التقنية الحيوية لنخيل التمر",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "6259e222c8db26329cc0ed93b19eea38d245e043": {
+      "source": "KAUST Rising Stars in AI Symposium 2027",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "ملتقى نجوم كاوست الصاعدة في الذكاء الاصطناعي 2027",
+      "method": "primary-source-name-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
+    },
+    "2b43e64a517c69c2c36a3df5dd83f3d5a1b7385f": {
+      "source": "HRSE KSA (HR Summit & Expo)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "قمة ومعرض الموارد البشرية في السعودية (HRSE KSA)",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-22T19:08:27.800Z"
     }
   }
 }
