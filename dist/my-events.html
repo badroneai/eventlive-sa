@@ -935,8 +935,8 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       });
       if (withoutDate.length) {
         document.getElementById('calendarExportStatus').textContent = document.documentElement.lang.startsWith('en')
-          ? 'Not added, because the source has not published a confirmed date: ' + withoutDate.join(', ')
-          : 'لم تُضف لأن المصدر لم ينشر موعدًا مؤكدًا: ' + withoutDate.join('، ');
+          ? 'Not added, because the source has not published a confirmed date:' + ' ' + withoutDate.join(', ')
+          : 'لم تُضف لأن المصدر لم ينشر موعدًا مؤكدًا:' + ' ' + withoutDate.join('، ');
       }
       if (!eventCount) return;
       lines.push('END:VCALENDAR', '');
