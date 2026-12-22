@@ -6,7 +6,10 @@ const DISPLAY = new Set(['title','summary','rich_summary','description','venue',
 const ARRAYS = new Set(['features','goals','requirements','highlights']);
 const CHILD = new Set(['program_outline','sessions','tracks','rooms','updates','agenda']);
 const PDF = 'visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf';
-const PLACE_FORMAT = /^(?:in[ -]?person|in person|حضوري[ًا]?|حضور شخصي)$/iu;
+// EVENTLIVE-163: 'Hybrid' / 'هجين' is an attendance word that a Misk row put in
+// its place field. It names no place, so it takes the same unannounced-venue
+// path as the in-person format words; no attendance type is inferred from it.
+const PLACE_FORMAT = /^(?:in[ -]?person|in person|حضوري[ًا]?|حضور شخصي|hybrid|هجين[ًا]?)$/iu;
 const CITY_ONLY = new Set(['saudi arabia','nationwide','السعودية','المملكة العربية السعودية']);
 const FALLBACK = 'راجع التفاصيل من المصدر.';
 export const PUBLIC_VENUE_UNANNOUNCED = Object.freeze({ ar:'المكان غير معلن', en:'Venue not announced' });

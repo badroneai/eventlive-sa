@@ -2156,8 +2156,10 @@ function attendanceFacts(event) {
     : event.registration_url
       ? 'رابط التسجيل متاح'
       : event.price_label || 'راجع المصدر قبل الحضور';
+  // EVENTLIVE-163: an unknown attendance is not shown at all, in either
+  // language; the row is omitted rather than labelled «غير محدد».
   const facts = [
-    ['نوع الحضور', event.attendance_mode === 'unknown' ? 'غير محدد' : online ? 'عن بعد' : 'حضوري'],
+    ...(event.attendance_mode === 'unknown' ? [] : [['نوع الحضور', online ? 'عن بعد' : 'حضوري']]),
     ['المصدر', event.trust_label || event.source_label || 'مصدر رسمي'],
     ['تفاصيل البرنامج', scheduleLabel],
     ['التسجيل والدخول', entryLabel]

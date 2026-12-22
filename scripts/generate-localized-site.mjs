@@ -1,4 +1,5 @@
 import { officialEventTitleReview } from './official-event-title-review.mjs';
+import { officialOrganizerName } from './official-organizer-names.mjs';
 import { fixedLineCacheText, translateFixedLine, hasProtectedArabicName, reviewedTitleMap, reviewedFixedValues, reviewedReversePlaces, isReviewedTitleMethod, isMalformedFixedRange } from './fixed-bilingual-lines.mjs';
 import { weekendCopy, weekendPage } from './weekend-window.mjs';
 import { tantoraEnglish } from './tantora-source-correction.mjs';
@@ -1921,7 +1922,13 @@ function translateFeedValue(value, key) {
 function translateFeedNode(node, key) {
   if (Array.isArray(node)) return node.map((item) => translateFeedNode(item, key));
   if (node && typeof node === 'object') {
-    return Object.fromEntries(Object.entries(node).map(([childKey, childValue]) => [childKey, translateFeedNode(childValue, childKey)]));
+    // EVENTLIVE-163: an official organizer is named from its own source host,
+    // so the same Arabic alias on another host is left to the existing policy.
+    const officialOrganizer = officialOrganizerName(node.organizer, node.source_url);
+    return Object.fromEntries(Object.entries(node).map(([childKey, childValue]) => [
+      childKey,
+      childKey === 'organizer' && officialOrganizer ? officialOrganizer : translateFeedNode(childValue, childKey)
+    ]));
   }
   return translateFeedValue(node, key);
 }
