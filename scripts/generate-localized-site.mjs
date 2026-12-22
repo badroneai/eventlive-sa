@@ -132,6 +132,7 @@ function englishIdentity(value, label, showLabel = false) {
 // entry whose text still carries source-fed entities ("the participant &apos;s
 // diploma") enters the dictionary escaped, gets escaped again on render, and
 // ships "&amp;apos;" into the English <title>.
+const withWesternDigits = (value) => value.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
 for (const entry of Object.values(contentTranslations.entries || {})) {
   if (!entry?.source || !entry?.text) continue;
   const source = normalizeContentText(entry.source);
@@ -148,7 +149,7 @@ for (const entry of Object.values(contentTranslations.entries || {})) {
   // heading missed the cache and stayed Arabic while <title>, JSON-LD and the
   // meta description (looked up by the raw source) used the English text.
   if (entry.source_lang === 'ar' && entry.target_lang === 'en') {
-    const western = source.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+    const western = withWesternDigits(source);
     if (western !== source && !exact[western]) exact[western] = text;
   }
 }
@@ -164,8 +165,12 @@ for (const event of catalogEvents) {
   const officialTitle = review && event.official_title_review?.evidence === review.evidence ? review.title : null;
   event.title_en = officialTitle || tantoraEnglish[original] || reviewedTitleEn.get(original) || original;
   // Curated event-title selection overrides any generic prose/cache alias.
+  // The page prints Western digits, so the same title is also set under that spelling (see the alias above).
   for (const title of officialTitle ? [] : [event.title, original]) {
-    if (title) exact[normalizeContentText(title)] = event.title_en;
+    if (!title) continue;
+    const spelling = normalizeContentText(title);
+    exact[spelling] = event.title_en;
+    exact[withWesternDigits(spelling)] = withWesternDigits(event.title_en);
   }
 }
 // Same rule, same complete catalog as the Arabic build (see

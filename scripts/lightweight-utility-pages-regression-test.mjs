@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { hasSourcedClock } from './event-kind-utils.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -153,7 +154,13 @@ try {
   }
 
   const beforePage = await browser.newPage();
-  await beforePage.addInitScript((fakeNow) => { Date.now = () => fakeNow; }, Date.parse(target.starts_at) - 60_000);
+  // With a published clock the start is that minute. Without one the event starts with its Riyadh day, so the minute
+  // before is taken from the previous day; the default clock a collector stored is not a boundary for the visitor.
+  const precision = JSON.parse(readDist(eventJsonPath).toString('utf8')).time_precision;
+  const boundary = hasSourcedClock({ time_precision: precision }) || ['exact-start-estimated-end', 'exact-start-unknown-end'].includes(precision)
+    ? Date.parse(target.starts_at)
+    : Date.parse(`${new Date(Date.parse(target.starts_at) + 3 * 3_600_000).toISOString().slice(0, 10)}T00:00:00+03:00`);
+  await beforePage.addInitScript((fakeNow) => { Date.now = () => fakeNow; }, boundary - 60_000);
   await beforePage.goto(`${staticServer.baseUrl}/share.html?event=${encodeURIComponent(target.file_slug)}`, { waitUntil: 'domcontentloaded' });
   await beforePage.waitForFunction((title) => document.querySelector('[data-event-title]')?.textContent?.trim() === title, target.title);
   const beforeStatus = (await beforePage.locator('[data-event-status]').first().textContent() || '').trim();

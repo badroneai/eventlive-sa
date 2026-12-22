@@ -71,7 +71,9 @@ for (const event of samples) {
   // detail page reorganization; the underlying facts are unchanged.
   assert.match(html, /aria-label="معلومات عملية"/, `${event.detail_url} must include public attendance information`);
   assert.match(html, /ما تحتاجه قبل الذهاب/, `${event.detail_url} must explain the visitor value of the attendance panel`);
-  assert.match(html, /نوع الحضور/, `${event.detail_url} must show the attendance type`);
+  // An unknown way of attending is left out: not guessed, and not labelled as undetermined.
+  const attendanceKnown = event.attendance_mode !== 'unknown';
+  assert.equal(html.includes('<dt>نوع الحضور</dt>'), attendanceKnown, `${event.detail_url} must show the attendance type only when the source states it`);
   assert.match(html, /تفاصيل البرنامج/, `${event.detail_url} must show public schedule availability`);
   assert.doesNotMatch(html, /درجة جاهزية الحضور|\d+\/8/, `${event.detail_url} must not expose an internal readiness score`);
   assert.match(html, /جدول حي/, `${event.detail_url} must show live schedule readiness signal`);
@@ -87,7 +89,7 @@ for (const event of samples) {
   }
 
   const attendanceFactCount = (html.match(/class="attendance-fact"/g) || []).length;
-  assert.equal(attendanceFactCount, 4, `${event.detail_url} must render four visitor-facing attendance facts`);
+  assert.equal(attendanceFactCount, attendanceKnown ? 4 : 3, `${event.detail_url} must render its visitor-facing attendance facts`);
   const faqPosition = html.indexOf('class="section event-faq"');
   assert.ok(faqPosition > html.indexOf('aria-label="معلومات عملية"'), `${event.detail_url} visitor FAQ must follow the practical-info card`);
   assert.ok(faqPosition < html.indexOf('</main>'), `${event.detail_url} visitor FAQ must remain the final section in the main content`);

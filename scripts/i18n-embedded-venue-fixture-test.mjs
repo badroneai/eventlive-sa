@@ -25,7 +25,8 @@ const reverseEntries = [
   {source:'Machine Organizer Bare',source_lang:'en',target_lang:'ar',text:'منظم تجريبي مستقل',method:'argos-mt'},
   {source:'Machine Source Bare',source_lang:'en',target_lang:'ar',text:'مصدر تجريبي مستقل',method:'argos-mt'},
   {source:"الموقع: Machine Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار الترجمة الآلية',method:'argos-mt'},
-  {source:"الموقع: Children's Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار الترجمة العكسية',method:'fixture'}
+  {source:"الموقع: Children's Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار الترجمة العكسية',method:'fixture'},
+  {source:'فرصة تجريبية ٢',source_lang:'ar',target_lang:'en',text:'Machine Opportunity Bare 2',method:'argos-mt'}
 ];
 const reviewedLookup = reviewedReversePlaces([
   ...reverseEntries,
@@ -50,6 +51,10 @@ try{
  const bareEvent = data.find(row => row.id === 'i18n-venue-reverse-bare-argos');
  bareEvent.organizer = 'منظم تجريبي مستقل';
  bareEvent.source_label = 'مصدر تجريبي مستقل';
+ // The page prints this digit in its Western form; the automatic name must not return through that spelling.
+ const digitEvent = data.find(row => row.id === 'i18n-venue-current');
+ digitEvent.title = 'فرصة تجريبية ٢';
+ delete digitEvent.title_en;
  const trPath=path.join(tmp,'data/content_translations.json'),tr=JSON.parse(fs.readFileSync(trPath));
  for (const [i, entry] of reverseEntries.entries()) tr.entries['fixture-embedded-venue-reverse-'+i]=entry;
  fs.writeFileSync(trPath,JSON.stringify(tr));
@@ -70,6 +75,11 @@ try{
    const leaked = html.match(/.{0,45}Machine (?:Museum|Organizer|Source) Bare.{0,45}/gu);
    assert.ok(!leaked, `${prefix || 'ar'} leaked: ${leaked?.join(' | ')}`);
  }
+ for (const file of ['events/' + digitEvent.id + '.html', 'today.json', 'events-catalog.json']) {
+   const built = path.join(tmp, 'dist', 'en', file);
+   if (fs.existsSync(built)) assert.ok(!fs.readFileSync(built, 'utf8').includes('Machine Opportunity Bare'), file + ' shows an automatic event name');
+ }
+ assert.match(load(fs.readFileSync(path.join(tmp, 'dist', 'en', 'events', digitEvent.id + '.html'), 'utf8'))('h1').text(), /فرصة تجريبية [2٢]/u);
  for(const [id,,sentence] of expected){
    const html=fs.readFileSync(path.join(tmp,'dist','en','events',id+'.html'),'utf8');
    const $=load(html);
