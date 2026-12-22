@@ -21,7 +21,10 @@ import { getEventRuntime } from './event-kind-utils.mjs';
 import { assertEventSeoStatus } from './seo-time-precision-regression-test.mjs';
 
 const root = process.cwd();
-const now = Date.now();
+// Judge the pages at the instant they were built. An event that ends between the
+// build and this check (at midnight, for a date-only end) is not a page defect.
+const now = Date.parse(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'dist', 'events.json'), 'utf8')).generated_at);
+assert.ok(Number.isFinite(now) && now <= Date.now(), 'dist/events.json must carry the build time');
 // JSON-LD uses calendar-only bounds when the source does not publish the
 // clock. Interpret those bounds as Riyadh calendar days in this output gate;
 // a mixed exact start and date-only end on the same day is not an invalid
