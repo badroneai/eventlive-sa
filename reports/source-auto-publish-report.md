@@ -1,12 +1,12 @@
 # EventLive Source Auto Publish Report
 
-- published_at: 2026-12-21T09:08:26.807Z
+- published_at: 2026-12-22T09:23:24.653Z
 - dry_run: false
 - include_partner: true
-- candidates_seen: 255
+- candidates_seen: 254
 - published_new: 2
-- linked_existing: 217
-- blocked_remaining: 36
+- linked_existing: 214
+- blocked_remaining: 38
 - duplicate_review_alerts: 4
 
 ## Blocked summary
@@ -14,14 +14,15 @@
 - linked catalog row event-قصة-بقصة was superseded by dedupe: 1
 - possible duplicate requires review: exact-title-city-source-conflict: 4
 - publication gate source-evidence is not auto-publishable: 17
+- quality-legacy-pdf-needs-event-specific-evidence: 2
 - linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe: 1
 - unknown category requires review: 12
 - possible duplicate already exists: event-cphi-middle-east: 1
 
 | Candidate | Status | Catalog event | Reason |
 |---|---|---|---|
-| candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e | published | event-مكونات-البخور | مكونات البخور |
-| candidate-umm-al-qura-events-قياس-الأداء-والتحسين-المستمر-20261222-ed0cfcd2 | published | event-قياس-الأداء-والتحسين-المستمر | قياس الأداء والتحسين المستمر |
+| candidate-umm-al-qura-events-نظام-حقوق-الأشخاص-ذوي-الإعاقة-20261222-c77988e7 | published | event-نظام-حقوق-الأشخاص-ذوي-الإعاقة | نظام حقوق الأشخاص ذوي الإعاقة |
+| candidate-umm-al-qura-events-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي-20270131-6aa7b229 | published | event-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي | برنامج محترف الامتثال لضوابط ومعايير التحول الرقمي |
 | candidate-moc-cultural-subportals-skill-development-initiative-20210714-10f7dc2c | linked-existing | event-skill-development-initiative | already linked to catalog event |
 | candidate-moc-cultural-subportals-sitar-20220921-cda2e068 | linked-existing | event-sitar | already linked to catalog event |
 | candidate-moc-cultural-subportals-the-saudi-music-hub-20250101-10d8a675 | linked-existing | event-the-saudi-music-hub | already linked to catalog event |
@@ -102,7 +103,6 @@
 | candidate-ithra-events-wind-energy-20261114-03067c4b | linked-existing | event-wind-energy | already linked to catalog event |
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت-20261120-ccc663ee | linked-existing | event-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت | already linked to catalog event |
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن-20261123-1b46965d | linked-existing | event-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن | already linked to catalog event |
-| candidate-visit-saudi-calendar-pdf-تاريخ-الفن-عىل-طريق-البخور-20261126-4a38d19e | linked-existing | event-مكونات-البخور | trusted duplicate linked to existing catalog event |
 | candidate-experience-alula-events-hegra-childrens-tour-20261127-1258c39a | linked-existing | event-hegra-childrens-tour | already linked to catalog event |
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261128-bdfe3080 | linked-existing | event-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم | already linked to catalog event |
 | candidate-ithra-events-childrens-museum-20261130-7da7af7c | linked-existing | event-childrens-museum | already linked to catalog event |
@@ -169,10 +169,8 @@
 | candidate-riyadh-city-events-next-gen-iot-expo-20261221-dfb4907e | linked-existing | event-next-gen-iot-expo | already linked to catalog event |
 | candidate-ithra-events-childrens-museum-story-time-20261221-ada8b9db | linked-existing | event-childrens-museum-story-time | already linked to catalog event |
 | candidate-ithra-events-childrens-art-studio-20261221-2bf92d17 | linked-existing | event-childrens-art-studio | already linked to catalog event |
-| candidate-qassim-chamber-events-دورة-طرق-الاعتراض-على-الأحكام-20261221-9bd9f688 | linked-existing | event-دورة-طرق-الاعتراض-على-الأحكام | already linked to catalog event |
-| candidate-umm-al-qura-events-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال-20261221-7ff07c4c | linked-existing | event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال | already linked to catalog event |
-| candidate-madinah-chamber-events-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية-20261221-06d993b9 | linked-existing | event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-الدويتو-20261222-4a38d19e | linked-existing | event-الدويتو | already linked to catalog event |
+| candidate-umm-al-qura-events-قياس-الأداء-والتحسين-المستمر-20261222-ed0cfcd2 | linked-existing | event-قياس-الأداء-والتحسين-المستمر | already linked to catalog event |
 | candidate-ithra-events-champions-challenge-20261222-92484ae4 | linked-existing | event-champions-challenge | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-فروستي-الند-20261223-4a38d19e | linked-existing | event-فروستي-الند | already linked to catalog event |
 | candidate-madinah-chamber-events-لقاء-اللجنة-الوطنية-لخدمة-ضيوف-الرحمن-التابعة-لاتحاد-الغرفة-السعودية-مع--20261223-3e03a16a | linked-existing | event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية | already linked to catalog event |
@@ -250,6 +248,8 @@
 | candidate-visit-saudi-calendar-pdf-تجارب-الطعام-يف-باي-فرونت-20261112-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-visit-saudi-calendar-pdf-عروض-حية-يف-سولت-البحر-20261112-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-visit-saudi-calendar-pdf-المدينة-العالمية-20261119-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
+| candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e | blocked | - | quality-legacy-pdf-needs-event-specific-evidence |
+| candidate-visit-saudi-calendar-pdf-تاريخ-الفن-عىل-طريق-البخور-20261126-4a38d19e | blocked | - | quality-legacy-pdf-needs-event-specific-evidence |
 | candidate-visit-saudi-calendar-pdf-ُجولة-األطفال-يف-الحِ-جر-20261127-4a38d19e | blocked | - | linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe |
 | candidate-visit-saudi-calendar-pdf-معرض-الذكاًء-الألصطناعي-20261201-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-visit-saudi-calendar-pdf-الخبر-بروميناد-20261210-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |

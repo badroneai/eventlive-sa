@@ -1,8 +1,8 @@
 # EventLive Visit Saudi Image Identity Report
 
-- generated_at: 2026-12-21T09:08:33.745Z
-- pdf_crop_assignments: 22
-- verified: 19
+- generated_at: 2026-12-22T09:23:31.516Z
+- pdf_crop_assignments: 21
+- verified: 18
 - struck: 3
 - slots_seen_this_cycle: 31
 
@@ -19,7 +19,6 @@
 - شتاء اثراء (visit-saudi-summer-2026-p028-bottom-right.png)
 - نسيم الخبر (visit-saudi-summer-2026-p053-top-left.jpg)
 - سمار يف الرياض (visit-saudi-summer-2026-p004-top-left.jpg)
-- تاريخ الفن عىل طريق البخور (visit-saudi-summer-2026-p039-top-left.jpg)
 - على موج الخبر (visit-saudi-summer-2026-p030-bottom-right.png)
 - احتفالية طنطورة – بالتعاون مع صُ نع يف السعودية (visit-saudi-summer-2026-p040-top-right.jpg)
 - عمل فني عام ضخم يف الجديدة (visit-saudi-summer-2026-p040-top-left.jpg)

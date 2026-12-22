@@ -1,6 +1,6 @@
 # RFECC Enrichment Report
 
-- generated_at: 2026-12-21T09:12:35.131Z
+- generated_at: 2026-12-22T09:27:09.894Z
 - targets: 6
 - candidates: 1
 - enriched: 6

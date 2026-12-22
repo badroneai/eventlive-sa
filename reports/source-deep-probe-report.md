@@ -1,6 +1,6 @@
 # EventLive Source Deep Probe
 
-Generated at: 2026-12-20T22:37:20.027Z
+Generated at: 2026-12-22T09:04:09.086Z
 
 ## Summary
 
@@ -30,8 +30,8 @@ Generated at: 2026-12-20T22:37:20.027Z
 | 27 | enjoy-saudi-events | 403 | -23 | blocked-or-protected:http-403 | 0 | 0 | 0 | تعذر الوصول إلى الصفحة | Access Unavailable |
 | 33 | cst-events-news | - | -23 | blocked-or-protected:fetch failed TypeError: fetch failed | 0 | 0 | 0 | - |
 | 41 | ricec-events | - | -23 | blocked-or-protected:fetch failed getaddrinfo EAI_AGAIN www.ricec.com TypeError: fetch failed | 0 | 0 | 0 | - |
-| 49 | saudi-contractors-authority-events | - | -23 | blocked-or-protected:fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed | 0 | 0 | 0 | - |
 | 51 | riyadh-city-events | - | -23 | blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed | 0 | 0 | 0 | - |
+| 74 | middle-east-banking-ai-summit | 200 | -23 | blocked-or-protected:bot-protection | 0 | 0 | 0 | Middle East Banking |
 | 24 | saudi-digital-academy | - | -35 | blocked-or-protected:fetch failed getaddrinfo ENOTFOUND sda.edu.sa TypeError: fetch failed | 0 | 0 | 0 | - |
 | 35 | qiddiya-events | 403 | -35 | blocked-or-protected:http-403 | 0 | 0 | 0 | Attention Required! | Cloudflare |
 | 43 | jeddah-season | - | -35 | blocked-or-protected:fetch failed getaddrinfo ENOTFOUND jeddahseason.sa TypeError: fetch failed | 0 | 0 | 0 | - |

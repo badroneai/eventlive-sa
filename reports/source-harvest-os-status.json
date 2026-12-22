@@ -1,22 +1,22 @@
 {
   "schema": "eventlive.harvest-os-status.v1",
-  "generated_at": "2026-12-21T09:30:54.969Z",
+  "generated_at": "2026-12-22T09:45:17.084Z",
   "status": "NEEDS_WORK",
   "operating_rule": "Probe before new sources; sample before full harvest; Raw collection is not publication; discovery-only never auto-publishes.",
   "totals": {
     "sources": 88,
-    "candidates": 255,
-    "matched_candidates": 222,
+    "candidates": 254,
+    "matched_candidates": 219,
     "auto_publish_sources": 15,
     "candidate_only_sources": 12,
     "partnership_required_sources": 5,
     "blocked_or_closed_sources": 0,
     "manual_review_sources": 56,
-    "collection_attempted": 13,
+    "collection_attempted": 30,
     "productive_sources": 10,
-    "collector_errors": 7,
+    "collector_errors": 8,
     "chronic_collector_errors": 7,
-    "transient_collector_errors": 0
+    "transient_collector_errors": 1
   },
   "policies": {
     "partnership_required": 5,
@@ -25,24 +25,25 @@
     "manual_review": 56
   },
   "candidates_by_gate": {
-    "catalog-review": 221,
-    "duplicate-review": 4,
+    "catalog-review": 218,
+    "duplicate-review": 6,
     "source-evidence": 30
   },
   "funnel": {
-    "discovered_this_run": 90,
-    "candidate_queue": 255,
-    "evaluated_for_publish": 255,
-    "linked_existing": 217,
+    "discovered_this_run": 93,
+    "candidate_queue": 254,
+    "evaluated_for_publish": 254,
+    "linked_existing": 214,
     "published_new": 2,
-    "blocked": 36,
+    "blocked": 38,
     "secondary_promoted": 0,
-    "secondary_still_blocked": 35
+    "secondary_still_blocked": 36
   },
   "blocked_reasons": {
     "linked catalog row event-قصة-بقصة was superseded by dedupe": 1,
     "possible duplicate requires review: exact-title-city-source-conflict": 4,
     "publication gate source-evidence is not auto-publishable": 17,
+    "quality-legacy-pdf-needs-event-specific-evidence": 2,
     "linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe": 1,
     "unknown category requires review": 12,
     "possible duplicate already exists: event-cphi-middle-east": 1
@@ -50,52 +51,59 @@
   "collector_error_sources": [
     {
       "id": "mos-events",
-      "note": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]",
-      "error_streak": 86,
+      "note": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]; live browser recovery deferred by recent failed probe cooldown",
+      "error_streak": 87,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "saudi-pro-league-fixtures",
       "note": "collector-error: fetch failed [EAI_AGAIN]",
-      "error_streak": 66,
+      "error_streak": 67,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "tuwaiq-academy-bootcamps",
       "note": "collector-error: HTTP 403",
-      "error_streak": 63,
+      "error_streak": 64,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "moc-cultural-calendar",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 18,
+      "error_streak": 19,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "moc-cultural-subportals",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 18,
+      "error_streak": 19,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "monshaat-events",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 17,
+      "error_streak": 18,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "saudi-space-agency-events",
       "note": "collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE]",
-      "error_streak": 9,
+      "error_streak": 10,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
+    },
+    {
+      "id": "future-skills-catalog",
+      "note": "The operation was aborted due to timeout; page.goto: Timeout 30000ms exceeded.",
+      "error_streak": 1,
+      "kind": "transient",
+      "attempted_this_run": true
     }
   ],
   "sources": [

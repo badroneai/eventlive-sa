@@ -1,24 +1,31 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-21T09:26:55.321Z",
+  "generated_at": "2026-12-22T09:41:06.888Z",
   "pages_scanned": 2300,
-  "pages_with_arabic": 438,
+  "pages_with_arabic": 1913,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
   "recurring_surface_debt": [
     {
-      "text": "دورة طرق الاعتراض على الأحكام",
-      "pages": 48,
-      "example": "cities/buraydah.html"
+      "text": "/assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
+      "pages": 265,
+      "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html",
+      "script": true
     },
     {
       "text": "../assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 46,
-      "example": "events/event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال.html",
+      "pages": 47,
+      "example": "events/event-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع.html",
+      "script": true
+    },
+    {
+      "text": "واجهة الرياض للمعارض والمؤتمرات",
+      "pages": 39,
+      "example": "events/ended-rfecc-whats-on-25th-wpc-petrolium-congress-20260426-3dbe9e43.html",
       "script": true
     }
   ],
-  "recurring_total": 2,
-  "content_prose_lines": 1937
+  "recurring_total": 3,
+  "content_prose_lines": 4116
 }

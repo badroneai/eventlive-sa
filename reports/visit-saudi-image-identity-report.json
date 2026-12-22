@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:08:33.745Z",
+  "generated_at": "2026-12-22T09:23:31.516Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,8 +9,8 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 22,
-    "verified": 19,
+    "pdf_crop_assignments": 21,
+    "verified": 18,
     "struck": 3,
     "slots_seen_this_cycle": 31
   },
@@ -88,18 +88,6 @@
       "matched_tokens": [
         "سمار",
         "الرياض"
-      ]
-    },
-    {
-      "id": "event-مكونات-البخور",
-      "title": "تاريخ الفن عىل طريق البخور",
-      "file": "visit-saudi-summer-2026-p039-top-left.jpg",
-      "matched_tokens": [
-        "تاريخ",
-        "الفن",
-        "عيل",
-        "طريق",
-        "البخور"
       ]
     },
     {

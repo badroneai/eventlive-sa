@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T09:24:40.422Z",
+  "generated_at": "2026-12-22T09:38:52.748Z",
   "entries": {
     "1f91543d6769d9abda47f221ba86f9f9ebf27443": {
       "source": "Skill Development Initiative",
@@ -104386,13 +104386,29 @@
       "method": "identity-pass",
       "translated_at": "2026-12-21T09:15:17.126Z"
     },
+    "24698bcce89dd6812ff8b9a42412e2a943a8ee6c": {
+      "source": "رابط المصدر: https://uqu.edu.sa/App/Events/41487",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "رابط المصدر: https://uqu.edu.sa/App/Events/41487",
+      "method": "identity-pass",
+      "translated_at": "2026-12-22T09:29:20.336Z"
+    },
+    "c9b8e574e576c81520d7fdb63c5fc68841dc8127": {
+      "source": "رابط المصدر: https://uqu.edu.sa/App/Events/41485",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "رابط المصدر: https://uqu.edu.sa/App/Events/41485",
+      "method": "identity-pass",
+      "translated_at": "2026-12-22T09:29:20.435Z"
+    },
     "d209192811f2b0a28312eca262ab521462000581": {
       "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
       "source_lang": "en",
       "target_lang": "ar",
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:36.479Z"
+      "translated_at": "2026-12-22T09:36:57.147Z"
     },
     "b353732d9851862efda16437acfe18d8578203d6": {
       "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
@@ -104400,7 +104416,7 @@
       "target_lang": "ar",
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:36.535Z"
+      "translated_at": "2026-12-22T09:36:57.196Z"
     },
     "ac1bcebed37efb8cdfc303d39b29efd27a936061": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-childrens-festival-2026/carpet",
@@ -104408,7 +104424,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-childrens-festival-2026/carpet",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:36.856Z"
+      "translated_at": "2026-12-22T09:36:57.513Z"
     },
     "f9fd9a82ff57ac839e84b925ed378dd1cffef72a": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-art-prize-exhibition",
@@ -104416,7 +104432,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-art-prize-exhibition",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.162Z"
+      "translated_at": "2026-12-22T09:36:57.814Z"
     },
     "0dbcc433747c334a39ac4c54409d301ba6dd7e0d": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/art-studio1/open-artistic-space",
@@ -104424,7 +104440,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/art-studio1/open-artistic-space",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.372Z"
+      "translated_at": "2026-12-22T09:36:58.027Z"
     },
     "90e4c440e40d5d0330ebbd2a9a2725c332d25c0b": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/childrens-museum/trolley-show",
@@ -104432,7 +104448,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/childrens-museum/trolley-show",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.449Z"
+      "translated_at": "2026-12-22T09:36:58.102Z"
     },
     "05ec6274c4575366b178a8c1ef99a524968e7b13": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/trivia-night-energy-memory",
@@ -104440,7 +104456,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/trivia-night-energy-memory",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.588Z"
+      "translated_at": "2026-12-22T09:36:58.243Z"
     },
     "f45cdff5594d92d99802a4be2fe1280d328254f0": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithras-kids-community",
@@ -104448,7 +104464,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithras-kids-community",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.660Z"
+      "translated_at": "2026-12-22T09:36:58.316Z"
     },
     "9521a0c6c468d18971821ab7e0daf599a758257a": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/treasure-hunt/adventure-around-kingdom",
@@ -104456,7 +104472,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/treasure-hunt/adventure-around-kingdom",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.814Z"
+      "translated_at": "2026-12-22T09:36:58.477Z"
     },
     "c8a439fbadb50d6a8570ef403a0ec1cfb98d19de": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/childrens-book-club",
@@ -104464,7 +104480,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/childrens-book-club",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.868Z"
+      "translated_at": "2026-12-22T09:36:58.532Z"
     },
     "198778ee3a026d774665e772ad02d620441e9693": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/family-game/family-game-within-five-seconds",
@@ -104472,7 +104488,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/family-game/family-game-within-five-seconds",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.941Z"
+      "translated_at": "2026-12-22T09:36:58.613Z"
     },
     "74174c95b44ef3377d3f66fda0860e0dde3042b1": {
       "source": "رابط المصدر: https://sdaia.gov.sa/en/MediaCenter/Events/Pages/EventsDetails.aspx?EventID=149",
@@ -104480,7 +104496,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://sdaia.gov.sa/en/MediaCenter/Events/Pages/EventsDetails.aspx?EventID=149",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:37.990Z"
+      "translated_at": "2026-12-22T09:36:58.665Z"
     },
     "1b6d9690d2be78a1c903fec548b6ed7644461978": {
       "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
@@ -104488,7 +104504,7 @@
       "target_lang": "ar",
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.039Z"
+      "translated_at": "2026-12-22T09:36:58.717Z"
     },
     "ce79dfabce3e8aa5cfa07f380bec430b9d5ff3c7": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-winter-season",
@@ -104496,7 +104512,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/ithra-winter-season",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.267Z"
+      "translated_at": "2026-12-22T09:36:58.952Z"
     },
     "d32f41344de13f6990252db4df9c83bbe557d724": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/childrens-museum/champions-challenge",
@@ -104504,7 +104520,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/childrens-museum/champions-challenge",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.348Z"
+      "translated_at": "2026-12-22T09:36:59.036Z"
     },
     "cc825fe9fe7170e2e383c07724a58fca93e80874": {
       "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
@@ -104512,7 +104528,7 @@
       "target_lang": "ar",
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.488Z"
+      "translated_at": "2026-12-22T09:36:59.182Z"
     },
     "4520f8f58ac69bfe29bb92f25b671476c63767ad": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/dana-bay-winter",
@@ -104520,7 +104536,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/dana-bay-winter",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.538Z"
+      "translated_at": "2026-12-22T09:36:59.233Z"
     },
     "54f4224c637f18b3e7befc3f2e7c6e4527531832": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/live-show-at-salt-al-bahar",
@@ -104528,7 +104544,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/live-show-at-salt-al-bahar",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.607Z"
+      "translated_at": "2026-12-22T09:36:59.303Z"
     },
     "df51810ba429950a60b6056b8a4837861b24b5e7": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/ai-exhibition",
@@ -104536,7 +104552,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/ai-exhibition",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.774Z"
+      "translated_at": "2026-12-22T09:36:59.473Z"
     },
     "3254ffb84c395205fb48cbf161198eb14850cb30": {
       "source": "رابط المصدر: https://hayyjameel.org/whats-on/jameel-library-december-community-programmes/",
@@ -104544,7 +104560,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://hayyjameel.org/whats-on/jameel-library-december-community-programmes/",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.819Z"
+      "translated_at": "2026-12-22T09:36:59.520Z"
     },
     "e2cff9ceac316c5bc4c5d17f8e81196a6aac6a7e": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/global-city",
@@ -104552,7 +104568,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/global-city",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.869Z"
+      "translated_at": "2026-12-22T09:36:59.571Z"
     },
     "09786acc13ac452bd98e2e7d0fbb17e2581286bd": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/651",
@@ -104560,7 +104576,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/651",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:38.954Z"
+      "translated_at": "2026-12-22T09:36:59.659Z"
     },
     "6368e3cee5d371977732d1436532057aa05468b4": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/642",
@@ -104568,7 +104584,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/642",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.022Z"
+      "translated_at": "2026-12-22T09:36:59.729Z"
     },
     "17cb9fed728c8d24b4f498ef532a1f082349da55": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/652",
@@ -104576,7 +104592,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/652",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.071Z"
+      "translated_at": "2026-12-22T09:36:59.780Z"
     },
     "1b13eb4f1b2c6566bee357d3e6976a3a2fc0a037": {
       "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
@@ -104584,7 +104600,7 @@
       "target_lang": "ar",
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.124Z"
+      "translated_at": "2026-12-22T09:36:59.834Z"
     },
     "8eea8b325485b41fe4661a152d1971f9c1782bf4": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/retro-musical-djs",
@@ -104592,7 +104608,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/retro-musical-djs",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.181Z"
+      "translated_at": "2026-12-22T09:36:59.894Z"
     },
     "ce34cb81edbf982c8212f87a2110cb95af309458": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/ramen-making-workshop",
@@ -104600,7 +104616,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/ramen-making-workshop",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.231Z"
+      "translated_at": "2026-12-22T09:36:59.945Z"
     },
     "8114d4e7f326ba3097d9fd6463ef0dcf2ced5a74": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/steak-workshop",
@@ -104608,7 +104624,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/steak-workshop",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.277Z"
+      "translated_at": "2026-12-22T09:36:59.991Z"
     },
     "5ce4330047e8e65155dae465d30303c6a3e85444": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/pizza-workshop",
@@ -104616,7 +104632,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/pizza-workshop",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.322Z"
+      "translated_at": "2026-12-22T09:37:00.037Z"
     },
     "46f0d616fdb5cbfe4edda707976fd8cb64e4d2dd": {
       "source": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/retro-burger-build",
@@ -104624,7 +104640,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.ithra.com/en/programme/2026/food-festival/retro-burger-build",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.372Z"
+      "translated_at": "2026-12-22T09:37:00.089Z"
     },
     "9cea138d3f1d31dcb2a5753adc9e594b45a502d9": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/al-jouf/events/al-jouf-international-olive-festival",
@@ -104632,7 +104648,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/al-jouf/events/al-jouf-international-olive-festival",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.434Z"
+      "translated_at": "2026-12-22T09:37:00.152Z"
     },
     "453f865aff6c3330122dd59e94d44b5e28ee96ca": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/655",
@@ -104640,7 +104656,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/655",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.485Z"
+      "translated_at": "2026-12-22T09:37:00.205Z"
     },
     "cf25c03181a4cd3fba186091e6d597dc04964dfd": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/candlelight-queen-vs-abba",
@@ -104648,7 +104664,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/candlelight-queen-vs-abba",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.534Z"
+      "translated_at": "2026-12-22T09:37:00.254Z"
     },
     "f16300728e2102f2b6e1199a79d50f466d5069c9": {
       "source": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/candlelight-the-best-of-fairuz",
@@ -104656,7 +104672,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://www.visitsaudi.com/en/eastern-province/events/candlelight-the-best-of-fairuz",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.579Z"
+      "translated_at": "2026-12-22T09:37:00.300Z"
     },
     "7501ae583d6b8b4e094a312d76b7160036deecda": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/653",
@@ -104664,7 +104680,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/653",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.634Z"
+      "translated_at": "2026-12-22T09:37:00.356Z"
     },
     "042cdddfb03e8956ab4f827ae657e3770b789a84": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/646",
@@ -104672,7 +104688,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/646",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.682Z"
+      "translated_at": "2026-12-22T09:37:00.406Z"
     },
     "3c1d11e1ebf26cac5a2d4522c7cc41bae238207d": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/650",
@@ -104680,7 +104696,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/650",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.737Z"
+      "translated_at": "2026-12-22T09:37:00.461Z"
     },
     "6bad1a26cbe26fc8832d94c24d530833154f56c2": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/645",
@@ -104688,7 +104704,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/645",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.788Z"
+      "translated_at": "2026-12-22T09:37:00.513Z"
     },
     "4fa2875bbcbbeb4ea08fb9759819b9423251e52a": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/648",
@@ -104696,7 +104712,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/648",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.842Z"
+      "translated_at": "2026-12-22T09:37:00.566Z"
     },
     "38cc6814fd46b826ce8648851f56f174ffb74658": {
       "source": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/649",
@@ -104704,7 +104720,7 @@
       "target_lang": "ar",
       "text": "رابط المصدر: https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/649",
       "method": "identity-pass",
-      "translated_at": "2026-12-21T09:22:39.893Z"
+      "translated_at": "2026-12-22T09:37:00.617Z"
     }
   }
 }

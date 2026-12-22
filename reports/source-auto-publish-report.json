@@ -1,18 +1,18 @@
 {
-  "published_at": "2026-12-21T09:08:26.807Z",
+  "published_at": "2026-12-22T09:23:24.653Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 255,
+  "candidates_seen": 254,
   "totals": {
-    "candidates_seen": 255,
+    "candidates_seen": 254,
     "published": 2,
-    "linked_existing": 217,
-    "blocked": 36,
+    "linked_existing": 214,
+    "blocked": 38,
     "duplicate_review_alerts": 4,
     "category_fallback_alerts": 0,
-    "reconciled": 219,
+    "reconciled": 216,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
@@ -97,14 +97,14 @@
   ],
   "published": [
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e",
-      "event_id": "event-مكونات-البخور",
-      "title": "مكونات البخور"
+      "candidate_id": "candidate-umm-al-qura-events-نظام-حقوق-الأشخاص-ذوي-الإعاقة-20261222-c77988e7",
+      "event_id": "event-نظام-حقوق-الأشخاص-ذوي-الإعاقة",
+      "title": "نظام حقوق الأشخاص ذوي الإعاقة"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-قياس-الأداء-والتحسين-المستمر-20261222-ed0cfcd2",
-      "event_id": "event-قياس-الأداء-والتحسين-المستمر",
-      "title": "قياس الأداء والتحسين المستمر"
+      "candidate_id": "candidate-umm-al-qura-events-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي-20270131-6aa7b229",
+      "event_id": "event-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي",
+      "title": "برنامج محترف الامتثال لضوابط ومعايير التحول الرقمي"
     }
   ],
   "linked_existing": [
@@ -589,12 +589,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-تاريخ-الفن-عىل-طريق-البخور-20261126-4a38d19e",
-      "event_id": "event-مكونات-البخور",
-      "title": "تاريخ الفن عىل طريق البخور",
-      "reason": "trusted duplicate linked to existing catalog event"
-    },
-    {
       "candidate_id": "candidate-experience-alula-events-hegra-childrens-tour-20261127-1258c39a",
       "event_id": "event-hegra-childrens-tour",
       "title": "Hegra Children's Tour",
@@ -991,27 +985,15 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-qassim-chamber-events-دورة-طرق-الاعتراض-على-الأحكام-20261221-9bd9f688",
-      "event_id": "event-دورة-طرق-الاعتراض-على-الأحكام",
-      "title": "دورة طرق الاعتراض على الأحكام",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال-20261221-7ff07c4c",
-      "event_id": "event-أنا-قدها-بين-توقعات-الآخرين-وقدراتك-خلال-الاختبارات-مهارات-التعامل-مع-ال",
-      "title": "أنا قدها: بين توقعات الآخرين وقدراتك خلال الاختبارات (مهارات التعامل مع الضغوط الاجتماعية وتعزيز الثقة بالقدرات)",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-madinah-chamber-events-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية-20261221-06d993b9",
-      "event_id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
-      "title": "ورشة عمل: مكافحة جريمة الرشوة الأجنبية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-الدويتو-20261222-4a38d19e",
       "event_id": "event-الدويتو",
       "title": "الدويتو",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-قياس-الأداء-والتحسين-المستمر-20261222-ed0cfcd2",
+      "event_id": "event-قياس-الأداء-والتحسين-المستمر",
+      "title": "قياس الأداء والتحسين المستمر",
       "reason": "already linked to catalog event"
     },
     {
@@ -1472,6 +1454,16 @@
       "candidate_id": "candidate-visit-saudi-calendar-pdf-المدينة-العالمية-20261119-4a38d19e",
       "title": "المدينة العالمية",
       "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e",
+      "title": "مكونات البخور",
+      "reason": "quality-legacy-pdf-needs-event-specific-evidence"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-تاريخ-الفن-عىل-طريق-البخور-20261126-4a38d19e",
+      "title": "تاريخ الفن عىل طريق البخور",
+      "reason": "quality-legacy-pdf-needs-event-specific-evidence"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-ُجولة-األطفال-يف-الحِ-جر-20261127-4a38d19e",
