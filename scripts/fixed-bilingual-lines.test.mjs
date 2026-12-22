@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { translateFixedLine, hasMalformedClock, fixedLineCacheText, reviewedTitleMap } from './fixed-bilingual-lines.mjs';
+import { organizerNameRegistry } from './organizer-name-registry.mjs';
 import { createContentTranslator, loadContentTranslations, contentTranslationKey, normalizeContentText } from './content-translation-cache.mjs';
 
 test('reconstruct real corrupted ranges without Argos in either direction', () => {
@@ -125,4 +126,32 @@ test('a registered venue keeps its official name over an automatic one, alone or
   assert.equal(translator.translate(official, 'en').text, venue);
   // a sentence that only mentions the venue is prose, not the venue's name
   assert.notEqual(translator.translate(`Workshop near ${venue} parking`, 'ar').method, 'official-venue-registry');
+});
+
+test('an organizer is a name: registered bodies take their official name, any other keeps the source spelling', () => {
+  const translator = createContentTranslator();
+  const { entries } = translator.cache;
+  const automatic = (source, text) => {
+    entries[contentTranslationKey('en', 'ar', source)] = { source, source_lang: 'en', target_lang: 'ar', text, method: 'argos-mt' };
+  };
+  automatic('Jazan Chamber of Commerce', 'غرفة التجارة في الجزائر');
+  automatic('Synthetic dmg events', 'أحداث دنيئة');
+  const shown = (organizer) => { const row = { organizer }; const { machineApplied } = translator.localizeEventProse(row, 'ar'); return [row.organizer, machineApplied]; };
+  assert.deepEqual(shown('Jazan Chamber of Commerce'), ['غرفة جازان', false]);
+  assert.deepEqual(shown('Synthetic dmg events'), ['Synthetic dmg events', false]);
+  assert.equal(translator.translate('المنظم: Jazan Chamber of Commerce', 'ar').text, 'المنظم: غرفة جازان');
+  // a sentence about the body is prose, not its name
+  assert.notEqual(translator.translate('Workshop with Jazan Chamber of Commerce members', 'ar').method, 'official-organizer-registry');
+});
+
+test('the organizer list has one Arabic and one English name per body, and no name points to two bodies', () => {
+  const seen = new Map();
+  for (const { ar, en, aliases = [] } of organizerNameRegistry) {
+    assert.match(ar, /[ء-ي]/u);
+    assert.doesNotMatch(en, /[ء-ي]/u);
+    for (const name of new Set([ar, en, ...aliases].map((value) => value.toLowerCase()))) {
+      assert.ok(!seen.has(name), `${name} is listed twice`);
+      seen.set(name, ar);
+    }
+  }
 });

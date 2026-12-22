@@ -1,5 +1,6 @@
 import { officialEventTitleReview } from './official-event-title-review.mjs';
 import { officialOrganizerName } from './official-organizer-names.mjs';
+import { organizerNameRegistry } from './organizer-name-registry.mjs';
 import { fixedLineCacheText, translateFixedLine, hasProtectedArabicName, reviewedTitleMap, reviewedFixedValues, reviewedReversePlaces, isReviewedTitleMethod, isMalformedFixedRange } from './fixed-bilingual-lines.mjs';
 import { weekendCopy, weekendPage } from './weekend-window.mjs';
 import { tantoraEnglish } from './tantora-source-correction.mjs';
@@ -47,6 +48,7 @@ const reviewedVenueEnglish = Object.fromEntries([
   ...catalogQualityRegistry.identities.filter((entry) => entry.action === 'original-venue'),
   PUBLIC_VENUE_UNANNOUNCED
 ].filter(({ ar, en }) => ar && en).map(({ ar, en }) => [ar, en]));
+const reviewedOrganizerEnglish = Object.fromEntries(organizerNameRegistry.map(({ ar, en }) => [ar, en]));
 // English pages depend on inputs the Arabic change manifest cannot see:
 // ar->en entries change NOTHING on the Arabic source pages, so a run that
 // merges fresh machine translations and rebuilds incrementally would ship
@@ -55,6 +57,7 @@ const reviewedVenueEnglish = Object.fromEntries([
 const translationFingerprint = crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json')))
   .update(JSON.stringify(reviewedVenueEnglish))
+  .update(JSON.stringify(reviewedOrganizerEnglish))
   .update(fs.existsSync(path.join(root, 'data', 'content_translations.json'))
     ? fs.readFileSync(path.join(root, 'data', 'content_translations.json'))
     : '')
@@ -73,7 +76,7 @@ const incrementalBuild = requestedIncrementalBuild
   && fs.existsSync(enDir)
   && storedFingerprint === translationFingerprint;
 const exact = JSON.parse(fs.readFileSync(path.join(root, 'locales', 'en-SA-static.json'), 'utf8'));
-Object.assign(exact, reviewedVenueEnglish);
+Object.assign(exact, reviewedOrganizerEnglish, reviewedVenueEnglish);
 exact['اليوم بتوقيت الرياض'] = 'Date in Riyadh';
 for (const category of CATEGORY_TAXONOMY) exact[category.label_ar] = category.label_en;
 // City-profiles place category chips (data/city_places.json) — same
@@ -114,6 +117,30 @@ const catalogIdentity = new Set(catalogEvents.flatMap(event =>
 ).filter(Boolean));
 // Keep publisher-written UI/location names. Cache entries need an explicit
 // source review to resolve an identity, even when the stale row has no prefix.
+// A name the source itself wrote in English, and the Arabic page shows in Arabic, returns to the source's own spelling.
+// This reads the event's raw record, never the translation cache, so no automatic text can come back through it.
+const sourceEnglish = (() => {
+  const arabic = /[\u0621-\u064a]/u;
+  const rawById = new Map(['events_catalog.json', 'source_ended_events.json'].flatMap((file) => {
+    const target = path.join(root, 'data', file);
+    if (!fs.existsSync(target)) return [];
+    const parsed = JSON.parse(fs.readFileSync(target, 'utf8'));
+    return (parsed.events || parsed.ended_events || []).map((row) => [row.id, row]);
+  }).reverse());
+  const spellings = new Map();
+  for (const event of catalogEvents) {
+    const raw = rawById.get(event.id);
+    for (const field of ['organizer', 'venue', 'venue_address']) {
+      const shown = normalizeContentText(event[field]);
+      const written = normalizeContentText(raw?.[field]);
+      if (!shown || !written || !arabic.test(shown) || arabic.test(written) || exact[shown]) continue;
+      const counts = spellings.get(shown) || spellings.set(shown, new Map()).get(shown);
+      counts.set(written, (counts.get(written) || 0) + 1);
+    }
+  }
+  return Object.fromEntries([...spellings].map(([shown, counts]) => [shown, [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]]));
+})();
+Object.assign(exact, sourceEnglish);
 const officialIdentity = {...exact, ...tantoraEnglish};
 function englishIdentity(value, label, showLabel = false) {
   if (!value) return '';
