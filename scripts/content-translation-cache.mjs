@@ -271,7 +271,10 @@ export function createContentTranslator() {
     if (!sourceLang || sourceLang === targetLang) return { text: value, translated: false, needed: false, method: null };
     const key = contentTranslationKey(sourceLang, targetLang, text);
     const entry = cache.entries[key];
-    if (titleField && !isReviewedTitleMethod(entry?.method)) {
+    // An event name is never machine-translated. On the Arabic site a curated Arabic name (llm-agent, the same class the
+    // place fields accept) stays: showing «Founding Day» instead of «يوم التأسيس» would be a step back for its reader.
+    // The English side stays strict, because a foreign spelling of an Arabic name needs a source.
+    if (titleField && !isReviewedTitleMethod(entry?.method) && !(targetLang === 'ar' && entry?.method === 'llm-agent')) {
       return { text, translated: false, needed: true, method: null };
     }
     const safeCacheText = entry ? fixedLineCacheText(text, normalizeContentText(entry.text), targetLang, entry.method) : null;

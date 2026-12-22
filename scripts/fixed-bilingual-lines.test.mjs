@@ -89,3 +89,25 @@ test('a date range is atomic: every endpoint must parse before any is translated
     assert.equal(translateFixedLine(source, language), null, `never emit one valid endpoint next to a blank: ${source}`);
   }
 });
+
+test('a curated Arabic event name stays on the Arabic site; an Argos one gives way to the source name', () => {
+  const translator = createContentTranslator();
+  const { entries } = translator.cache;
+  const source = 'Synthetic Founding Gathering';
+  const id = contentTranslationKey('en', 'ar', source);
+  const onArabicSite = (method) => {
+    entries[id] = { source, source_lang: 'en', target_lang: 'ar', text: 'ملتقى التأسيس التجريبي', method };
+    const row = { title: source };
+    translator.localizeEventProse(row, 'ar');
+    return row.title;
+  };
+  assert.equal(onArabicSite('llm-agent'), 'ملتقى التأسيس التجريبي');
+  assert.equal(onArabicSite('primary-source-name-review'), 'ملتقى التأسيس التجريبي');
+  assert.equal(onArabicSite('argos-mt'), source);
+  // the English side stays strict: a curated spelling of an Arabic name still needs a source
+  const arabic = 'معسكر تجريبي للأسماء';
+  entries[contentTranslationKey('ar', 'en', arabic)] = { source: arabic, source_lang: 'ar', target_lang: 'en', text: 'Synthetic Camp', method: 'llm-agent' };
+  const row = { title: arabic };
+  translator.localizeEventProse(row, 'en');
+  assert.equal(row.title, arabic);
+});
