@@ -184726,8 +184726,8 @@
       "venue": "مركز الملك خالد الحضاري",
       "venue_address": "مركز الملك خالد الحضاري، بريدة",
       "category": "community-occasions",
-      "summary": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة، يُقام في بريدة في مركز الملك خالد الحضاري من 7 إلى 21 يناير 2027. تنظمه غرفة القصيم، والحضور حضوري في الموقع.",
-      "description": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة، يُقام في بريدة في مركز الملك خالد الحضاري من 7 إلى 21 يناير 2027. تنظمه غرفة القصيم، والحضور حضوري في الموقع.",
+      "summary": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. لم تُنشر ساعات الزيارة بعد.",
+      "description": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. لم تُنشر ساعات الزيارة بعد.",
       "attendance_mode": "in-person",
       "language": "ar",
       "starts_at": "2027-01-07T00:00:00+03:00",
@@ -184735,7 +184735,7 @@
       "updated_at": "2026-12-22T00:00:00.000Z",
       "approval_status": "published",
       "published_by": "EventLive reviewed intake 2026-12-22",
-      "source_label": "klija.qcc.org.sa (الإطلاق الرسمي)",
+      "source_label": "Kleija Festival (Qassim Chamber)",
       "source_url": "https://klija.qcc.org.sa/ar/launching",
       "evidence_url": "https://qrdmo.com/calendar?date=2027-01-01&view=month",
       "source_confidence": "approved-source",
@@ -184746,7 +184746,54 @@
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
-      "live_updates_count": 0
+      "live_updates_count": 0,
+      "rich_summary": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. لم تُنشر ساعات الزيارة بعد.",
+      "highlights": [
+        "التاريخ: 7–21 يناير 2027؛ ساعات الزيارة غير منشورة.",
+        "الموقع: مركز الملك خالد الحضاري، بريدة",
+        "المنظم: غرفة القصيم",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "festivals",
+        "community",
+        "Buraydah",
+        "Qassim"
+      ],
+      "audiences": [
+        "families",
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Kleija Festival (Qassim Chamber)",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://klija.qcc.org.sa/ar/launching",
+        "collected_at": "2026-12-22T15:52:00.000Z",
+        "official_description": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. لم تُنشر ساعات الزيارة بعد.",
+        "duration_text": "7–21 يناير 2027؛ ساعات الزيارة غير منشورة.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 7–21 يناير 2027؛ ساعات الزيارة غير منشورة.",
+          "الموقع: مركز الملك خالد الحضاري، بريدة",
+          "المنظم: غرفة القصيم",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع ساعات الزيارة وأي تحديث من الجهة المنظمة قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Organizer launch page for the festival and venue; city calendar for the days.",
+          "provider": "Kleija Festival (Qassim Chamber)",
+          "city": "Buraydah",
+          "venue": "مركز الملك خالد الحضاري",
+          "category": "مهرجان",
+          "live_schedule_status": "No timed sessions published."
+        }
+      }
     }
   ]
 }
