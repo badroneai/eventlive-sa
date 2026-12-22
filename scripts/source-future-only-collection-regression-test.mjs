@@ -76,7 +76,7 @@ assert.match(workflow, /npm run test:source-future-only/, 'six-hour workflow mus
 assert.doesNotMatch(workflow, /EVENTLIVE_SOURCE_ENDED_MIN_YEAR:/, 'six-hour workflow must not advertise an archive window');
 assert.match(collector, /if \(collectEndedEvents\) \{\s*const \{ archived_events/s, 'collector must leave the ended-event file untouched in future-only mode');
 assert.match(collector, /source\.id === 'jazan-chamber-events'[\s\S]*jazanApiEndpoint\(now\.getUTCMonth\(\) \+ 1/, 'Jazan primary request must roll forward with the current month');
-assert.match(collector, /if \(!collectEndedEvents\) \{\s*return extractMadinahChamberPayload/s, 'Madinah recurring collection must not traverse historical pages');
+assert.match(collector, /const includeEnded = options\.includeEnded \?\? collectEndedEvents;\s*const loadPage = options\.fetchPage \|\| fetchText;\s*if \(includeEnded\) \{\s*const totalPages = Math\.min\(60/s, 'Madinah recurring collection must not traverse historical pages');
 assert.match(radars, /historical_only:\s*true/, 'archive-only radars must be marked explicitly');
 assert.match(radars, /!collectEndedEvents && radar\.historical_only/, 'archive-only radars must be excluded from future-only runs');
 assert.match(agendaRadar, /targets\.filter\(\(target\) => target\.extractor !== 'historical-active'\)/, 'historical agenda probes must be excluded from future-only runs');
