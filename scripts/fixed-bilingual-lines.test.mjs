@@ -69,3 +69,23 @@ test('event titles without an official variant stay source-owned, regardless of 
   translator.localizeEventProse(row,'en');
   assert.equal(row.title,entries[id].text);
 });
+
+test('a date range is atomic: every endpoint must parse before any is translated', () => {
+  const arDate = '٢٩ أبريل ٢٠٢٦';
+  const enDate = '29 April 2026';
+  // A fully valid range still translates both endpoints; the new guard
+  // is not implemented by refusing all range inputs.
+  assert.equal(translateFixedLine(arDate + ' إلى ٣٠ أبريل ٢٠٢٦', 'en'), '29 April 2026 to 30 April 2026');
+  assert.equal(translateFixedLine(enDate + ' to 30 April 2026', 'ar'), '29 أبريل 2026 إلى 30 أبريل 2026');
+
+  for (const [source, language] of [
+    [arDate + ' إلى نص غير مفهوم', 'en'],
+    ['نص غير مفهوم إلى ' + arDate, 'en'],
+    [arDate + ' إلى ٣١ أبريل ٢٠٢٦', 'en'],
+    [enDate + ' to unparseable source text', 'ar'],
+    ['unparseable source text to ' + enDate, 'ar'],
+    [enDate + ' to 31 April 2026', 'ar'],
+  ]) {
+    assert.equal(translateFixedLine(source, language), null, `never emit one valid endpoint next to a blank: ${source}`);
+  }
+});

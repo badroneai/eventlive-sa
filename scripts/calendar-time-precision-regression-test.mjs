@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
+import { eventIdentityKey } from './published-url-ledger.mjs';
 
 const root = process.cwd();
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'eventlive-calendar-clock-'));
@@ -33,15 +34,47 @@ try {
     organizer: 'Calendar fixture organizer', city: 'Riyadh', venue: 'Calendar fixture venue',
     category: 'technology', starts_at, ends_at, time_precision,
     source_label: 'Calendar fixture source', source_url: `https://example.com/calendar/${i}`,
-    evidence_url: `https://example.com/calendar/${i}`, ...(i === 0 ? {date_precision:'explicit-range'} : i >= 9 ? {date_precision:'explicit-start-only',attendance_mode:'unknown',end_precision:'unknown'} : {}), source_confidence: 'approved-source', approval_status: 'published'
+    evidence_url: `https://example.com/calendar/${i}`, ...([3, 4, 8].includes(i) ? {date_precision:'unknown'} : i === 0 ? {date_precision:'explicit-range'} : i >= 9 ? {date_precision:'explicit-start-only',attendance_mode:'unknown',end_precision:'unknown'} : {}), source_confidence: 'approved-source', approval_status: 'published'
   }));
   const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/events_catalog.json'), 'utf8')).events;
   const uqu = catalog.find(row => row.source_url === 'https://uqu.edu.sa/App/Events/41485');
   const rff = catalog.find(row => row.id === 'event-real-estate-future-forum');
   assert.ok(uqu && rff);
-  fs.writeFileSync(path.join(tmp, 'data', 'events_catalog.json'), JSON.stringify({ events: [...data, uqu, rff] }));
-  fs.writeFileSync(path.join(tmp, 'data', 'source_ended_events.json'), JSON.stringify({ ended_events: [] }));
-  fs.rmSync(path.join(tmp, 'data', 'published_url_ledger.json'), { force: true });
+  // Two actual #163 legacy rows with a public day but no reliable clock/end.
+  const legacyDayRows = [
+    ['event-skill-development-initiative', 'unknown', '2021-07-14'],
+    ['event-the-saudi-music-hub', 'date-only-defaulted', '2025-01-01']
+  ].map(([id, time, date]) => {
+    const actual = catalog.find(row => row.id === id);
+    assert.equal(actual?.time_precision, time);
+    assert.equal(actual?.date_precision, undefined);
+    return { actual, date };
+  });
+
+  fs.writeFileSync(path.join(tmp, 'data', 'events_catalog.json'), JSON.stringify({ events: [...data, uqu, rff, ...legacyDayRows.map(row => row.actual)] }));
+  const historical = [
+    ['ledger-matched', '', true, 'https://example.com/calendar/archive'],
+    ['month-window', 'official-month-window', true, 'https://example.com/calendar/archive'],
+    ['date-conflict', 'unknown', true, 'https://example.com/calendar/archive'],
+    ['never-published', '', false, 'https://example.com/calendar/archive'],
+    ['missing-source', '', true, ''],
+    ['day-mismatch', '', true, 'https://example.com/calendar/archive']
+  ].map(([kind, precision, hasLedger, evidence]) => {
+    const id = `calendar-${kind}`;
+    return { kind, hasLedger, event: {
+      id, title: `Calendar ${kind}`, title_en: `Calendar ${kind}`, city: 'Riyadh', venue: 'Calendar fixture venue',
+      organizer: 'Calendar fixture organizer', category: 'technology',
+      starts_at: '2026-11-01T07:22:00+03:00', ends_at: '2026-11-30T11:43:00+03:00',
+      ...(precision ? {date_precision: precision} : {}), confidence: 'official', review_status: 'ready-for-review',
+      source_label: 'Calendar fixture source', source_url: `https://example.com/calendar/${id}`, evidence_url: evidence
+    }};
+  });
+  const ledger = Object.fromEntries(historical.filter(x => x.hasLedger).map(({kind,event}) => [event.id,{
+    identity: eventIdentityKey(kind === 'day-mismatch' ? {...event, starts_at: '2026-11-02T07:22:00+03:00'} : event),
+    first_seen: '2026-11-01', last_seen: '2026-11-02'
+  }]));
+  fs.writeFileSync(path.join(tmp, 'data', 'source_ended_events.json'), JSON.stringify({ ended_events: historical.map(x => x.event) }));
+  fs.writeFileSync(path.join(tmp, 'data', 'published_url_ledger.json'), JSON.stringify({ events: ledger }));
   const preload = path.join(tmp, 'clock.cjs');
   fs.writeFileSync(preload, "const NativeDate = Date; const now = NativeDate.parse('2026-12-09T09:00:00Z'); global.Date = class extends NativeDate { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } };\n");
   for (const script of ['generate-site.mjs', 'generate-localized-site.mjs']) {
@@ -83,6 +116,38 @@ try {
     }
   }
   const ics = fs.readFileSync(path.join(tmp, 'dist/events.ics'), 'utf8');
+  const compact = JSON.parse(fs.readFileSync(path.join(tmp, 'dist/events-catalog.json'), 'utf8')).events;
+  for (const { actual, date } of legacyDayRows) {
+    const { id } = actual;
+    const expected = [`DTSTART;VALUE=DATE:${date.replaceAll('-', '')}`];
+    assert.deepEqual(calendarBoundaries(ics, id), expected, 'confirmed legacy dates are not dropped');
+    assert.deepEqual(calendarBoundaries(fs.readFileSync(path.join(tmp, 'dist/events', id+'.ics'), 'utf8'), id), expected);
+    const saved = JSON.parse(fs.readFileSync(path.join(tmp, 'dist/events', id+'.json'), 'utf8'));
+    assert.equal(saved.schema_org.startDate, date);
+    assert.equal(saved.schema_org.endDate, undefined);
+    for (const lang of ['', 'en']) {
+      const html = fs.readFileSync(path.join(tmp, 'dist', lang, 'events', id+'.html'), 'utf8');
+      assert.match(html, new RegExp(`"startDate"\\s*:\\s*"${date}"`), `${lang || 'ar'} schema`);
+    }
+    const cached = compact.find(row => row.id === id);
+    assert.equal(cached.public_calendar_start_date, date);
+    assert.deepEqual(Array.from(context.eventLiveCalendarBoundaries(cached, browserInstant)), expected);
+  }
+  for (const i of [3, 4, 8]) {
+    const saved = JSON.parse(fs.readFileSync(path.join(tmp, 'dist/events', data[i].id+'.json'), 'utf8'));
+    assert.equal(saved.schema_org.startDate, undefined, 'explicitly unverified date remains unproved');
+  }
+  for (const {kind,event} of historical) {
+    const saved = JSON.parse(fs.readFileSync(path.join(tmp, 'dist/events', event.id+'.json'), 'utf8'));
+    assert.equal(saved.schema_org.startDate, kind === 'ledger-matched' ? '2026-11-01' : undefined, kind);
+    assert.equal(saved.schema_org.endDate, undefined, kind);
+    const detail = fs.readFileSync(path.join(tmp, 'dist/events', event.id+'.html'), 'utf8');
+    assert.equal(detail.includes(`href="./${event.id}.ics"`), kind === 'ledger-matched', kind);
+    const file = path.join(tmp, 'dist/events', event.id+'.ics');
+    const calendar = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    assert.deepEqual(calendarBoundaries(calendar, event.id), kind === 'ledger-matched' ? ['DTSTART;VALUE=DATE:20261101'] : [], kind);
+    assert.deepEqual(calendarBoundaries(ics, event.id), [], 'ended records stay out of aggregate ICS');
+  }
   const location = (id) => ics.split('BEGIN:VEVENT').find(item => item.includes(`UID:${id}@eventme.live`))
     ?.split(/\r?\n/).find(line => line.startsWith('LOCATION:'));
   assert.deepEqual(calendarBoundaries(ics, uqu.id), ['DTSTART;VALUE=DATE:20270131']);

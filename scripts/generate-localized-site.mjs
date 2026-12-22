@@ -1,4 +1,5 @@
-import { fixedLineCacheText, translateFixedLine, hasProtectedArabicName, reviewedTitleMap } from './fixed-bilingual-lines.mjs';
+import { officialEventTitleReview } from './official-event-title-review.mjs';
+import { fixedLineCacheText, translateFixedLine, hasProtectedArabicName, reviewedTitleMap, reviewedFixedValues, reviewedReversePlaces, isReviewedTitleMethod, isMalformedFixedRange } from './fixed-bilingual-lines.mjs';
 import { weekendCopy, weekendPage } from './weekend-window.mjs';
 import { tantoraEnglish } from './tantora-source-correction.mjs';
 import { sceneEnglishEnd, sceneEnglishStart } from './scene-surface.mjs';
@@ -102,6 +103,29 @@ for (const city of CITY_NAME_REGISTRY) {
 const cityPlacesData = loadCityPlacesFile();
 const cityPlacesMap = cityPlacesBySlug(cityPlacesData);
 const contentTranslations = loadContentTranslations();
+const reviewedValueEn = reviewedFixedValues(contentTranslations.entries, normalizeContentText);
+const reviewedLinesEn = new Map();
+const reviewedReversePlaceEn = reviewedReversePlaces(contentTranslations.entries, normalizeContentText);
+const catalogEnvelope = JSON.parse(fs.readFileSync(path.join(distDir, 'events-catalog.json'), 'utf8'));
+const catalogEvents = catalogEnvelope.events || [];
+const catalogIdentity = new Set(catalogEvents.flatMap(event =>
+  ['venue', 'venue_address', 'city', 'city_label', 'organizer', 'source_label'].map(key => normalizeContentText(event[key]))
+).filter(Boolean));
+// Keep publisher-written UI/location names. Cache entries need an explicit
+// source review to resolve an identity, even when the stale row has no prefix.
+const officialIdentity = {...exact, ...tantoraEnglish};
+function englishIdentity(value, label, showLabel = false) {
+  if (!value) return '';
+  const original = normalizeContentText(value);
+  const reverse = reviewedReversePlaceEn(original, label);
+  if (reverse) return showLabel ? label + ': ' + reverse : reverse;
+  const fixed = translateFixedLine(value, 'en', body =>
+    reviewedValueEn(body, 'en') || officialIdentity[normalizeContentText(body)]);
+  const ownPrefix = label + ':';
+  if (label && fixed?.startsWith(ownPrefix)) return showLabel ? fixed : fixed.slice(ownPrefix.length).trim();
+  const candidate = reviewedValueEn(original, 'en') || officialIdentity[original];
+  return candidate || value;
+}
 // This reads cache entries directly rather than through createContentTranslator(),
 // so it must apply the same normalization the translator does — otherwise an
 // entry whose text still carries source-fed entities ("the participant &apos;s
@@ -112,6 +136,10 @@ for (const entry of Object.values(contentTranslations.entries || {})) {
   const source = normalizeContentText(entry.source);
   const text = fixedLineCacheText(source, normalizeContentText(entry.text), entry.target_lang, entry.method);
   if (!source || !text) continue;
+  if (!isReviewedTitleMethod(entry.method) &&
+      (entry.source_lang === 'en' && entry.target_lang === 'ar' && catalogIdentity.has(normalizeContentText(entry.text)) ||
+       entry.source_lang === 'ar' && entry.target_lang === 'en' && catalogIdentity.has(source))) continue;
+  if (entry.source_lang === 'ar' && entry.target_lang === 'en' && isReviewedTitleMethod(entry.method)) reviewedLinesEn.set(source, text);
   if (entry.source_lang === 'en' && entry.target_lang === 'ar' && !exact[text]) exact[text] = source;
   else if (entry.source_lang === 'ar' && entry.target_lang === 'en' && !exact[source]) exact[source] = text;
   // The Arabic pages print Western digits ("1448هـ") while the source and the
@@ -127,15 +155,15 @@ for (const entry of Object.values(contentTranslations.entries || {})) {
 // comment there — do not reintroduce a locally hand-rolled list here).
 Object.assign(exact, tantoraEnglish);
 const ownerOnly = OWNER_ONLY_PAGES;
-const catalogEnvelope = JSON.parse(fs.readFileSync(path.join(distDir, 'events-catalog.json'), 'utf8'));
-const catalogEvents = catalogEnvelope.events || [];
 const eventByPath = new Map(catalogEvents.map((event) => [String(event.detail_url || '').replace(/^\.\//, ''), event]));
 const reviewedTitleEn = reviewedTitleMap(contentTranslations.entries, normalizeContentText);
 for (const event of catalogEvents) {
   const original = normalizeContentText(event.title_original || event.title);
-  event.title_en = tantoraEnglish[original] || reviewedTitleEn.get(original) || original;
+  const review = officialEventTitleReview(event, event.official_title_review?.source);
+  const officialTitle = review && event.official_title_review?.evidence === review.evidence ? review.title : null;
+  event.title_en = officialTitle || tantoraEnglish[original] || reviewedTitleEn.get(original) || original;
   // Curated event-title selection overrides any generic prose/cache alias.
-  for (const title of [event.title, original]) {
+  for (const title of officialTitle ? [] : [event.title, original]) {
     if (title) exact[normalizeContentText(title)] = event.title_en;
   }
 }
@@ -143,7 +171,7 @@ for (const event of catalogEvents) {
 // event-title-qualifier.mjs): a recurring event must not ship two pages with
 // one title on either language surface.
 const enTitleQualifiers = buildTitleQualifiers(catalogEvents, 'en-GB', (event) => {
-  const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
+  const city = englishIdentity(event.city, 'City') || event.city_label || 'Saudi Arabia';
   return `${event.title_en || event.title || ''} ${city}`.replace(/\s+/g, ' ').trim();
 });
 const runtimeScriptCache = new Map();
@@ -493,8 +521,17 @@ function translateText(value = '', depth = 0) {
   const trailing = String(value).match(/\s*$/)?.[0] || '';
   let text = String(value).trim();
   if (!text) return value;
-  const fixedLine = translateFixedLine(text, 'en');
+  // This site's trust marker joins two separate fixed labels in one node.
+  if (depth < 3 && / · (?:آخر تحقق|آخر تحديث|آخر مزامنة):/u.test(text)) {
+    return leading + text.split(' · ').map(part => translateText(part, depth + 1).trim()).join(' · ') + trailing;
+  }
+  const exactReview = reviewedLinesEn.get(normalizeContentText(text));
+  const fixedLine = translateFixedLine(text, 'en', (body) => reviewedValueEn(body, 'en'));
+  if (fixedLine !== null && exactReview && fixedLine === translateFixedLine(text, 'en')) return leading + exactReview + trailing;
   if (fixedLine !== null) return `${leading}${fixedLine}${trailing}`;
+  if (isMalformedFixedRange(text, 'en')) {
+    return exactReview ? leading + exactReview + trailing : value;
+  }
   if (exact[text]) {
     const mapped = exact[text];
     // Content-cache "originals" can themselves be mixed-language (an Arabic
@@ -868,15 +905,14 @@ function formatEnglishEventDate(event, value = event.starts_at) {
 // title itself stays whatever the autonomous content pipeline has produced.
 function englishEventFaq(event) {
   const title = event.title_en || event.title || 'this event';
-  const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
+  const city = englishIdentity(event.city, 'City') || event.city_label || 'Saudi Arabia';
   // WO: this is the actual site of the recurring "الموقع:"/"المنظم:" chrome
   // leak (see stripEmbeddedLabel() doc comment) — this FAQ block is rebuilt
   // deterministically from catalog data AFTER the generic translateText()
   // pass runs, so a fix scoped only to the "تقام الفعالية في" pattern above
   // never reaches these pages; the venue value must be repaired here too.
-  const rawVenue = event.venue ? (exact[event.venue] || event.venue) : '';
-  const venue = rawVenue ? (stripEmbeddedLabel(rawVenue) || rawVenue) : '';
-  const sourceLabel = event.source_label || event.organizer || 'the official source';
+  const venue = englishIdentity(event.venue, 'Venue', true);
+  const sourceLabel = englishIdentity(event.source_label, 'Source') || englishIdentity(event.organizer, 'Organizer') || 'the official source';
   const online = event.attendance_mode === 'online';
   return [
     {
@@ -1448,9 +1484,8 @@ function englishEventDescription(event, ended = eventHasEnded(event)) {
   // Match the visible heading's second-pass normalization of mixed-language
   // reverse-cache titles (e.g. an Arabic source label before an English name).
   const title = normalizeContentText(event.title_en || event.title);
-  const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
-  const rawVenue = event.venue ? (exact[event.venue] || event.venue) : '';
-  const venue = rawVenue ? (stripEmbeddedLabel(rawVenue) || rawVenue) : '';
+  const city = englishIdentity(event.city, 'City') || event.city_label || 'Saudi Arabia';
+  const venue = englishIdentity(event.venue, 'Venue');
   const starts = formatEnglishEventDate(event, event.starts_at);
   const ends = localizedEndIsUnknown(event) ? '' : formatEnglishEventDate(event, event.ends_at);
   const when = starts && ends ? ` from ${starts} to ${ends}` : (starts ? ` on ${starts}` : '');
@@ -1584,7 +1619,7 @@ function englishMeta($, relativePath) {
     // Event <title> tags are chrome+content composites ("{title} \u0641\u064a {city} |
     // EventLive\u2026") that no dictionary entry can match. Rebuild the chrome in
     // English; the title text follows the autonomous content pipeline.
-    const city = exact[event.city] || event.city_label || event.city || 'Saudi Arabia';
+    const city = englishIdentity(event.city, 'City') || event.city_label || 'Saudi Arabia';
     const fragment = `${normalizeContentText(event.title_en || event.title)} ${englishPlacePhrase(city)}`.replace(/\s+/g, ' ').trim();
     $('title').text(`${withTitleQualifier(fragment, enTitleQualifiers.get(eventQualifierKey(event)) || '')} | EventLive Saudi Arabia`);
   } else {
@@ -1809,8 +1844,9 @@ function translateCatalog() {
     return {
     ...event,
     title,
-    city: exact[event.city] || event.city,
-    city_label: exact[event.city_label] || event.city || event.city_label,
+    city: englishIdentity(event.city, 'City'),
+    city_label: englishIdentity(event.city_label || event.city, 'City'),
+    source_label: englishIdentity(event.source_label, 'Source'),
     category_label: categoryDefinitionByKey(event.category_slug || event.category)?.label_en
       || event.category_label_en
       || exact[event.category_label]
@@ -1865,8 +1901,10 @@ const FEED_PATTERN_KEYS = new Set(['status_label', 'event_kind_label', 'note', '
 // output), these feed fields are bare values with no label expected by the
 // client card template — strip whichever side carries it without
 // substituting an English one back in.
-const FEED_LABEL_STRIP_KEYS = new Set(['venue', 'venue_address', 'organizer', 'room', 'room_original']);
-const EMBEDDED_LABEL_PREFIX = /^(?:الموقع|المنظم):\s*/u;
+const FEED_IDENTITY_LABELS = new Map([
+  ['venue','Venue'], ['venue_address','Venue'], ['organizer','Organizer'], ['room','Venue'], ['room_original','Venue'],
+  ['city','City'], ['city_label','City'], ['source_label','Source']
+]);
 
 function translateFeedValue(value, key) {
   // image_url carries no Arabic letters (it's a URL), so it would never
@@ -1876,11 +1914,7 @@ function translateFeedValue(value, key) {
   if (key === 'image_url') return typeof value === 'string' ? rewriteCoverUrlForEnglish(value) : value;
   if (typeof value !== 'string' || !/[ء-ي]/u.test(value)) return value;
   if (FEED_PATTERN_KEYS.has(key)) return translateText(value);
-  if (FEED_LABEL_STRIP_KEYS.has(key)) {
-    const bareInput = value.replace(EMBEDDED_LABEL_PREFIX, '');
-    const mapped = exact[bareInput] || exact[value];
-    return (mapped || bareInput).replace(EMBEDDED_LABEL_PREFIX, '');
-  }
+  if (FEED_IDENTITY_LABELS.has(key)) return englishIdentity(value, FEED_IDENTITY_LABELS.get(key));
   return exact[value] || value;
 }
 

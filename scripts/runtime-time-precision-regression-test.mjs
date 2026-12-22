@@ -48,7 +48,37 @@ for (const method of ['primary-source-review','primary-source-date-and-venue-rev
   assert.equal(JSON.stringify(stale), staleBefore, 'previous snapshot must stay unchanged');
 }
 assert.equal(previousForReviewed({ program_outline: { source_method: 'ordinary-source' } }, stale), stale, 'ordinary source fallback unchanged');
-assert.match(generator, /const previous = previousForReviewedEvent\(raw,/, 'reviewed fallback must run in real normalization');
+// Exercise the actual normalization initializer, not its spelling: reviewed
+// evidence projections must not inherit discarded claims, while unchanged rows
+// must still pass the previous row through the ordinary review guard.
+const normalizeNode = ast.body.find((item) => item.type === 'FunctionDeclaration' && item.id.name === 'normalizeEvent');
+const previousInit = normalizeNode?.body.body.flatMap((item) => item.declarations || [])
+  .find((item) => item.id.name === 'previous')?.init;
+assert.ok(previousInit, 'real normalization must bind the previous snapshot');
+const previousExpression = generator.slice(previousInit.start, previousInit.end);
+function normalizePreviousFixture(projected) {
+  const raw = { id: stale.id, program_outline: { source_method: 'primary-source-reschedule-review' } };
+  let calls = 0;
+  const value = vm.runInNewContext(previousExpression, {
+    raw, reviewed: projected ? { ...raw, venue: '' } : raw,
+    previousLookup: { byId: new Map([[raw.id, stale]]), byIdentity: new Map() },
+    eventIdentity: () => raw.id,
+    previousForReviewedEvent: (record, snapshot) => {
+      calls++;
+      assert.equal(record, raw);
+      assert.equal(snapshot, stale);
+      return previousForReviewed(record, snapshot);
+    }
+  });
+  return { value, calls };
+}
+const retained = normalizePreviousFixture(false);
+assert.equal(retained.calls, 1, 'unchanged output must consult review-aware fallback');
+assert.equal(retained.value.image_url, stale.image_url, 'safe unchanged asset still falls back');
+assert.ok(!Object.hasOwn(retained.value, 'maps_url'), 'reviewed fallback must remove stale navigation');
+const reprojected = normalizePreviousFixture(true);
+assert.equal(reprojected.calls, 0, 'a new evidence projection bypasses stale output');
+assert.deepEqual(Object.keys(reprojected.value), [], 'a new evidence projection inherits nothing');
 const reviewedCatalog = JSON.parse(fs.readFileSync('data/events_catalog.json', 'utf8')).events || [];
 const reviewedOutput = JSON.parse(fs.readFileSync('dist/events.json', 'utf8')).events || [];
 const outputById = new Map(reviewedOutput.map(row => [row.id, row]));
@@ -65,7 +95,6 @@ for (const row of reviewedCatalog.filter(item => ['primary-source-review','prima
   }
 }
 
-const normalizeNode = ast.body.find((node) => node.type === 'FunctionDeclaration' && node.id.name === 'normalizeEvent');
 const statusNode = normalizeNode.body.body.flatMap((node) => node.declarations || []).find((node) => node.id.name === 'status').init;
 const normalizeStatusExpression = generator.slice(statusNode.start, statusNode.end);
 const shell = fs.readFileSync('dist/index.html', 'utf8');
@@ -114,7 +143,7 @@ for (const name of ['englishEventFaq', 'englishEventDescription']) {
   assert.match(code, /formatEnglishEventDate\(event,\s*event\.(?:starts_at|ends_at)\)/, `${name} must pass source precision to its formatter`);
   assert.doesNotMatch(code, /formatEnglishEventDate\(event\.(?:starts_at|ends_at)\)/);
 }
-const publicJson = vm.runInNewContext(`${['dateValue', 'isInferredAttendanceWindow', 'officialSessionRows', 'eventSchemaDate', 'eventPublicJson'].map((name) => functionSource(generator, ast, name)).join('\n')}; eventPublicJson`, {
+const publicJson = vm.runInNewContext(`${['dateValue', 'isInferredAttendanceWindow', 'officialSessionRows', 'eventEndIsUnknown', 'eventDateIsConfirmed', 'eventStartHasClock', 'sessionHasVerifiedClock', 'eventSchemaDate', 'eventPublicJson'].map((name) => functionSource(generator, ast, name)).join('\n')}; eventPublicJson`, {
   hasSourcedClock, riyadhDateKey,
   isOnlineEvent: () => false, cityLabel: (value) => value, publicAssetUrl: (value) => value, eventKeywords: () => [],
   eventLocationJsonLd: () => ({}), organizerJsonLdForEvent: () => ({}), eventPerformerJsonLd: () => undefined,
@@ -132,8 +161,12 @@ assert.equal(exactJson.schema_org.endDate, dateFixture.ends_at);
 const uncertainJson = publicJson({ ...dateFixture, time_precision: 'exact-start-estimated-end' });
 assert.equal(uncertainJson.schema_org.startDate, dateFixture.starts_at);
 assert.equal(uncertainJson.schema_org.endDate, '2026-10-03');
-assert.equal(publicJson(dateFixture).schema_org.startDate, '2026-10-01');
-assert.equal(publicJson(dateFixture).schema_org.endDate, '2026-10-03');
+assert.equal(publicJson(dateFixture).schema_org.startDate, undefined, 'an unproved calendar day stays unclaimed');
+assert.equal(publicJson(dateFixture).schema_org.endDate, undefined, 'no end date inferred from an unproved timestamp');
+const confirmedPublicDay = publicJson({ ...dateFixture, time_precision: 'unknown', public_calendar_start_date: '2026-10-01' });
+assert.equal(confirmedPublicDay.schema_org.startDate, '2026-10-01', 'a confirmed public day remains calendar date-only');
+assert.equal(confirmedPublicDay.schema_org.endDate, undefined, 'a public start day is not proof of any end');
+assert.equal(confirmedPublicDay.starts_at, dateFixture.starts_at, 'calendar precision must not rewrite source timestamps');
 
 function element(dataset = {}) {
   const classes = new Set();

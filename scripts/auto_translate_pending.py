@@ -51,7 +51,7 @@ PUNCT_SYMBOL_RUN = re.compile(r"[^\w\sء-ي]+", re.UNICODE)
 # Defense in depth for old pending reports: the build's exact dictionary
 # and reviewed title map, not Argos, own these values.
 FIXED_LABEL = re.compile(
-    r"^(?:الموعد|التاريخ|النافذة الزمنية(?: المعلنة)?|الوقت|المصدر|رابط المصدر|المنظم|الموقع|المدينة"
+    r"^(?:الموعد|التاريخ|النافذة الزمنية(?: المعلنة)?|الوقت|المصدر|رابط المصدر|المنظم|الموقع|المكان|المدينة"
     r"|التسجيل والدخول|الفعالية|date|time window|announced time window|time|source(?: link)?"
     r"|organizer|venue|city|registration and admission|event)(?=\s*:|$)", re.IGNORECASE
 )

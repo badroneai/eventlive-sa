@@ -6,13 +6,38 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { load } from 'cheerio';
+import { reviewedReversePlaces } from './fixed-bilingual-lines.mjs';
+import { normalizeContentText } from './content-translation-cache.mjs';
 const root=process.cwd(), tmp=fs.mkdtempSync(path.join(os.tmpdir(),'eventlive-i18n-venue-'));
 const expected=[
   ['i18n-venue-raw','الموقع: Children\'s Museum',"The event takes place in Dhahran, Venue: Children's Museum."],
-  ['i18n-venue-reverse','متحف اختبار الترجمة العكسية',"The event takes place in Dhahran, Venue: Children's Museum."],
+  ['i18n-venue-reverse-reviewed','متحف اختبار المراجعة',"The event takes place in Dhahran, Venue: Reviewed Museum."],
+  ['i18n-venue-reviewed-fixed','الموقع: متحف المراجعة المستقلة','The event takes place in Dhahran, Venue: Independently Reviewed Museum.'],
+  ['i18n-venue-reverse-bare-argos','متحف بلا تسمية تجريبي','The event takes place in Dhahran, متحف بلا تسمية تجريبي.'],
+  ['i18n-venue-reverse-argos','متحف اختبار الترجمة الآلية','The event takes place in Dhahran, متحف اختبار الترجمة الآلية.'],
+  ['i18n-venue-reverse-unreviewed','متحف اختبار الترجمة العكسية','The event takes place in Dhahran, متحف اختبار الترجمة العكسية.'],
   ['i18n-venue-current',"Ithra - Children's Museum","The event takes place in Dhahran, Ithra - Children's Museum."]
 ];
-const foreign = {source:"الموقع: Children's Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار الترجمة العكسية',method:'fixture'};
+const reverseEntries = [
+  {source:"الموقع: Reviewed Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار المراجعة',method:'primary-source-factual-review'},
+  {source:'متحف المراجعة المستقلة',source_lang:'ar',target_lang:'en',text:'Independently Reviewed Museum',method:'primary-source-factual-review'},
+  {source:'Machine Museum Bare',source_lang:'en',target_lang:'ar',text:'متحف بلا تسمية تجريبي',method:'argos-mt'},
+  {source:'Machine Organizer Bare',source_lang:'en',target_lang:'ar',text:'منظم تجريبي مستقل',method:'argos-mt'},
+  {source:'Machine Source Bare',source_lang:'en',target_lang:'ar',text:'مصدر تجريبي مستقل',method:'argos-mt'},
+  {source:"الموقع: Machine Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار الترجمة الآلية',method:'argos-mt'},
+  {source:"الموقع: Children's Museum",source_lang:'en',target_lang:'ar',text:'متحف اختبار الترجمة العكسية',method:'fixture'}
+];
+const reviewedLookup = reviewedReversePlaces([
+  ...reverseEntries,
+  {source:'المنظم: Reviewed Organizer',source_lang:'en',target_lang:'ar',text:'المنظم: منظم الاختبار',method:'primary-source-name-review'},
+  {source:'الموقع: First Claim',source_lang:'en',target_lang:'ar',text:'متحف متعارض',method:'primary-source-name-review'},
+  {source:'الموقع: Second Claim',source_lang:'en',target_lang:'ar',text:'متحف متعارض',method:'primary-source-factual-review'}
+], normalizeContentText);
+assert.equal(reviewedLookup('منظم الاختبار', 'Organizer'), 'Reviewed Organizer');
+assert.equal(reviewedLookup('منظم الاختبار', 'Venue'), null);
+assert.equal(reviewedLookup('متحف اختبار المراجعة المجاور', 'Venue'), null);
+assert.equal(reviewedLookup('متحف متعارض', 'Venue'), null);
+
 try{
  fs.cpSync(path.join(root,'data'),path.join(tmp,'data'),{recursive:true});
  fs.cpSync(path.join(root,'locales'),path.join(tmp,'locales'),{recursive:true});
@@ -22,8 +47,11 @@ try{
    source_label:'Fixture source',source_url:'https://example.com/venue/'+i,evidence_url:'https://example.com/venue/'+i,
    source_confidence:'approved-source',approval_status:'published'
  }));
+ const bareEvent = data.find(row => row.id === 'i18n-venue-reverse-bare-argos');
+ bareEvent.organizer = 'منظم تجريبي مستقل';
+ bareEvent.source_label = 'مصدر تجريبي مستقل';
  const trPath=path.join(tmp,'data/content_translations.json'),tr=JSON.parse(fs.readFileSync(trPath));
- tr.entries['fixture-embedded-venue-reverse']=foreign;
+ for (const [i, entry] of reverseEntries.entries()) tr.entries['fixture-embedded-venue-reverse-'+i]=entry;
  fs.writeFileSync(trPath,JSON.stringify(tr));
  fs.writeFileSync(path.join(tmp,'data/events_catalog.json'),JSON.stringify({events:data}));
  fs.writeFileSync(path.join(tmp,'data/source_ended_events.json'),JSON.stringify({ended_events:[]}));
@@ -35,12 +63,20 @@ try{
      cwd:tmp,encoding:'utf8',maxBuffer:10*1024*1024,env:{...process.env,EVENTLIVE_INCREMENTAL_BUILD:'false',EVENTLIVE_FORCE_SEO_REFRESH:'true',EVENTLIVE_SEO_STATE_PATH:'.eventlive-cache/i18n-venue-fixture.json'}});
    assert.equal(result.status,0,script+' fixture build failed:\n'+result.stdout+'\n'+result.stderr);
  }
+ const failures=[];
+ for (const prefix of ['', 'en/']) {
+   const html = fs.readFileSync(path.join(tmp, 'dist', prefix, 'events', bareEvent.id + '.html'), 'utf8');
+   for (const key of ['venue', 'organizer', 'source_label']) assert.ok(html.includes(bareEvent[key]), key + ' source identity missing from ' + (prefix || 'ar'));
+   const leaked = html.match(/.{0,45}Machine (?:Museum|Organizer|Source) Bare.{0,45}/gu);
+   assert.ok(!leaked, `${prefix || 'ar'} leaked: ${leaked?.join(' | ')}`);
+ }
  for(const [id,,sentence] of expected){
    const html=fs.readFileSync(path.join(tmp,'dist','en','events',id+'.html'),'utf8');
    const $=load(html);
    const texts=$('[data-section=faq] p').toArray().map(n=>$(n).text().trim());
-   assert.ok(texts.includes(sentence),id+': '+JSON.stringify(texts));
+   if (!texts.includes(sentence)) failures.push(id+': '+JSON.stringify(texts));
    assert.ok(!/,\s*(?:الموقع|المنظم):/u.test(html),id+' untranslated label');
  }
- console.log('I18N_EMBEDDED_VENUE_FIXTURE_OK 3/3 (raw source label, reverse-cache source label, branded venue)');
+ assert.deepEqual(failures, [], 'embedded venue provenance failure');
+ console.log('I18N_EMBEDDED_VENUE_FIXTURE_OK 7/7 (raw label, reviewed reverse/direct, bare/prefixed Argos denied, unreviewed reverse denied, branded venue)');
 } finally{fs.rmSync(tmp,{recursive:true,force:true});}

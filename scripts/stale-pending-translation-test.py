@@ -46,7 +46,7 @@ def get_installed_languages():
 
     def test_stale_labels_dates_title_and_names_no_calls(self):
         ar = ["رابط المصدر", "الموعد", "النافذة الزمنية", "الفعالية", "مبادرة عين الظبي",
-              "أبو شجرة للثقافة", "بيت آل ورد", "٧ يناير ٢٠٢٧ في ٠٧:٠٠ م إلى ٥ فبراير ٢٠٢٧ في ٠٨:٣٠ م"]
+              "أبو شجرة للثقافة", "بيت آل ورد", "المكان: دار الأوبرا للاختبار", "٧ يناير ٢٠٢٧ في ٠٧:٠٠ م إلى ٥ فبراير ٢٠٢٧ في ٠٨:٣٠ م"]
         en = ["Source link: https://example.test", "Event: A special title",
               "7 January 2027 at 19:00 to 5 February 2027 at 20:30", "A special title"]
         rows = [
@@ -55,13 +55,13 @@ def get_installed_languages():
         ]
         catalog = [{"title": "مبادرة عين الظبي"}, {"title": "A special title"}]
         stdout, calls, out = self.run_stub(rows, catalog)
-        self.assertIn("guarded=12", stdout)
+        self.assertIn("guarded=13", stdout)
         self.assertEqual(calls, [])
         self.assertEqual(out, {})
         control = "يوضح البرنامج آلية تقديم طلب الموافقة عبر الصفحة قبل زيارة الموقع."
         rows.append({"key": "control", "source": control, "source_lang": "ar", "target_lang": "en"})
         stdout, calls, out = self.run_stub(rows, catalog)
-        self.assertIn("guarded=12", stdout)
+        self.assertIn("guarded=13", stdout)
         self.assertEqual(calls, [control])
         self.assertEqual(set(out), {"control"})
 

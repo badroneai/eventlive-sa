@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { officialEventTitleReview } from './official-event-title-review.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -108,7 +109,7 @@ function buildSweepEvent() {
   const trackedSources = new Set(translator.pending().map((row) => row.source));
 
   const mustBeRegistered = [
-    ['event.title', M.TITLE], ['event.summary', M.SUMMARY], ['event.rich_summary', M.RICH_SUMMARY],
+    ['event.summary', M.SUMMARY], ['event.rich_summary', M.RICH_SUMMARY],
     ['event.description', M.DESCRIPTION], ['event.venue', M.VENUE], ['event.venue_address', M.VENUE_ADDRESS],
     ['event.organizer', M.ORGANIZER], ['event.image_alt', M.IMAGE_ALT], ['event.price_label', M.PRICE_LABEL],
     ['program_outline.official_description', M.OFFICIAL_DESCRIPTION], ['program_outline.duration_text', M.DURATION_TEXT],
@@ -121,6 +122,7 @@ function buildSweepEvent() {
       `WO-10 registry regression: ${label} is not wired into CONTENT_PROSE_FIELDS — it will render raw and untranslated forever, exactly like the Buraydah venue bug`
     );
   }
+  assert.ok(!trackedSources.has(M.TITLE), 'WO-10 event title must not enter the automatic translation queue');
   assert.ok(
     !trackedSources.has(M.PROVIDER),
     'program_outline.provider must stay off the registry (data-feed/provenance brand label, same class as source_label) — update the CONTENT_PROSE_FIELDS doc comment and this allowlist together if this changes'
@@ -155,6 +157,28 @@ function buildSweepEvent() {
   const fixtureDataDir = path.join(fixtureRoot, 'data');
   const fixtureDistDir = path.join(fixtureRoot, 'dist');
   const sweepEventId = 'wo10-registry-sweep-event';
+  const localizedGeneratorPath = path.join(root, 'scripts', 'generate-localized-site.mjs');
+  const rawCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/events_catalog.json'), 'utf8'));
+  const officialCases = [
+    ['event-العمدة', 'AL OMMIDA', 'https://r2.riyadhseason.com/RS%2026-27%20BOOKLET.pdf#page=164'],
+    ['event-الديفا', 'THE DIVA', 'https://r2.riyadhseason.com/RS%2026-27%20BOOKLET.pdf#page=172'],
+    ['event-استضافة-مؤتمر-ieee-mecom-2027', 'Hosting the IEEE MECOM 2027 Conference', 'https://www.qu.edu.sa/en/events/?jsf=jet-engine&pagenum=1']
+  ].map(([id, en, evidence]) => {
+    const event = rawCatalog.events.find(row => row.id === id);
+    assert.ok(event, `official title acceptance missing source row ${id}`);
+    const reviewed = officialEventTitleReview(event, event.source_url);
+    assert.equal(reviewed?.title, en);
+    assert.equal(reviewed.evidence, evidence);
+    assert.equal(officialEventTitleReview({...event, starts_at:'2026-12-23T00:00:00+03:00'}, event.source_url), null);
+    assert.equal(officialEventTitleReview(event, 'https://example.com/wo10/wrong-source'), null);
+    assert.equal(officialEventTitleReview({...event, id:'wo10-title-unrelated'}, event.source_url), null);
+    return {event, en, evidence};
+  });
+  const titleCases = [
+    { id: 'wo10-title-official', ar: 'الطنطورة – عندما يرشدنا الظل', en: 'Midday at Tantora', method: 'argos-mt', rejected: 'WO10-STALE-OFFICIAL-QZX' },
+    { id: 'wo10-title-reviewed', ar: 'لقاء الجهات البحثية التجريبي', en: 'WO10-REVIEWED-NAME-QZX', method: 'primary-source-name-review' },
+    { id: 'wo10-title-retained', ar: 'أمسية العلوم التجريبية', en: 'أمسية العلوم التجريبية', method: 'argos-mt', rejected: 'WO10-STALE-TITLE-QZX' }
+  ];
   let buildOk = false;
 
   try {
@@ -215,6 +239,19 @@ function buildSweepEvent() {
       ]
     };
 
+    for (const item of titleCases) {
+      catalog.events.push({
+        id: item.id, title: item.ar, title_en: 'WO10-UNVERIFIED-INPUT-QZX', city: 'Riyadh', category: 'technology',
+        source_url: `https://example.com/wo10/${item.id}`, evidence_url: `https://example.com/wo10/${item.id}`,
+        source_confidence: 'approved-source', approval_status: 'published', updated_at: inThreeDays.toISOString(),
+        starts_at: inThreeDays.toISOString(), ends_at: inThreeDaysEnd.toISOString()
+      });
+    }
+
+    catalog.events.push(...officialCases.map(({event}) => event));
+    catalog.events.push({...catalog.events[0], id:'wo10-title-unrelated', file_slug:'wo10-title-unrelated',
+      slug:'wo10-title-unrelated', title:officialCases[2].event.title, city:'Riyadh', venue:'Unrelated fixture venue', source_url:'https://example.com/wo10/unrelated', evidence_url:'https://example.com/wo10/unrelated'});
+
     // Throwaway cache in the scratch fixture dir only — never
     // data/content_translations.json (CI-owned, per WO-10 rule).
     const entries = {};
@@ -246,7 +283,14 @@ function buildSweepEvent() {
     // translate; only registry membership does that.
     seed(M.PROVIDER, 'يجب-ألا-يظهر-هذا-QZX');
 
+    for (const item of titleCases) {
+      entries[contentTranslationKey('ar', 'en', item.ar)] = {
+        source: item.ar, source_lang: 'ar', target_lang: 'en',
+        text: item.rejected ?? item.en, method: item.method
+      };
+    }
     fs.cpSync(path.join(root, 'data'), fixtureDataDir, { recursive: true });
+    fs.cpSync(path.join(root, 'locales'), path.join(fixtureRoot, 'locales'), { recursive: true });
     fs.writeFileSync(path.join(fixtureDataDir, 'events_catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
     fs.writeFileSync(path.join(fixtureDataDir, 'source_ended_events.json'), `${JSON.stringify({ ended_events: [] }, null, 2)}\n`, 'utf8');
     fs.writeFileSync(
@@ -314,6 +358,44 @@ function buildSweepEvent() {
     assert.ok(appearsAsText(M.PROVIDER), 'WO-10 registry sweep: program_outline.provider must still render its raw source value — it is an intentional exclusion, not silently dropped');
     assert.ok(!appearsAsText('يجب-ألا-يظهر-هذا-QZX'), 'WO-10 registry sweep: program_outline.provider must NOT have been translated — an available cache entry must not leak through an unregistered field');
     assert.ok(appearsAsText(M.SPEAKER), 'WO-10 registry sweep: session.speaker must still render its raw source value — personal names are an intentional exclusion');
+
+    const localizedBuild = spawnSync(process.execPath, [localizedGeneratorPath], {
+      cwd: fixtureRoot,
+      encoding: 'utf8',
+      env: { ...process.env, EVENTLIVE_INCREMENTAL_BUILD: 'false' }
+    });
+    assert.equal(localizedBuild.status, 0, localizedBuild.stderr || localizedBuild.stdout || 'English fixture build failed');
+    for (const item of titleCases) {
+      const relative = path.join('events', `${item.id}.html`);
+      const arHtml = fs.readFileSync(path.join(fixtureDistDir, relative), 'utf8');
+      const enHtml = fs.readFileSync(path.join(fixtureDistDir, 'en', relative), 'utf8');
+      const title = (html) => html.match(/<title>([^<]*)<\/title>/u)?.[1] ?? '';
+      assert.ok(title(arHtml).includes(item.ar), `${item.id}: Arabic title must preserve its source value`);
+      assert.ok(title(enHtml).includes(item.en), `${item.id}: expected English title policy value ${item.en}; got ${title(enHtml)}`);
+      assert.ok(!enHtml.includes('WO10-UNVERIFIED-INPUT-QZX'), `${item.id}: unverified title_en leaked into English HTML`);
+      if (item.rejected) assert.ok(!enHtml.includes(item.rejected), `${item.id}: argos-mt title leaked into English HTML`);
+    }
+    const englishCatalog = JSON.parse(fs.readFileSync(path.join(fixtureDistDir, 'en', 'events-catalog.json'), 'utf8')).events;
+    for (const {event, en, evidence} of officialCases) {
+      const row = englishCatalog.find(x => x.id === event.id);
+      if (event.id === 'event-العمدة' || event.id === 'event-الديفا') {
+        assert.equal(row, undefined, `reviewed title must not bypass place HOLD: ${event.id}`);
+        const heldHtml = fs.readFileSync(path.join(fixtureDistDir, 'en', 'events', `${event.id}.html`), 'utf8');
+        assert.match(heldHtml, /<title>Event details under review \| EventLive<\/title>/u);
+        continue;
+      }
+      assert.ok(row, `official title row missing: ${event.id}`);
+      assert.equal(row.title, en, `official title mismatch: ${event.id}`);
+      assert.equal(row.official_title_review.evidence, evidence);
+      const html = fs.readFileSync(path.join(fixtureDistDir, 'en', row.detail_url), 'utf8');
+      assert.ok(html.match(/<title>([^<]*)<\/title>/u)?.[1].includes(en), `official detail title mismatch: ${event.id}`);
+      assert.ok(html.match(/<h1(?:\s[^>]*)?>([^<]*)<\/h1>/u)?.[1].includes(en), `official visible heading mismatch: ${event.id}`);
+    }
+    const unrelated = englishCatalog.find(x => x.id === 'wo10-title-unrelated');
+    assert.equal(unrelated?.title, 'استضافة مؤتمر IEEE MECOM 2027', 'same text cannot inherit a different event’s official title');
+    assert.equal(unrelated.official_title_review, undefined);
+    console.log('WO10_SOURCED_TITLE_OVERLAYS_OK verified=3 rendered=1 venue_holds_unchanged=2 unrelated=1');
+    console.log('WO10_EVENT_TITLE_POLICY_OK official=1 reviewed=1 verbatim=1 rejected_argos=2 rejected_unverified=3');
 
     console.log(`WO10_REGISTRY_SWEEP_PART_B_OK positives_checked=${positives.length + 1} allowlist_checked=2`);
   } finally {

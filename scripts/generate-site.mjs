@@ -1,4 +1,5 @@
-import { fixedLineCacheText, reviewedTitleMap } from './fixed-bilingual-lines.mjs';
+import { officialEventTitleReview } from './official-event-title-review.mjs';
+import { fixedLineCacheText, reviewedTitleMap, isReviewedTitleMethod, reviewedReversePlaces } from './fixed-bilingual-lines.mjs';
 import { attachScene, installScene, sceneRecord } from './scene-surface.mjs';
 import { correctLegacyTantora, embedTantoraSavedSchedule, tantoraOfficial, tantoraRecurrence } from './tantora-source-correction.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
@@ -37,7 +38,7 @@ import { ARABIC_DAYS_LABEL_JS, DURATION_LABEL_RUNTIME_JS } from './duration-labe
 import { eventDateRangeLabel, isMultiDayEvent } from './event-date-range.mjs';
 import { canonicalEventSlug, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
 import { collapseCuratedPublicDuplicates } from './curated-public-duplicates.mjs';
-import { loadUrlLedger, reconcileUrlLedger, saveUrlLedger } from './published-url-ledger.mjs';
+import { eventIdentityKey, eventLedgerSlug, loadUrlLedger, reconcileUrlLedger, saveUrlLedger } from './published-url-ledger.mjs';
 import { buildTitleQualifiers, eventQualifierKey, withTitleQualifier } from './event-title-qualifier.mjs';
 import { canClaimLiveNow, canClaimLiveNowFor, classifyEventKind, eventKindLabel, getEventRuntime, LIVE_CLAIM_MAX_WINDOW_HOURS } from './event-kind-utils.mjs';
 import { decodeHtmlEntities } from './html-entities.mjs';
@@ -883,7 +884,7 @@ function enTitleExactMap() {
   const map = fs.existsSync(staticLocalePath) ? { ...JSON.parse(fs.readFileSync(staticLocalePath, 'utf8')) } : {};
   for (const category of CATEGORY_TAXONOMY) map[category.label_ar] = category.label_en;
   for (const entry of Object.values(contentTranslator.cache.entries || {})) {
-    if (!entry?.source || !entry?.text) continue;
+    if (!entry?.source || !entry?.text || !isReviewedTitleMethod(entry.method)) continue;
     const source = normalizeContentText(entry.source);
     const translated = fixedLineCacheText(source, normalizeContentText(entry.text), entry.target_lang, entry.method);
     if (!source || !translated) continue;
@@ -901,6 +902,8 @@ let cachedReviewedTitleEn;
 function resolveEventTitleEn(event) {
   const original = normalizeContentText(event.title_original || event.title);
   cachedReviewedTitleEn ??= reviewedTitleMap(contentTranslator.cache.entries, normalizeContentText);
+  const reviewed = officialEventTitleReview(event, event.source_url);
+  if (reviewed) return reviewed.title;
   return original === tantoraOfficial.title ? tantoraOfficial.titleEn : (cachedReviewedTitleEn.get(original) || original);
 }
 
@@ -1176,6 +1179,30 @@ function previousForReviewedEvent(raw, previous) {
   return revised;
 }
 
+// Preserve an already public Riyadh day, without reclassifying archived source
+// review state. An official source label alone does not establish the day.
+function publishedCalendarStartDate(raw, event, sourceGroup) {
+  if (!['unknown', 'date-only-defaulted'].includes(raw.time_precision || 'unknown')
+      || /^(?:cancell?ed|postponed)$/i.test(raw.status || '')
+      || !/^https?:\/\//i.test(raw.source_url || '') || !/^https?:\/\//i.test(raw.evidence_url || '')) return '';
+  const value = String(raw.starts_at || '');
+  const date = value.match(/^(\d{4}-\d{2}-\d{2})(?:$|T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$)/)?.[1];
+  if (!date || !dateValue(value) || dateValue(date)?.toISOString().slice(0, 10) !== date) return '';
+  if (sourceGroup === 'catalog') {
+    if (raw.date_precision || raw.approval_status !== 'published'
+        || !['approved-source', 'corroborated-source', 'organizer-confirmed'].includes(raw.source_confidence)) return '';
+  } else if (sourceGroup === 'ended') {
+    // Do not infer a day from month/partial/conflicting date precision. A
+    // retained historic URL must match exactly: canonical slug, title, city
+    // and date in the prior publication ledger; never a fuzzy match or new row.
+    if (raw.confidence !== 'official'
+        || (raw.date_precision && !['official-text', 'weekday-verified-poster-ocr'].includes(raw.date_precision))
+        || !riyadhDateKey(value) || riyadhDateKey(value) !== date
+        || previousUrlLedger.events[eventLedgerSlug(event)]?.identity !== eventIdentityKey(event)) return '';
+  } else return '';
+  return riyadhDateKey(value) || '';
+}
+
 function normalizeEvent(raw, sourceGroup, previousLookup) {
   raw = applyVerifiedCityProjection(decodeEventText(raw));
   const reviewed = applyReviewedEventEvidenceCorrection(suppressDefaultedScheduleClock(suppressSourceAttendanceConflict(raw)));
@@ -1356,6 +1383,7 @@ function normalizeEvent(raw, sourceGroup, previousLookup) {
   // reusing this same generated-cover path and regenerate from the same stale
   // untranslated raw.title, so the drift never self-heals. Defer the actual
   // fallbackCover() call to buildEvents(), after translation has settled.
+  event.public_calendar_start_date = publishedCalendarStartDate(raw, event, sourceGroup);
   event.needs_generated_cover = !event.image_url || String(event.image_url).startsWith('/assets/event-covers/');
   event.generated_image = event.needs_generated_cover;
   return event;
@@ -2232,12 +2260,13 @@ function sessionHasVerifiedClock(session, event) {
 
 function eventSchemaDate(event, value, boundary) {
   if (boundary === 'end' && eventEndIsUnknown(event)) return undefined;
-  if (!eventStartHasClock(event) && !eventDateIsConfirmed(event) && event.time_precision === 'date-only-defaulted') return undefined;
   if (!value || !dateValue(value)) return undefined;
-  if (hasSourcedClock(event) || (boundary === 'start' && eventStartHasClock(event))) return value;
   if (boundary === 'end' && officialSessionRows(event).some((session) =>
     sessionHasVerifiedClock(session, event) && dateValue(session.ends_at || session.end_at)?.getTime() === dateValue(value).getTime()
   )) return value;
+  if (event.public_calendar_start_date) return boundary === 'start' ? event.public_calendar_start_date : undefined;
+  if (!eventStartHasClock(event) && !eventDateIsConfirmed(event)) return undefined;
+  if (hasSourcedClock(event) || (boundary === 'start' && eventStartHasClock(event))) return value;
   return riyadhDateKey(value) || undefined;
 }
 
@@ -2277,6 +2306,7 @@ function eventPublicJson(event = {}, canonical = '', schemaImage = '') {
     time_precision: event.time_precision || 'unknown',
     ...(event.end_precision ? { end_precision: event.end_precision } : {}),
     ...(event.date_precision ? { date_precision: event.date_precision } : {}),
+    ...(event.public_calendar_start_date ? { public_calendar_start_date: event.public_calendar_start_date } : {}),
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -3040,6 +3070,7 @@ function icsEventBoundaries(event) {
   if (eventStartHasClock(event)) {
     return [`DTSTART:${icsDate(start)}`];
   }
+  if (event.public_calendar_start_date) return [`DTSTART;VALUE=DATE:${event.public_calendar_start_date.replace(/-/g, '')}`];
   if (!eventDateIsConfirmed(event)) return [];
   const startDay = riyadhDateKey(start);
   if (eventEndIsUnknown(event)) return [`DTSTART;VALUE=DATE:${startDay.replace(/-/g, '')}`];
@@ -4304,6 +4335,7 @@ function writeCatalogFiles(events) {
     id: event.id,
     title: event.title,
     title_original: event.title_original,
+    official_title_review: officialEventTitleReview(event, event.source_url) ?? undefined,
     summary: event.summary,
     summary_original: event.summary_original,
     content_translated: event.content_translated,
@@ -4322,6 +4354,9 @@ function writeCatalogFiles(events) {
     starts_at: event.starts_at,
     ends_at: event.ends_at,
     time_precision: event.time_precision || 'unknown',
+    ...(event.date_precision ? { date_precision: event.date_precision } : {}),
+    ...(event.end_precision ? { end_precision: event.end_precision } : {}),
+    ...(event.public_calendar_start_date ? { public_calendar_start_date: event.public_calendar_start_date } : {}),
     status: event.status,
     status_label: event.status_label,
     event_kind: event.event_kind,
@@ -9392,7 +9427,9 @@ function writeBrandIcon() {
   writeText(path.join(distDir, `${key}.txt`), `${key}\n`);
 }
 
+const previousUrlLedger = loadUrlLedger();
 const qualityBuiltEvents = buildEvents();
+const reviewedSceneVenue = reviewedReversePlaces(contentTranslator.cache.entries, normalizeContentText);
 const curatedDuplicates = collapseCuratedPublicDuplicates(
   qualityBuiltEvents,
   readJson('data/events_catalog.json', { events: [] }).events || []
@@ -9403,7 +9440,9 @@ for (const [alias, primary] of qualityBuiltEvents.qualityAliases || []) {
 const events = curatedDuplicates.events;
 const sceneBySlug = new Map(events.map(e => [e.file_slug.normalize('NFC'),e]));
 function projectScene(e) {
-  const row = sceneRecord(e, resolveEventTitleEn(e), enTitleExactMap());
+  const sceneLabels = enTitleExactMap();
+  const approvedVenue = reviewedSceneVenue(e.venue, 'Venue');
+  const row = sceneRecord(e, resolveEventTitleEn(e), approvedVenue ? { ...sceneLabels, [e.venue]: approvedVenue } : sceneLabels);
   if (sceneWithdrawals.has(e.id)) row.status = sceneWithdrawals.get(e.id);
   return row;
 }
@@ -9422,7 +9461,6 @@ for (const event of events) event.seo_title_qualifier = titleQualifiers.get(even
 // Which published URLs died, and which merely moved (see published-url-ledger.mjs).
 // Reconciled BEFORE the artifact removal below so the removal can be told which
 // of the slugs it is about to delete still have a live event behind them.
-const previousUrlLedger = loadUrlLedger();
 for (const [alias, target] of reviewedHeldAliases({
   exclusions: events.recordExclusions,
   previous: previousUrlLedger,

@@ -18,6 +18,8 @@
       const end = timed && !endUnknown ? instant(event.ends_at) : '';
       return ['DTSTART:' + start, ...(end ? ['DTEND:' + end] : [])];
     }
+    const publishedDay = event.public_calendar_start_date;
+    if (publishedDay && publishedDay === dateKey(event.starts_at)) return ['DTSTART;VALUE=DATE:' + publishedDay.replaceAll('-', '')];
     const confirmed = ['date-only', 'day-range'].includes(event.time_precision) ||
       ['explicit-date', 'explicit-range', 'explicit-date-range', 'explicit-day', 'explicit-start-only', 'day'].includes(event.date_precision);
     if (!confirmed) return [];

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { translateFixedLine, fixedLineCacheText, hasProtectedArabicName, isReviewedTitleMethod } from './fixed-bilingual-lines.mjs';
+import { translateFixedLine, fixedLineCacheText, hasProtectedArabicName, isReviewedTitleMethod, reviewedFixedValues, isMalformedFixedRange } from './fixed-bilingual-lines.mjs';
 import { decodeHtmlEntities } from './html-entities.mjs';
 
 // Persistent translation memory for EVENT CONTENT (titles, summaries).
@@ -238,12 +238,30 @@ const CURATED_PLACE_CACHE_METHODS = new Set(['llm-agent', 'primary-source-factua
 export function createContentTranslator() {
   const cache = loadContentTranslations();
   const pendingByKey = new Map();
+  const reviewedValue = reviewedFixedValues(cache.entries, normalizeContentText);
 
   function translate(value, targetLang, { trackPending = true, titleField = false } = {}) {
     const text = normalizeContentText(value);
     if (!text) return { text: value, translated: false, needed: false, method: null };
-    const fixed = translateFixedLine(text, targetLang);
-    if (fixed !== null) return { text: fixed, translated: true, needed: true, method: 'fixed-bilingual-line' };
+    const fixed = translateFixedLine(value, targetLang, (body) => reviewedValue(body, targetLang));
+    // Resolve a reviewed full-line entry without sending unresolved fixed
+    // lines to the generic cache/MT path.
+    if (fixed !== null) {
+      const alternate = targetLang === 'ar' ? 'en' : 'ar';
+      const review = cache.entries[contentTranslationKey(alternate, targetLang, text)];
+      const reviewedLine = review && isReviewedTitleMethod(review.method) ? fixedLineCacheText(text, normalizeContentText(review.text), targetLang, review.method) : null;
+      const localized = reviewedLine && fixed === translateFixedLine(value, targetLang) ? reviewedLine : fixed;
+      const changed = localized !== text;
+      return { text: localized, translated: changed, needed: changed, method: 'fixed-bilingual-line' };
+    }
+    if (isMalformedFixedRange(value, targetLang)) {
+      const alternate = targetLang === 'ar' ? 'en' : 'ar';
+      const entry = cache.entries[contentTranslationKey(alternate, targetLang, text)];
+      const reviewed = entry && isReviewedTitleMethod(entry.method)
+        ? fixedLineCacheText(text, normalizeContentText(entry.text), targetLang, entry.method) : null;
+      if (reviewed) return { text: reviewed, translated: true, needed: true, method: entry.method };
+      return { text: value, translated: false, needed: false, method: 'retained-source-range' };
+    }
     // URLs, markup/subtitle junk, and numeric-dominant strings are not
     // translatable content — never register them as pending work.
     if (/^https?:\/\//i.test(text) || text.includes('{\\') || (text.match(/[A-Za-zء-ي]/g) || []).length < 4) {

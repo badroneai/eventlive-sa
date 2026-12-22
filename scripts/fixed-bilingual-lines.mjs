@@ -37,22 +37,58 @@ function point(value, direction) {
   return `${dateText}${isEn ? ' at ' : ' في '}${String(hour).padStart(2, '0')}:${m}`;
 }
 
-export function translateFixedLine(value, language) {
+const dateLabels = new Set(['الموعد', 'التاريخ', 'النافذة الزمنية', 'النافذة الزمنية المعلنة', 'الوقت']);
+const labelsForValue = [...labels].sort((a, b) => Math.max(b[0].length, b[1].length) - Math.max(a[0].length, a[1].length));
+
+function splitLabel(value) {
+  const text = String(value ?? '').trim();
+  const colon = text.indexOf(':');
+  const rawPrefix = (colon < 0 ? text : text.slice(0, colon)).trim().toLowerCase();
+  const prefix = rawPrefix === 'المكان' ? 'الموقع' : rawPrefix;
+  const pair = labelsForValue.find(([ar, en]) => prefix === ar || prefix === en.toLowerCase());
+  return pair ? { pair, body: colon < 0 ? null : text.slice(colon + 1).trim() } : null;
+}
+
+export function translateFixedLine(value, language, reviewedValue = () => null) {
   if (language !== 'en' && language !== 'ar') return null;
-  const text = normalize(String(value ?? ''));
-  const [from, to] = language === 'en' ? [0, 1] : [1, 0];
-  const label = labels.find(pair => text === pair[from] || text.startsWith(pair[from] + ':'));
-  if (label && text === label[from]) return label[to];
-  const body = label ? text.slice(label[from].length + 1).trim() : text;
-  if (label?.[0] === 'رابط المصدر' && /^https?:\/\/[^\s]+$/iu.test(body)) return label[to] + ': ' + body;
-  if (label?.[0] === 'الفعالية' && body) return label[to] + ': ' + body;
-  const parts = body.split(language === 'en' ? ' إلى ' : ' to ');
-  if (parts.length > 2) return null;
-  const result = parts.map(part => point(part, language));
-  if (result.every(Boolean)) {
-    return (label ? label[to] + ': ' : '') + result.join(language === 'en' ? ' to ' : ' إلى ');
+  const label = splitLabel(value);
+  const target = language === 'en' ? 1 : 0;
+  const prefix = label?.pair[target];
+  if (label && label.body === null) return prefix;
+  if (label && !label.body) return prefix + ':';
+  const sourceBody = label?.body ?? String(value ?? '').trim();
+  // The label, not the unreviewed proper name or URL, is owned by the UI.
+  if (label && !dateLabels.has(label.pair[0])) {
+    const reviewed = label.pair[0] === 'رابط المصدر' ? null : reviewedValue(sourceBody, label.pair);
+    return prefix + ': ' + (reviewed || sourceBody);
   }
-  return null;
+  const body = normalize(sourceBody);
+  const parts = body.split(language === 'en' ? ' إلى ' : ' to ');
+  if (parts.length <= 2) {
+    const result = parts.map(part => point(part, language));
+    if (result.every(Boolean)) {
+      return (prefix ? prefix + ': ' : '') + result.join(language === 'en' ? ' to ' : ' إلى ');
+    }
+  }
+  // Do not send a fixed label to MT just because its date is not parseable.
+  // Keep the ENTIRE remainder; never emit a half-translated range.
+  return label ? prefix + ': ' + sourceBody : null;
+}
+
+// The synthetic corruption was a range, not arbitrary prose: at least one
+// side must be an entire calendar endpoint. Plain prose such as “a course
+// starts 7 January 2027 to improve its reach” cannot pass that boundary.
+export function isMalformedFixedRange(value, language) {
+  if (language !== 'ar' && language !== 'en') return false;
+  if (splitLabel(value)) return false; // handled atomically by translateFixedLine
+  const enSource = language === 'ar';
+  const parts = normalize(String(value ?? '')).split(enSource ? /\s+to\s+/iu : /\s+إلى\s+/u);
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return false;
+  const [first, last] = parts;
+  if (enSource && /^(?:improve|help|support|ensure|learn|explore|build|develop|enable|register|attend|apply|join|start|finish)\b/iu.test(last)) return false;
+  const shape = enSource ? enPoint : arPoint;
+  return (shape.test(first) || shape.test(last)) &&
+    !(point(first, language) && point(last, language));
 }
 
 // Keep the entire source string when automated output cannot be trusted to
@@ -60,7 +96,10 @@ export function translateFixedLine(value, language) {
 export const hasProtectedArabicName = (value) => /(?<!\p{L})(?:[وفبكل])?(?:ابن|أبو|ابو|آل)\s+[\p{Script=Arabic}\p{M}]+/u
   .test(String(value).replace(/[\u0640\u064b-\u065f\u0670]/gu, ''));
 export function fixedLineCacheText(source, candidate, language, method) {
-  return translateFixedLine(source, language) ?? (
+  const candidateLine = isReviewedTitleMethod(method) ? splitLabel(candidate) : null;
+  if (isMalformedFixedRange(source, language) && !isReviewedTitleMethod(method)) return null;
+  return translateFixedLine(source, language, (_value, pair) =>
+    candidateLine?.pair === pair ? candidateLine.body : null) ?? (
     hasMalformedClock(candidate) || (language === 'en' && hasProtectedArabicName(source) &&
     !['primary-source-factual-review', 'primary-source-name-review'].includes(method)) ? null : candidate);
 }
@@ -76,4 +115,44 @@ export function reviewedTitleMap(entries, normalizeContent) {
     }
   }
   return map;
+}
+
+// Legacy EN→AR place entries can have an Arabic UI prefix glued to the
+// official English value. Recover only the exact, explicitly reviewed
+// AR value; never add these aliases to the generic prose/title dictionary.
+export function reviewedReversePlaces(entries, normalizeContent) {
+  const aliases = new Map();
+  for (const entry of Object.values(entries || {})) {
+    if (entry?.source_lang !== 'en' || entry.target_lang !== 'ar' || !isReviewedTitleMethod(entry.method)) continue;
+    const source = splitLabel(normalizeContent(entry.source));
+    if (!source?.body || !['الموقع', 'المنظم'].includes(source.pair[0]) || hasMalformedClock(source.body)) continue;
+    const target = normalizeContent(entry.text);
+    const targetLine = splitLabel(target);
+    if (targetLine && targetLine.pair !== source.pair) continue;
+    const value = targetLine?.body ?? target;
+    if (!value || !/\p{Script=Arabic}/u.test(value)) continue;
+    const key = source.pair[1] + ':' + value;
+    const previous = aliases.get(key);
+    aliases.set(key, previous === undefined || previous === source.body ? source.body : null);
+  }
+  return (value, label) => {
+    const normalized = normalizeContent(value);
+    const line = splitLabel(normalized);
+    if (line && line.pair[1] !== label) return null;
+    return aliases.get(label + ':' + (line?.body ?? normalized)) ?? null;
+  };
+}
+
+// Index only explicitly reviewed, independent value translations. A generic
+// cache hit or successful Argos output is not provenance for an entity.
+export function reviewedFixedValues(entries, normalizeContent) {
+  const map = new Map();
+  for (const entry of Object.values(entries || {})) {
+    if (!entry?.source || !entry?.text || !isReviewedTitleMethod(entry.method)) continue;
+    const source = normalizeContent(entry.source), text = normalizeContent(entry.text);
+    if (source && text && !splitLabel(source) && !hasMalformedClock(text)) {
+      map.set(entry.target_lang + ':' + source, text);
+    }
+  }
+  return (value, language) => map.get(language + ':' + normalizeContent(value)) ?? null;
 }
