@@ -36,6 +36,8 @@ function registeredVenue(x){
   const s=publicNameKey(x); const noTail=s.replace(venueNoise,'');
   return names.find(([key])=>s===key||noTail===key)?.[1];
 }
+/** The official name of a registered venue, for a value that is nothing but that venue's name; otherwise null. */
+export const registeredVenueName=(value,lang)=>registeredVenue(value)?.[lang]||null;
 const authority = new Map(catalogQualityRegistry.identities.map(r=>[r.id,r]));
 const exceptions = new Map(catalogQualityRegistry.provenance_exceptions.map(r=>[r.id,r]));
 function equivalentVenue(r){return r.public_venue_registry_id||publicNameKey(r.venue);}

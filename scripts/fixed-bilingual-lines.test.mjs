@@ -111,3 +111,18 @@ test('a curated Arabic event name stays on the Arabic site; an Argos one gives w
   translator.localizeEventProse(row, 'en');
   assert.equal(row.title, arabic);
 });
+
+test('a registered venue keeps its official name over an automatic one, alone or after its label', () => {
+  const translator = createContentTranslator();
+  const { entries } = translator.cache;
+  const venue = 'Riyadh Front Exhibition & Conference Center';
+  const official = 'واجهة الرياض للمعارض والمؤتمرات';
+  entries[contentTranslationKey('en', 'ar', venue)] = { source: venue, source_lang: 'en', target_lang: 'ar', text: 'مركز المؤتمر الرياضي', method: 'argos-mt' };
+  const row = { venue, venue_address: venue };
+  assert.equal(translator.localizeEventProse(row, 'ar').machineApplied, false);
+  assert.deepEqual([row.venue, row.venue_address], [official, official]);
+  assert.equal(translator.translate(`الموقع: ${venue}`, 'ar').text, `الموقع: ${official}`);
+  assert.equal(translator.translate(official, 'en').text, venue);
+  // a sentence that only mentions the venue is prose, not the venue's name
+  assert.notEqual(translator.translate(`Workshop near ${venue} parking`, 'ar').method, 'official-venue-registry');
+});

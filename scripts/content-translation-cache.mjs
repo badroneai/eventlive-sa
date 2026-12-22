@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { translateFixedLine, fixedLineCacheText, hasProtectedArabicName, isReviewedTitleMethod, reviewedFixedValues, isMalformedFixedRange } from './fixed-bilingual-lines.mjs';
 import { decodeHtmlEntities } from './html-entities.mjs';
+import { registeredVenueName } from './public-catalog-quality.mjs';
 
 // Persistent translation memory for EVENT CONTENT (titles, summaries).
 // UI chrome is handled by locales/en-SA-static.json; this cache covers the
@@ -233,7 +234,7 @@ export function pruneMixedTranslations() {
 }
 
 const DISPLAY_PLACE_FIELDS = new Set(['venue', 'venue_address', 'room']);
-const CURATED_PLACE_CACHE_METHODS = new Set(['llm-agent', 'primary-source-factual-review', 'primary-source-name-review']);
+const CURATED_PLACE_CACHE_METHODS = new Set(['llm-agent', 'primary-source-factual-review', 'primary-source-name-review', 'official-venue-registry']);
 
 export function createContentTranslator() {
   const cache = loadContentTranslations();
@@ -243,7 +244,10 @@ export function createContentTranslator() {
   function translate(value, targetLang, { trackPending = true, titleField = false } = {}) {
     const text = normalizeContentText(value);
     if (!text) return { text: value, translated: false, needed: false, method: null };
-    const fixed = translateFixedLine(value, targetLang, (body) => reviewedValue(body, targetLang));
+    // A registered venue has one official name in each language; an automatic one in the cache never replaces it.
+    const venueName = registeredVenueName(text, targetLang);
+    if (venueName) return { text: venueName, translated: venueName !== text, needed: venueName !== text, method: 'official-venue-registry' };
+    const fixed = translateFixedLine(value, targetLang, (body) => registeredVenueName(body, targetLang) || reviewedValue(body, targetLang));
     // Resolve a reviewed full-line entry without sending unresolved fixed
     // lines to the generic cache/MT path.
     if (fixed !== null) {
@@ -339,7 +343,7 @@ export function createContentTranslator() {
         holder[field] = result.text;
         summary.applied += 1;
         summary.translationApplied = true;
-        if (result.method && !['llm-agent', 'fixed-bilingual-line'].includes(result.method)) summary.machineApplied = true;
+        if (result.method && !['llm-agent', 'fixed-bilingual-line', 'official-venue-registry'].includes(result.method)) summary.machineApplied = true;
       } else if (result.needed) {
         summary.leaks += 1;
       }
@@ -357,7 +361,7 @@ export function createContentTranslator() {
         if (result.translated) {
           summary.applied += 1;
           summary.translationApplied = true;
-          if (result.method && !['llm-agent', 'fixed-bilingual-line'].includes(result.method)) summary.machineApplied = true;
+          if (result.method && !['llm-agent', 'fixed-bilingual-line', 'official-venue-registry'].includes(result.method)) summary.machineApplied = true;
           return result.text;
         }
         if (result.needed) summary.leaks += 1;

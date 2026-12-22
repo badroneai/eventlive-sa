@@ -245,6 +245,7 @@ const wordReplacementPatterns = wordReplacements.map(([ar, en]) => [new RegExp(`
 
 const runtimeLiteralMap = {
   'تعذّر تحميل جدول طنطورة الموثّق. لم يُنزّل التقويم.': 'The verified Tantora schedule could not be loaded. No calendar was downloaded.',
+  'لم تُضف لأن المصدر لم ينشر موعدًا مؤكدًا:': 'Not added, because the source has not published a confirmed date:',
   'تصفية وترتيب (': 'Filter and sort (',
   'تعذر تحميل ملف الفعاليات. حاول تحديث الصفحة.': 'Could not load the events file. Refresh the page and try again.',
   '<div class="empty">لم نستطع تحميل كتالوج الفعاليات الآن.<br /><br /></div>': '<div class="empty">The event catalog could not be loaded right now.<br /><br /></div>',
