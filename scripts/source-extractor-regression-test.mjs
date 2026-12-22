@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import './source-error-regression-test.mjs';
+import { madinahChamberIdentityHold } from './madinah-chamber-identity.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +13,7 @@ import {
   extractJazanChamberEvents,
   extractMadinahArchitectureFestival,
   extractMadinahChamberPayload,
+  extractMadinahChamberEvents,
   extractHayyJameelCards,
   extractHayyJameelDetail,
   extractHayyJameelEvents,
@@ -631,6 +633,52 @@ assert.equal(madinahChamberEvents[0].starts_at, '2026-12-01T10:00:00+03:00');
 assert.equal(madinahChamberEvents[0].ends_at, '2026-12-01T12:00:00+03:00');
 assert.match(madinahChamberEvents[0].image_url, /upload\/events\/main\/event-501\.jpg/);
 assert.match(madinahChamberEvents[0].registration_url, /survey\.example\.sa/);
+
+// MCCI detail pages render their own H1 from /api/events/:id independently
+// from their “latest events” list. The stale 516 title occurs in that list,
+// but belongs to 498 and must never pass under 516.
+const mcci516Title = 'لقاء: اللجنة الوطنية لخدمة ضيوف الرحمن التابعة لاتحاد الغرف السعودية مع منتسبي القطاع';
+const mcci498Title = 'ورشة عمل: مكافحة جريمة الرشوة الأجنبية';
+const mcciSource = {
+  id: 'madinah-chamber-events', name: 'Madinah Chamber Events',
+  url: 'https://www.mcci.org.sa/Event/events', owner: 'Madinah Chamber of Commerce'
+};
+const mcciListRow = (eventId, title, eventDate = '2027-02-12T10:00:00') => ({ eventId, title, eventDate });
+const mcciDetail = (eventId, title, other = {}) => ({ succeeded: true, data: { eventId, title, ...other } });
+const mcciFetchLog = [];
+const mcciVerified = await extractMadinahChamberEvents(JSON.stringify({ totalPages: 44, data: [
+  mcciListRow(516, mcci498Title),
+  mcciListRow(498, 'ورشة عمل:&#160; مكافحة جريمة الرشوة الأجنبية '),
+  mcciListRow(518, 'عنوان مرشح'),
+  mcciListRow(519, 'عنوان من القائمة فقط'),
+  mcciListRow(520, 'عنوان متاح في صفحة غير ناجحة'),
+  mcciListRow(521, 'لا نتحقق من حدث قديم', '2026-08-01T10:00:00')
+] }), mcciSource, {
+  includeEnded: false, referenceDate: new Date('2026-12-22T12:00:00Z'),
+  fetchPage: () => { throw new Error('future runs may not load history'); },
+  fetchOwnDetail: async (id) => {
+    mcciFetchLog.push(id);
+    if (id === '516') return mcciDetail(516, mcci516Title, { recent: [{ eventId: 498, title: mcci498Title }] });
+    if (id === '498') return mcciDetail(498, mcci498Title + ' ', { contact: 'private-detail-field-not-copied' });
+    if (id === '518') return mcciDetail(498, 'عنوان مرشح'); // same title but wrong circular.
+    if (id === '519') return { succeeded: true, data: [{eventId:519, title:'عنوان من القائمة فقط'}] };
+    throw new Error('detail temporarily unavailable');
+  }
+});
+assert.deepEqual(mcciFetchLog, ['516', '498', '518', '519', '520']);
+assert.deepEqual(mcciVerified.map(row => [row.madinah_chamber_detail_event_id, row.title]), [['498', mcci498Title]]);
+assert.doesNotMatch(JSON.stringify(mcciVerified), /private-detail-field-not-copied/);
+const mcciVerifiedCandidate = baseCandidate(mcciSource, mcciVerified[0], 'fixture-list.json');
+assert.equal(madinahChamberIdentityHold(mcciVerifiedCandidate), '');
+assert.notEqual(madinahChamberIdentityHold({ ...mcciVerifiedCandidate, evidence_url: 'https://www.mcci.org.sa/Event/eventDetails?circular=516' }), '');
+assert.notEqual(madinahChamberIdentityHold({ ...mcciVerifiedCandidate, title: mcci516Title }), '');
+assert.notEqual(madinahChamberIdentityHold({ ...mcciVerifiedCandidate, verification_method: 'official-public-json-api' }), '');
+const equivalent516 = await extractMadinahChamberEvents(JSON.stringify({ data: [mcciListRow(516, mcci516Title)] }), mcciSource, {
+  includeEnded: false, referenceDate: new Date('2026-12-22T12:00:00Z'), fetchOwnDetail: async () => mcciDetail(516, mcci516Title)
+});
+assert.equal(equivalent516[0]?.title, mcci516Title, 'the correct title for 516 is not globally blacklisted');
+assert.equal(madinahChamberIdentityHold({source_url:'https://example.com/official-event'}), '', 'other collectors stay unaffected');
+console.log('MCCI_DETAIL_IDENTITY_OK mismatch_516=held actual_498=accepted wrong_id=held latest_list=held unavailable=held exact_516=accepted');
 
 const madinahFestivalEvents = extractMadinahArchitectureFestival(`
   <h1>Madinah International Architecture Festival</h1>

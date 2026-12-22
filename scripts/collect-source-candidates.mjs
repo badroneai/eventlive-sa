@@ -16,6 +16,7 @@ import { parseVisitSaudiSummerPdfXml, visitSaudiPdfBufferToXml } from './visit-s
 import { ksaEgressDispatcher } from './ksa-egress.mjs';
 import { looksLikeBotChallenge } from './bot-challenge-detection.mjs';
 import { sourceErrorMessage } from './source-error-utils.mjs';
+import { madinahChamberCircular, madinahChamberProof, MADINAH_DETAIL_VERIFICATION, normalizeMadinahChamberTitle } from './madinah-chamber-identity.mjs';
 
 const sourceRegistryPath = process.env.EVENTLIVE_SOURCE_REGISTRY_FILE
   ? path.join(root, process.env.EVENTLIVE_SOURCE_REGISTRY_FILE)
@@ -2003,6 +2004,10 @@ function baseCandidate(source, item, snapshotPath) {
     ...(Number.isInteger(item.discovery_score) ? { discovery_score: item.discovery_score } : {}),
     ...(item.discovery_notes ? { discovery_notes: item.discovery_notes } : {}),
     ...(item.verification_method ? { verification_method: item.verification_method } : {}),
+    ...(source.id === 'madinah-chamber-events' && item.verification_method === MADINAH_DETAIL_VERIFICATION ? {
+      madinah_chamber_detail_event_id: item.madinah_chamber_detail_event_id,
+      madinah_chamber_detail_title: item.madinah_chamber_detail_title
+    } : {}),
     ...(item.date_precision ? { date_precision: item.date_precision } : {}),
     ...(item.time_precision ? { time_precision: item.time_precision } : {}),
     ...(Array.isArray(item.sessions) && item.sessions.length ? { sessions: item.sessions } : {}),
@@ -4472,10 +4477,10 @@ function extractMadinahChamberPayload(payloadText, source) {
   const seen = new Set();
   const items = [];
   for (const row of rows) {
-    const title = cleanTitle(row?.title || '');
+    const title = normalizeMadinahChamberTitle(row?.title);
     const startsAt = dateTimeFromParts(row?.eventDate, row?.eventDate, '09:00');
     const endsAt = addHoursToSaudiDateTime(startsAt, 2);
-    if (!title || !startsAt || !endsAt || !row?.eventId) continue;
+    if (!title || !startsAt || !endsAt || !/^[1-9][0-9]*$/.test(String(row?.eventId ?? ''))) continue;
     const key = `${row.eventId}|${startsAt}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -4490,6 +4495,7 @@ function extractMadinahChamberPayload(payloadText, source) {
     const url = `https://www.mcci.org.sa/Event/eventDetails?circular=${encodeURIComponent(row.eventId)}`;
     items.push({
       title,
+      preserve_full_title: true,
       url,
       organizer: stripTags(row.organisers || '') || source.owner,
       summary: summary.slice(0, 700) || `فعالية رسمية من غرفة المدينة المنورة.`,
@@ -4516,28 +4522,60 @@ function extractMadinahChamberPayload(payloadText, source) {
   return items;
 }
 
-async function extractMadinahChamberEvents(payloadText, source) {
+// The event page fills its own H1 from /api/events/<circular>. Its other
+// request to /api/events loads “latest events” and must never attest identity.
+async function fetchMadinahChamberOwnDetail(circular, pageUrl) {
+  const response = await collectorFetch(`https://services.mi.org.sa/api/events/${circular}`, {
+    attempts: 1,
+    redirect: 'error',
+    headers: { accept: 'application/json', referer: pageUrl }
+  });
+  if (!response.ok) return null;
+  return response.json();
+}
+
+async function extractMadinahChamberEvents(payloadText, source, options = {}) {
   let firstPayload;
   try { firstPayload = JSON.parse(payloadText); } catch { return []; }
   const rows = Array.isArray(firstPayload?.data) ? [...firstPayload.data] : [];
-  if (!collectEndedEvents) {
-    return extractMadinahChamberPayload(JSON.stringify({ data: rows }), source);
-  }
-  const totalPages = Math.min(60, Math.max(1, Number(firstPayload?.totalPages || 1)));
-  for (let pageNumber = 2; pageNumber <= totalPages; pageNumber += 1) {
-    try {
-      const pageText = await fetchText(`https://services.mi.org.sa/api/events?PageNumber=${pageNumber}&PageSize=100`, {
-        accept: 'application/json',
-        referer: source.url
-      });
-      const pagePayload = JSON.parse(pageText);
-      if (Array.isArray(pagePayload?.data)) rows.push(...pagePayload.data);
-    } catch {
-      // Keep the successfully fetched pages; the next six-hour run will retry the gap.
+  const includeEnded = options.includeEnded ?? collectEndedEvents;
+  const loadPage = options.fetchPage || fetchText;
+  if (includeEnded) {
+    const totalPages = Math.min(60, Math.max(1, Number(firstPayload?.totalPages || 1)));
+    for (let pageNumber = 2; pageNumber <= totalPages; pageNumber += 1) {
+      try {
+        const pageText = await loadPage(`https://services.mi.org.sa/api/events?PageNumber=${pageNumber}&PageSize=100`, {
+          accept: 'application/json',
+          referer: source.url
+        });
+        const pagePayload = JSON.parse(pageText);
+        if (Array.isArray(pagePayload?.data)) rows.push(...pagePayload.data);
+      } catch {
+        // Keep the successfully fetched pages; the next run retries the gap.
+      }
     }
   }
-  if (rows.length) writeAuxiliarySnapshot(source, 'all-events-pages', JSON.stringify({ data: rows }, null, 2), 'json');
-  return extractMadinahChamberPayload(JSON.stringify({ data: rows }), source);
+  const parsed = extractMadinahChamberPayload(JSON.stringify({ data: rows }), source);
+  const { activeItems, endedItems } = partitionSourceItems(parsed, source, { includeEnded, referenceDate: options.referenceDate });
+  const eligible = [...activeItems, ...endedItems];
+  const loadOwn = options.fetchOwnDetail || fetchMadinahChamberOwnDetail;
+  const confirmed = [];
+  // Bound requests to the same per-source window used by the collector.
+  for (let i = 0; i < eligible.length; i += 4) {
+    const batch = await Promise.all(eligible.slice(i, i + 4).map(async (item) => {
+      const circular = madinahChamberCircular(item.url);
+      if (!circular) return null;
+      try {
+        const proof = madinahChamberProof(item.title, circular, await loadOwn(circular, item.url));
+        return proof ? { ...item, ...proof } : null;
+      } catch {
+        // Unavailable, mismatched or ambiguous detail is not a publishable row.
+        return null;
+      }
+    }));
+    confirmed.push(...batch.filter(Boolean));
+  }
+  return confirmed;
 }
 
 function extractMadinahArchitectureFestival(html, source) {

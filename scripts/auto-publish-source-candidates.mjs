@@ -13,8 +13,9 @@ import {
 import { distinctiveTitleTokens, passesImageIdentityGate } from './image-identity-gate.mjs';
 import { isLiveScheduleReady, liveReadySessionCount } from './live-ready-utils.mjs';
 import { reconcileCatalogSessionWindows, reconcileSessionWindow } from './event-session-window.mjs';
+import { madinahChamberIdentityHold } from './madinah-chamber-identity.mjs';
 import { nonEventReason } from './non-event-record.mjs';
-import { legacyPdfPublicHoldReason } from './public-catalog-quality.mjs';
+import { catalogQualityRegistry, legacyPdfPublicHoldReason } from './public-catalog-quality.mjs';
 import { ensureDir, exists, readJson, rel, root, writeJson } from './program-lifecycle-utils.mjs';
 
 const candidatesPath = process.env.EVENTLIVE_SOURCE_CANDIDATES_FILE
@@ -34,7 +35,8 @@ const categoryFallbackAlerts = [];
 const dryRun = ['1', 'true', 'yes'].includes(String(process.env.EVENTLIVE_AUTO_PUBLISH_DRY_RUN || '').toLowerCase());
 const includePartner = !['0', 'false', 'no'].includes(String(process.env.EVENTLIVE_AUTO_PUBLISH_PARTNER || 'true').toLowerCase());
 const officialUnknownCategoryFallback = 'community-occasions';
-
+const quarantinedMcciEventIds = new Set(catalogQualityRegistry.identities
+  .filter((row) => row.action === 'hold' && row.excludeFromPublisherMatching === true).map((row) => row.id));
 function toSlug(value = '') {
   return String(value)
     .trim()
@@ -539,13 +541,13 @@ function duplicateReviewResult(candidate, alert, duplicateReviewAlerts, blocked)
   };
 }
 
-function canonicalizeQueryIdentityEvents(events, candidates) {
+function canonicalizeQueryIdentityEvents(events, candidates, heldIds = []) {
   const queryEvents = events.filter((event) => (
     event.published_by === 'EventLive Auto Publisher'
     && candidateSourceIdentityKey(event).includes('?')
   ));
   const queryIds = new Set(queryEvents.map((event) => event.id));
-  const reservedIds = new Set(events.filter((event) => !queryIds.has(event.id)).map((event) => event.id));
+  const reservedIds = new Set([...heldIds, ...events.filter((event) => !queryIds.has(event.id)).map((event) => event.id)]);
   const idMap = new Map();
   for (const event of queryEvents) {
     const slug = toSlug(event.title || event.id);
@@ -863,7 +865,11 @@ function main() {
   const catalogEnvelope = readJson(catalogPath);
   const rawCandidates = Array.isArray(candidatesEnvelope.candidates) ? candidatesEnvelope.candidates : [];
   const rawCatalogEvents = Array.isArray(catalogEnvelope.events) ? catalogEnvelope.events : [];
-  const reconciledDocuments = reconcileCollapsedMultiEventDocuments(rawCandidates, rawCatalogEvents);
+  // Preserve explicitly withdrawn records verbatim, but never let them receive an
+  // automatic merge, rename, dedupe, or calendar mutation under the old public ID.
+  const quarantinedEvents = rawCatalogEvents.filter((event) => quarantinedMcciEventIds.has(event.id));
+  const reconciledDocuments = reconcileCollapsedMultiEventDocuments(rawCandidates,
+    rawCatalogEvents.filter((event) => !quarantinedMcciEventIds.has(event.id)));
   const candidates = reconciledDocuments.candidates;
   const validCatalogEvents = reconciledDocuments.catalogEvents
     .filter((event) => hasValidPublicDateTimes(event) || !isAutoPublishedEventLiveRow(event))
@@ -873,7 +879,7 @@ function main() {
   const actionDedupedCatalog = dedupeActionSemanticCatalog(semanticDedupedCatalog.events);
   const aliasDedupedCatalog = dedupeBilingualAliasCatalog(actionDedupedCatalog.events);
   const catalogEvents = aliasDedupedCatalog.events;
-  const existingIds = new Set(catalogEvents.map((event) => event.id));
+  const existingIds = new Set([...catalogEvents, ...quarantinedEvents].map((event) => event.id));
   const catalogByMatch = new Map(catalogEvents.map((event) => [candidateMatchKey(event), event]));
   const catalogByLooseMatch = new Map(catalogEvents.map((event) => [candidateLooseMatchKey(event), event]));
   const catalogByDateWindow = new Map(catalogEvents
@@ -898,6 +904,12 @@ function main() {
   const duplicateReviewAlerts = [];
 
   let updatedCandidates = candidates.map((candidate) => {
+    const mcciHold = madinahChamberIdentityHold(quarantinedMcciEventIds.has(candidate.matched_catalog_event_id)
+      ? { ...candidate, source_label: 'Madinah Chamber Events' } : candidate);
+    if (mcciHold) {
+      blocked.push({ candidate_id: candidate.id, title: candidate.title, reason: mcciHold });
+      return candidate;
+    }
     if (
       candidate.review_status === 'approved-for-catalog'
       && candidate.matched_catalog_event_id
@@ -1090,7 +1102,7 @@ function main() {
     };
   });
 
-  const canonicalization = canonicalizeQueryIdentityEvents(catalogEvents, updatedCandidates);
+  const canonicalization = canonicalizeQueryIdentityEvents(catalogEvents, updatedCandidates, quarantinedMcciEventIds);
   updatedCandidates = canonicalization.candidates;
   const canonicalIdMap = new Map(canonicalization.remapped.map((item) => [item.from, item.to]));
   for (const row of [...published, ...linkedExisting]) {
@@ -1146,7 +1158,7 @@ function main() {
   if (!dryRun) {
     writeJson(catalogPath, {
       ...catalogEnvelope,
-      events: catalogEvents.sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime())
+      events: [...catalogEvents, ...quarantinedEvents].sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime())
     });
     writeJson(candidatesPath, {
       ...candidatesEnvelope,

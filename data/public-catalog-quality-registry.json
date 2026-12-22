@@ -18,6 +18,14 @@
   ],
   "identities": [
     {
+      "id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
+      "expectedSource": "https://www.mcci.org.sa/Event/eventDetails?circular=516",
+      "confirmedSource": "https://www.mcci.org.sa/Event/eventDetails?circular=516",
+      "action": "hold",
+      "excludeFromPublisherMatching": true,
+      "rationale": "عنوان الصف لا يطابق عنوان صفحة المصدر. الرابط يشير إلى لقاء آخر؛ لا يُعرض الصف ولا يُعاد تسميته. أي لقاء عام يُراجع بهويته المستقلة."
+    },
+    {
       "id": "event-in-act-act-xii-new-years-eve",
       "expectedSource": "https://nofomo.com/events/in-act-act-xii-new-years-eve",
       "confirmedSource": "https://www.inact.live/events/in-act-riyadh-nye",
