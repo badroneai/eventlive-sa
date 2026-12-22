@@ -1,0 +1,13 @@
+{
+  "name": "domutils",
+  "version": "4.1.2-compat.1",
+  "description": "domutils 4.1.2 (the fixed release) with the helpers cheerio 1.x still imports from domutils 3",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.js", "./package.json": "./package.json" },
+  "license": "BSD-2-Clause",
+  "dependencies": {
+    "domhandler": "5.0.3",
+    "domutils-upstream": "npm:domutils@4.1.2"
+  }
+}
