@@ -171,4 +171,12 @@ for (const category of categoriesEnvelope.categories || []) {
   assertFacetFeedLinks('category', category.slug, path.join(distDir, 'categories', `${category.slug}.html`), `category-${category.slug}`);
 }
 
+// One clock per build: the status call must use buildNowMs, not a later Date.now(),
+// so an event ending between the two reads cannot be kept in the feed yet dropped from it.
+{
+  const generatorSource = fs.readFileSync(path.join(root, 'scripts', 'generate-site.mjs'), 'utf8');
+  assert.match(generatorSource, /const buildNowMs = Date\.parse\(buildAt\);/);
+  assert.match(generatorSource, /event_kind: kind \}, buildNowMs\)\.status;/);
+}
+
 console.log('feeds-regression-test: ok');
