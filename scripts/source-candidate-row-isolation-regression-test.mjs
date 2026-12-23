@@ -54,8 +54,11 @@ try {
   assert.equal(withFirstHeldAt(r.held, [], '2099-01-05')[0].first_held_at, '2099-01-05');
   // a source that failed or was not due keeps its hold and its days; one that answered without the row ends it
   const waiting = [{ ...r.held[0], first_held_at: '2099-01-02' }];
-  assert.equal(withFirstHeldAt([], waiting, '2099-01-05', new Set(['Another Calendar']))[0].first_held_at, '2099-01-02');
-  assert.deepEqual(withFirstHeldAt([], waiting, '2099-01-05', new Set(['Fixture Calendar'])), []);
+  const silent = new Set(['Fixture Calendar']);
+  assert.equal(withFirstHeldAt([], waiting, '2099-01-05', silent)[0].first_held_at, '2099-01-02');
+  assert.deepEqual(withFirstHeldAt([], waiting, '2099-01-05', new Set()), [], 'it answered, or left the registry');
+  const past = { ...waiting[0], candidate: { ...waiting[0].candidate, starts_at: '2020-01-01T00:00:00+03:00', ends_at: '2020-01-02T00:00:00+03:00' } };
+  assert.deepEqual(withFirstHeldAt([], [past], '2099-01-05', silent), [], 'an event that has passed waits for nobody');
   // reviewed rows kept by the merge do not hide a source that lost every row it gave today
   const reviewed = (n) => row(n, { review_status: 'approved-for-catalog', publication_gate: 'catalog-review', source_label: 'Small', matched_catalog_event_id: undefined });
   r = write([...sound(60), reviewed('kept'), ...['b1', 'b2', 'b3'].map((n) => ({ ...unclear(n), source_label: 'Small' }))]);

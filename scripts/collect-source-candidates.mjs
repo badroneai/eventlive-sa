@@ -6714,14 +6714,15 @@ function rowsRefusedAlone(report, rows) {
 }
 
 // The day a row was first held stays with it from run to run, so a hold that lasts can be seen. A source that failed or was
-// not due today says nothing about its rows: their holds stay, and their days go on counting.
-function withFirstHeldAt(held, earlierHolds, now, refreshedSourceLabels = new Set()) {
+// not due today says nothing about its rows: their holds stay, and their days go on counting, until the event has passed or
+// the source leaves the registry.
+function withFirstHeldAt(held, earlierHolds, now, silentSourceLabels = new Set()) {
   const before = (earlierHolds || []).filter((hold) => hold.reason === 'row-refused-by-validator');
   const since = new Map(before.map((hold) => [hold.candidate?.id, hold.first_held_at]));
   const today = new Set(held.map((hold) => hold.candidate?.id));
   return [
     ...held.map((hold) => hold.reason === 'row-refused-by-validator' ? { ...hold, first_held_at: since.get(hold.candidate.id) || now } : hold),
-    ...before.filter((hold) => !today.has(hold.candidate?.id) && !refreshedSourceLabels.has(hold.source_label))
+    ...before.filter((hold) => !today.has(hold.candidate?.id) && silentSourceLabels.has(hold.source_label) && !isPastCandidate(hold.candidate))
   ];
 }
 
@@ -6976,7 +6977,8 @@ async function main() {
       candidates: merged
     }, sourceCandidatesPath, () => {
       const holdsPath = path.join(path.dirname(reportMdPath), 'source-candidate-holds.json');
-      held.splice(0, held.length, ...withFirstHeldAt(held, exists(holdsPath) ? readJson(holdsPath).holds : [], collectedAt, refreshedSourceLabels));
+      held.splice(0, held.length, ...withFirstHeldAt(held, exists(holdsPath) ? readJson(holdsPath).holds : [], collectedAt,
+        new Set(runnableSources.map((source) => source.name).filter((name) => !refreshedSourceLabels.has(name)))));
       writeJson(holdsPath, { collected_at: collectedAt, candidates_held: held.length, holds: held });
     }, held);
     if (collectEndedEvents) {
