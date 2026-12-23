@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeValidatedCandidateEnvelope } from './collect-source-candidates.mjs';
+import { withFirstHeldAt, writeValidatedCandidateEnvelope } from './collect-source-candidates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'data', '.row-isolation-test-candidates.json');
@@ -43,6 +43,13 @@ try {
   r = write([...sound(40), unclear('uqu')]);
   assert.equal(r.saved.find((x) => x.id === 'candidate-fixture-uqu').city, 'Riyadh');
   assert.equal(r.held[0].prior_candidate_id, 'candidate-fixture-uqu');
+  assert.deepEqual([r.held[0].source_rows, r.held[0].source_rows_refused], [41, 1], 'how much of its source was refused is recorded');
+  // renamed and unclear on the same day: recognised by its address
+  r = write([...sound(40), { ...unclear('uqu'), id: 'candidate-fixture-uqu-renamed', title: 'New name' }]);
+  assert.deepEqual([r.held[0].prior_candidate_id, r.saved.length], ['candidate-fixture-uqu', 41]);
+  // the first day of a hold is kept from run to run
+  const [again] = withFirstHeldAt(r.held, [{ ...r.held[0], first_held_at: '2099-01-02' }], '2099-01-05'); assert.equal(again.first_held_at, '2099-01-02');
+  assert.equal(withFirstHeldAt(r.held, [], '2099-01-05')[0].first_held_at, '2099-01-05');
   // a page that states one thing clearly is untouched
   r = write([...sound(40), row('online', { city: 'Online', venue: 'Online', attendance_mode: 'online' })]); assert.equal(r.held.length, 0); assert.equal(r.saved.length, 41);
   // real breakage still refuses the write and leaves the queue as it was
@@ -50,6 +57,7 @@ try {
   for (const [name, batch] of Object.entries({
     'many rows broken at once (an extractor broke)': [...sound(200), ...Array.from({ length: 11 }, (_, i) => unclear(`x${i}`))],
     'more than one row in twenty': [...sound(30), unclear('a'), unclear('b')],
+    'a value that imitates an error line': [...sound(40), { ...unclear('forged'), attendance_mode: "unknown' is outside enum\n- source candidate 3: field 'x" }],
     'duplicate id': [...sound(40), row(1, { source_url: 'https://calendar.example/other' })],
     'a reviewed row is malformed': [...sound(40), { ...unclear('reviewed'), review_status: 'approved-for-catalog', publication_gate: 'catalog-review' }]
   })) {

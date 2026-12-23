@@ -7,6 +7,8 @@ import path from 'node:path';
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eventlive-source-health-gate-'));
 const fixturePath = path.join(tmpDir, 'source-health.json');
 const growthPath = path.join(tmpDir, 'source-growth.json');
+const holdsPath = path.join(tmpDir, 'source-candidate-holds.json');
+const gateScript = path.resolve('scripts/source-health-gate.mjs');
 
 function writeFixture(overrides = {}) {
   const totals = {
@@ -32,12 +34,13 @@ function writeFixture(overrides = {}) {
 }
 
 function runGate(extraEnv = {}) {
-  return execFileSync(process.execPath, ['scripts/source-health-gate.mjs'], {
-    cwd: process.cwd(),
+  return execFileSync(process.execPath, [gateScript], {
+    cwd: tmpDir,
     env: {
       ...process.env,
       EVENTLIVE_SOURCE_HEALTH_FILE: fixturePath,
       EVENTLIVE_SOURCE_GROWTH_REPORT_JSON: growthPath,
+      EVENTLIVE_SOURCE_HOLDS_JSON: holdsPath,
       EVENTLIVE_MIN_ACTIVE_COLLECTORS: '20',
       EVENTLIVE_MIN_SOURCE_COLLECTION_COVERAGE_PCT: '35',
       EVENTLIVE_MIN_PRODUCTIVE_SOURCES: '8',
@@ -91,6 +94,23 @@ assert.throws(() => runGate(), /SOURCE_HEALTH_FAIL/);
 writeFixture();
 fs.writeFileSync(growthPath, `${JSON.stringify({ current: { status: 'critical-persistence-gap', lost_published_output: true, public_delta: 0, published_new: 2 } }, null, 2)}\n`, 'utf8');
 assert.throws(() => runGate(), /published output was not preserved/);
+
+// Held rows: the site has published, so the gate passes; the marker that turns the run red appears only when a person must look.
+fs.writeFileSync(growthPath, `${JSON.stringify({ current: { status: 'healthy', lost_published_output: false } }, null, 2)}\n`, 'utf8');
+const marker = path.join(tmpDir, '.eventlive-cache', 'source-health-nonblocking-finding.txt');
+const hold = (over) => ({ reason: 'row-refused-by-validator', errors: ["missing required field 'city'"], source_label: 'Fixture', source_rows: 40, source_rows_refused: 1,
+  first_held_at: '2099-01-10T06:00:00.000Z', candidate: { id: 'candidate-x' }, ...over });
+const runWithHolds = (holds) => {
+  fs.writeFileSync(holdsPath, JSON.stringify({ collected_at: '2099-01-10T06:00:00.000Z', holds }), 'utf8');
+  assert.match(runGate(), /SOURCE_HEALTH_OK/);
+  return fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8') : '';
+};
+assert.equal(runWithHolds([]), '');
+assert.equal(runWithHolds([hold({})]), '', 'one unclear page among many is not an incident on its first day');
+assert.match(runWithHolds([hold({ source_rows: 3, source_rows_refused: 3 })]), /every row of «Fixture» was refused/);
+assert.equal(runWithHolds([hold({ source_rows: 1, source_rows_refused: 1 })]), '', 'a source of one row is not called broken for one row');
+assert.match(runWithHolds([hold({ first_held_at: '2099-01-07T06:00:00.000Z' })]), /candidate-x is held since 2099-01-07: missing required field/);
+assert.equal(runWithHolds([{ reason: 'duplicate-approval-superseded', candidate: { id: 'old' } }]), '', 'holds of the merge are not this alarm, and yesterday\'s finding is gone');
 
 fs.rmSync(tmpDir, { recursive: true, force: true });
 console.log('TEST_OK source health gate regression checks passed');

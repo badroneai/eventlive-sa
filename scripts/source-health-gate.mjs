@@ -11,11 +11,21 @@ const maxCriticalCollectorErrors = Number(process.env.EVENTLIVE_MAX_CRITICAL_SOU
 const criticalErrorStreak = Math.max(1, Number(process.env.EVENTLIVE_CRITICAL_SOURCE_ERROR_STREAK ?? 2));
 const minCandidatesWritten = Number(process.env.EVENTLIVE_MIN_SOURCE_CANDIDATES_WRITTEN ?? 50);
 const maxProbeBlockedRatio = Number(process.env.EVENTLIVE_MAX_PROBE_BLOCKED_RATIO ?? 0.25);
+const holdsPath = process.env.EVENTLIVE_SOURCE_HOLDS_JSON || 'reports/source-candidate-holds.json';
+const maxHeldDays = Number(process.env.EVENTLIVE_MAX_HELD_DAYS ?? 3);
 const growthPath = process.env.EVENTLIVE_SOURCE_GROWTH_REPORT_JSON || 'reports/source-growth-report.json';
 
 function fail(message) {
   console.error(`SOURCE_HEALTH_FAIL ${message}`);
   process.exit(1);
+}
+
+// The site has published by the time this is read; the workflow's last step turns the run red when this file exists.
+const findingPath = path.join(process.cwd(), '.eventlive-cache', 'source-health-nonblocking-finding.txt');
+fs.rmSync(findingPath, { force: true }); // a finding belongs to this run only
+function recordNonblockingFinding(message) {
+  fs.mkdirSync(path.dirname(findingPath), { recursive: true });
+  fs.appendFileSync(findingPath, `${message}\n`, 'utf8');
 }
 
 if (!fs.existsSync(healthPath)) {
@@ -106,9 +116,7 @@ if (fs.existsSync(growthPath)) {
       // To make every loss blocking again, delete this branch: fail() below is
       // the original behaviour.
       if (current.persistence_severity && current.persistence_severity !== 'total') {
-        const markerDir = path.join(process.cwd(), '.eventlive-cache');
-        fs.mkdirSync(markerDir, { recursive: true });
-        fs.writeFileSync(path.join(markerDir, 'source-health-nonblocking-finding.txt'), `${message}\n`, 'utf8');
+        recordNonblockingFinding(message);
         console.error(`SOURCE_HEALTH_NONBLOCKING_FINDING ${message}`);
         console.error(`::error::SOURCE_HEALTH_NONBLOCKING_FINDING ${message}\n  The sync PUBLISHED anyway and this run is red on purpose: a partial loss is a defect to fix, not a reason to freeze the site (Invariant C). A total loss still blocks.`);
       } else {
@@ -118,6 +126,24 @@ if (fs.existsSync(growthPath)) {
   } catch (error) {
     if (String(error?.message || '').startsWith('published output was not preserved')) throw error;
     fail(`unable to parse ${growthPath}: ${error.message}`);
+  }
+}
+
+// Rows the validator refused are held so that the sound ones publish. That must not hide a broken source: say so, in red,
+// when a source of three rows or more lost all of them, or when a row has been held for days and its old version is ageing.
+if (fs.existsSync(holdsPath)) {
+  const { collected_at: collectedAt, holds = [] } = JSON.parse(fs.readFileSync(holdsPath, 'utf8'));
+  const refused = holds.filter((hold) => hold.reason === 'row-refused-by-validator');
+  const lost = [...new Set(refused.filter((hold) => hold.source_rows >= 3 && hold.source_rows_refused === hold.source_rows).map((hold) => hold.source_label))];
+  const old = refused.filter((hold) => (Date.parse(collectedAt) - Date.parse(hold.first_held_at)) / 86_400_000 >= maxHeldDays);
+  const findings = [
+    ...lost.map((label) => `every row of «${label}» was refused by the validator`),
+    ...old.map((hold) => `${hold.candidate?.id} is held since ${String(hold.first_held_at).slice(0, 10)}: ${(hold.errors || []).join('; ')}`)
+  ];
+  if (findings.length) {
+    const message = `rows held by the validator need a person: ${findings.join(' | ')}`.replace(/\n/g, ' ');
+    recordNonblockingFinding(message);
+    console.error(`::error::SOURCE_HEALTH_NONBLOCKING_FINDING ${message}`);
   }
 }
 
