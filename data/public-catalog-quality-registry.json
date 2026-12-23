@@ -17,6 +17,7 @@
     }
   ],
   "identities": [
+    {"id":"event-عىل-خطى-ابن-بطوطة","expectedSource":"https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta","confirmedSource":"https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta","action":"hold","city":"AlUla","rationale":"Reviewed 2026-12-21: location corrected from the legacy PDF row, but the public page stays held (noindex, both locales) until a separate promotion review."},
     {
       "id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
       "expectedSource": "https://www.mcci.org.sa/Event/eventDetails?circular=516",

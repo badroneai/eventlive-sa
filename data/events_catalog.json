@@ -167014,7 +167014,7 @@
       "attendance_mode": "in-person",
       "language": "en",
       "rich_summary": "جولة الحِجر للأطفال من مركز زوار الحِجر كل جمعة وسبت من 27 نوفمبر 2026 إلى 16 يناير 2027. الإنجليزية 09:00 والعربية 11:00، والمدة 90 دقيقة وفق صفحتي التفاصيل. البالغ 95 ريالًا، الطفل 3–12 عامًا 45 ريالًا، ودون 3 مجانًا. الحجز مسبقًا؛ الجدول المعلن لا يضمن المقاعد.",
-      "duration_label": "2 hours",
+      "duration_label": "90 minutes",
       "richness_score": 8,
       "highlights": [
         "جولة الحِجر للأطفال من مركز زوار الحِجر كل جمعة وسبت من 27 نوفمبر 2026 إلى 16 يناير 2027. الإنجليزية 09:00 والعربية 11:00، والمدة 90 دقيقة وفق صفحتي التفاصيل. البالغ 95 ريالًا، الطفل 3–12 عامًا 45 ريالًا، ودون 3 مجانًا. الحجز مسبقًا؛ الجدول المعلن لا يضمن المقاعد."
@@ -167022,7 +167022,7 @@
       "original_image_url": "https://s7g10.scene7.com/is/image/rcu/Hegra-Childrens-Tour-01-Hero-Desktop-2880x1620?$Responsive$&fit=stretch&fmt=webp&wid=1920",
       "starts_at": "2026-11-27T00:00:00+03:00",
       "ends_at": "2027-01-16T23:59:00+03:00",
-      "updated_at": "2026-12-22T09:23:24.653Z",
+      "updated_at": "2026-12-23T00:00:00.000Z",
       "sessions_count": 32,
       "tracks_count": 2,
       "rooms_count": 1,
@@ -175068,9 +175068,9 @@
       "rich_summary": "Experience a season of culture and celebration, inspired by AlUla’s rich heritage.",
       "richness_score": 8,
       "original_image_url": "https://s7g10.scene7.com/is/image/rcu/shorfat-aljadidah-hero-2880x1620-02?wid=1600&hei=900&fit=constrain&fmt=webp",
-      "starts_at": "2026-12-17T09:00:00+03:00",
-      "ends_at": "2027-01-09T18:00:00+03:00",
-      "updated_at": "2026-12-22T09:23:24.653Z",
+      "starts_at": "2026-12-17T00:00:00+03:00",
+      "ends_at": "2027-01-09T23:59:59+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -175100,7 +175100,7 @@
       "image_discovered_at": "2026-07-10T06:15:36.477Z",
       "image_discovery_method": "meta",
       "highlights": [
-        "الموعد: ١٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ يناير ٢٠٢٧ في ٠٦:٠٠ م",
+        "الموعد: 17 ديسمبر 2026 – 9 يناير 2027؛ أوقات الفقرات في صفحة المهرجان.",
         "المدينة: AlUla",
         "الموقع: AlUla",
         "التصنيف: الترفيه والعائلات",
@@ -175112,7 +175112,7 @@
         "source_url": "https://www.experiencealula.com/en/whats-on/festivals/winter-at-tantora",
         "collected_at": "2026-11-29T11:05:23.621Z",
         "official_description": "Experience Winter At Tantora - AlUla’s flagship festival of music, culture, heritage and gastronomy set across extraordinary desert landscapes.",
-        "duration_text": "١٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ يناير ٢٠٢٧ في ٠٦:٠٠ م",
+        "duration_text": "17 ديسمبر 2026 – 9 يناير 2027؛ أوقات الفقرات في صفحة المهرجان.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -175121,7 +175121,7 @@
         ],
         "features": [
           "الفعالية: Winter at Tantora",
-          "النافذة الزمنية: ١٧ ديسمبر ٢٠٢٦ في ٠٩:٠٠ ص إلى ٩ يناير ٢٠٢٧ في ٠٦:٠٠ م",
+          "النافذة الزمنية: 17 ديسمبر 2026 – 9 يناير 2027؛ أوقات الفقرات في صفحة المهرجان.",
           "المدينة: AlUla",
           "الموقع: AlUla",
           "التصنيف: الترفيه والعائلات",
@@ -175143,7 +175143,7 @@
         }
       },
       "raw_category": "festival",
-      "time_precision": "date-only-defaulted"
+      "time_precision": "date-only"
     },
     {
       "id": "event-the-art-of-writing-a-novel",
@@ -175538,47 +175538,45 @@
     {
       "id": "event-عىل-خطى-ابن-بطوطة",
       "slug": "عىل-خطى-ابن-بطوطة",
-      "title": "عىل خطى ابن بطوطة",
+      "title": "على خطى ابن بطوطة",
       "organizer": "Saudi Tourism Authority",
-      "city": "Jeddah",
-      "venue": "جدة",
-      "venue_address": "جدة",
+      "city": "AlUla",
+      "venue": "مزرعة واحة العلا",
+      "venue_address": "مزرعة واحة العلا",
       "category": "tourism-experiences",
       "raw_category": "tourism experience",
       "summary": "جولة تراثية بصحبة مرشد تتبع رحلة ابن بطوطة، أحد أعظم الرحالة يف العالم، خالل مروره بالعال عبر البلدة القديمة والواحة.",
       "image_url": "/assets/event-images/visit-saudi-summer-2026-p041-top-left.jpg",
-      "image_alt": "عىل خطى ابن بطوطة",
+      "image_alt": "على خطى ابن بطوطة",
       "image_source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "attendance_mode": "in-person",
       "language": "ar",
       "rich_summary": "جولة تراثية بصحبة مرشد تتبع رحلة ابن بطوطة، أحد أعظم الرحالة يف العالم، خالل مروره بالعال عبر البلدة القديمة والواحة.",
       "richness_score": 8,
       "highlights": [
-        "مدرج في تقويم صيف السعودية 2026",
-        "الوجهة: جدة",
-        "الموعد: ١٨ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٦ يناير ٢٠٢٧ في ١١:٥٩ م",
-        "المدينة: Jeddah",
-        "الموقع: جدة",
-        "التصنيف: السياحة والتجارب",
-        "المصدر: Visit Saudi Summer Calendar PDF"
+        "الوجهة: العلا",
+        "الموعد: 18 ديسمبر 2026 – 16 يناير 2027؛ الجمعة والسبت 16:30–18:00.",
+        "المدينة: AlUla",
+        "الموقع: مزرعة واحة العلا",
+        "التصنيف: السياحة والتجارب"
       ],
       "original_image_url": "/assets/event-images/visit-saudi-summer-2026-p041-top-left.jpg",
-      "starts_at": "2026-12-18T00:00:00+03:00",
-      "ends_at": "2027-01-16T23:59:00+03:00",
-      "updated_at": "2026-12-22T09:23:24.653Z",
-      "sessions_count": 0,
+      "starts_at": "2026-12-18T16:30:00+03:00",
+      "ends_at": "2027-01-16T18:00:00+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "sessions_count": 10,
       "tracks_count": 0,
-      "rooms_count": 0,
+      "rooms_count": 1,
       "live_updates_count": 0,
       "approval_status": "published",
       "published_by": "EventLive Auto Publisher",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "evidence_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "source_label": "Experience AlUla",
+      "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta",
       "source_confidence": "approved-source",
-      "live_schedule_ready": false,
+      "live_schedule_ready": true,
       "source_file": "data/raw/source-snapshots/visit-saudi-calendar-pdf-2026-11-24T12-49-30-984Z.xml",
-      "time_precision": "date-only-defaulted",
+      "time_precision": "official-session-times",
       "date_precision": "explicit-range",
       "tags": [
         "tourism",
@@ -175595,12 +175593,12 @@
       "image_discovered_at": "2026-11-24T13:04:20.820Z",
       "image_discovery_method": "catalog-candidate",
       "program_outline": {
-        "provider": "Visit Saudi Summer Calendar PDF",
-        "source_method": "official-page-meta",
-        "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-        "collected_at": "2026-12-21T09:14:15.374Z",
+        "provider": "Experience AlUla",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta",
+        "collected_at": "2026-12-23T03:56:00.000Z",
         "official_description": "جولة تراثية بصحبة مرشد تتبع رحلة ابن بطوطة، أحد أعظم الرحالة يف العالم، خالل مروره بالعال عبر البلدة القديمة والواحة.",
-        "duration_text": "١٨ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٦ يناير ٢٠٢٧ في ١١:٥٩ م",
+        "duration_text": "18 ديسمبر 2026 – 16 يناير 2027؛ الجمعة والسبت 16:30–18:00.",
         "registration_deadline": "",
         "goals": [
           "تقديم تجربة حضور موثقة من مصدرها الرسمي.",
@@ -175608,14 +175606,13 @@
           "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
         ],
         "features": [
-          "الفعالية: عىل خطى ابن بطوطة",
-          "النافذة الزمنية: ١٨ ديسمبر ٢٠٢٦ في ١٢:٠٠ ص إلى ١٦ يناير ٢٠٢٧ في ١١:٥٩ م",
-          "المدينة: Jeddah",
-          "الموقع: جدة",
+          "الفعالية: على خطى ابن بطوطة",
+          "النافذة الزمنية: 18 ديسمبر 2026 – 16 يناير 2027؛ الجمعة والسبت 16:30–18:00.",
+          "المدينة: AlUla",
+          "الموقع: مزرعة واحة العلا",
           "التصنيف: السياحة والتجارب",
           "المنظم: Saudi Tourism Authority",
-          "تتوفر صورة غلاف للبطاقة.",
-          "رابط المصدر: https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+          "تتوفر صورة غلاف للبطاقة."
         ],
         "requirements": [
           "راجع ساعات التشغيل وسياسة الدخول من صفحة المصدر قبل التوجه للموقع.",
@@ -175623,13 +175620,106 @@
         ],
         "faqs": {
           "source_scope": "Official page metadata and approved catalog row",
-          "provider": "Visit Saudi Summer Calendar PDF",
-          "city": "Jeddah",
-          "venue": "جدة",
+          "provider": "Experience AlUla",
+          "city": "AlUla",
+          "venue": "مزرعة واحة العلا",
           "category": "السياحة والتجارب",
-          "live_schedule_status": "Event-level source only; no timed session agenda was extracted."
+          "live_schedule_status": "Official published days and hours."
         }
-      }
+      },
+      "sessions": [
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2026-12-18",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2026-12-18T16:30:00+03:00",
+          "ends_at": "2026-12-18T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2026-12-19",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2026-12-19T16:30:00+03:00",
+          "ends_at": "2026-12-19T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2026-12-25",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2026-12-25T16:30:00+03:00",
+          "ends_at": "2026-12-25T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2026-12-26",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2026-12-26T16:30:00+03:00",
+          "ends_at": "2026-12-26T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2027-01-01",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2027-01-01T16:30:00+03:00",
+          "ends_at": "2027-01-01T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2027-01-02",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2027-01-02T16:30:00+03:00",
+          "ends_at": "2027-01-02T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2027-01-08",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2027-01-08T16:30:00+03:00",
+          "ends_at": "2027-01-08T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2027-01-09",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2027-01-09T16:30:00+03:00",
+          "ends_at": "2027-01-09T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2027-01-15",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2027-01-15T16:30:00+03:00",
+          "ends_at": "2027-01-15T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        },
+        {
+          "id": "event-عىل-خطى-ابن-بطوطة-2027-01-16",
+          "title": "على خطى ابن بطوطة",
+          "starts_at": "2027-01-16T16:30:00+03:00",
+          "ends_at": "2027-01-16T18:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مزرعة واحة العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
+        }
+      ],
+      "url": "https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
     },
     {
       "id": "event-ترايثلون-وادي-عشار",
@@ -181535,8 +181625,8 @@
       "richness_score": 8,
       "original_image_url": "https://s7g10.scene7.com/is/image/rcu/Arts-Festival-01-Desktop-Hero-2880x1620?wid=1600&hei=900&fit=constrain&fmt=webp",
       "starts_at": "2027-01-15T00:00:00+03:00",
-      "ends_at": "2027-02-06T23:59:00+03:00",
-      "updated_at": "2026-12-22T09:23:24.653Z",
+      "ends_at": "2027-02-06T23:59:59+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -181600,7 +181690,7 @@
         }
       },
       "raw_category": "culture and arts",
-      "time_precision": "date-only-defaulted",
+      "time_precision": "date-only",
       "date_precision": "explicit-range"
     },
     {
@@ -181814,8 +181904,8 @@
       "richness_score": 8,
       "original_image_url": "https://s7g10.scene7.com/is/image/rcu/dsc3483t-dekstop-hero-2880x1620?wid=1600&hei=900&fit=constrain&fmt=webp",
       "starts_at": "2027-01-21T00:00:00+03:00",
-      "ends_at": "2027-01-22T23:59:00+03:00",
-      "updated_at": "2026-12-22T09:23:24.653Z",
+      "ends_at": "2027-01-22T23:59:59+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -181881,7 +181971,7 @@
         }
       },
       "raw_category": "sports",
-      "time_precision": "date-only-defaulted",
+      "time_precision": "date-only",
       "parking_info": "Old Town North Parking and Winter Park Parking",
       "age_policy": "100km 18+ | 50km 18+ | 23km 16+ | 10km 13+ | 3km 13+ | 1.6km 5–12",
       "date_precision": "explicit-range",
@@ -182672,8 +182762,8 @@
       "richness_score": 8,
       "original_image_url": "https://www.visitsaudi.com/images/ornament-h-m1-24-8290.original.png",
       "starts_at": "2027-02-05T00:00:00+03:00",
-      "ends_at": "2027-02-06T23:59:00+03:00",
-      "updated_at": "2026-12-22T09:23:24.653Z",
+      "ends_at": "2027-02-06T23:59:59+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
       "sessions_count": 0,
       "tracks_count": 0,
       "rooms_count": 0,
@@ -182686,7 +182776,7 @@
       "source_confidence": "approved-source",
       "live_schedule_ready": false,
       "source_file": "data/raw/source-snapshots/visit-saudi-seasons-2026-11-07T09-10-00-727Z.json",
-      "time_precision": "date-only-defaulted",
+      "time_precision": "date-only",
       "tags": [
         "seasons",
         "tourism",
@@ -182709,7 +182799,8 @@
         "كأس السعودية للفروسية في 5 و6 فبراير 2027 بميدان الملك عبدالعزيز للفروسية في الرياض. لا وقت انتهاء موحد مؤكد للفعالية كاملة.",
         "الموقع: King Abdulaziz Racecourse",
         "المدينة: Riyadh",
-        "المصدر الرسمي: https://jcsa.sa/en/saudi-cup/"
+        "المصدر الرسمي: https://jcsa.sa/en/saudi-cup/",
+        "5 فبراير 2027 يوم الافتتاح، و6 فبراير 2027 ليلة السباق."
       ],
       "program_outline": {
         "provider": "Jockey Club of Saudi Arabia",
@@ -182728,7 +182819,8 @@
           "كأس السعودية للفروسية في 5 و6 فبراير 2027 بميدان الملك عبدالعزيز للفروسية في الرياض. لا وقت انتهاء موحد مؤكد للفعالية كاملة.",
           "الموقع: King Abdulaziz Racecourse",
           "المدينة: Riyadh",
-          "المصدر الرسمي: https://jcsa.sa/en/saudi-cup/"
+          "المصدر الرسمي: https://jcsa.sa/en/saudi-cup/",
+          "5 فبراير 2027 يوم الافتتاح، و6 فبراير 2027 ليلة السباق."
         ],
         "requirements": [
           "راجع المصدر الرسمي عند تحديث تفاصيل الحضور."
@@ -184794,6 +184886,1133 @@
           "live_schedule_status": "No timed sessions published."
         }
       }
+    },
+    {
+      "id": "event-house-of-incense-2026",
+      "slug": "house-of-incense-2026",
+      "title": "بيت البخور",
+      "organizer": "لم يُذكر المنظم في المصدر",
+      "city": "AlUla",
+      "venue": "البلدة القديمة، مسار أبو الحسن",
+      "venue_address": "البلدة القديمة، مسار أبو الحسن، العلا",
+      "category": "culture-arts",
+      "summary": "بيت البخور في مسار أبو الحسن بالبلدة القديمة في العلا من 26 نوفمبر 2026 إلى 30 يناير 2027، كل خميس وجمعة وسبت من 18:30 إلى 22:30. الدخول مجاني بلا حجز.",
+      "description": "بيت البخور في مسار أبو الحسن بالبلدة القديمة في العلا من 26 نوفمبر 2026 إلى 30 يناير 2027، كل خميس وجمعة وسبت من 18:30 إلى 22:30. الدخول مجاني بلا حجز.",
+      "attendance_mode": "in-person",
+      "language": "ar",
+      "starts_at": "2026-11-26T18:30:00+03:00",
+      "ends_at": "2027-01-30T22:30:00+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Experience AlUla",
+      "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense",
+      "evidence_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": true,
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "raw_category": "culture and arts",
+      "sessions_count": 30,
+      "tracks_count": 0,
+      "rooms_count": 1,
+      "live_updates_count": 0,
+      "sessions": [
+        {
+          "id": "event-house-of-incense-2026-2026-11-26",
+          "title": "بيت البخور",
+          "starts_at": "2026-11-26T18:30:00+03:00",
+          "ends_at": "2026-11-26T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-11-27",
+          "title": "بيت البخور",
+          "starts_at": "2026-11-27T18:30:00+03:00",
+          "ends_at": "2026-11-27T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-11-28",
+          "title": "بيت البخور",
+          "starts_at": "2026-11-28T18:30:00+03:00",
+          "ends_at": "2026-11-28T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-03",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-03T18:30:00+03:00",
+          "ends_at": "2026-12-03T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-04",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-04T18:30:00+03:00",
+          "ends_at": "2026-12-04T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-05",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-05T18:30:00+03:00",
+          "ends_at": "2026-12-05T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-10",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-10T18:30:00+03:00",
+          "ends_at": "2026-12-10T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-11",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-11T18:30:00+03:00",
+          "ends_at": "2026-12-11T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-12",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-12T18:30:00+03:00",
+          "ends_at": "2026-12-12T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-17",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-17T18:30:00+03:00",
+          "ends_at": "2026-12-17T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-18",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-18T18:30:00+03:00",
+          "ends_at": "2026-12-18T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-19",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-19T18:30:00+03:00",
+          "ends_at": "2026-12-19T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-24",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-24T18:30:00+03:00",
+          "ends_at": "2026-12-24T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-25",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-25T18:30:00+03:00",
+          "ends_at": "2026-12-25T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-26",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-26T18:30:00+03:00",
+          "ends_at": "2026-12-26T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2026-12-31",
+          "title": "بيت البخور",
+          "starts_at": "2026-12-31T18:30:00+03:00",
+          "ends_at": "2026-12-31T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-01",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-01T18:30:00+03:00",
+          "ends_at": "2027-01-01T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-02",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-02T18:30:00+03:00",
+          "ends_at": "2027-01-02T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-07",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-07T18:30:00+03:00",
+          "ends_at": "2027-01-07T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-08",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-08T18:30:00+03:00",
+          "ends_at": "2027-01-08T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-09",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-09T18:30:00+03:00",
+          "ends_at": "2027-01-09T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-14",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-14T18:30:00+03:00",
+          "ends_at": "2027-01-14T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-15",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-15T18:30:00+03:00",
+          "ends_at": "2027-01-15T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-16",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-16T18:30:00+03:00",
+          "ends_at": "2027-01-16T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-21",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-21T18:30:00+03:00",
+          "ends_at": "2027-01-21T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-22",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-22T18:30:00+03:00",
+          "ends_at": "2027-01-22T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-23",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-23T18:30:00+03:00",
+          "ends_at": "2027-01-23T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-28",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-28T18:30:00+03:00",
+          "ends_at": "2027-01-28T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-29",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-29T18:30:00+03:00",
+          "ends_at": "2027-01-29T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        },
+        {
+          "id": "event-house-of-incense-2026-2027-01-30",
+          "title": "بيت البخور",
+          "starts_at": "2027-01-30T18:30:00+03:00",
+          "ends_at": "2027-01-30T22:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "البلدة القديمة، مسار أبو الحسن",
+          "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+        }
+      ],
+      "price_label": "free",
+      "rich_summary": "بيت البخور في مسار أبو الحسن بالبلدة القديمة في العلا من 26 نوفمبر 2026 إلى 30 يناير 2027، كل خميس وجمعة وسبت من 18:30 إلى 22:30. الدخول مجاني بلا حجز.",
+      "highlights": [
+        "التاريخ: 26 نوفمبر 2026 – 30 يناير 2027؛ الخميس إلى السبت 18:30–22:30.",
+        "الموقع: البلدة القديمة، مسار أبو الحسن، العلا",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "culture",
+        "heritage",
+        "AlUla"
+      ],
+      "audiences": [
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Experience AlUla",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "بيت البخور في مسار أبو الحسن بالبلدة القديمة في العلا من 26 نوفمبر 2026 إلى 30 يناير 2027، كل خميس وجمعة وسبت من 18:30 إلى 22:30. الدخول مجاني بلا حجز.",
+        "duration_text": "26 نوفمبر 2026 – 30 يناير 2027؛ الخميس إلى السبت 18:30–22:30.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 26 نوفمبر 2026 – 30 يناير 2027؛ الخميس إلى السبت 18:30–22:30.",
+          "الموقع: البلدة القديمة، مسار أبو الحسن، العلا",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Official Experience AlUla page (Arabic and English).",
+          "provider": "Experience AlUla",
+          "city": "AlUla",
+          "venue": "البلدة القديمة، مسار أبو الحسن",
+          "category": "culture and arts",
+          "live_schedule_status": "Official published days and hours."
+        }
+      },
+      "url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense"
+    },
+    {
+      "id": "event-riyadh-farmers-market-2026",
+      "slug": "riyadh-farmers-market-2026",
+      "title": "سوق المزارعين",
+      "organizer": "لم يُذكر المنظم في المصدر",
+      "city": "Riyadh",
+      "venue": "بوليفارد سيتي",
+      "venue_address": "بوليفارد سيتي، الرياض",
+      "category": "family-entertainment",
+      "summary": "سوق المزارعين في بوليفارد سيتي بالرياض ضمن موسم الرياض من 16 ديسمبر 2026 إلى 30 يناير 2027، من الأربعاء إلى السبت 09:00–21:00.",
+      "description": "سوق المزارعين في بوليفارد سيتي بالرياض ضمن موسم الرياض من 16 ديسمبر 2026 إلى 30 يناير 2027، من الأربعاء إلى السبت 09:00–21:00.",
+      "attendance_mode": "in-person",
+      "language": "ar",
+      "starts_at": "2026-12-16T09:00:00+03:00",
+      "ends_at": "2027-01-30T21:00:00+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Saudi Press Agency",
+      "source_url": "https://www.spa.gov.sa/en/N2756436",
+      "evidence_url": "https://www.spa.gov.sa/N2756425",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": true,
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "raw_category": "market",
+      "sessions_count": 28,
+      "tracks_count": 0,
+      "rooms_count": 1,
+      "live_updates_count": 0,
+      "sessions": [
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-16",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-16T09:00:00+03:00",
+          "ends_at": "2026-12-16T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-17",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-17T09:00:00+03:00",
+          "ends_at": "2026-12-17T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-18",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-18T09:00:00+03:00",
+          "ends_at": "2026-12-18T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-19",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-19T09:00:00+03:00",
+          "ends_at": "2026-12-19T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-23",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-23T09:00:00+03:00",
+          "ends_at": "2026-12-23T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-24",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-24T09:00:00+03:00",
+          "ends_at": "2026-12-24T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-25",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-25T09:00:00+03:00",
+          "ends_at": "2026-12-25T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-26",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-26T09:00:00+03:00",
+          "ends_at": "2026-12-26T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-30",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-30T09:00:00+03:00",
+          "ends_at": "2026-12-30T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2026-12-31",
+          "title": "سوق المزارعين",
+          "starts_at": "2026-12-31T09:00:00+03:00",
+          "ends_at": "2026-12-31T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-01",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-01T09:00:00+03:00",
+          "ends_at": "2027-01-01T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-02",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-02T09:00:00+03:00",
+          "ends_at": "2027-01-02T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-06",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-06T09:00:00+03:00",
+          "ends_at": "2027-01-06T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-07",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-07T09:00:00+03:00",
+          "ends_at": "2027-01-07T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-08",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-08T09:00:00+03:00",
+          "ends_at": "2027-01-08T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-09",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-09T09:00:00+03:00",
+          "ends_at": "2027-01-09T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-13",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-13T09:00:00+03:00",
+          "ends_at": "2027-01-13T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-14",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-14T09:00:00+03:00",
+          "ends_at": "2027-01-14T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-15",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-15T09:00:00+03:00",
+          "ends_at": "2027-01-15T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-16",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-16T09:00:00+03:00",
+          "ends_at": "2027-01-16T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-20",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-20T09:00:00+03:00",
+          "ends_at": "2027-01-20T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-21",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-21T09:00:00+03:00",
+          "ends_at": "2027-01-21T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-22",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-22T09:00:00+03:00",
+          "ends_at": "2027-01-22T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-23",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-23T09:00:00+03:00",
+          "ends_at": "2027-01-23T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-27",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-27T09:00:00+03:00",
+          "ends_at": "2027-01-27T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-28",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-28T09:00:00+03:00",
+          "ends_at": "2027-01-28T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-29",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-29T09:00:00+03:00",
+          "ends_at": "2027-01-29T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        },
+        {
+          "id": "event-riyadh-farmers-market-2026-2027-01-30",
+          "title": "سوق المزارعين",
+          "starts_at": "2027-01-30T09:00:00+03:00",
+          "ends_at": "2027-01-30T21:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "بوليفارد سيتي",
+          "source_url": "https://www.spa.gov.sa/en/N2756436"
+        }
+      ],
+      "rich_summary": "سوق المزارعين في بوليفارد سيتي بالرياض ضمن موسم الرياض من 16 ديسمبر 2026 إلى 30 يناير 2027، من الأربعاء إلى السبت 09:00–21:00.",
+      "highlights": [
+        "التاريخ: 16 ديسمبر 2026 – 30 يناير 2027؛ الأربعاء إلى السبت 09:00–21:00.",
+        "الموقع: بوليفارد سيتي، الرياض",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "Riyadh",
+        "family",
+        "market"
+      ],
+      "audiences": [
+        "families",
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Saudi Press Agency",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.spa.gov.sa/en/N2756436",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "سوق المزارعين في بوليفارد سيتي بالرياض ضمن موسم الرياض من 16 ديسمبر 2026 إلى 30 يناير 2027، من الأربعاء إلى السبت 09:00–21:00.",
+        "duration_text": "16 ديسمبر 2026 – 30 يناير 2027؛ الأربعاء إلى السبت 09:00–21:00.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 16 ديسمبر 2026 – 30 يناير 2027؛ الأربعاء إلى السبت 09:00–21:00.",
+          "الموقع: بوليفارد سيتي، الرياض",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Saudi Press Agency report (Arabic and English).",
+          "provider": "Saudi Press Agency",
+          "city": "Riyadh",
+          "venue": "بوليفارد سيتي",
+          "category": "market",
+          "live_schedule_status": "Official published days and hours."
+        }
+      },
+      "url": "https://www.spa.gov.sa/en/N2756436"
+    },
+    {
+      "id": "event-lemon-blossom-in-the-oasis-2027",
+      "slug": "lemon-blossom-in-the-oasis-2027",
+      "title": "زهر الليمون في الواحة",
+      "organizer": "لم يُذكر المنظم في المصدر",
+      "city": "AlUla",
+      "venue": "واحة العلا",
+      "venue_address": "واحة العلا، العلا",
+      "category": "tourism-experiences",
+      "summary": "زهر الليمون في الواحة: تجربة في واحة العلا من 18 ديسمبر 2026 إلى 13 فبراير 2027، من 190 ريالًا للفرد. لم تُنشر الساعات.",
+      "description": "زهر الليمون في الواحة: تجربة في واحة العلا من 18 ديسمبر 2026 إلى 13 فبراير 2027، من 190 ريالًا للفرد. لم تُنشر الساعات.",
+      "attendance_mode": "in-person",
+      "language": "ar",
+      "starts_at": "2026-12-18T00:00:00+03:00",
+      "ends_at": "2027-02-13T23:59:59+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Experience AlUla",
+      "source_url": "https://www.experiencealula.com/en/whats-on/lemon-blossom-in-the-oasis",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/lemon-blossom-in-the-oasis",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": false,
+      "time_precision": "date-only",
+      "date_precision": "explicit-range",
+      "raw_category": "tourism experience",
+      "sessions_count": 0,
+      "tracks_count": 0,
+      "rooms_count": 0,
+      "live_updates_count": 0,
+      "price_label": "من 190 ريالًا للفرد",
+      "rich_summary": "زهر الليمون في الواحة: تجربة في واحة العلا من 18 ديسمبر 2026 إلى 13 فبراير 2027، من 190 ريالًا للفرد. لم تُنشر الساعات.",
+      "highlights": [
+        "التاريخ: 18 ديسمبر 2026 – 13 فبراير 2027؛ الساعات غير منشورة.",
+        "الموقع: واحة العلا، العلا",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "culture",
+        "AlUla",
+        "destination"
+      ],
+      "audiences": [
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Experience AlUla",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.experiencealula.com/en/whats-on/lemon-blossom-in-the-oasis",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "زهر الليمون في الواحة: تجربة في واحة العلا من 18 ديسمبر 2026 إلى 13 فبراير 2027، من 190 ريالًا للفرد. لم تُنشر الساعات.",
+        "duration_text": "18 ديسمبر 2026 – 13 فبراير 2027؛ الساعات غير منشورة.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 18 ديسمبر 2026 – 13 فبراير 2027؛ الساعات غير منشورة.",
+          "الموقع: واحة العلا، العلا",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Official Experience AlUla page (Arabic and English).",
+          "provider": "Experience AlUla",
+          "city": "AlUla",
+          "venue": "واحة العلا",
+          "category": "tourism experience",
+          "live_schedule_status": "No timed sessions published."
+        }
+      }
+    },
+    {
+      "id": "event-kadim-al-sahir-concert-alula-2027",
+      "slug": "kadim-al-sahir-concert-alula-2027",
+      "title": "حفل الفنان كاظم الساهر",
+      "organizer": "لم يُذكر المنظم في المصدر",
+      "city": "AlUla",
+      "venue": "ثنايا العلا",
+      "venue_address": "ثنايا العلا، العلا",
+      "category": "culture-arts",
+      "summary": "حفل الفنان كاظم الساهر في ثنايا العلا، أمسية واحدة يوم 15 يناير 2027 من 19:30 حتى 01:00. التذاكر 400 و600 و800 ريال بحجز مسبق، والعمر 12 سنة فأكثر.",
+      "description": "حفل الفنان كاظم الساهر في ثنايا العلا، أمسية واحدة يوم 15 يناير 2027 من 19:30 حتى 01:00. التذاكر 400 و600 و800 ريال بحجز مسبق، والعمر 12 سنة فأكثر.",
+      "attendance_mode": "in-person",
+      "language": "ar",
+      "starts_at": "2027-01-15T19:30:00+03:00",
+      "ends_at": "2027-01-16T01:00:00+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Experience AlUla",
+      "source_url": "https://www.experiencealula.com/en/whats-on/kadim-al-sahir-concert-in-alula-2027",
+      "evidence_url": "https://www.experiencealula.com/en/whats-on/kadim-al-sahir-concert-in-alula-2027",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": true,
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "raw_category": "concert",
+      "sessions_count": 1,
+      "tracks_count": 0,
+      "rooms_count": 1,
+      "live_updates_count": 0,
+      "sessions": [
+        {
+          "id": "event-kadim-al-sahir-concert-alula-2027-2027-01-15",
+          "title": "حفل الفنان كاظم الساهر",
+          "starts_at": "2027-01-15T19:30:00+03:00",
+          "ends_at": "2027-01-16T01:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "ثنايا العلا",
+          "source_url": "https://www.experiencealula.com/en/whats-on/kadim-al-sahir-concert-in-alula-2027"
+        }
+      ],
+      "price_label": "400 / 600 / 800 ريال",
+      "age_policy": "12+",
+      "rich_summary": "حفل الفنان كاظم الساهر في ثنايا العلا، أمسية واحدة يوم 15 يناير 2027 من 19:30 حتى 01:00. التذاكر 400 و600 و800 ريال بحجز مسبق، والعمر 12 سنة فأكثر.",
+      "highlights": [
+        "التاريخ: 15 يناير 2027، 19:30 حتى 01:00.",
+        "الموقع: ثنايا العلا، العلا",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "music",
+        "AlUla",
+        "concert"
+      ],
+      "audiences": [
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Experience AlUla",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.experiencealula.com/en/whats-on/kadim-al-sahir-concert-in-alula-2027",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "حفل الفنان كاظم الساهر في ثنايا العلا، أمسية واحدة يوم 15 يناير 2027 من 19:30 حتى 01:00. التذاكر 400 و600 و800 ريال بحجز مسبق، والعمر 12 سنة فأكثر.",
+        "duration_text": "15 يناير 2027، 19:30 حتى 01:00.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 15 يناير 2027، 19:30 حتى 01:00.",
+          "الموقع: ثنايا العلا، العلا",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "الحجز مسبق، والعمر 12 سنة فأكثر."
+        ],
+        "faqs": {
+          "source_scope": "Official Experience AlUla page (Arabic and English).",
+          "provider": "Experience AlUla",
+          "city": "AlUla",
+          "venue": "ثنايا العلا",
+          "category": "concert",
+          "live_schedule_status": "Official published days and hours."
+        }
+      },
+      "url": "https://www.experiencealula.com/en/whats-on/kadim-al-sahir-concert-in-alula-2027"
+    },
+    {
+      "id": "event-foodex-saudi-riyadh-15",
+      "slug": "foodex-saudi-riyadh-15",
+      "title": "فوديكس السعودية الرياض، النسخة الخامسة عشرة",
+      "organizer": "سنيدي إكسبو",
+      "city": "Riyadh",
+      "venue": "مركز ذي أرينا الرياض للمعارض والفعاليات",
+      "venue_address": "مركز ذي أرينا الرياض للمعارض والفعاليات، الرياض",
+      "category": "exhibitions-conferences",
+      "summary": "فوديكس السعودية الرياض، النسخة الخامسة عشرة، في مركز ذي أرينا الرياض للمعارض والفعاليات من 26 إلى 28 يناير 2027، من 16:00 إلى 23:00 يوميًا.",
+      "description": "فوديكس السعودية الرياض، النسخة الخامسة عشرة، في مركز ذي أرينا الرياض للمعارض والفعاليات من 26 إلى 28 يناير 2027، من 16:00 إلى 23:00 يوميًا.",
+      "attendance_mode": "in-person",
+      "language": "ar",
+      "starts_at": "2027-01-26T16:00:00+03:00",
+      "ends_at": "2027-01-28T23:00:00+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Foodex Saudi",
+      "source_url": "https://www.foodexsaudiexpo.com/en",
+      "evidence_url": "https://www.foodexsaudiexpo.com/ar",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": true,
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "raw_category": "exhibition",
+      "sessions_count": 3,
+      "tracks_count": 0,
+      "rooms_count": 1,
+      "live_updates_count": 0,
+      "sessions": [
+        {
+          "id": "event-foodex-saudi-riyadh-15-2027-01-26",
+          "title": "فوديكس السعودية",
+          "starts_at": "2027-01-26T16:00:00+03:00",
+          "ends_at": "2027-01-26T23:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مركز ذي أرينا الرياض للمعارض والفعاليات",
+          "source_url": "https://www.foodexsaudiexpo.com/en"
+        },
+        {
+          "id": "event-foodex-saudi-riyadh-15-2027-01-27",
+          "title": "فوديكس السعودية",
+          "starts_at": "2027-01-27T16:00:00+03:00",
+          "ends_at": "2027-01-27T23:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مركز ذي أرينا الرياض للمعارض والفعاليات",
+          "source_url": "https://www.foodexsaudiexpo.com/en"
+        },
+        {
+          "id": "event-foodex-saudi-riyadh-15-2027-01-28",
+          "title": "فوديكس السعودية",
+          "starts_at": "2027-01-28T16:00:00+03:00",
+          "ends_at": "2027-01-28T23:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "مركز ذي أرينا الرياض للمعارض والفعاليات",
+          "source_url": "https://www.foodexsaudiexpo.com/en"
+        }
+      ],
+      "rich_summary": "فوديكس السعودية الرياض، النسخة الخامسة عشرة، في مركز ذي أرينا الرياض للمعارض والفعاليات من 26 إلى 28 يناير 2027، من 16:00 إلى 23:00 يوميًا.",
+      "highlights": [
+        "التاريخ: 26–28 يناير 2027؛ 16:00–23:00 يوميًا.",
+        "الموقع: مركز ذي أرينا الرياض للمعارض والفعاليات، الرياض",
+        "المنظم: سنيدي إكسبو",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "exhibition",
+        "food",
+        "Riyadh"
+      ],
+      "audiences": [
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Foodex Saudi",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.foodexsaudiexpo.com/en",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "فوديكس السعودية الرياض، النسخة الخامسة عشرة، في مركز ذي أرينا الرياض للمعارض والفعاليات من 26 إلى 28 يناير 2027، من 16:00 إلى 23:00 يوميًا.",
+        "duration_text": "26–28 يناير 2027؛ 16:00–23:00 يوميًا.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 26–28 يناير 2027؛ 16:00–23:00 يوميًا.",
+          "الموقع: مركز ذي أرينا الرياض للمعارض والفعاليات، الرياض",
+          "المنظم: سنيدي إكسبو",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Organizer site (Arabic and English).",
+          "provider": "Foodex Saudi",
+          "city": "Riyadh",
+          "venue": "مركز ذي أرينا الرياض للمعارض والفعاليات",
+          "category": "exhibition",
+          "live_schedule_status": "Official published days and hours."
+        }
+      },
+      "url": "https://www.foodexsaudiexpo.com/en"
+    },
+    {
+      "id": "event-saudi-arabian-grand-prix-2027",
+      "slug": "saudi-arabian-grand-prix-2027",
+      "title": "FORMULA 1 STC SAUDI ARABIAN GRAND PRIX 2027",
+      "organizer": "لم يُذكر المنظم في المصدر",
+      "city": "Jeddah",
+      "venue": "Jeddah Corniche Circuit",
+      "venue_address": "Jeddah Corniche Circuit",
+      "category": "sports-outdoors",
+      "summary": "تقام فعالية FORMULA 1 STC SAUDI ARABIAN GRAND PRIX 2027 على حلبة كورنيش جدة من 19 إلى 21 مارس 2027. التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00 بالتوقيت المحلي حسب إعلان فورمولا 1.",
+      "description": "تقام فعالية FORMULA 1 STC SAUDI ARABIAN GRAND PRIX 2027 على حلبة كورنيش جدة من 19 إلى 21 مارس 2027. التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00 بالتوقيت المحلي حسب إعلان فورمولا 1.",
+      "attendance_mode": "in-person",
+      "language": "en",
+      "starts_at": "2027-03-19T00:00:00+03:00",
+      "ends_at": "2027-03-21T23:59:59+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Formula 1",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "evidence_url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G.1rQfmyNMmlfKoSXqRXuP6G",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": false,
+      "time_precision": "date-only",
+      "date_precision": "explicit-range",
+      "raw_category": "sports",
+      "sessions_count": 0,
+      "tracks_count": 0,
+      "rooms_count": 0,
+      "live_updates_count": 0,
+      "rich_summary": "تقام فعالية FORMULA 1 STC SAUDI ARABIAN GRAND PRIX 2027 على حلبة كورنيش جدة من 19 إلى 21 مارس 2027. التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00 بالتوقيت المحلي حسب إعلان فورمولا 1.",
+      "highlights": [
+        "التاريخ: 19–21 مارس 2027؛ التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00.",
+        "الموقع: Jeddah Corniche Circuit",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "sports",
+        "Jeddah",
+        "motorsport"
+      ],
+      "audiences": [
+        "sports"
+      ],
+      "program_outline": {
+        "provider": "Formula 1",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "تقام فعالية FORMULA 1 STC SAUDI ARABIAN GRAND PRIX 2027 على حلبة كورنيش جدة من 19 إلى 21 مارس 2027. التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00 بالتوقيت المحلي حسب إعلان فورمولا 1.",
+        "duration_text": "19–21 مارس 2027؛ التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 19–21 مارس 2027؛ التأهيلي 20 مارس 20:00 والسباق 21 مارس 21:00.",
+          "الموقع: Jeddah Corniche Circuit",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Formula 1 race page for days; Formula 1 start-time announcement for local times.",
+          "provider": "Formula 1",
+          "city": "Jeddah",
+          "venue": "Jeddah Corniche Circuit",
+          "category": "sports",
+          "live_schedule_status": "No timed sessions published."
+        }
+      }
+    },
+    {
+      "id": "event-cityscape-west-ksa-2027",
+      "slug": "cityscape-west-ksa-2027",
+      "title": "Cityscape West KSA",
+      "organizer": "Tahaluf",
+      "city": "Jeddah",
+      "venue": "Jeddah Superdome",
+      "venue_address": "Jeddah Superdome",
+      "category": "exhibitions-conferences",
+      "summary": "معرض Cityscape West KSA في Jeddah Superdome من 29 إلى 31 مارس 2027، من 12:00 إلى 22:00 يوميًا.",
+      "description": "معرض Cityscape West KSA في Jeddah Superdome من 29 إلى 31 مارس 2027، من 12:00 إلى 22:00 يوميًا.",
+      "attendance_mode": "in-person",
+      "language": "en",
+      "starts_at": "2027-03-29T12:00:00+03:00",
+      "ends_at": "2027-03-31T22:00:00+03:00",
+      "updated_at": "2026-12-23T00:00:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-23",
+      "source_label": "Cityscape West KSA",
+      "source_url": "https://cityscapewestksa.com/",
+      "evidence_url": "https://cityscapewestksa.com/",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": true,
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "raw_category": "exhibition",
+      "sessions_count": 3,
+      "tracks_count": 0,
+      "rooms_count": 1,
+      "live_updates_count": 0,
+      "sessions": [
+        {
+          "id": "event-cityscape-west-ksa-2027-2027-03-29",
+          "title": "Cityscape West KSA",
+          "starts_at": "2027-03-29T12:00:00+03:00",
+          "ends_at": "2027-03-29T22:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "Jeddah Superdome",
+          "source_url": "https://cityscapewestksa.com/"
+        },
+        {
+          "id": "event-cityscape-west-ksa-2027-2027-03-30",
+          "title": "Cityscape West KSA",
+          "starts_at": "2027-03-30T12:00:00+03:00",
+          "ends_at": "2027-03-30T22:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "Jeddah Superdome",
+          "source_url": "https://cityscapewestksa.com/"
+        },
+        {
+          "id": "event-cityscape-west-ksa-2027-2027-03-31",
+          "title": "Cityscape West KSA",
+          "starts_at": "2027-03-31T12:00:00+03:00",
+          "ends_at": "2027-03-31T22:00:00+03:00",
+          "session_type": "official-program-session",
+          "room": "Jeddah Superdome",
+          "source_url": "https://cityscapewestksa.com/"
+        }
+      ],
+      "rich_summary": "معرض Cityscape West KSA في Jeddah Superdome من 29 إلى 31 مارس 2027، من 12:00 إلى 22:00 يوميًا.",
+      "highlights": [
+        "التاريخ: 29–31 مارس 2027؛ 12:00–22:00 يوميًا.",
+        "الموقع: Jeddah Superdome",
+        "المنظم: Tahaluf",
+        "الحضور: في الموقع"
+      ],
+      "tags": [
+        "exhibition",
+        "real-estate",
+        "Jeddah"
+      ],
+      "audiences": [
+        "general"
+      ],
+      "program_outline": {
+        "provider": "Cityscape West KSA",
+        "source_method": "primary-source-date-and-venue-review",
+        "source_url": "https://cityscapewestksa.com/",
+        "collected_at": "2026-12-23T03:56:00.000Z",
+        "official_description": "معرض Cityscape West KSA في Jeddah Superdome من 29 إلى 31 مارس 2027، من 12:00 إلى 22:00 يوميًا.",
+        "duration_text": "29–31 مارس 2027؛ 12:00–22:00 يوميًا.",
+        "registration_deadline": "",
+        "goals": [
+          "توضيح الموعد والمدينة والموقع قبل قرار الحضور.",
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 29–31 مارس 2027؛ 12:00–22:00 يوميًا.",
+          "الموقع: Jeddah Superdome",
+          "المنظم: Tahaluf",
+          "الحضور: في الموقع"
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Official event site.",
+          "provider": "Cityscape West KSA",
+          "city": "Jeddah",
+          "venue": "Jeddah Superdome",
+          "category": "exhibition",
+          "live_schedule_status": "Official published days and hours."
+        }
+      },
+      "url": "https://cityscapewestksa.com/"
     }
   ]
 }
