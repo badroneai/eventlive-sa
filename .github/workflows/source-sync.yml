@@ -193,6 +193,7 @@ jobs:
           npm run test:source-limit-policy
           npm run test:source-future-only
           npm run test:source-candidate-approval-merge
+          npm run test:source-candidate-row-isolation
           npm run test:source-cadence
           npm run test:source-selection-contract
           npm run test:incremental-build
@@ -564,9 +565,9 @@ jobs:
             exit 1
           fi
           if [ -f .eventlive-cache/source-health-nonblocking-finding.txt ]; then
-            echo "::error::SYNC_RUN_RED_SITE_ALREADY_PUBLISHED the site DID publish this run — it is red because the source-health gate found a PARTIAL loss of published output. See SOURCE_HEALTH_NONBLOCKING_FINDING above for the named records. A total loss would have blocked the publish; a partial one is a defect to fix, not a reason to freeze the site (Invariant C)."
+            echo "::error::SYNC_RUN_RED_SITE_ALREADY_PUBLISHED the site DID publish this run — it is red because the source-health gate found a PARTIAL loss of published output, or rows held by the validator that need a person. See SOURCE_HEALTH_NONBLOCKING_FINDING above for the named records. A total loss would have blocked the publish; a partial one is a defect to fix, not a reason to freeze the site (Invariant C)."
             {
-              echo "## ⚠️ PARTIAL PUBLISHED-OUTPUT LOSS (site still published)"
+              echo "## ⚠️ PARTIAL PUBLISHED-OUTPUT LOSS OR HELD ROWS (site still published)"
               cat .eventlive-cache/source-health-nonblocking-finding.txt
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1

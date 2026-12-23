@@ -6693,23 +6693,79 @@ function snapshotExtensionFor(source) {
   return /\/api\/|api\.|\.json(?:$|\?)/i.test(target) ? 'json' : 'html';
 }
 
+// One malformed row must not stop the site from updating (run 461, 2026-12-23: a source page that states both «remote» and
+// «in person» gave a row without a city, and 249 sound rows waited with it). Rows the validator names one by one are held
+// with its reasons, and the earlier clean version of the same row stays if there is one. Everything else still refuses the
+// write: an error outside a single row, a duplicate id, a reviewed row, or more than a handful of rows. A hold is never quiet:
+// source-health-gate.mjs fails the run AFTER it published when a source lost all its rows or a row stays held for days.
+const MAX_ISOLATED_ROWS = 10;
+function rowsRefusedAlone(report, rows) {
+  const errors = (String(report).split('## Errors')[1] || '').split('\n## ')[0].split('\n').filter((line) => line.startsWith('- '));
+  // A value with a line break could imitate an error line: the lines read must be exactly the errors the validator counted.
+  if (errors.length !== Number(String(report).match(/^- Total errors: (\d+)$/m)?.[1])) return new Map();
+  const refused = new Map();
+  for (const line of errors) {
+    const match = line.match(/^- source candidate (\d+): (.+)$/);
+    const row = match && rows[Number(match[1]) - 1];
+    if (!row || /duplicate id/.test(match[2]) || row.review_status === 'approved-for-catalog') return new Map();
+    refused.set(row, [...(refused.get(row) || []), match[2]]);
+  }
+  return refused.size <= Math.min(MAX_ISOLATED_ROWS, Math.max(1, Math.floor(rows.length * 0.05))) ? refused : new Map();
+}
+
+// The day a row was first held stays with it from run to run, so a hold that lasts can be seen. A source that failed or was
+// not due today says nothing about its rows: their holds stay, and their days go on counting, until the event has passed or
+// the source leaves the registry.
+function withFirstHeldAt(held, earlierHolds, now, silentSourceLabels = new Set()) {
+  const before = (earlierHolds || []).filter((hold) => hold.reason === 'row-refused-by-validator');
+  const since = new Map(before.map((hold) => [hold.candidate?.id, hold.first_held_at]));
+  const today = new Set(held.map((hold) => hold.candidate?.id));
+  return [
+    ...held.map((hold) => hold.reason === 'row-refused-by-validator' ? { ...hold, first_held_at: since.get(hold.candidate.id) || now } : hold),
+    ...before.filter((hold) => !today.has(hold.candidate?.id) && silentSourceLabels.has(hold.source_label) && !isPastCandidate(hold.candidate))
+  ];
+}
+
 // Run the existing schema and candidate gates on a staged file before either queue is replaced.
-function writeValidatedCandidateEnvelope(envelope, target, beforeReplace = () => {}) {
+function writeValidatedCandidateEnvelope(envelope, target, beforeReplace = () => {}, held = []) {
   // Stage on the target filesystem so a validated file can replace the queue atomically.
   ensureDir(path.dirname(target));
   const scratch = fs.mkdtempSync(path.join(path.dirname(target), '.candidate-validation-'));
   try {
     const staged = path.join(scratch, 'source_candidates.json');
-    writeJson(staged, envelope);
-    const check = spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-data.mjs')], {
-      cwd: root,
-      encoding: 'utf8',
-      env: {
-        ...process.env,
-        EVENTLIVE_SOURCE_CANDIDATES_FILE: path.relative(root, staged),
-        EVENTLIVE_VALIDATION_REPORT_FILE: path.relative(root, path.join(scratch, 'validation.md'))
+    const validate = () => {
+      writeJson(staged, envelope);
+      return spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-data.mjs')], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          EVENTLIVE_SOURCE_CANDIDATES_FILE: path.relative(root, staged),
+          EVENTLIVE_VALIDATION_REPORT_FILE: path.relative(root, path.join(scratch, 'validation.md'))
+        }
+      });
+    };
+    let check = validate();
+    const refused = !check.error && check.status !== 0 ? rowsRefusedAlone(check.stdout, envelope.candidates) : new Map();
+    if (refused.size) {
+      const all = [...envelope.candidates];
+      // By id only: an address can carry several events, so matching on it could bring back a different or a past one.
+      const earlier = new Map((exists(target) ? readJson(target).candidates || [] : []).map((row) => [row.id, row]));
+      // In place: the caller counts and reports this same array.
+      envelope.candidates.splice(0, envelope.candidates.length, ...envelope.candidates.flatMap((row) => !refused.has(row) ? [row]
+        : earlier.has(row.id) ? [earlier.get(row.id)] : []));
+      check = validate();
+      if (!check.error && check.status === 0) {
+        for (const [row, reasons] of refused) {
+          // Reviewed rows are kept by the merge whatever the source gives today, so they say nothing about it.
+          const sourceRows = all.filter((other) => other.source_label === row.source_label && other.review_status !== 'approved-for-catalog');
+          held.push({ reason: 'row-refused-by-validator', errors: reasons, ...(earlier.has(row.id) ? { prior_candidate_id: row.id } : {}),
+            source_label: row.source_label || '', source_rows: sourceRows.length, source_rows_refused: sourceRows.filter((other) => refused.has(other)).length,
+            candidate: { ...row, review_status: 'evidence-captured', publication_gate: 'source-evidence' } });
+          console.log(`::warning::Row held, the rest continues: ${row.id} (${reasons.join('; ')})`.replace(/\n/g, ' '));
+        }
       }
-    });
+    }
     if (check.error) throw check.error;
     if (check.status !== 0) {
       throw new Error(`candidate write refused by validator: ${(check.stdout || check.stderr || 'validator did not complete').trim()}`);
@@ -6747,6 +6803,11 @@ function writeReport(summary) {
     '| Source | Status | Duration | Active | Ended | Past skipped | New | Refreshed | Missing latest | Snapshot | Note |',
     '|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|',
     ...summary.sources.map((source) => `| ${source.id} | ${source.status} | ${Math.round((source.duration_ms || 0) / 1000)}s | ${source.extracted} | ${source.ended_extracted ?? 0} | ${source.past_rows_skipped ?? 0} | ${source.new_candidates ?? 0} | ${source.refreshed_candidates ?? 0} | ${source.missing_from_latest_run ?? 0} | ${source.snapshot_path || '-'} | ${source.note || ''} |`),
+    '',
+    '## Rows Held By The Validator',
+    '',
+    ...((summary.candidate_holds || []).filter((hold) => hold.reason === 'row-refused-by-validator')
+      .map((hold) => `- ${hold.candidate.id} | since ${hold.first_held_at} | ${hold.source_rows_refused} of ${hold.source_rows} rows of ${hold.source_label} | ${hold.errors.join('; ')}`.replace(/\n/g, ' '))),
     '',
     '## Deferred By Adaptive Cadence',
     '',
@@ -6914,11 +6975,12 @@ async function main() {
       generated_for: existingEnvelope.generated_for || 'EventLive source intake foundation',
       notes: 'Pre-publication queue for discovered Saudi event leads. Candidates must be reviewed before they are copied into data/events_catalog.json.',
       candidates: merged
-    }, sourceCandidatesPath, () => writeJson(path.join(path.dirname(reportMdPath), 'source-candidate-holds.json'), {
-      collected_at: collectedAt,
-      candidates_held: held.length,
-      holds: held
-    }));
+    }, sourceCandidatesPath, () => {
+      const holdsPath = path.join(path.dirname(reportMdPath), 'source-candidate-holds.json');
+      held.splice(0, held.length, ...withFirstHeldAt(held, exists(holdsPath) ? readJson(holdsPath).holds : [], collectedAt,
+        new Set(runnableSources.map((source) => source.name).filter((name) => !refreshedSourceLabels.has(name)))));
+      writeJson(holdsPath, { collected_at: collectedAt, candidates_held: held.length, holds: held });
+    }, held);
     if (collectEndedEvents) {
       const { archived_events, archive_status, archive_reason, archive_value, ...endedEnvelope } = existingEndedEventsEnvelope;
       writeJson(sourceEndedEventsPath, {
@@ -6983,6 +7045,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
 export {
   writeValidatedCandidateEnvelope,
+  withFirstHeldAt,
   fetchHtml,
   freshBrowserProbeHtml,
   browserProbeEvidenceTimestamp,
