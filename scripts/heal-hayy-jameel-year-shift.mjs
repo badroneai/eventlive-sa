@@ -26,10 +26,6 @@ const pool = JSON.parse(fs.readFileSync(candidatesPath, 'utf8'));
 const source = { id: 'hayy-jameel-events', name: "Hayy Jameel What's On", url: 'https://hayyjameel.org/whats-on/', owner: 'Art Jameel / Hayy Jameel' };
 const healedAt = new Date().toISOString();
 
-function slugYear(url = '') {
-  const match = String(url).match(/(?:^|[^\d])(20\d{2})(?!\d)/);
-  return match ? match[1] : null;
-}
 function normalizeUrl(url = '') {
   return String(url || '').trim().replace(/\/+$/, '').toLowerCase();
 }
