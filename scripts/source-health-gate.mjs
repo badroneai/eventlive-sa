@@ -135,7 +135,7 @@ if (fs.existsSync(holdsPath)) {
   const { collected_at: collectedAt, holds = [] } = JSON.parse(fs.readFileSync(holdsPath, 'utf8'));
   const refused = holds.filter((hold) => hold.reason === 'row-refused-by-validator');
   const lost = [...new Set(refused.filter((hold) => hold.source_rows >= 3 && hold.source_rows_refused === hold.source_rows).map((hold) => hold.source_label))];
-  const old = refused.filter((hold) => (Date.parse(collectedAt) - Date.parse(hold.first_held_at)) / 86_400_000 >= maxHeldDays);
+  const old = refused.filter((hold) => (Date.parse(collectedAt) - Date.parse(hold.first_held_at)) / 86_400_000 >= maxHeldDays - 0.5); // the daily run does not start at the same minute
   const findings = [
     ...lost.map((label) => `every row of «${label}» was refused by the validator`),
     ...old.map((hold) => `${hold.candidate?.id} is held since ${String(hold.first_held_at).slice(0, 10)}: ${(hold.errors || []).join('; ')}`)

@@ -44,12 +44,22 @@ try {
   assert.equal(r.saved.find((x) => x.id === 'candidate-fixture-uqu').city, 'Riyadh');
   assert.equal(r.held[0].prior_candidate_id, 'candidate-fixture-uqu');
   assert.deepEqual([r.held[0].source_rows, r.held[0].source_rows_refused], [41, 1], 'how much of its source was refused is recorded');
-  // renamed and unclear on the same day: recognised by its address
-  r = write([...sound(40), { ...unclear('uqu'), id: 'candidate-fixture-uqu-renamed', title: 'New name' }]);
-  assert.deepEqual([r.held[0].prior_candidate_id, r.saved.length], ['candidate-fixture-uqu', 41]);
+  // a different broken event on an address that carries several: nothing old comes back in its name
+  r = write([...sound(40), row('old', { source_url: 'https://calendar.example/all' })]);
+  r = write([...sound(40), { ...unclear('n1'), source_url: 'https://calendar.example/all' }, { ...unclear('n2'), source_url: 'https://calendar.example/all' }]);
+  assert.equal(r.error, undefined); assert.deepEqual([r.saved.length, r.held.length], [40, 2]);
+  assert.ok(!r.saved.some((x) => x.id === 'candidate-fixture-old') && !r.held.some((h) => h.prior_candidate_id));
   // the first day of a hold is kept from run to run
   const [again] = withFirstHeldAt(r.held, [{ ...r.held[0], first_held_at: '2099-01-02' }], '2099-01-05'); assert.equal(again.first_held_at, '2099-01-02');
   assert.equal(withFirstHeldAt(r.held, [], '2099-01-05')[0].first_held_at, '2099-01-05');
+  // a source that failed or was not due keeps its hold and its days; one that answered without the row ends it
+  const waiting = [{ ...r.held[0], first_held_at: '2099-01-02' }];
+  assert.equal(withFirstHeldAt([], waiting, '2099-01-05', new Set(['Another Calendar']))[0].first_held_at, '2099-01-02');
+  assert.deepEqual(withFirstHeldAt([], waiting, '2099-01-05', new Set(['Fixture Calendar'])), []);
+  // reviewed rows kept by the merge do not hide a source that lost every row it gave today
+  const reviewed = (n) => row(n, { review_status: 'approved-for-catalog', publication_gate: 'catalog-review', source_label: 'Small', matched_catalog_event_id: undefined });
+  r = write([...sound(60), reviewed('kept'), ...['b1', 'b2', 'b3'].map((n) => ({ ...unclear(n), source_label: 'Small' }))]);
+  assert.deepEqual([r.held[0].source_rows, r.held[0].source_rows_refused], [3, 3]);
   // a page that states one thing clearly is untouched
   r = write([...sound(40), row('online', { city: 'Online', venue: 'Online', attendance_mode: 'online' })]); assert.equal(r.held.length, 0); assert.equal(r.saved.length, 41);
   // real breakage still refuses the write and leaves the queue as it was

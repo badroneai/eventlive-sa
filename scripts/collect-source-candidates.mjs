@@ -6713,10 +6713,16 @@ function rowsRefusedAlone(report, rows) {
   return refused.size <= Math.min(MAX_ISOLATED_ROWS, Math.max(1, Math.floor(rows.length * 0.05))) ? refused : new Map();
 }
 
-// The day a row was first held stays with it from run to run, so a hold that lasts can be seen.
-function withFirstHeldAt(held, earlierHolds, now) {
-  const since = new Map((earlierHolds || []).filter((hold) => hold.reason === 'row-refused-by-validator').map((hold) => [hold.candidate?.id, hold.first_held_at]));
-  return held.map((hold) => hold.reason === 'row-refused-by-validator' ? { ...hold, first_held_at: since.get(hold.candidate.id) || now } : hold);
+// The day a row was first held stays with it from run to run, so a hold that lasts can be seen. A source that failed or was
+// not due today says nothing about its rows: their holds stay, and their days go on counting.
+function withFirstHeldAt(held, earlierHolds, now, refreshedSourceLabels = new Set()) {
+  const before = (earlierHolds || []).filter((hold) => hold.reason === 'row-refused-by-validator');
+  const since = new Map(before.map((hold) => [hold.candidate?.id, hold.first_held_at]));
+  const today = new Set(held.map((hold) => hold.candidate?.id));
+  return [
+    ...held.map((hold) => hold.reason === 'row-refused-by-validator' ? { ...hold, first_held_at: since.get(hold.candidate.id) || now } : hold),
+    ...before.filter((hold) => !today.has(hold.candidate?.id) && !refreshedSourceLabels.has(hold.source_label))
+  ];
 }
 
 // Run the existing schema and candidate gates on a staged file before either queue is replaced.
@@ -6741,21 +6747,18 @@ function writeValidatedCandidateEnvelope(envelope, target, beforeReplace = () =>
     let check = validate();
     const refused = !check.error && check.status !== 0 ? rowsRefusedAlone(check.stdout, envelope.candidates) : new Map();
     if (refused.size) {
-      const queue = exists(target) ? readJson(target).candidates || [] : [];
       const all = [...envelope.candidates];
-      // The same row by id; a page that was renamed as well is recognised by its address when that names one row only.
-      const earlier = new Map([...refused.keys()].map((row) => {
-        const sameUrl = queue.filter((prior) => prior.source_url === row.source_url);
-        return [row.id, queue.find((prior) => prior.id === row.id) || (sameUrl.length === 1 && !all.some((other) => other.id === sameUrl[0].id) ? sameUrl[0] : null)];
-      }).filter(([, prior]) => prior));
+      // By id only: an address can carry several events, so matching on it could bring back a different or a past one.
+      const earlier = new Map((exists(target) ? readJson(target).candidates || [] : []).map((row) => [row.id, row]));
       // In place: the caller counts and reports this same array.
       envelope.candidates.splice(0, envelope.candidates.length, ...envelope.candidates.flatMap((row) => !refused.has(row) ? [row]
         : earlier.has(row.id) ? [earlier.get(row.id)] : []));
       check = validate();
       if (!check.error && check.status === 0) {
         for (const [row, reasons] of refused) {
-          const sourceRows = all.filter((other) => other.source_label === row.source_label);
-          held.push({ reason: 'row-refused-by-validator', errors: reasons, ...(earlier.has(row.id) ? { prior_candidate_id: earlier.get(row.id).id } : {}),
+          // Reviewed rows are kept by the merge whatever the source gives today, so they say nothing about it.
+          const sourceRows = all.filter((other) => other.source_label === row.source_label && other.review_status !== 'approved-for-catalog');
+          held.push({ reason: 'row-refused-by-validator', errors: reasons, ...(earlier.has(row.id) ? { prior_candidate_id: row.id } : {}),
             source_label: row.source_label || '', source_rows: sourceRows.length, source_rows_refused: sourceRows.filter((other) => refused.has(other)).length,
             candidate: { ...row, review_status: 'evidence-captured', publication_gate: 'source-evidence' } });
           console.log(`::warning::Row held, the rest continues: ${row.id} (${reasons.join('; ')})`.replace(/\n/g, ' '));
@@ -6973,7 +6976,7 @@ async function main() {
       candidates: merged
     }, sourceCandidatesPath, () => {
       const holdsPath = path.join(path.dirname(reportMdPath), 'source-candidate-holds.json');
-      held.splice(0, held.length, ...withFirstHeldAt(held, exists(holdsPath) ? readJson(holdsPath).holds : [], collectedAt));
+      held.splice(0, held.length, ...withFirstHeldAt(held, exists(holdsPath) ? readJson(holdsPath).holds : [], collectedAt, refreshedSourceLabels));
       writeJson(holdsPath, { collected_at: collectedAt, candidates_held: held.length, holds: held });
     }, held);
     if (collectEndedEvents) {
