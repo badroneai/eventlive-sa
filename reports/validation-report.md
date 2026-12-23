@@ -6,8 +6,8 @@
 - Program title: ملتقى التحول الرقمي في القطاع الحكومي 2026
 - Organizer: مؤسسة سميرة محمد السلمان للاتصالات وتقنية المعلومات
 - Total sessions: 5
-- Catalog events: 727
-- Source candidates total: 606
+- Catalog events: 1426
+- Source candidates total: 254
 - Source registry total: 88
 - Total errors: 0
 - Total warnings: 0

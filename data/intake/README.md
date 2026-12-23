@@ -42,17 +42,12 @@ Use this folder for manual concierge operations.
 - `current-program.json`
   - Active working candidate for the team. This file is operational, not a demo artifact.
 
-## Q1 2027 official evidence and place reconciliation (review only)
+## Q1 2027 official evidence and place reconciliation (applied 2026-12-23)
 
-Run from repository root with Node 24:
-
-    node scripts/q1-official-intake-review.mjs
-    node --test scripts/q1-official-intake-review.test.mjs
-
-The preview is a local, read-only entry point: it binds each correction to the
-current catalog ID, city, source, and date range. It does not emit candidate
-records usable by auto-publish and has no apply mode. Review the official
-evidence URL for each row before making any production data change.
+The review is history: `q1-2027-official-review.json` keeps the evidence of each row. After a second reading of the
+official pages on 23 December, seven of its nine candidates and its six corrections were applied to the catalog. Two
+candidates stay out: Jeddah Construct (its own site states two dates and two venues) and the Ithra farmers' market (no
+dates). The one-time review script was removed with this step: it could only say «possible overlap» afterwards.
 
 - 28 evidence rows: nine bounded event candidates, six programme/venue records
   (not attendance sessions), twelve holds, and one exact existing-record
@@ -64,8 +59,7 @@ evidence URL for each row before making any production data change.
   entities, four holds. Related IDs do not assert duplicate identity. One
   proposal corrects Hima's UNESCO link on its exact existing identifier.
 - A date-only range describes its calendar, not midnight, opening hours, a
-  timed appointment, or an observed-at instant. No addition or publication is
-  performed; the difference in public starts is zero in this package.
+  timed appointment, or an observed-at instant.
 - For the two confirmed next editions, the previous catalog ID is a relation,
   not an update to the old record. Cityscape Global is a postponement of the
   same edition, not a third record.
