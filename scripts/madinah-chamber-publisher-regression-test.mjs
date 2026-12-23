@@ -3,15 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-// All writes are to throwaway fixtures. The real source and catalog are read only.
+// All reads are from a frozen fixture and all writes go to throwaway files.
 const dir = fs.mkdtempSync(path.join(process.cwd(), '.mcci-publisher-test-'));
 try {
   const badId = 'event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية';
   const source = 'https://www.mcci.org.sa/Event/eventDetails?circular=516';
-  const archived = JSON.parse(fs.readFileSync('data/events_catalog.json')).events.find(row => row.id === badId);
-  const persisted = JSON.parse(fs.readFileSync('data/source_candidates.json')).candidates
-    .find(row => row.matched_catalog_event_id === badId && row.source_url === source);
-  assert.ok(archived && persisted && persisted.review_status === 'approved-for-catalog');
+  // A frozen copy: the live rows leave the data once the event has passed, and that must not stop the daily update.
+  const { archived, persisted } = JSON.parse(fs.readFileSync(new URL('./fixtures/madinah-chamber-516.json', import.meta.url)));
+  assert.ok(archived?.id === badId && persisted?.source_url === source && persisted.review_status === 'approved-for-catalog');
   const start = '2040-12-23T13:00:00+03:00';
   const end = '2040-12-23T14:00:00+03:00';
   const freshTitleOnly = {
