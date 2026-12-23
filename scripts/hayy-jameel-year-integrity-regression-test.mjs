@@ -8,12 +8,18 @@
 //      page whose day list lives in the body ("July 1, 2, 3 … 2026"), an archive page whose
 //      side-nav lists "2 February 2024, 6:00pm" screenings, and a side-nav-only page whose only
 //      "date-like" text is the heading "July 2026" (must yield NO date, never a guessed one).
-//   2. data — no Hayy row in data/events_catalog.json whose source_url slug states a year that
-//      contradicts both starts_at and ends_at. (Ithra slugs are evergreen and are NOT checked.)
+//   2. data — no Hayy row in data/events_catalog.json whose source_url slug states a month and
+//      year ("july-2026") that contradicts both starts_at and ends_at. Any other year in a slug
+//      may be part of the title ("1940-2000", "Vision 2030"): a disagreement there is reported
+//      as advisory debt and never blocks. (Ithra slugs are evergreen and are NOT checked.)
 // Class: blocking-structural. Wired into ci:site-gates and the source-sync Regression checks step.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { editionYear, monthStatedYears } from './edition-year-utils.mjs';
 import { extractHayyJameelListingFromDetail } from './collect-source-candidates.mjs';
 
 const root = process.cwd();
@@ -70,25 +76,87 @@ const nav = (inner) => `<nav class="uk-background-default side-nav uk-hidden@m">
   assert.equal(listing.ends_at.slice(0, 10), '2022-12-31', 'the year-less dates that follow inherit it — never a guessed future year');
 }
 
+// Rows whose slug states a month and year that neither end of the window carries.
+function slugYearViolations(rows, label) {
+  const violations = [];
+  for (const row of rows) {
+    if (row.source_label !== source.name) continue;
+    const years = monthStatedYears(row.source_url);
+    if (!years.length) continue;
+    const window = [row.starts_at, row.ends_at].map((value) => Number(String(value).slice(0, 4)));
+    if (!years.some((year) => window.includes(year))) violations.push(`${label} ${row.id} slug=${years[0]} starts_at=${String(row.starts_at).slice(0, 10)}`);
+  }
+  return violations;
+}
+
+// 2a. a year that belongs to the title never blocks; a shifted month-year window still does.
+{
+  const row = (slug, starts, ends = starts) => ({
+    id: slug, source_label: source.name, source_url: `https://hayyjameel.org/whats-on/${slug}/`,
+    starts_at: `${starts}T09:00:00+03:00`, ends_at: `${ends}T18:00:00+03:00`
+  });
+  const fine = [
+    row('open-call-art-jameel-research-grant-mapping-the-arts-in-ksa-1940-2000', '2026-12-22', '2027-01-30'),
+    row('design-for-vision-2030', '2026-05-01'),
+    row('crafts-of-jeddah-since-1932', '2026-05-01'),
+    row('mapping-the-arts-1940-2000', '2026-05-01'),
+    row('open-studio', '2026-05-01'),
+    row('%D8%B1%D8%A4%D9%8A%D8%A9-2030', '2026-05-01'),
+    row('hayy-cinema-july-2026', '2026-07-01')
+  ];
+  assert.deepEqual(slugYearViolations(fine, 'fixture'), [], 'a year inside a title is not the event year');
+  for (const slug of ['hayy-cinema-july-2026', 'march-april2026-at-hayy-cinema', 'january2026-at-hayycinema', '%D9%8A%D9%88%D9%84%D9%8A%D9%88-2026']) {
+    assert.equal(slugYearViolations([row(slug, '2027-07-20')], 'fixture').length, 1, `a shifted window must still fail: ${slug}`);
+  }
+  assert.equal(editionYear('https://hayyjameel.org/whats-on/mapping-the-arts-in-ksa-1940-2000/', { maxYear: 2027 }), null);
+  assert.equal(editionYear('https://hayyjameel.org/whats-on/design-for-vision-2030/', { maxYear: 2031 }), null);
+  assert.equal(editionYear('https://hayyjameel.org/whats-on/kef-hayyak-2025-screenings/', { maxYear: 2027 }), 2025);
+
+  // the writer completes a year-less date from the edition year, never from a year in the title
+  const listing = extractHayyJameelListingFromDetail(`<html><body>${nav('<h1>Mapping the Arts (1940-2000)</h1><p>Talk: 5 March, 7pm</p>')}</body></html>`, 'https://hayyjameel.org/whats-on/mapping-the-arts-1940-2000/', source);
+  assert.notEqual(listing?.starts_at.slice(0, 4), '2000', 'the title range must not date the event');
+
+  // the healer repairs a shifted row and leaves a title-year row alone
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hayy-heal-'));
+  const good = row('mapping-the-arts-1940-2000', '2025-03-05');
+  const shifted = row('hayy-cinema-july-2025', '2027-07-20');
+  const pages = {
+    [good.source_url]: nav('<h1>Mapping the Arts (1940-2000)</h1><p>5 March, 2025</p>'),
+    [shifted.source_url]: nav('<h1>Hayy Cinema | July 2025</h1><p>July 1, 2, 3 2025</p>')
+  };
+  const files = { catalog: path.join(dir, 'catalog.json'), pool: path.join(dir, 'pool.json'), stub: path.join(dir, 'stub.mjs') };
+  fs.writeFileSync(files.catalog, JSON.stringify({ events: [good, shifted] }));
+  fs.writeFileSync(files.pool, JSON.stringify({ candidates: [] }));
+  fs.writeFileSync(files.stub, `const pages = ${JSON.stringify(pages)};\nglobalThis.fetch = async (url) => ({ ok: true, text: async () => pages[url] });\n`);
+  const run = spawnSync(process.execPath, ['--import', pathToFileURL(files.stub).href, path.join(root, 'scripts', 'heal-hayy-jameel-year-shift.mjs')], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, EVENTLIVE_EVENTS_CATALOG_FILE: path.relative(root, files.catalog), EVENTLIVE_SOURCE_CANDIDATES_FILE: path.relative(root, files.pool) }
+  });
+  assert.equal(run.status, 0, run.stderr);
+  const healed = JSON.parse(fs.readFileSync(files.catalog, 'utf8')).events;
+  fs.rmSync(dir, { recursive: true, force: true });
+  assert.equal(healed[0].starts_at, good.starts_at, 'the healer must not move a correct row');
+  assert.equal(healed[1].starts_at.slice(0, 10), '2025-07-01', 'the healer must still fix a shifted row');
+  assert.deepEqual(slugYearViolations(healed, 'healed'), []);
+}
+
 // 2. data — the catalog AND the candidate pool. The pool is a second store of the same dates:
 //    auto-publish re-applies a matched candidate's window to its catalog row on every sync, and
 //    a source that is not re-collected that run keeps its old candidates. Healing only the catalog
 //    let the 2027 windows come straight back on the next sync (run 35425674234, 2026-09-19).
 {
-  const slugYearViolations = (rows, label) => {
-    const violations = [];
-    for (const row of rows) {
-      if (row.source_label !== source.name) continue;
-      const match = String(row.source_url || '').match(/(?:^|[^\d])(20\d{2})(?!\d)/);
-      if (!match) continue;
-      const year = match[1];
-      if (String(row.starts_at).slice(0, 4) !== year && String(row.ends_at).slice(0, 4) !== year) violations.push(`${label} ${row.id} slug=${year} starts_at=${String(row.starts_at).slice(0, 10)}`);
-    }
-    return violations;
-  };
   const events = JSON.parse(fs.readFileSync(path.join(root, 'data', 'events_catalog.json'), 'utf8')).events || [];
   const candidates = JSON.parse(fs.readFileSync(path.join(root, 'data', 'source_candidates.json'), 'utf8')).candidates || [];
   const violations = [...slugYearViolations(events, 'catalog'), ...slugYearViolations(candidates, 'candidate')];
   assert.equal(violations.length, 0, `Hayy rows whose slug year contradicts their window (run node scripts/heal-hayy-jameel-year-shift.mjs):\n${violations.join('\n')}`);
+  // A bare year that disagrees may be title text (third-party wording): report, never block.
+  for (const row of [...events, ...candidates]) {
+    if (row.source_label !== source.name || monthStatedYears(row.source_url).length) continue;
+    const year = editionYear(row.source_url);
+    if (year && ![row.starts_at, row.ends_at].some((value) => String(value).startsWith(String(year)))) {
+      console.log(`HAYY_YEAR_ADVISORY_DEBT (non-blocking) ${row.id} slug=${year} starts_at=${String(row.starts_at).slice(0, 10)}`);
+    }
+  }
   console.log(`HAYY_YEAR_INTEGRITY_OK hayy_rows=${events.filter((event) => event.source_label === source.name).length} hayy_candidates=${candidates.filter((row) => row.source_label === source.name).length}`);
 }

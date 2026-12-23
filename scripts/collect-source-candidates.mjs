@@ -16,6 +16,7 @@ import { parseVisitSaudiSummerPdfXml, visitSaudiPdfBufferToXml } from './visit-s
 import { ksaEgressDispatcher } from './ksa-egress.mjs';
 import { looksLikeBotChallenge } from './bot-challenge-detection.mjs';
 import { sourceErrorMessage } from './source-error-utils.mjs';
+import { editionYear } from './edition-year-utils.mjs';
 import { madinahChamberCircular, madinahChamberProof, MADINAH_DETAIL_VERIFICATION, normalizeMadinahChamberTitle } from './madinah-chamber-identity.mjs';
 
 const sourceRegistryPath = process.env.EVENTLIVE_SOURCE_REGISTRY_FILE
@@ -2914,7 +2915,7 @@ function extractExperienceAlulaDetailHtml(html = '', url = '') {
   const title = metaContent(html, 'og:title') || stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
   if (!title) return null;
   const info = experienceAlulaInfoPairs(html);
-  const titleYear = Number(title.match(/\b(20\d{2})\b/)?.[1] || now.getFullYear());
+  const titleYear = yearFromTitle(title);
   const dateTexts = [
     ...[...html.matchAll(/<h3[^>]*class="[^"]*sub-title[^"]*"[^>]*>([\s\S]*?)<\/h3>/gi)].map((match) => stripTags(match[1])),
     ...[...info.entries()].filter(([label]) => /schedule/i.test(label)).map(([, value]) => value)
@@ -3701,7 +3702,7 @@ function extractMiskEventsFromFragment(fragment, source) {
 }
 
 function yearFromTitle(title, fallback = now.getFullYear()) {
-  return Number(String(title || '').match(/\b(20\d{2})\b/)?.[1]) || fallback;
+  return editionYear(title, { maxYear: now.getFullYear() + 2 }) || fallback;
 }
 
 function extractDiscoverAseerExperienceCards(html, source, season) {
@@ -4834,7 +4835,8 @@ function extractHayyJameelDateRangeFromMonthDayMatrix(text = '', fallbackYear = 
 
 function extractHayyJameelDateTextFromDetail(detailHtml = '', detailUrl = '') {
   // A year in the page's own slug (…/hayy-cinema-july-2026/) is the page's statement of its year.
-  const urlYear = Number((String(detailUrl || '').match(/(?:^|[^\d])(20\d{2})(?!\d)/) || [])[1]) || null;
+  // Not every year in a slug is the page's year: see edition-year-utils.mjs.
+  const urlYear = editionYear(detailUrl, { maxYear: now.getUTCFullYear() + 1 });
   const detailSection = extractHayyJameelSideNav(detailHtml);
   const detailsSource = stripTags(detailSection || detailHtml)
     .replace(/\s+/g, ' ')
