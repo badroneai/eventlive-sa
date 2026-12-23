@@ -6693,23 +6693,59 @@ function snapshotExtensionFor(source) {
   return /\/api\/|api\.|\.json(?:$|\?)/i.test(target) ? 'json' : 'html';
 }
 
+// One malformed row must not stop the site from updating (run 461, 2026-12-23: a source page that states both «remote» and
+// «in person» gave a row without a city, and 249 sound rows waited with it). Rows the validator names one by one are held
+// with its reasons, and the earlier clean version of the same row stays if there is one. Everything else still refuses the
+// write: an error outside a single row, a duplicate id, a reviewed row, or more than a handful of rows, which means a source
+// or an extractor broke and a person must look.
+const MAX_ISOLATED_ROWS = 10;
+function rowsRefusedAlone(report, rows) {
+  const errors = (String(report).split('## Errors')[1] || '').split('\n## ')[0].split('\n').filter((line) => line.startsWith('- '));
+  const refused = new Map();
+  for (const line of errors) {
+    const match = line.match(/^- source candidate (\d+): (.+)$/);
+    const row = match && rows[Number(match[1]) - 1];
+    if (!row || /duplicate id/.test(match[2]) || row.review_status === 'approved-for-catalog') return new Map();
+    refused.set(row, [...(refused.get(row) || []), match[2]]);
+  }
+  return refused.size <= Math.min(MAX_ISOLATED_ROWS, Math.max(1, Math.floor(rows.length * 0.05))) ? refused : new Map();
+}
+
 // Run the existing schema and candidate gates on a staged file before either queue is replaced.
-function writeValidatedCandidateEnvelope(envelope, target, beforeReplace = () => {}) {
+function writeValidatedCandidateEnvelope(envelope, target, beforeReplace = () => {}, held = []) {
   // Stage on the target filesystem so a validated file can replace the queue atomically.
   ensureDir(path.dirname(target));
   const scratch = fs.mkdtempSync(path.join(path.dirname(target), '.candidate-validation-'));
   try {
     const staged = path.join(scratch, 'source_candidates.json');
-    writeJson(staged, envelope);
-    const check = spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-data.mjs')], {
-      cwd: root,
-      encoding: 'utf8',
-      env: {
-        ...process.env,
-        EVENTLIVE_SOURCE_CANDIDATES_FILE: path.relative(root, staged),
-        EVENTLIVE_VALIDATION_REPORT_FILE: path.relative(root, path.join(scratch, 'validation.md'))
+    const validate = () => {
+      writeJson(staged, envelope);
+      return spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-data.mjs')], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          EVENTLIVE_SOURCE_CANDIDATES_FILE: path.relative(root, staged),
+          EVENTLIVE_VALIDATION_REPORT_FILE: path.relative(root, path.join(scratch, 'validation.md'))
+        }
+      });
+    };
+    let check = validate();
+    const refused = !check.error && check.status !== 0 ? rowsRefusedAlone(check.stdout, envelope.candidates) : new Map();
+    if (refused.size) {
+      const earlier = new Map((exists(target) ? readJson(target).candidates || [] : []).map((row) => [row.id, row]));
+      // In place: the caller counts and reports this same array.
+      envelope.candidates.splice(0, envelope.candidates.length, ...envelope.candidates.flatMap((row) => !refused.has(row) ? [row]
+        : earlier.has(row.id) ? [earlier.get(row.id)] : []));
+      check = validate();
+      if (!check.error && check.status === 0) {
+        for (const [row, reasons] of refused) {
+          held.push({ reason: 'row-refused-by-validator', errors: reasons, ...(earlier.has(row.id) ? { prior_candidate_id: row.id } : {}),
+            candidate: { ...row, review_status: 'evidence-captured', publication_gate: 'source-evidence' } });
+          console.log(`- Row held, the rest continues: ${row.id} (${reasons.join('; ')})`);
+        }
       }
-    });
+    }
     if (check.error) throw check.error;
     if (check.status !== 0) {
       throw new Error(`candidate write refused by validator: ${(check.stdout || check.stderr || 'validator did not complete').trim()}`);
@@ -6918,7 +6954,7 @@ async function main() {
       collected_at: collectedAt,
       candidates_held: held.length,
       holds: held
-    }));
+    }), held);
     if (collectEndedEvents) {
       const { archived_events, archive_status, archive_reason, archive_value, ...endedEnvelope } = existingEndedEventsEnvelope;
       writeJson(sourceEndedEventsPath, {

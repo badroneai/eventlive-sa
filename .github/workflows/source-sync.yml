@@ -193,6 +193,7 @@ jobs:
           npm run test:source-limit-policy
           npm run test:source-future-only
           npm run test:source-candidate-approval-merge
+          npm run test:source-candidate-row-isolation
           npm run test:source-cadence
           npm run test:source-selection-contract
           npm run test:incremental-build
