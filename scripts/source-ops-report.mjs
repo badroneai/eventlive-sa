@@ -268,6 +268,7 @@ function writePublicSourceHealth(report, promotionReport, collectionReport) {
     registry_collection_coverage_pct: report.sources.registry_collection_coverage_pct,
     scheduled_runnable_coverage_pct: report.sources.scheduled_runnable_coverage_pct,
     productive: sources.filter((source) => source.status === 'productive').length,
+    productive_deferred: sources.filter((source) => source.status === 'cadence-deferred' && source.historical_status === 'productive').length,
     open_idle: sources.filter((source) => source.status === 'zero-yield').length,
     collector_errors: sources.filter((source) => source.status === 'collector-error').length,
     probe_blocked: 0,
