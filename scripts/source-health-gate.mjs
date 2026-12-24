@@ -44,7 +44,8 @@ const sources = Array.isArray(health.sources) ? health.sources : [];
 const activeCollectors = Number(totals.active_collectors || 0);
 const coveragePct = Number(totals.collection_coverage_pct || 0);
 const productive = Number(totals.productive || 0);
-// Healthy sources the cadence skipped this run, by their last attempt. Skipped is not unproductive.
+// Healthy sources the cadence skipped this run, by their last attempt. Skipped is not unproductive,
+// but they never carry the floor alone: at least half of it must come from sources attempted in this run.
 const productiveDeferred = Number(totals.productive_deferred || 0);
 const collectorErrors = Number(totals.collector_errors || 0);
 const candidatesWritten = Number(totals.candidates_written || 0);
@@ -65,7 +66,7 @@ if (activeCollectors < minActiveCollectors) {
 if (coveragePct < minCollectionCoveragePct) {
   fail(`collection_coverage_pct=${coveragePct} min=${minCollectionCoveragePct}`);
 }
-if ((minProductiveSources > 0 && !productive) || productive + productiveDeferred < minProductiveSources) {
+if (productive * 2 < minProductiveSources || productive + productiveDeferred < minProductiveSources) {
   fail(`productive_sources=${productive} productive_deferred=${productiveDeferred} min=${minProductiveSources}`);
 }
 if (collectorErrors > maxCollectorErrors) {

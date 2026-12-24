@@ -76,6 +76,12 @@ assert.throws(() => runGate(), /productive_sources=2 productive_deferred=5 min=8
 writeFixture({ totals: { productive: 0, productive_deferred: 20 } });
 assert.throws(() => runGate(), /productive_sources=0 productive_deferred=20/);
 
+// Most of what ran today came back empty: yesterday's healthy sources do not hide it.
+writeFixture({ totals: { productive: 3, productive_deferred: 12 } });
+assert.throws(() => runGate(), /productive_sources=3 productive_deferred=12 min=8/);
+writeFixture({ totals: { productive: 4, productive_deferred: 4 } });
+assert.match(runGate(), /SOURCE_HEALTH_OK .*productive=4 productive_deferred=4/);
+
 writeFixture({ totals: { active_collectors: 12 } });
 assert.throws(() => runGate(), /SOURCE_HEALTH_FAIL/);
 

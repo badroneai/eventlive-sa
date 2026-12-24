@@ -1,6 +1,6 @@
 # EventLive Source Ops Report
 
-- generated_at: 2026-12-24T02:12:16.735Z
+- generated_at: 2026-12-24T10:36:26.995Z
 - registry: data/source_registry.json
 - candidates: data/source_candidates.json
 - catalog: data/events_catalog.json
