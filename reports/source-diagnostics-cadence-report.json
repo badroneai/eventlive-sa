@@ -1,12 +1,12 @@
 {
   "schema": "eventlive.source-diagnostics-cadence.v1",
-  "generated_at": "2026-12-22T09:04:08.945Z",
+  "generated_at": "2026-12-24T01:22:56.751Z",
   "interval_hours": 24,
   "forced": false,
   "due": true,
   "status": "ok",
-  "last_executed_at": "2026-12-22T09:04:08.945Z",
-  "next_due_at": "2026-12-23T09:04:08.945Z",
+  "last_executed_at": "2026-12-24T01:22:56.751Z",
+  "next_due_at": "2026-12-25T01:22:56.751Z",
   "totals": {
     "commands": 3,
     "ok": 3,
@@ -16,9 +16,9 @@
     {
       "id": "source-probe",
       "script": "sources:probe",
-      "started_at": "2026-12-22T09:04:08.946Z",
-      "ended_at": "2026-12-22T09:04:42.160Z",
-      "duration_ms": 33214,
+      "started_at": "2026-12-24T01:22:56.751Z",
+      "ended_at": "2026-12-24T01:23:46.076Z",
+      "duration_ms": 49325,
       "status": "ok",
       "exit_code": 0,
       "error": "",
@@ -27,8 +27,8 @@
         "> node scripts/source-deep-probe.mjs",
         "# EventLive Source Deep Probe",
         "- Probed: 21",
-        "- Extractor-ready: 12",
-        "- Blocked/protected: 9",
+        "- Extractor-ready: 11",
+        "- Blocked/protected: 10",
         "- Report: reports/source-deep-probe-report.md"
       ],
       "stderr_tail": []
@@ -36,9 +36,9 @@
     {
       "id": "source-radars",
       "script": "sources:radars",
-      "started_at": "2026-12-22T09:04:42.160Z",
-      "ended_at": "2026-12-22T09:05:23.711Z",
-      "duration_ms": 41551,
+      "started_at": "2026-12-24T01:23:46.076Z",
+      "ended_at": "2026-12-24T01:24:16.011Z",
+      "duration_ms": 29935,
       "status": "ok",
       "exit_code": 0,
       "error": "",
@@ -58,9 +58,9 @@
     {
       "id": "source-yield",
       "script": "sources:yield",
-      "started_at": "2026-12-22T09:05:23.711Z",
-      "ended_at": "2026-12-22T09:14:28.554Z",
-      "duration_ms": 544843,
+      "started_at": "2026-12-24T01:24:16.011Z",
+      "ended_at": "2026-12-24T01:33:29.638Z",
+      "duration_ms": 553627,
       "status": "ok",
       "exit_code": 0,
       "error": "",
@@ -69,8 +69,8 @@
         "> node scripts/source-yield-report.mjs",
         "# EventLive Source Yield",
         "- Sources attempted: 48",
-        "- Productive sources: 14",
-        "- Zero-yield sources: 34",
+        "- Productive sources: 12",
+        "- Zero-yield sources: 36",
         "- Report: reports/source-yield-report.md"
       ],
       "stderr_tail": []

@@ -1,6 +1,6 @@
 # EventLive Official Agenda Radar
 
-Generated at: 2026-12-22T09:04:42.325Z
+Generated at: 2026-12-24T01:23:46.209Z
 
 Time scope: current-and-upcoming-only
 
@@ -11,7 +11,7 @@ This radar detects when first-party event pages expose a complete timed programm
 - Announced without timed agenda: 7
 - Placeholder agendas rejected: 0
 - Not published: 0
-- Protected or partnership: 2
+- Protected or partnership: 3
 
 | Event | Status | HTTP | Complete time rows | Agenda cards | Policy |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -22,7 +22,7 @@ This radar detects when first-party event pages expose a complete timed programm
 | Global Forum on the Ethics of AI 2026 | announced-no-timed-agenda | 200 | 0 | 0 | watch-official-event-page |
 | Cityscape Global 2026 | protected-or-partnership | 403 | 0 | 0 | public-browser-or-partnership-only |
 | XP Music Futures 2026 | watch | 200 | 0 | 0 | watch-official-event-page |
-| The Global Water Sustainability Conference 2026 | watch | 200 | 1 | 0 | watch-official-event-page |
+| The Global Water Sustainability Conference 2026 | protected-or-partnership | 403 | 0 | 0 | watch-official-event-page |
 | HRSE KSA 2026 | published-browser-extractor-active | 200 | 51 | 49 | public-browser-production-extractor |
 | Smart Data & AI Summit 2026 | published-extractor-active | 200 | 31 | 31 | public-static-production-extractor |
 | Big 5 Construct Saudi 2026 | announced-no-timed-agenda | 200 | 1 | 0 | watch-until-timed-program |

@@ -1,6 +1,6 @@
 # HRSE KSA 2026 Agenda Enrichment
 
-- generated_at: 2026-12-22T09:27:58.889Z
+- generated_at: 2026-12-24T02:05:59.283Z
 - catalog_targets: 1
 - candidate_targets: 0
 - official_sessions: 88

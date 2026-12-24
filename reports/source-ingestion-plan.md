@@ -1,6 +1,6 @@
 # EventLive Source Ingestion Plan
 
-Generated at: 2026-12-22T09:35:20.097Z
+Generated at: 2026-12-24T02:12:16.484Z
 
 ## Executive Model
 
@@ -36,16 +36,16 @@ EventLive should not treat all registered sources equally. The operating model i
 |---:|---|---|---|---|---|
 | 1 | baha-amanah-events | extractor-backlog | twice-weekly-extractor-probe | build-html-detail-extractor | Latest deep probe recommends build-html-detail-extractor; build only if future date-complete rows are visible. |
 | 2 | visit-saudi-calendar-pdf | venue-dedupe | weekly-dedupe-check | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
-| 3 | historic-jeddah-albalad | extractor-backlog | twice-weekly-extractor-probe | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
-| 4 | jouf-chamber-events | extractor-backlog | twice-weekly-extractor-probe | build-html-detail-extractor | Latest deep probe recommends build-html-detail-extractor; build only if future date-complete rows are visible. |
-| 5 | northern-borders-chamber-events | extractor-backlog | twice-weekly-extractor-probe | build-html-detail-extractor | Latest deep probe recommends build-html-detail-extractor; build only if future date-complete rows are visible. |
-| 6 | riyadh-city-events | extractor-backlog | twice-weekly-extractor-probe | blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
-| 7 | money2020-middle-east-agendas | extractor-backlog | twice-weekly-extractor-probe | build-jsonld-event-extractor | Latest deep probe recommends build-jsonld-event-extractor; build only if future date-complete rows are visible. |
-| 8 | tabuk-chamber-events | extractor-backlog | twice-weekly-extractor-probe | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
-| 9 | riyadh-season | extractor-backlog | daily-extractor-probe | blocked-or-protected:bot-protection | Do not scrape now; latest probe is blocked-or-protected:bot-protection. Keep as partnership, browser/API investigation, or evidence lane. |
-| 10 | saudi-digital-academy | extractor-backlog | daily-extractor-probe | blocked-or-protected:fetch failed getaddrinfo ENOTFOUND sda.edu.sa TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed getaddrinfo ENOTFOUND sda.edu.sa TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
-| 11 | enjoy-saudi-events | extractor-backlog | twice-weekly-extractor-probe | blocked-or-protected:http-403 | Do not scrape now; latest probe is blocked-or-protected:http-403. Keep as partnership, browser/API investigation, or evidence lane. |
-| 12 | saudi-contractors-authority-events | extractor-backlog | twice-weekly-extractor-probe | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
+| 3 | jouf-chamber-events | extractor-backlog | twice-weekly-extractor-probe | build-html-detail-extractor | Latest deep probe recommends build-html-detail-extractor; build only if future date-complete rows are visible. |
+| 4 | northern-borders-chamber-events | extractor-backlog | twice-weekly-extractor-probe | build-html-detail-extractor | Latest deep probe recommends build-html-detail-extractor; build only if future date-complete rows are visible. |
+| 5 | riyadh-city-events | extractor-backlog | twice-weekly-extractor-probe | blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
+| 6 | money2020-middle-east-agendas | extractor-backlog | twice-weekly-extractor-probe | build-jsonld-event-extractor | Latest deep probe recommends build-jsonld-event-extractor; build only if future date-complete rows are visible. |
+| 7 | tabuk-chamber-events | extractor-backlog | twice-weekly-extractor-probe | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
+| 8 | riyadh-season | extractor-backlog | daily-extractor-probe | blocked-or-protected:bot-protection | Do not scrape now; latest probe is blocked-or-protected:bot-protection. Keep as partnership, browser/API investigation, or evidence lane. |
+| 9 | saudi-digital-academy | extractor-backlog | daily-extractor-probe | blocked-or-protected:fetch failed getaddrinfo ENOTFOUND sda.edu.sa TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed getaddrinfo ENOTFOUND sda.edu.sa TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
+| 10 | enjoy-saudi-events | extractor-backlog | twice-weekly-extractor-probe | blocked-or-protected:http-403 | Do not scrape now; latest probe is blocked-or-protected:http-403. Keep as partnership, browser/API investigation, or evidence lane. |
+| 11 | middle-east-banking-ai-summit | extractor-backlog | twice-weekly-extractor-probe | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
+| 12 | middle-east-enterprise-ai-summit | extractor-backlog | twice-weekly-extractor-probe | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
 
 ## Active 6-Hour Ring
 
@@ -58,23 +58,23 @@ EventLive should not treat all registered sources equally. The operating model i
 | mdlbeast-events | ok | 2 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
 | monshaat-events | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | invest-saudi-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| rfecc-whats-on | ok | 1 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
+| rfecc-whats-on | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | tuwaiq-academy-bootcamps | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| future-skills-catalog | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| future-skills-catalog | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | visit-saudi-seasons | ok | 14 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
 | code-mcit-programs | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | misk-hub-programs | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | dhahran-expo-calendar | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| ithra-events | ok | 38 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
-| sdaia-academy-programs | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| misk-hub-events | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| ithra-events | ok | 39 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
+| sdaia-academy-programs | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| misk-hub-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | jcci-events-center | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | saudi-pro-league-fixtures | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | saudi-space-agency-events | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | moc-cultural-subportals | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| discover-aseer-events | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| saudi-water-authority-events | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| sfda-events | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| discover-aseer-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| saudi-water-authority-events | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| sfda-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | sdaia-calendar-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | makkah-chamber-events | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | scega-exhibitions-conferences | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
@@ -82,10 +82,10 @@ EventLive should not treat all registered sources equally. The operating model i
 | qassim-chamber-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | abha-chamber-events | - | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | jazan-chamber-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| umm-al-qura-events | ok | 3 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
-| madinah-chamber-events | ok | 1 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
-| madinah-architecture-festival | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| hayy-jameel-events | ok | 5 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
+| umm-al-qura-events | ok | 5 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
+| madinah-chamber-events | ok | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| madinah-architecture-festival | error | 0 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
+| hayy-jameel-events | ok | 6 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
 
 ## Full Source Plan
 
@@ -101,7 +101,7 @@ EventLive should not treat all registered sources equally. The operating model i
 | 8 | mdlbeast-events | active-collector | daily | 122 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
 | 9 | monshaat-events | active-collector | daily | 133 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | 10 | invest-saudi-events | active-collector | daily | 132 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| 11 | rfecc-whats-on | active-collector | daily | 119 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
+| 11 | rfecc-whats-on | active-collector | daily | 119 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | 12 | eye-of-riyadh-events | discovery-only | weekly-discovery | 46 | - | Use only to discover leads; require official confirmation before promotion. |
 | 13 | ten-times-saudi | discovery-only | weekly-discovery | 45 | - | Use only to discover leads; require official confirmation before promotion. |
 | 14 | eventbrite-saudi | discovery-only | weekly-discovery | 44 | - | Use only to discover leads; require official confirmation before promotion. |
@@ -128,7 +128,7 @@ EventLive should not treat all registered sources equally. The operating model i
 | 35 | qiddiya-events | evidence-monitor | weekly-evidence-check | 17 | blocked-or-protected:http-403 | Do not scrape now; latest probe is blocked-or-protected:http-403. Keep as partnership, browser/API investigation, or evidence lane. |
 | 36 | sela-sea-expo | evidence-monitor | monthly-evidence-check | 55 | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
 | 37 | moc-cultural-subportals | active-collector | daily | 150 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| 38 | historic-jeddah-albalad | extractor-backlog | twice-weekly-extractor-probe | 99 | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
+| 38 | historic-jeddah-albalad | extractor-backlog | twice-weekly-extractor-probe | 47 | blocked-or-protected:timeout | Do not scrape now; latest probe is blocked-or-protected:timeout. Keep as partnership, browser/API investigation, or evidence lane. |
 | 39 | discover-aseer-events | active-collector | daily | 91 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | 40 | diriyah-season | evidence-monitor | monthly-evidence-check | 59 | probe-hidden-api-or-html-table | Latest deep probe recommends probe-hidden-api-or-html-table; build only if future date-complete rows are visible. |
 | 41 | ricec-events | venue-dedupe | weekly-dedupe-check | 31 | blocked-or-protected:fetch failed getaddrinfo EAI_AGAIN www.ricec.com TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed getaddrinfo EAI_AGAIN www.ricec.com TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
@@ -139,7 +139,7 @@ EventLive should not treat all registered sources equally. The operating model i
 | 46 | expofp-eventseye-saudi | discovery-only | monthly-discovery | 12 | - | Use only to discover leads; require official confirmation before promotion. |
 | 47 | meetup-facebook-saudi-events | discovery-only | monthly-discovery | 11 | - | Use only to discover leads; require official confirmation before promotion. |
 | 48 | sfda-events | active-collector | daily | 82 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
-| 49 | saudi-contractors-authority-events | extractor-backlog | twice-weekly-extractor-probe | 66 | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
+| 49 | saudi-contractors-authority-events | extractor-backlog | twice-weekly-extractor-probe | 36 | blocked-or-protected:fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
 | 50 | saudi-winter-calendar-spa | evidence-monitor | monthly-evidence-check | 32 | - | Monitor for live event/detail pages; do not create public rows from summary or coming-soon pages. |
 | 51 | riyadh-city-events | extractor-backlog | twice-weekly-extractor-probe | 91 | blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed | Do not scrape now; latest probe is blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed. Keep as partnership, browser/API investigation, or evidence lane. |
 | 52 | monshaat-academy-programs | partnership | monthly-partnership-check | 22 | - | Open a relationship/API path; keep out of automated scraping until a feed or permission path exists. |
@@ -164,7 +164,7 @@ EventLive should not treat all registered sources equally. The operating model i
 | 71 | najran-municipality-summer-events | venue-dedupe | weekly-dedupe-check | 43 | - | Use as a discovery anchor, then reconcile against organizer, ticketing, and catalog duplicates. |
 | 72 | platinumlist-saudi-city-network | discovery-only | monthly-discovery | -14 | - | Use only to discover leads; require official confirmation before promotion. |
 | 73 | my-gov-sa-events | partnership | monthly-partnership-check | 1 | - | Open a relationship/API path; keep out of automated scraping until a feed or permission path exists. |
-| 74 | middle-east-banking-ai-summit | extractor-backlog | twice-weekly-extractor-probe | 23 | blocked-or-protected:bot-protection | Do not scrape now; latest probe is blocked-or-protected:bot-protection. Keep as partnership, browser/API investigation, or evidence lane. |
+| 74 | middle-east-banking-ai-summit | extractor-backlog | twice-weekly-extractor-probe | 53 | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
 | 75 | middle-east-enterprise-ai-summit | extractor-backlog | twice-weekly-extractor-probe | 52 | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
 | 76 | umm-al-qura-events | active-collector | daily | 66 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
 | 77 | leap-official-agendas | extractor-backlog | twice-weekly-extractor-probe | 50 | - | Probe HTML/API shape, then decide whether an extractor is worth adding. |
@@ -173,7 +173,7 @@ EventLive should not treat all registered sources equally. The operating model i
 | 80 | qassim-university-events | venue-dedupe | weekly-dedupe-check | 35 | - | Use as a discovery anchor, then reconcile against organizer, ticketing, and catalog duplicates. |
 | 81 | jouf-university-programs | venue-dedupe | weekly-dedupe-check | 35 | - | Use as a discovery anchor, then reconcile against organizer, ticketing, and catalog duplicates. |
 | 82 | money2020-middle-east-agendas | extractor-backlog | twice-weekly-extractor-probe | 88 | build-jsonld-event-extractor | Latest deep probe recommends build-jsonld-event-extractor; build only if future date-complete rows are visible. |
-| 83 | madinah-chamber-events | active-collector | daily | 63 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
+| 83 | madinah-chamber-events | active-collector | daily | 63 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | 84 | madinah-architecture-festival | active-collector | daily | 63 | - | Run in the 6-hour sync ring; improve zero-yield extractors before widening. |
 | 85 | hayy-jameel-events | active-collector | daily | 63 | - | Run in the 6-hour sync ring; keep dedupe and image enrichment active. |
 | 86 | informa-connect-saudi-events | venue-dedupe | weekly-dedupe-check | 35 | - | Use as a discovery anchor, then reconcile against organizer, ticketing, and catalog duplicates. |

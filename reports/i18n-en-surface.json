@@ -1,31 +1,155 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-22T09:41:06.888Z",
-  "pages_scanned": 2300,
-  "pages_with_arabic": 1913,
+  "generated_at": "2026-12-24T02:17:38.727Z",
+  "pages_scanned": 2312,
+  "pages_with_arabic": 1906,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
   "recurring_surface_debt": [
     {
+      "text": "Organizer: مركز الملك عبدالعزيز الثقافي العالمي / إثراء",
+      "pages": 257,
+      "example": "events/event-1-2-3-a-little-space-for-me-2.html"
+    },
+    {
+      "text": "Organizer: جامعة أم القرى",
+      "pages": 234,
+      "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html"
+    },
+    {
       "text": "/assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 265,
+      "pages": 226,
       "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html",
       "script": true
     },
     {
-      "text": "../assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 47,
-      "example": "events/event-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع.html",
-      "script": true
+      "text": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)",
+      "pages": 186,
+      "example": "cities/makkah.html"
+    },
+    {
+      "text": "إعداد التقارير الاحصائية (2)",
+      "pages": 185,
+      "example": "cities/makkah.html"
+    },
+    {
+      "text": "حراك يعود من جديد .. بداية جديدة وأثر مستدام",
+      "pages": 184,
+      "example": "categories/education-training.html"
+    },
+    {
+      "text": "التهيئة لاستقبال رمضان",
+      "pages": 184,
+      "example": "cities/makkah.html"
+    },
+    {
+      "text": "Venue: جامعة أم القرى",
+      "pages": 167,
+      "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html"
+    },
+    {
+      "text": "دبلوم الأمن السيبراني المتقدم",
+      "pages": 109,
+      "example": "audiences.html"
+    },
+    {
+      "text": "معسكر الذكاء الاصطناعي في تطوير تطبيقات الويب باستخدام Python و Django",
+      "pages": 108,
+      "example": "categories/technology-innovation.html"
+    },
+    {
+      "text": "معسكر طويق السيبراني",
+      "pages": 108,
+      "example": "categories/technology-innovation.html"
+    },
+    {
+      "text": "معسكر حلول الحوسبة السحابية: AWS &amp; Google Cloud",
+      "pages": 107,
+      "example": "categories/technology-innovation.html"
+    },
+    {
+      "text": "معسكر الذكاء الاصطناعي",
+      "pages": 107,
+      "example": "categories/technology-innovation.html"
+    },
+    {
+      "text": "Organizer: الهيئة السعودية للسياحة",
+      "pages": 61,
+      "example": "events/event-20th-al-jouf-international-olive-festival.html"
+    },
+    {
+      "text": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
+      "pages": 49,
+      "example": "categories/community-occasions.html"
+    },
+    {
+      "text": "دكة نخل",
+      "pages": 45,
+      "example": "categories/tourism-experiences.html"
     },
     {
       "text": "واجهة الرياض للمعارض والمؤتمرات",
       "pages": 39,
       "example": "events/ended-rfecc-whats-on-25th-wpc-petrolium-congress-20260426-3dbe9e43.html",
       "script": true
+    },
+    {
+      "text": "إثراء - معرض الطاقة",
+      "pages": 31,
+      "example": "events/ended-ithra-events-eid-spectrum-20260528-c88adf01.html",
+      "script": true
+    },
+    {
+      "text": "إكسبو الظهران",
+      "pages": 26,
+      "example": "events/ended-dhahran-expo-calendar-hala-february-shopping-exhibition-20260206-18d15b29.html",
+      "script": true
+    },
+    {
+      "text": "إثراء - الساحة",
+      "pages": 26,
+      "example": "events/ended-ithra-events-capture-the-joy-20260528-d119f569.html",
+      "script": true
+    },
+    {
+      "text": "الساحة",
+      "pages": 25,
+      "example": "events/ended-ithra-events-capture-the-joy-20260528-d119f569.html"
+    },
+    {
+      "text": "Organizer: الجامعات السعودية والكليات التقنية",
+      "pages": 23,
+      "example": "events/event-2027-kaust-community-badminton-singles-tournament.html"
+    },
+    {
+      "text": "Venue: واجهة الرياض للمعارض والمؤتمرات",
+      "pages": 23,
+      "example": "events/event-china-homelife-saudi-arabia-2026.html"
+    },
+    {
+      "text": "Venue: مركز الرياض الدولي للمؤتمرات والمعارض",
+      "pages": 18,
+      "example": "events/event-build-your-house-exhibition.html"
+    },
+    {
+      "text": "إثراء - المسرح",
+      "pages": 16,
+      "example": "events/ended-ithra-events-a-matter-of-life-and-death-20260629-5fc7d774.html",
+      "script": true
+    },
+    {
+      "text": "Source: تقويم Dhahran Expo الرسمي",
+      "pages": 15,
+      "example": "events/event-arabian-and-international-industries-exhibition.html"
+    },
+    {
+      "text": "إثراء - متحف الأطفال",
+      "pages": 15,
+      "example": "events/ended-ithra-events-games-hub-20251023-fb83124c.html",
+      "script": true
     }
   ],
-  "recurring_total": 3,
-  "content_prose_lines": 4116
+  "recurring_total": 27,
+  "content_prose_lines": 9710
 }

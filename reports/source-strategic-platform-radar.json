@@ -1,6 +1,6 @@
 {
   "schema": "eventlive.source-strategic-platform-radar.v1",
-  "generated_at": "2026-12-22T09:05:09.141Z",
+  "generated_at": "2026-12-24T01:23:59.729Z",
   "policy": {
     "allowed_use": "official source evidence refresh, API-surface mapping, partnership prioritization, extractor backlog decisions",
     "disallowed_use": "direct catalog publication without official confirmation and duplicate review"
@@ -133,7 +133,7 @@
       "final_url": "https://nec.gov.sa/ar",
       "via": "fetch",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 130475,
+      "bytes": 130561,
       "title": "المركز الوطني للفعاليات",
       "classification": "protected",
       "error": "",
@@ -199,7 +199,7 @@
       "final_url": "https://www.visitsaudi.com/ar/saudi-calendar",
       "via": "fetch",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 90325,
+      "bytes": 95754,
       "title": "تقويم السعودية | تابع العطلات والفعاليات المميزة - الموقع الرسمي للسياحة السعودية",
       "classification": "reachable",
       "error": "",
@@ -331,7 +331,7 @@
         "https://wbk-assets.webook.com/8.91/locales/en/currency_common.json",
         "https://wbk-assets.webook.com/8.91/locales/en/payment_common.json",
         "https://wbk-assets.webook.com/8.91/locales/en/subscription_common.json",
-        "https://webook.com/cdn-cgi/content?id=9tS9Lb9qvbsoqmT7hIJjHUYZT3fbvYF9vgyItg2CCS8-1797930319.7005796-1.2.1.1-kj_JeLKdTXY6Ce6EBC6fABUihwvRaBt.bJXl95XC35lgXi_KHpA8tfdlbyP4Zgf4",
+        "https://webook.com/cdn-cgi/content?id=SmV3M8Gr.IfWT2d_ulHOVmZ11REXCLIz4sFn0Lm6WK4-1798075450.6605904-1.2.1.1-q4g8CSAoh8vtYenqlfmA1U3WEINWY8SMycOGGROoiOWIMJURWE7Yfts2pUVgaj5N",
         "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
       ],
       "page_hint_words": [

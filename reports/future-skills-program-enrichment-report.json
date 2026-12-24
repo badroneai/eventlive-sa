@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T09:23:35.529Z",
+  "generated_at": "2026-12-24T01:59:38.613Z",
   "catalog": "data/events_catalog.json",
   "totals": {
     "targets": 29,
-    "enriched": 28,
-    "failed": 1
+    "enriched": 20,
+    "failed": 9
   },
   "enriched": [
     {
@@ -125,78 +125,6 @@
       "metadata": 8
     },
     {
-      "id": "event-comptia-cloud",
-      "title": "CompTIA Cloud+",
-      "group_id": "13050",
-      "goals": 1,
-      "features": 19,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-virtualization-cloud-infrastructure-basics-الافتراضية-والبنية-التحتية-ال",
-      "title": "Virtualization & Cloud Infrastructure Basics - الافتراضية والبنية التحتية السحابية",
-      "group_id": "13051",
-      "goals": 1,
-      "features": 3,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-sql-fundamentals",
-      "title": "SQL Fundamentals",
-      "group_id": "13052",
-      "goals": 1,
-      "features": 15,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-comptia-it-fundamentals",
-      "title": "CompTIA IT Fundamentals",
-      "group_id": "13053",
-      "goals": 1,
-      "features": 1,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-aws-solutions-architect-associate-practical",
-      "title": "AWS Solutions Architect – Associate Practical",
-      "group_id": "13054",
-      "goals": 1,
-      "features": 1,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-comptia-network",
-      "title": "CompTIA Network+",
-      "group_id": "13055",
-      "goals": 1,
-      "features": 1,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-power-bi-for-beginners",
-      "title": "Power BI for Beginners",
-      "group_id": "13056",
-      "goals": 1,
-      "features": 1,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
-      "id": "event-ccna",
-      "title": "CCNA",
-      "group_id": "13058",
-      "goals": 1,
-      "features": 1,
-      "requirements": 4,
-      "metadata": 8
-    },
-    {
       "id": "event-responsible-ai-ethics-and-ai-governance",
       "title": "Responsible AI, Ethics and AI Governance",
       "group_id": "13059",
@@ -262,10 +190,58 @@
   ],
   "failed": [
     {
+      "id": "event-comptia-cloud",
+      "title": "CompTIA Cloud+",
+      "group_id": "13050",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "event-virtualization-cloud-infrastructure-basics-الافتراضية-والبنية-التحتية-ال",
+      "title": "Virtualization & Cloud Infrastructure Basics - الافتراضية والبنية التحتية السحابية",
+      "group_id": "13051",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "event-sql-fundamentals",
+      "title": "SQL Fundamentals",
+      "group_id": "13052",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "event-comptia-it-fundamentals",
+      "title": "CompTIA IT Fundamentals",
+      "group_id": "13053",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "event-aws-solutions-architect-associate-practical",
+      "title": "AWS Solutions Architect – Associate Practical",
+      "group_id": "13054",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "event-comptia-network",
+      "title": "CompTIA Network+",
+      "group_id": "13055",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "event-power-bi-for-beginners",
+      "title": "Power BI for Beginners",
+      "group_id": "13056",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
       "id": "event-linux-administration",
       "title": "Linux Administration",
       "group_id": "13057",
       "reason": "HTTP 404"
+    },
+    {
+      "id": "event-ccna",
+      "title": "CCNA",
+      "group_id": "13058",
+      "reason": "The operation was aborted due to timeout"
     }
   ]
 }

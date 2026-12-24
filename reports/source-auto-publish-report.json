@@ -1,18 +1,18 @@
 {
-  "published_at": "2026-12-22T09:23:24.653Z",
+  "published_at": "2026-12-24T01:59:28.943Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 254,
+  "candidates_seen": 248,
   "totals": {
-    "candidates_seen": 254,
-    "published": 2,
-    "linked_existing": 214,
-    "blocked": 38,
+    "candidates_seen": 248,
+    "published": 4,
+    "linked_existing": 161,
+    "blocked": 83,
     "duplicate_review_alerts": 4,
     "category_fallback_alerts": 0,
-    "reconciled": 216,
+    "reconciled": 165,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
@@ -97,14 +97,24 @@
   ],
   "published": [
     {
-      "candidate_id": "candidate-umm-al-qura-events-نظام-حقوق-الأشخاص-ذوي-الإعاقة-20261222-c77988e7",
-      "event_id": "event-نظام-حقوق-الأشخاص-ذوي-الإعاقة",
-      "title": "نظام حقوق الأشخاص ذوي الإعاقة"
+      "candidate_id": "candidate-ithra-events-ithra-winter-season-2026-20261227-8b51f2a2",
+      "event_id": "event-ithra-winter-season-2026-2",
+      "title": "Ithra Winter Season 2026"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي-20270131-6aa7b229",
-      "event_id": "event-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي",
-      "title": "برنامج محترف الامتثال لضوابط ومعايير التحول الرقمي"
+      "candidate_id": "candidate-umm-al-qura-events-إعداد-التقارير-الاحصائية-2-20270105-3074f2a5",
+      "event_id": "event-إعداد-التقارير-الاحصائية-2",
+      "title": "إعداد التقارير الاحصائية (2)"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2-20270105-6bd4d726",
+      "event_id": "event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2",
+      "title": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التهيئة-لاستقبال-رمضان-20270127-fbf9ab34",
+      "event_id": "event-التهيئة-لاستقبال-رمضان",
+      "title": "التهيئة لاستقبال رمضان"
     }
   ],
   "linked_existing": [
@@ -184,156 +194,6 @@
       "candidate_id": "candidate-discover-aseer-events-muftaha-district-20260524-79f730f2",
       "event_id": "event-muftaha-district",
       "title": "Muftaha District",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة-20260801-70d68f2f",
-      "event_id": "event-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد للدبلوم المتوسط في البصريات لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-جودة-وسلامة-الغذاء-لخارج-مكة-20260802-75445a94",
-      "event_id": "event-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-جودة-وسلامة-الغذاء-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد للدبلوم المتوسط في جودة وسلامة الغذاء لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-الآلي-لخارج-20260802-fe10cf73",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-الآلي-لخارج",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في البرمجة وعلوم الحاسب الآلي لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-المحاسبة-المالية-لخارج-مكة-20260802-5e9247a5",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-المحاسبة-المالية-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في المحاسبة المالية لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-إدارة-الموارد-البشرية-لخارج-مكة-20260802-1f2c5a59",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-إدارة-الموارد-البشرية-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في إدارة الموارد البشرية لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الأنظمة-لخارج-مكة-20260802-8ad724e4",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الأنظمة-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في الأنظمة لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التكنولوجيا-المالية-لخارج-مكة-20260802-f765a86a",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التكنولوجيا-المالية-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في التكنولوجيا المالية لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقم-20260802-79aa8071",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقم",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في التصميم الجرافيكي والوسائط الرقمية لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-لخارج-مكة-20260802-06e96187",
-      "event_id": "event-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-لخارج-مكة",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في الصحة والسلامة المهنية لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الخدمة-الاجتماعية-في-رعاية-الأيت-20260802-6d335d51",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الخدمة-الاجتماعية-في-رعاية-الأيت",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الخدمة الاجتماعية في رعاية الأيتام لخارج مكة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الإدارة-الفندقية-مع-الشركاء-20260802-8fcabfa2",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الإدارة-الفندقية-لخارج-مكة",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الإدارة الفندقية مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-مساعد-في-التربية-الخاصة-وإدارة-ا-20260802-c78c9317",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-مساعد-في-التربية-الخاصة-وإدارة-ا",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في مساعد في التربية الخاصة وإدارة السلوك مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الإرشاد-السياحي-مع-الشركاء-20260802-c06e19e4",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الإرشاد-السياحي-لخارج-مكة",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الإرشاد السياحي مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-الحشود-مع-الشركاء-20260802-224c1c76",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-الحشود-لخارج-مكة",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة الحشود مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-اللوجستيات-وسلاسل-الإمداد-20260802-84ca967e",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-اللوجستيات-وسلاسل-الإمداد",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة اللوجستيات وسلاسل الإمداد مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الابتكار-في-ريادة-الأعمال-مع-ال-20260802-6e46a52a",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الابتكار-في-ريادة-الأعمال-مع-ال",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الابتكار في ريادة الأعمال مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-المشاريع-مع-الشركاء-20260802-28e810a6",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-المشاريع-مع-الشركاء",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة المشاريع مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-التسويق-التطبيقي-مع-الشركاء-20260802-c19f7ac5",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-التسويق-التطبيقي-مع-الشركاء",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في التسويق التطبيقي مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-أمن-المعلومات-مع-الشركاء-20260802-1a84c3bc",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-أمن-المعلومات-مع-الشركاء",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في أمن المعلومات مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-اللغة-الإنجليزية-المهنية-مع-الش-20260802-7ea2fdc6",
-      "event_id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-اللغة-الإنجليزية-المهنية-مع-الش",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في اللغة الإنجليزية المهنية مع الشركاء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-في-الجبيل-بالتعاون-مع-كلي-20260805-5ba68667",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-في-الجبيل-بالتعاون-مع-كلي",
-      "title": "الترشح للدبلوم المتوسط في البرمجة وعلوم الحاسب في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-في-إدارة-المشاريع-بالرياض-20260823-babac01b",
-      "event_id": "event-دبلوم-إدارة-المشاريع",
-      "title": "الترشح للدبلوم المشارك في إدارة المشاريع بالرياض",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-حضوري-بالتعاون-مع-معهد-الدراسات--20260823-4b67a4d5",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-حضوري-بالتعاون-مع-معهد-الدراسات-",
-      "title": "الترشح للدبلوم المتوسط في التحول الرقمي (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-حضوري-بالتعاون-مع-معهد-الدراس-20260823-b047d321",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-حضوري-بالتعاون-مع-معهد-الدراس",
-      "title": "الترشح للدبلوم المتوسط في الإدارة المكتبية (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقمية-حضوري-بالتع-20260823-0f40ac79",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقمية-حضوري-بالتع",
-      "title": "الترشح للدبلوم المتوسط في التصميم الجرافيكي والوسائط الرقمية (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
       "reason": "already linked to catalog event"
     },
     {
@@ -457,12 +317,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-arabic-children-book-club-10-12-20261028-39c903cc",
-      "event_id": "event-arabic-children-book-club-10-12",
-      "title": "Arabic Children Book Club (10-12)",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-شتاء-اثراء-20261029-4a38d19e",
       "event_id": "event-شتاء-اثراء",
       "title": "شتاء اثراء",
@@ -514,12 +368,6 @@
       "candidate_id": "candidate-visit-saudi-seasons-the-little-farmer-20261101-6645360d",
       "event_id": "event-the-little-farmer",
       "title": "The Little Farmer",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-childrens-book-club-20261104-944c464f",
-      "event_id": "event-childrens-book-club",
-      "title": "Children's Book Club",
       "reason": "already linked to catalog event"
     },
     {
@@ -577,27 +425,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت-20261120-ccc663ee",
-      "event_id": "event-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت",
-      "title": "الترشح للدبلوم المشارك إدارة المشاريع (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن-20261123-1b46965d",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن",
-      "title": "الترشح للدبلوم المتوسط امن المعلومات (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-experience-alula-events-hegra-childrens-tour-20261127-1258c39a",
       "event_id": "event-hegra-childrens-tour",
       "title": "Hegra Children's Tour",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261128-bdfe3080",
-      "event_id": "event-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم",
-      "title": "الترشح للدبلوم المشارك إدارة الحشود (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
       "reason": "already linked to catalog event"
     },
     {
@@ -652,12 +482,6 @@
       "candidate_id": "candidate-ithra-events-imagination-oasis-20261130-104f8079",
       "event_id": "event-imagination-oasis",
       "title": "Imagination Oasis",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع-20261130-361c7e56",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع",
-      "title": "الترشح للدبلوم المتوسط إدارة اللوجستيات وسلاسل الإمداد (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
       "reason": "already linked to catalog event"
     },
     {
@@ -745,12 +569,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر-20261201-52a01fe0",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر",
-      "title": "الترشح للدبلوم المتوسط إدارة الموارد البشرية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-grand-art-space-20261201-e3acefbb",
       "event_id": "event-grand-art-space",
       "title": "Grand Art Space",
@@ -775,12 +593,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-ithras-kids-community-20261202-5aadcf19",
-      "event_id": "event-ithras-kids-community",
-      "title": "Ithra’s Kids Community",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-hayy-jameel-events-hayy-explorers-december-20261203-28e75e86",
       "event_id": "event-hayy-explorers-december",
       "title": "Hayy Explorers | December",
@@ -802,12 +614,6 @@
       "candidate_id": "candidate-ithra-events-the-moral-of-the-story-20261203-bfa3f2a8",
       "event_id": "event-the-moral-of-the-story",
       "title": "The Moral of the Story",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-survival-journey-20261204-4fd1e78d",
-      "event_id": "event-survival-journey",
-      "title": "Survival Journey",
       "reason": "already linked to catalog event"
     },
     {
@@ -838,12 +644,6 @@
       "candidate_id": "candidate-ithra-events-toddler-saturday-20261205-739e1f00",
       "event_id": "event-toddler-saturday",
       "title": "Toddler Saturday",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-nu-power-20261205-653464ac",
-      "event_id": "event-nu-power",
-      "title": "Nu-Power",
       "reason": "already linked to catalog event"
     },
     {
@@ -889,18 +689,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-طرق-و-استراتيجيات-تدريس-الطلبة-ذوي-اضطراب-طيف-التوحد-و-صعوبات-التعلم-20261216-28aae6e0",
-      "event_id": "event-طرق-و-استراتيجيات-تدريس-الطلبة-ذوي-اضطراب-طيف-التوحد-و-صعوبات-التعلم",
-      "title": "طرق و استراتيجيات تدريس الطلبة ذوي اضطراب طيف التوحد و صعوبات التعلم",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-تجربة-العميل-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261216-f306f86c",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-تجربة-العميل-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم",
-      "title": "الترشح للدبلوم المتوسط تجربة العميل(حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-experience-alula-events-winter-at-tantora-20261217-fcb864a2",
       "event_id": "event-winter-at-tantora",
       "title": "Winter at Tantora",
@@ -910,12 +698,6 @@
       "candidate_id": "candidate-ithra-events-the-art-of-writing-a-novel-20261217-24b700fc",
       "event_id": "event-the-art-of-writing-a-novel",
       "title": "The Art Of Writing A Novel",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-عىل-خطى-ابن-بطوطة-20261218-4a38d19e",
-      "event_id": "event-عىل-خطى-ابن-بطوطة",
-      "title": "عىل خطى ابن بطوطة",
       "reason": "already linked to catalog event"
     },
     {
@@ -937,39 +719,15 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-rfecc-whats-on-china-homelife-saudi-arabia-2026-20261220-f2ff78ec",
-      "event_id": "event-china-homelife-saudi-arabia-2026",
-      "title": "China Homelife Saudi Arabia 2026",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-misk-hub-programs-ipo-readiness-program-20261220-a03d586a",
-      "event_id": "event-ipo-readiness-program",
-      "title": "IPO Readiness Program",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-seasons-al-ahsa-factory-dates-festival-20261220-686c27d3",
       "event_id": "event-al-ahsa-factory-dates-festival",
       "title": "Al Ahsa Factory Dates Festival",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-saudi-university-events-safaa-golf-club-winter-break-offer-20261221-bdb6e541",
-      "event_id": "event-safaa-golf-club-winter-break-offer",
-      "title": "Safaa Golf Club Winter Break Offer",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-saudi-falcon-cup-20261221-dd540f33",
       "event_id": "event-saudi-falcon-cup",
       "title": "Saudi Falcon Cup",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-riyadh-city-events-next-gen-iot-expo-20261221-dfb4907e",
-      "event_id": "event-next-gen-iot-expo",
-      "title": "Next-Gen IoT Expo",
       "reason": "already linked to catalog event"
     },
     {
@@ -985,18 +743,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-الدويتو-20261222-4a38d19e",
-      "event_id": "event-الدويتو",
-      "title": "الدويتو",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-قياس-الأداء-والتحسين-المستمر-20261222-ed0cfcd2",
-      "event_id": "event-قياس-الأداء-والتحسين-المستمر",
-      "title": "قياس الأداء والتحسين المستمر",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-champions-challenge-20261222-92484ae4",
       "event_id": "event-champions-challenge",
       "title": "Champions' Challenge",
@@ -1006,12 +752,6 @@
       "candidate_id": "candidate-visit-saudi-calendar-pdf-فروستي-الند-20261223-4a38d19e",
       "event_id": "event-فروستي-الند",
       "title": "فروستي الند",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-madinah-chamber-events-لقاء-اللجنة-الوطنية-لخدمة-ضيوف-الرحمن-التابعة-لاتحاد-الغرفة-السعودية-مع--20261223-3e03a16a",
-      "event_id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
-      "title": "لقاء: اللجنة الوطنية لخدمة ضيوف الرحمن التابعة لاتحاد الغرفة السعودية مع منتسبي القطاع",
       "reason": "already linked to catalog event"
     },
     {
@@ -1099,64 +839,16 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-أمن-المعلومات-في-الجبيل-بالتعاون-مع-كليات-الفي-20261231-c4b0ec06",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-في-أمن-المعلومات-في-الجبيل-بالتعاون-مع-كليات-الفي",
-      "title": "الترشح للدبلوم المتوسط في أمن المعلومات في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-المحاسبة-المالية-في-الجبيل-بالتعاون-مع-كليات-ا-20261231-93e5e6a0",
-      "event_id": "event-الترشح-للدبلوم-المتوسط-في-المحاسبة-المالية-في-الجبيل-بالتعاون-مع-كليات-ا",
-      "title": "الترشح للدبلوم المتوسط في المحاسبة المالية في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-in-act-act-xii-new-years-eve-20261231-2421333f",
       "event_id": "event-in-act-act-xii-new-years-eve",
       "title": "IN ACT - ACT XII - NEW YEAR'S EVE",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-في-جازان-بالتعاون-مع-أكاديمية-20270101-91502b5d",
-      "event_id": "event-دبلوم-الإدارة-المكتبية",
-      "title": "الترشح للدبلوم المتوسط في الإدارة المكتبية في جازان بالتعاون مع أكاديمية غرفة جازان.",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-رابط-التسجيل-والسداد-للدبلوم-المتوسط-في-المحاسبة-المالية-في-عنيزة-بالتعا-20270101-50a5e932",
-      "event_id": "event-رابط-التسجيل-والسداد-للدبلوم-المتوسط-في-المحاسبة-المالية-في-عنيزة-بالتعا",
-      "title": "رابط التسجيل والسداد للدبلوم المتوسط في المحاسبة المالية في عنيزة بالتعاون مع أكاديمية حمد عبدالرحمن الحنطي للتدريب العالي.",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-رابط-التسجيل-والسداد-للدبلوم-المشارك-في-الإدارة-الفندقية-في-عنيزة-بالتعا-20270101-745e03a2",
-      "event_id": "event-رابط-التسجيل-والسداد-للدبلوم-المشارك-في-الإدارة-الفندقية-في-عنيزة-بالتعا",
-      "title": "رابط التسجيل والسداد للدبلوم المشارك في الإدارة الفندقية في عنيزة بالتعاون مع أكاديمية حمد عبدالرحمن الحنطي للتدريب العالي",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-امن-المعلومات-في-الرياض-الخبر-بالتعاون-مع-معهد-20270101-feb1a3e5",
-      "event_id": "event-دبلوم-متوسط-في-أمن-المعلومات",
-      "title": "الترشح للدبلوم المتوسط في امن المعلومات في ( الرياض- الخبر ) بالتعاون مع معهد مهارات السعودية العالي للتدريب",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-ادارة-الموارد-البشرية-في-الخبر-بالتعاون-مع-معه-20270101-4dde5b0c",
-      "event_id": "event-دبلوم-متوسط-في-إدارة-الموارد-البشرية",
-      "title": "الترشح للدبلوم المتوسط في ادارة الموارد البشرية في ( الخبر ) بالتعاون مع معهد مهارات السعودية العالي للتدريب",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التكنولوجيا-المالية-في-الرياض-الخير-بالتعاون-م-20270101-33bcbf77",
-      "event_id": "event-دبلوم-المتوسط-في-التكنولوجيا-المالية",
-      "title": "الترشح للدبلوم المتوسط في التكنولوجيا المالية في ( الرياض _ الخير ) بالتعاون مع معهد مهارات السعودية العالي للتدريب",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-في-إدارة-المرافق-في-جازان-بالتعاون-مع-أكاديمية-غر-20270101-9b731ba4",
-      "event_id": "event-دبلوم-إدارة-المرافق",
-      "title": "الترشح للدبلوم المشارك في إدارة المرافق في جازان بالتعاون مع أكاديمية غرفة جازان.",
-      "reason": "already linked to catalog event"
+      "candidate_id": "candidate-ithra-events-childrens-museum-free-monday-20270104-15ad7731",
+      "event_id": "event-childrens-museum-free-monday",
+      "title": "Children's Museum - Free Monday",
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-seasons-20th-al-jouf-international-olive-festival-20270107-b6241465",
@@ -1222,6 +914,12 @@
       "candidate_id": "candidate-saudi-university-events-kausts-8th-annual-football-tournament-20270129-f171288c",
       "event_id": "event-kausts-8th-annual-football-tournament",
       "title": "KAUST’s 8th Annual Football Tournament",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي-20270131-6aa7b229",
+      "event_id": "event-برنامج-محترف-الامتثال-لضوابط-ومعايير-التحول-الرقمي",
+      "title": "برنامج محترف الامتثال لضوابط ومعايير التحول الرقمي",
       "reason": "already linked to catalog event"
     },
     {
@@ -1375,12 +1073,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-في-جازان-بالتعاون-مع-أكاديمية-غر-20271201-5cace3ad",
-      "event_id": "event-دبلوم-التحول-الرقمي",
-      "title": "الترشح للدبلوم المتوسط في التحول الرقمي في جازان بالتعاون مع أكاديمية غرفة جازان.",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-saudi-space-agency-events-space-debris-conference-2028-20280215-03719f44",
       "event_id": "event-space-debris-conference-2028",
       "title": "Space Debris Conference 2028",
@@ -1394,6 +1086,136 @@
     }
   ],
   "blocked": [
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20260114-f68bba8b",
+      "title": "الترشح للدبلوم المتوسط في الصحة والسلامة المهنية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "not an attendable event: enrolment-announcement"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة-20260801-70d68f2f",
+      "title": "نموذج التسجيل والسداد للدبلوم المتوسط في البصريات لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-جودة-وسلامة-الغذاء-لخارج-مكة-20260802-75445a94",
+      "title": "نموذج التسجيل والسداد للدبلوم المتوسط في جودة وسلامة الغذاء لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-الآلي-لخارج-20260802-fe10cf73",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في البرمجة وعلوم الحاسب الآلي لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-المحاسبة-المالية-لخارج-مكة-20260802-5e9247a5",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في المحاسبة المالية لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-إدارة-الموارد-البشرية-لخارج-مكة-20260802-1f2c5a59",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في إدارة الموارد البشرية لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الأنظمة-لخارج-مكة-20260802-8ad724e4",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في الأنظمة لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التكنولوجيا-المالية-لخارج-مكة-20260802-f765a86a",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في التكنولوجيا المالية لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقم-20260802-79aa8071",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في التصميم الجرافيكي والوسائط الرقمية لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-لخارج-مكة-20260802-06e96187",
+      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في الصحة والسلامة المهنية لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الخدمة-الاجتماعية-في-رعاية-الأيت-20260802-6d335d51",
+      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الخدمة الاجتماعية في رعاية الأيتام لخارج مكة",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الإدارة-الفندقية-مع-الشركاء-20260802-8fcabfa2",
+      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الإدارة الفندقية مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-مساعد-في-التربية-الخاصة-وإدارة-ا-20260802-c78c9317",
+      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في مساعد في التربية الخاصة وإدارة السلوك مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الإرشاد-السياحي-مع-الشركاء-20260802-c06e19e4",
+      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الإرشاد السياحي مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-الحشود-مع-الشركاء-20260802-224c1c76",
+      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة الحشود مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-اللوجستيات-وسلاسل-الإمداد-20260802-84ca967e",
+      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة اللوجستيات وسلاسل الإمداد مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الابتكار-في-ريادة-الأعمال-مع-ال-20260802-6e46a52a",
+      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الابتكار في ريادة الأعمال مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-المشاريع-مع-الشركاء-20260802-28e810a6",
+      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة المشاريع مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-التسويق-التطبيقي-مع-الشركاء-20260802-c19f7ac5",
+      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في التسويق التطبيقي مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-أمن-المعلومات-مع-الشركاء-20260802-1a84c3bc",
+      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في أمن المعلومات مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-اللغة-الإنجليزية-المهنية-مع-الش-20260802-7ea2fdc6",
+      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في اللغة الإنجليزية المهنية مع الشركاء",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-في-الجبيل-بالتعاون-مع-كلي-20260805-5ba68667",
+      "title": "الترشح للدبلوم المتوسط في البرمجة وعلوم الحاسب في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-في-إدارة-المشاريع-بالرياض-20260823-babac01b",
+      "title": "الترشح للدبلوم المشارك في إدارة المشاريع بالرياض",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-حضوري-بالتعاون-مع-معهد-الدراسات--20260823-4b67a4d5",
+      "title": "الترشح للدبلوم المتوسط في التحول الرقمي (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-حضوري-بالتعاون-مع-معهد-الدراس-20260823-b047d321",
+      "title": "الترشح للدبلوم المتوسط في الإدارة المكتبية (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقمية-حضوري-بالتع-20260823-0f40ac79",
+      "title": "الترشح للدبلوم المتوسط في التصميم الجرافيكي والوسائط الرقمية (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-قصة-بقصة-20260924-4a38d19e",
       "title": "قصة بقصة",
@@ -1456,6 +1278,16 @@
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت-20261120-ccc663ee",
+      "title": "الترشح للدبلوم المشارك إدارة المشاريع (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن-20261123-1b46965d",
+      "title": "الترشح للدبلوم المتوسط امن المعلومات (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e",
       "title": "مكونات البخور",
       "reason": "quality-legacy-pdf-needs-event-specific-evidence"
@@ -1471,9 +1303,24 @@
       "reason": "linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe"
     },
     {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261128-bdfe3080",
+      "title": "الترشح للدبلوم المشارك إدارة الحشود (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع-20261130-361c7e56",
+      "title": "الترشح للدبلوم المتوسط إدارة اللوجستيات وسلاسل الإمداد (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-معرض-الذكاًء-الألصطناعي-20261201-4a38d19e",
       "title": "معرض الذكاًء الألصطناعي",
       "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر-20261201-52a01fe0",
+      "title": "الترشح للدبلوم المتوسط إدارة الموارد البشرية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-الخبر-بروميناد-20261210-4a38d19e",
@@ -1481,14 +1328,34 @@
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-تجربة-العميل-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261216-f306f86c",
+      "title": "الترشح للدبلوم المتوسط تجربة العميل(حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-نسيم-الخبر-20261217-4a38d19e",
       "title": "نسيم الخبر",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-عىل-خطى-ابن-بطوطة-20261218-4a38d19e",
+      "title": "عىل خطى ابن بطوطة",
+      "reason": "quality-legacy-pdf-needs-event-specific-evidence"
+    },
+    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-معرض-نادي-الصقور-السعودي-20261221-4a38d19e",
       "title": "معرض نادي الصقور السعودي",
       "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudi-university-events-safaa-golf-club-winter-break-offer-20261221-bdb6e541",
+      "title": "Safaa Golf Club Winter Break Offer",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-open-call-art-jameel-research-grant-mapping-the-arts-in-ksa-1940-2000-20261222-57fe86f3",
+      "title": "Open Call | Art Jameel Research Grant: Mapping the Arts in KSA (1940-2000)",
+      "reason": "not an attendable event: open-call"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-احتفاالت-نهاية-العام-20261231-4a38d19e",
@@ -1499,6 +1366,51 @@
       "candidate_id": "candidate-visit-saudi-calendar-pdf-نهاية-العام-يف-أماال-20261231-4a38d19e",
       "title": "نهاية العام يف أماال",
       "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-أمن-المعلومات-في-الجبيل-بالتعاون-مع-كليات-الفي-20261231-c4b0ec06",
+      "title": "الترشح للدبلوم المتوسط في أمن المعلومات في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-المحاسبة-المالية-في-الجبيل-بالتعاون-مع-كليات-ا-20261231-93e5e6a0",
+      "title": "الترشح للدبلوم المتوسط في المحاسبة المالية في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-في-جازان-بالتعاون-مع-أكاديمية-20270101-91502b5d",
+      "title": "الترشح للدبلوم المتوسط في الإدارة المكتبية في جازان بالتعاون مع أكاديمية غرفة جازان.",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-رابط-التسجيل-والسداد-للدبلوم-المتوسط-في-المحاسبة-المالية-في-عنيزة-بالتعا-20270101-50a5e932",
+      "title": "رابط التسجيل والسداد للدبلوم المتوسط في المحاسبة المالية في عنيزة بالتعاون مع أكاديمية حمد عبدالرحمن الحنطي للتدريب العالي.",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-رابط-التسجيل-والسداد-للدبلوم-المشارك-في-الإدارة-الفندقية-في-عنيزة-بالتعا-20270101-745e03a2",
+      "title": "رابط التسجيل والسداد للدبلوم المشارك في الإدارة الفندقية في عنيزة بالتعاون مع أكاديمية حمد عبدالرحمن الحنطي للتدريب العالي",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-امن-المعلومات-في-الرياض-الخبر-بالتعاون-مع-معهد-20270101-feb1a3e5",
+      "title": "الترشح للدبلوم المتوسط في امن المعلومات في ( الرياض- الخبر ) بالتعاون مع معهد مهارات السعودية العالي للتدريب",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-ادارة-الموارد-البشرية-في-الخبر-بالتعاون-مع-معه-20270101-4dde5b0c",
+      "title": "الترشح للدبلوم المتوسط في ادارة الموارد البشرية في ( الخبر ) بالتعاون مع معهد مهارات السعودية العالي للتدريب",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التكنولوجيا-المالية-في-الرياض-الخير-بالتعاون-م-20270101-33bcbf77",
+      "title": "الترشح للدبلوم المتوسط في التكنولوجيا المالية في ( الرياض _ الخير ) بالتعاون مع معهد مهارات السعودية العالي للتدريب",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-في-إدارة-المرافق-في-جازان-بالتعاون-مع-أكاديمية-غر-20270101-9b731ba4",
+      "title": "الترشح للدبلوم المشارك في إدارة المرافق في جازان بالتعاون مع أكاديمية غرفة جازان.",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
       "candidate_id": "candidate-saudicon-events-قمة-أثليت-360-للأداء-الرياضي-والصحة-2027-20270110-ec0dda6d",
@@ -1553,8 +1465,8 @@
       "possible_event_id": "event-saudi-cup-2027"
     },
     {
-      "candidate_id": "candidate-saudicon-events-annual-international-ground-innovation-conference-igic-2027-20270322-0f5c7685",
-      "title": "Annual International Ground Innovation Conference (IGIC 2027)",
+      "candidate_id": "candidate-saudicon-events-المؤتمر-الدولي-للابتكار-في-الهندسة-الجيوتقنية-2027-20270322-c56bf913",
+      "title": "المؤتمر الدولي للابتكار في الهندسة الجيوتقنية 2027",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
@@ -1591,6 +1503,11 @@
       "candidate_id": "candidate-eventbrite-saudi-digimarcon-mena-saudi-arabia-2027-digital-marketing-conference-20270928-57aec6e3",
       "title": "DigiMarCon MENA & Saudi Arabia 2027 - Digital Marketing Conference",
       "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-في-جازان-بالتعاون-مع-أكاديمية-غر-20271201-5cace3ad",
+      "title": "الترشح للدبلوم المتوسط في التحول الرقمي في جازان بالتعاون مع أكاديمية غرفة جازان.",
+      "reason": "MCCI own detail title is not confirmed for this exact circular"
     }
   ]
 }

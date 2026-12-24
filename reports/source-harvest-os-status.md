@@ -1,57 +1,61 @@
 # EventLive Harvest OS Status
 
-- Generated at: 2026-12-22T09:45:17.084Z
+- Generated at: 2026-12-24T02:21:19.456Z
 - Status: NEEDS_WORK
 - Operating rule: Probe before new sources; sample before full harvest; Raw collection is not publication; discovery-only never auto-publishes.
 
 ## Totals
 
 - Sources: 88
-- Candidates: 254
-- Matched candidates: 219
+- Candidates: 248
+- Matched candidates: 211
 - Auto-publish sources: 15
 - Candidate-only sources: 12
 - Partnership-required sources: 5
-- Productive sources / attempted: 10/30
-- Collector errors: 8 (chronic 7, transient 1)
+- Productive sources / attempted: 8/39
+- Collector errors: 9 (chronic 7, transient 2)
 
 ## Publication Funnel
 
 | Stage | Count |
 | --- | --- |
-| discovered_this_run | 93 |
-| candidate_queue | 254 |
-| evaluated_for_publish | 254 |
-| linked_existing | 214 |
-| published_new | 2 |
-| blocked | 38 |
+| discovered_this_run | 95 |
+| candidate_queue | 248 |
+| evaluated_for_publish | 248 |
+| linked_existing | 161 |
+| published_new | 4 |
+| blocked | 83 |
 | secondary_promoted | 0 |
-| secondary_still_blocked | 36 |
+| secondary_still_blocked | 43 |
 
 ## Blocked Reasons
 
 | Reason | Count |
 | --- | --- |
+| MCCI own detail title is not confirmed for this exact circular | 42 |
 | publication gate source-evidence is not auto-publishable | 17 |
 | unknown category requires review | 12 |
 | possible duplicate requires review: exact-title-city-source-conflict | 4 |
-| quality-legacy-pdf-needs-event-specific-evidence | 2 |
+| quality-legacy-pdf-needs-event-specific-evidence | 3 |
+| not an attendable event: enrolment-announcement | 1 |
 | linked catalog row event-قصة-بقصة was superseded by dedupe | 1 |
 | linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe | 1 |
+| not an attendable event: open-call | 1 |
 | possible duplicate already exists: event-cphi-middle-east | 1 |
 
 ## Collector Errors
 
 | Source | Kind | Failed runs in a row | Attempted this run | Reason |
 | --- | --- | --- | --- | --- |
-| mos-events | chronic | 87 | yes | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]; live browser recovery deferred by recent failed probe cooldown |
-| saudi-pro-league-fixtures | chronic | 67 | yes | collector-error: fetch failed [EAI_AGAIN] |
-| tuwaiq-academy-bootcamps | chronic | 64 | yes | collector-error: HTTP 403 |
-| moc-cultural-calendar | chronic | 19 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| moc-cultural-subportals | chronic | 19 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| monshaat-events | chronic | 18 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| saudi-space-agency-events | chronic | 10 | yes | collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
-| future-skills-catalog | transient | 1 | yes | The operation was aborted due to timeout; page.goto: Timeout 30000ms exceeded. |
+| mos-events | chronic | 88 | yes | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH] |
+| saudi-pro-league-fixtures | chronic | 68 | yes | collector-error: fetch failed [EAI_AGAIN] |
+| tuwaiq-academy-bootcamps | chronic | 65 | yes | collector-error: HTTP 403 |
+| moc-cultural-calendar | chronic | 20 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| moc-cultural-subportals | chronic | 20 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| monshaat-events | chronic | 19 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| saudi-space-agency-events | chronic | 11 | yes | collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
+| saudi-water-authority-events | transient | 1 | yes | HTTP 403; browser recovery encountered an access-protection page |
+| madinah-architecture-festival | transient | 1 | yes | fetch failed [UND_ERR_CONNECT_TIMEOUT]; page.goto: Timeout 30000ms exceeded. |
 
 | Source | Policy | Trust | Gate |
 | --- | --- | --- | --- |

@@ -1,15 +1,15 @@
 # EventLive Cadenced Source Diagnostics
 
-- generated_at: 2026-12-22T09:04:08.945Z
+- generated_at: 2026-12-24T01:22:56.751Z
 - status: ok
 - interval_hours: 24
-- last_executed_at: 2026-12-22T09:04:08.945Z
-- next_due_at: 2026-12-23T09:04:08.945Z
+- last_executed_at: 2026-12-24T01:22:56.751Z
+- next_due_at: 2026-12-25T01:22:56.751Z
 - commands_run: 3
 - failures: 0
 
 | Diagnostic | Status | Duration |
 |---|---|---:|
-| source-probe | ok | 33s |
-| source-radars | ok | 42s |
-| source-yield | ok | 545s |
+| source-probe | ok | 49s |
+| source-radars | ok | 30s |
+| source-yield | ok | 554s |

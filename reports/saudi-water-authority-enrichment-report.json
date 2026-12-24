@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T09:27:07.487Z",
+  "generated_at": "2026-12-24T02:04:58.907Z",
   "workflow_attempt": {
-    "run_id": "51017285926",
+    "run_id": "51481626399",
     "attempt": "1",
     "job": "sync-build-deploy",
-    "event": "schedule"
+    "event": "workflow_dispatch"
   },
   "catalog": "data/events_catalog.json",
   "source": "Saudi Water Authority Events",
@@ -14,11 +14,26 @@
     "enriched": 0,
     "fetched": 0,
     "images": 0,
-    "fetch_failures": 0,
+    "fetch_failures": 2,
     "held": 7
   },
   "enriched": [],
-  "failed": [],
+  "failed": [
+    {
+      "id": "event-foundation-day",
+      "title": "Foundation Day | Saudi Water Authority",
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639152936274801348",
+      "reason": "HTTP 403",
+      "evidence_fingerprint": "0332c6e66c25d6900aaa619996ac44f4aea4cacd47e9eea9fed7e9b4abc43e2a"
+    },
+    {
+      "id": "event-saudi-flag-day",
+      "title": "Saudi Flag Day | Saudi Water Authority",
+      "source_url": "https://www.swa.gov.sa/en/events/Event-639152942884779740",
+      "reason": "HTTP 403",
+      "evidence_fingerprint": "1b3ae132bb016ce374270d1404b7411f7e7f5e8c38d0a4cb88c7690463c33ac8"
+    }
+  ],
   "held": [
     {
       "id": "event-global-infrastructure-expo",
@@ -59,14 +74,14 @@
       "id": "event-foundation-day",
       "title": "Foundation Day | Saudi Water Authority",
       "source_url": "https://www.swa.gov.sa/en/events/Event-639152936274801348",
-      "reason": "page-date-evidence-missing",
+      "reason": "source-fetch-failed",
       "evidence_fingerprint": "0332c6e66c25d6900aaa619996ac44f4aea4cacd47e9eea9fed7e9b4abc43e2a"
     },
     {
       "id": "event-saudi-flag-day",
       "title": "Saudi Flag Day | Saudi Water Authority",
       "source_url": "https://www.swa.gov.sa/en/events/Event-639152942884779740",
-      "reason": "page-date-evidence-missing",
+      "reason": "source-fetch-failed",
       "evidence_fingerprint": "1b3ae132bb016ce374270d1404b7411f7e7f5e8c38d0a4cb88c7690463c33ac8"
     }
   ]

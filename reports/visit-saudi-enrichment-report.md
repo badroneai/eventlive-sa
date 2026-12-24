@@ -1,6 +1,6 @@
 # Visit Saudi Calendar Enrichment Report
 
-- generated_at: 2026-12-22T09:25:39.226Z
+- generated_at: 2026-12-24T02:03:34.116Z
 - targets: 50
 - candidates: 15
 - enriched: 50

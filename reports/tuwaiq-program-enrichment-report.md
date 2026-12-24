@@ -1,6 +1,6 @@
 # Tuwaiq Program Enrichment Report
 
-- generated_at: 2026-12-22T09:23:34.467Z
+- generated_at: 2026-12-24T01:59:37.324Z
 - targets: 36
 - enriched: 0
 - failed: 36
