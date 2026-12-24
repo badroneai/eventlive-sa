@@ -61,6 +61,21 @@ writeFixture();
 fs.writeFileSync(growthPath, `${JSON.stringify({ current: { status: 'healthy', lost_published_output: false } }, null, 2)}\n`, 'utf8');
 assert.match(runGate(), /SOURCE_HEALTH_OK/);
 
+// The daily cadence skips healthy weekly/monthly sources. Run 51550332387: 7 productive among the
+// attempted, 5 more last seen productive and not yet due. Skipped is not the same as unproductive.
+writeFixture({ totals: { productive: 7, productive_deferred: 5 } });
+assert.match(runGate(), /SOURCE_HEALTH_OK .*productive=7 productive_deferred=5/);
+
+writeFixture({ totals: { productive: 7 } });
+assert.throws(() => runGate(), /productive_sources=7 productive_deferred=0 min=8/);
+
+writeFixture({ totals: { productive: 2, productive_deferred: 5 } });
+assert.throws(() => runGate(), /productive_sources=2 productive_deferred=5 min=8/);
+
+// Memory alone never passes: a run in which no attempted source produced anything is broken.
+writeFixture({ totals: { productive: 0, productive_deferred: 20 } });
+assert.throws(() => runGate(), /productive_sources=0 productive_deferred=20/);
+
 writeFixture({ totals: { active_collectors: 12 } });
 assert.throws(() => runGate(), /SOURCE_HEALTH_FAIL/);
 

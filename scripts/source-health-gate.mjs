@@ -44,6 +44,8 @@ const sources = Array.isArray(health.sources) ? health.sources : [];
 const activeCollectors = Number(totals.active_collectors || 0);
 const coveragePct = Number(totals.collection_coverage_pct || 0);
 const productive = Number(totals.productive || 0);
+// Healthy sources the cadence skipped this run, by their last attempt. Skipped is not unproductive.
+const productiveDeferred = Number(totals.productive_deferred || 0);
 const collectorErrors = Number(totals.collector_errors || 0);
 const candidatesWritten = Number(totals.candidates_written || 0);
 const probeBlocked = Number(totals.probe_blocked || 0);
@@ -63,8 +65,8 @@ if (activeCollectors < minActiveCollectors) {
 if (coveragePct < minCollectionCoveragePct) {
   fail(`collection_coverage_pct=${coveragePct} min=${minCollectionCoveragePct}`);
 }
-if (productive < minProductiveSources) {
-  fail(`productive_sources=${productive} min=${minProductiveSources}`);
+if ((minProductiveSources > 0 && !productive) || productive + productiveDeferred < minProductiveSources) {
+  fail(`productive_sources=${productive} productive_deferred=${productiveDeferred} min=${minProductiveSources}`);
 }
 if (collectorErrors > maxCollectorErrors) {
   const errors = sources
@@ -152,6 +154,7 @@ console.log([
   `active_collectors=${activeCollectors}`,
   `coverage=${coveragePct}%`,
   `productive=${productive}`,
+  `productive_deferred=${productiveDeferred}`,
   `collector_errors=${collectorErrors}`,
   `critical_collector_errors=${criticalCollectorErrors.length}`,
   `persistent_critical_errors=${persistentCriticalCollectorErrors.length}`,

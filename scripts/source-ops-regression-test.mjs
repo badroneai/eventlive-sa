@@ -37,6 +37,8 @@ if (adaptiveCadenceEnabled) {
   assert.equal(report.sources.deferred, Number(collectionReport.sources_deferred || 0), 'adaptive source ops must expose deferred collector lanes');
   assert.equal(report.sources.collection_coverage_pct, 100, 'adaptive source ops must measure coverage against sources due now');
   assert.equal(health.totals.cadence_deferred, report.sources.deferred, 'public source health must expose cadence-deferred lanes');
+  const productiveDeferred = (collectionReport.deferred_sources || []).filter((source) => source.status === 'productive').length;
+  assert.equal(health.totals.productive_deferred, productiveDeferred, 'healthy lanes skipped by cadence must still be counted for the health gate');
   assert.equal(health.totals.attempted_this_run, attemptedInCollection, 'public source health must distinguish current attempts from scheduled lanes');
 }
 assert.ok(report.sources.health.some((source) => source.status === 'healthy'), 'source ops must retain productive source health from run-state memory');
