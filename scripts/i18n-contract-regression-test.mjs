@@ -158,13 +158,15 @@ function buildSweepEvent() {
   const fixtureDistDir = path.join(fixtureRoot, 'dist');
   const sweepEventId = 'wo10-registry-sweep-event';
   const localizedGeneratorPath = path.join(root, 'scripts', 'generate-localized-site.mjs');
-  const rawCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/events_catalog.json'), 'utf8'));
+  // Frozen copies: these rows end and leave the live catalog.
+  const officialFixture = JSON.parse(fs.readFileSync(path.join(root, 'scripts/fixtures/official-title-rows.json'), 'utf8'));
+  const officialRows = officialFixture.events;
   const officialCases = [
     ['event-العمدة', 'AL OMMIDA', 'https://r2.riyadhseason.com/RS%2026-27%20BOOKLET.pdf#page=164'],
     ['event-الديفا', 'THE DIVA', 'https://r2.riyadhseason.com/RS%2026-27%20BOOKLET.pdf#page=172'],
     ['event-استضافة-مؤتمر-ieee-mecom-2027', 'Hosting the IEEE MECOM 2027 Conference', 'https://www.qu.edu.sa/en/events/?jsf=jet-engine&pagenum=1']
   ].map(([id, en, evidence]) => {
-    const event = rawCatalog.events.find(row => row.id === id);
+    const event = officialRows.find(row => row.id === id);
     assert.ok(event, `official title acceptance missing source row ${id}`);
     const reviewed = officialEventTitleReview(event, event.source_url);
     assert.equal(reviewed?.title, en);
@@ -292,6 +294,10 @@ function buildSweepEvent() {
     fs.cpSync(path.join(root, 'data'), fixtureDataDir, { recursive: true });
     fs.cpSync(path.join(root, 'locales'), path.join(fixtureRoot, 'locales'), { recursive: true });
     fs.writeFileSync(path.join(fixtureDataDir, 'events_catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
+    const ledgerFile = path.join(fixtureDataDir, 'published_url_ledger.json');
+    const ledger = JSON.parse(fs.readFileSync(ledgerFile, 'utf8'));
+    Object.assign(ledger.events, officialFixture.ledger);
+    fs.writeFileSync(ledgerFile, `${JSON.stringify(ledger, null, 2)}\n`, 'utf8');
     fs.writeFileSync(path.join(fixtureDataDir, 'source_ended_events.json'), `${JSON.stringify({ ended_events: [] }, null, 2)}\n`, 'utf8');
     fs.writeFileSync(
       path.join(fixtureDataDir, 'content_translations.json'),

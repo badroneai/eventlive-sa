@@ -170,6 +170,10 @@ jobs:
 
       - name: Regression checks
         run: |
+          # Run every check and report all failures at the end; any failure still fails the step.
+          failed=()
+          trap 'failed+=("$BASH_COMMAND")' ERR
+          set +e
           npm run validate:gate
           npm run test:validation
           npm run test:csv
@@ -261,6 +265,7 @@ jobs:
           npm run test:event-page-reorg
           npm run test:attendance-mode-offline
           npm run test:venue-location
+          npm run test:image-cache-cap
           npm run test:image-cache
           npm run test:public-assets
           npm run test:owner-surface-isolation
@@ -312,6 +317,11 @@ jobs:
           # linked or sitemapped but wasn't touched by THIS build is a frozen
           # artifact. See scripts/generator-coverage-regression-test.mjs.
           npm run test:generator-coverage
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "::error::REGRESSION_CHECKS_FAILED ${#failed[@]}: ${failed[*]}"
+            printf 'FAILED: %s\n' "${failed[@]}"
+            exit 1
+          fi
 
       - name: Site gates CI battery (gates previously wired into no CI battery, ~35s)
         # Root cause: these 30 launch:site-gates checks (test:home-data through
