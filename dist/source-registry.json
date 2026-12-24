@@ -1,17 +1,17 @@
 {
   "generated_for": "EventLive source acquisition",
   "researched_at": "2026-07-03T18:20:00+03:00",
-  "notes": "Registry of Saudi event sources to monitor before creating source candidates. Public sources are used for discovery and evidence; EventLive should not republish unverified details directly into the public catalog. Strategic platform recon 2026-07-09: added a strategic platform radar layer for SCEGA, NEC, Visit Saudi, webook, Enjoy, GEA, Evento, and Ministry of Commerce; only Visit Saudi is active collection-grade today.",
+  "notes": "Registry of Saudi event sources to monitor before creating source candidates. Public sources are used for discovery and evidence; EventLive should not republish unverified details directly into the public catalog.",
   "sources": [
     {
       "id": "nec-saudi-events",
       "name": "National Events Center / Saudi Events",
-      "url": "https://nec.gov.sa/ar",
+      "url": "https://nec.gov.sa/en",
       "owner": "National Events Center",
       "source_type": "national-calendar",
       "trust_level": "official",
       "priority": 1,
-      "coverage": "National events and seasons reference point; highest strategic source for partnership, official-feed, export, or national-calendar access.",
+      "coverage": "National events and seasons reference point; highest strategic source for partnership or official-feed access.",
       "cities": [
         "Saudi Arabia"
       ],
@@ -22,25 +22,20 @@
       ],
       "fetch_method": "partnership-api",
       "intake_policy": "partnership-needed",
-      "evidence_required": "Official event page, Saudi Events/NEC app listing, or approved feed/export from NEC National Calendar.",
+      "evidence_required": "Official event page, app listing, or approved feed from NEC/Saudi Events.",
       "candidate_gate": "human-review",
-      "notes": "Treat as the preferred long-term source of truth. Use public website for evidence only until a feed or permission path exists. Strategic platform recon 2026-07-09: public NEC site is useful institutional evidence, but the strongest integration lane is authenticated/relationship-gated National Calendar view/export access.",
-      "collector_pages": [
-        "https://nec.gov.sa/en",
-        "https://login.nec.gov.sa/app/agreements",
-        "https://eservices-service.nec.gov.sa/"
-      ]
+      "notes": "Treat as the preferred long-term source of truth. Use public website for evidence only until a feed or permission path exists."
     },
     {
       "id": "visit-saudi-calendar",
       "name": "Visit Saudi Calendar",
-      "url": "https://www.visitsaudi.com/ar/saudi-calendar",
+      "url": "https://www.visitsaudi.com/en/saudi-calendar",
       "collector_url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
       "owner": "Saudi Tourism Authority",
       "source_type": "national-calendar",
       "trust_level": "official",
       "priority": 2,
-      "coverage": "Tourism-facing national calendar, key dates, seasons, and destination events in Arabic and English.",
+      "coverage": "Tourism-facing national calendar, key dates, seasons, and destination events.",
       "cities": [
         "Saudi Arabia"
       ],
@@ -50,16 +45,11 @@
         "entertainment",
         "sports"
       ],
-      "fetch_method": "json-api",
+      "fetch_method": "html-calendar",
       "intake_policy": "official-feed-preferred",
-      "evidence_required": "Visit Saudi event/calendar URL, API payload capture timestamp, and linked event/detail URL where available.",
+      "evidence_required": "Visit Saudi event/calendar URL and captured timestamp.",
       "candidate_gate": "human-review",
-      "notes": "Good discovery source for public visitor-facing events; details should still be verified against event or organizer pages. Strategic platform recon 2026-07-09: Arabic and English /bin/api/v3/events payloads returned live event data; keep this source active in the 6-hour sync ring.",
-      "collector_pages": [
-        "https://www.visitsaudi.com/en/saudi-calendar",
-        "https://www.visitsaudi.com/bin/api/v3/events?locale=ar",
-        "https://www.visitsaudi.com/bin/api/v3/events?locale=en"
-      ]
+      "notes": "Good discovery source for public visitor-facing events; details should still be verified against event or organizer pages."
     },
     {
       "id": "moc-cultural-calendar",
@@ -84,8 +74,7 @@
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Ministry or commission cultural-calendar URL plus event detail page when available.",
       "candidate_gate": "human-review",
-      "notes": "Use ministry and commission calendars as official evidence for cultural events. Geo-restricted 2026-08-05: unreachable from GitHub-hosted runners at TCP level (probe: connect timeout for every strategy including Chromium), while the same URLs answer 200 from inside Saudi Arabia. archive.org's US crawler also fails, so this is a geographic restriction rather than bot filtering. Collection resumes automatically once a Saudi egress is configured (EVENTLIVE_KSA_EGRESS_PROXY secret, or a self-hosted runner inside the Kingdom) — see EVENTME-SOURCE-ACQUISITION.md.",
-      "requires_ksa_egress": true
+      "notes": "Use ministry and commission calendars as official evidence for cultural events."
     },
     {
       "id": "mos-events",
@@ -108,18 +97,17 @@
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Ministry event page or linked official organizer page.",
       "candidate_gate": "human-review",
-      "notes": "Sport details may appear on separate federation, venue, or ticketing pages; use those as secondary evidence. Geo-restricted 2026-08-05: unreachable from GitHub-hosted runners at TCP level (probe: connect timeout for every strategy including Chromium), while the same URLs answer 200 from inside Saudi Arabia. archive.org's US crawler also fails, so this is a geographic restriction rather than bot filtering. Collection resumes automatically once a Saudi egress is configured (EVENTLIVE_KSA_EGRESS_PROXY secret, or a self-hosted runner inside the Kingdom) — see EVENTME-SOURCE-ACQUISITION.md.",
-      "requires_ksa_egress": true
+      "notes": "Sport details may appear on separate federation, venue, or ticketing pages; use those as secondary evidence."
     },
     {
       "id": "webook-explore",
       "name": "webook Explore",
-      "url": "https://webook.com/ar/explore",
+      "url": "https://webook.com/en/explore",
       "owner": "webook.com",
       "source_type": "ticketing-marketplace",
       "trust_level": "official-marketplace",
       "priority": 5,
-      "coverage": "Ticketed entertainment, sports, concerts, shows, experiences, season events, and marketplace booking links.",
+      "coverage": "Ticketed entertainment, sports, concerts, shows, experiences, and season events.",
       "cities": [
         "Riyadh",
         "Jeddah",
@@ -136,12 +124,9 @@
       ],
       "fetch_method": "search-page",
       "intake_policy": "candidate-only",
-      "evidence_required": "webook event URL plus official organizer, season, authority, or venue confirmation before promotion.",
+      "evidence_required": "webook event URL plus official organizer/season URL when available.",
       "candidate_gate": "duplicate-review",
-      "notes": "High event volume. Use for discovery and ticket links, but avoid copying ticketing-only content without source review. Strategic platform recon 2026-07-09: public app bundles expose event-detail and event API route hints, but Cloudflare/queue behavior and ticketing-content rights keep this as discovery/corroboration only, not auto-publish.",
-      "collector_pages": [
-        "https://webook.com/en/explore"
-      ]
+      "notes": "High event volume. Use for discovery and ticket links, but avoid copying ticketing-only content without source review."
     },
     {
       "id": "hala-yalla",
@@ -390,13 +375,6 @@
       "id": "platinumlist-jeddah",
       "name": "Platinumlist Jeddah Calendar",
       "url": "https://jeddah.platinumlist.net/calendar/this-weekend",
-      "collector_pages": [
-        "https://jeddah.platinumlist.net/ar/calendar/today",
-        "https://jeddah.platinumlist.net/ar/calendar/this-weekend",
-        "https://jeddah.platinumlist.net/ar/calendar/this-month",
-        "https://jeddah.platinumlist.net/ar/calendar/all",
-        "https://jeddah.platinumlist.net/ar/event"
-      ],
       "owner": "Platinumlist",
       "source_type": "ticketing-marketplace",
       "trust_level": "official-marketplace",
@@ -413,120 +391,9 @@
       ],
       "fetch_method": "html-listing",
       "intake_policy": "candidate-only",
-      "evidence_required": "Platinumlist event URL plus official organizer, venue, season, or authority confirmation before catalog promotion.",
+      "evidence_required": "Platinumlist event URL and organizer/venue confirmation when available.",
       "candidate_gate": "duplicate-review",
-      "notes": "Useful Jeddah-specific supplement and SERP benchmark. Direct public fetch can redirect through Queue-it/Cloudflare protection, so keep as discovery/partnership evidence only; do not bypass protection or auto-publish from this source."
-    },
-    {
-      "id": "najran-municipality-summer-events",
-      "name": "Najran Municipality Summer Events",
-      "url": "https://www.najran.gov.sa/ar/News/AllNews",
-      "owner": "Najran Municipality",
-      "source_type": "government-calendar",
-      "trust_level": "official",
-      "priority": 71,
-      "coverage": "Najran municipal summer festivals, family entertainment, cultural programs, and official city event announcements.",
-      "cities": [
-        "Najran",
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "entertainment",
-        "families",
-        "culture",
-        "summer festivals"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Official Najran Municipality announcement with publication date, explicit launch wording, duration, and public event context.",
-      "candidate_gate": "duplicate-review",
-      "notes": "Added 2026-07-10 from the official Najran Municipality news feed after verifying the 30-day Najran Summer 2026 launch announcement. Relative dates are accepted only when anchored to an explicit official publication date."
-    },
-    {
-      "id": "platinumlist-riyadh",
-      "name": "Platinumlist Riyadh Calendar",
-      "url": "https://riyadh.platinumlist.net/ar/calendar/today",
-      "collector_pages": [
-        "https://riyadh.platinumlist.net/ar/calendar/today",
-        "https://riyadh.platinumlist.net/ar/calendar/this-weekend",
-        "https://riyadh.platinumlist.net/ar/calendar/this-month",
-        "https://riyadh.platinumlist.net/ar/calendar/all"
-      ],
-      "owner": "Platinumlist",
-      "source_type": "ticketing-marketplace",
-      "trust_level": "official-marketplace",
-      "priority": 70,
-      "coverage": "Riyadh ticketed events, today/weekend/month demand pages, entertainment, comedy, sports, concerts, shows, experiences, and local activities.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "tickets",
-        "entertainment",
-        "sports",
-        "concerts",
-        "shows",
-        "experiences"
-      ],
-      "fetch_method": "search-page",
-      "intake_policy": "candidate-only",
-      "evidence_required": "Platinumlist Riyadh event URL plus official organizer, venue, season, or authority confirmation before catalog promotion.",
-      "candidate_gate": "duplicate-review",
-      "notes": "SERP and UX benchmark for time-intent landing pages. Direct public fetch currently redirects through Queue-it/Cloudflare protection, so keep as discovery/partnership evidence only; do not bypass protection or auto-publish from this source."
-    },
-    {
-      "id": "platinumlist-saudi-city-network",
-      "name": "Platinumlist Saudi City Network",
-      "url": "https://platinumlist.net/sitemap",
-      "collector_pages": [
-        "https://platinumlist.net/sitemap",
-        "https://abha.platinumlist.net/",
-        "https://al-ahsa.platinumlist.net/",
-        "https://albaha.platinumlist.net/",
-        "https://aljawf.platinumlist.net/",
-        "https://aljubail.platinumlist.net/",
-        "https://alkharj.platinumlist.net/",
-        "https://al-qatif.platinumlist.net/",
-        "https://alula.platinumlist.net/",
-        "https://aseer-experiences.platinumlist.net/",
-        "https://buraydah.platinumlist.net/",
-        "https://dammam.platinumlist.net/",
-        "https://dhahran.platinumlist.net/",
-        "https://esports-world-cup.platinumlist.net/",
-        "https://hail.platinumlist.net/",
-        "https://jeddah.platinumlist.net/",
-        "https://jizan.platinumlist.net/",
-        "https://khobar.platinumlist.net/",
-        "https://madina.platinumlist.net/",
-        "https://makkah.platinumlist.net/",
-        "https://riyadh.platinumlist.net/",
-        "https://tabuk.platinumlist.net/",
-        "https://taif.platinumlist.net/",
-        "https://yanbu.platinumlist.net/"
-      ],
-      "owner": "Platinumlist",
-      "source_type": "ticketing-marketplace",
-      "trust_level": "official-marketplace",
-      "priority": 72,
-      "coverage": "Saudi city and season subdomains discovered from Platinumlist sitemap for discovery, taxonomy, and city gap analysis.",
-      "cities": [
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "tickets",
-        "entertainment",
-        "sports",
-        "concerts",
-        "shows",
-        "experiences",
-        "business",
-        "gaming"
-      ],
-      "fetch_method": "sitemap-pages",
-      "intake_policy": "candidate-only",
-      "evidence_required": "City/event URL plus official organizer, venue, season, or authority confirmation before catalog promotion.",
-      "candidate_gate": "source-evidence",
-      "notes": "Use as a national coverage radar and partnership/API candidate. It must not become a direct auto-publish collector because marketplace pages can include user/commercial listings, recurring attractions, and Queue-it/Cloudflare-protected routes."
+      "notes": "Useful Jeddah-specific supplement; dedupe against webook, Hala Yalla, and official pages."
     },
     {
       "id": "tuwaiq-academy-bootcamps",
@@ -722,18 +589,7 @@
     {
       "id": "ithra-events",
       "name": "Ithra Events",
-      "url": "https://www.ithra.com/en/programme/2026",
-      "collector_url": "https://zjvutjo7vx-dsn.algolia.net/1/indexes/programs/query",
-      "collector_method": "POST",
-      "collector_body": {
-        "query": "",
-        "hitsPerPage": 1000,
-        "facetFilters": [
-          [
-            "locale:en"
-          ]
-        ]
-      },
+      "url": "https://www.ithra.com",
       "owner": "King Abdulaziz Center for World Culture / Ithra",
       "source_type": "venue-calendar",
       "trust_level": "venue-official",
@@ -752,13 +608,11 @@
         "exhibitions",
         "learning"
       ],
-      "fetch_method": "json-api",
-      "max_candidates_per_run": 200,
-      "max_ended_per_run": 150,
+      "fetch_method": "html-calendar",
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Ithra event or program URL with date/time and location fields.",
       "candidate_gate": "human-review",
-      "notes": "Production collector uses the same public Algolia programs index as Ithra's 2026 What's On page. English records are collected once to prevent bilingual duplication; exact timestamps, sessions, venue, price, registration, coordinates, and official artwork are retained."
+      "notes": "Added from source-research batch 1. Strong official cultural venue source; build extractor after confirming the current event-card structure."
     },
     {
       "id": "saudi-digital-academy",
@@ -846,7 +700,7 @@
     {
       "id": "enjoy-saudi-events",
       "name": "Enjoy Saudi Events",
-      "url": "https://enjoy.sa/ar/",
+      "url": "https://enjoy.sa/en/events",
       "owner": "General Entertainment Authority",
       "source_type": "government-calendar",
       "trust_level": "official",
@@ -869,10 +723,7 @@
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Enjoy event detail URL with date/time, city, venue, and organizer fields.",
       "candidate_gate": "human-review",
-      "notes": "Added from source-research batch 2 after verifying Enjoy.sa is described as the official event site for the General Entertainment Authority. Build extractor after confirming current event-card pagination and stale-event filtering. Strategic platform recon 2026-07-09: Arabic homepage confirms Enjoy is an official GEA initiative and official events site; terminal fetch may return Cloudflare 403, so keep as protected evidence/partnership lane rather than scraper failure.",
-      "collector_pages": [
-        "https://enjoy.sa/en/events"
-      ]
+      "notes": "Added from source-research batch 2 after verifying Enjoy.sa is described as the official event site for the General Entertainment Authority. Build extractor after confirming current event-card pagination and stale-event filtering."
     },
     {
       "id": "misk-hub-events",
@@ -1051,23 +902,14 @@
     },
     {
       "id": "visit-saudi-calendar-pdf",
-      "name": "Visit Saudi Summer Calendar PDF",
-      "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "collector_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "name": "Visit Saudi Calendar PDF",
+      "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar.pdf",
       "owner": "Saudi Tourism Authority",
       "source_type": "national-calendar",
       "trust_level": "official",
       "priority": 34,
-      "max_candidates_per_run": 120,
-      "max_ended_per_run": 120,
-      "coverage": "Official Saudi summer calendar with dated destination events, linked booking or location evidence, and coverage across Aseer, Red Sea, Jeddah, Riyadh, Al Baha, Taif, and AlUla.",
+      "coverage": "STA print/PDF calendar reference for Saudi national tourism events, seasons, and destination schedules.",
       "cities": [
-        "Aseer",
-        "Jeddah",
-        "Riyadh",
-        "Al Baha",
-        "Taif",
-        "AlUla",
         "Saudi Arabia"
       ],
       "categories": [
@@ -1077,11 +919,11 @@
         "entertainment",
         "sports"
       ],
-      "fetch_method": "pdf-calendar",
+      "fetch_method": "manual-review",
       "intake_policy": "official-feed-preferred",
-      "evidence_required": "A date-complete row in the official Arabic summer calendar PDF; linked booking URLs are preserved where the PDF exposes them.",
-      "candidate_gate": "duplicate-review",
-      "notes": "Automated from the official 2026 summer calendar PDF. The extractor reads the PDF creation year, restores RTL text, accepts only explicit Gregorian dates, rejects vague 'until end of summer' rows, and fails closed when the annual page layout changes."
+      "evidence_required": "Parsed PDF row plus canonical web page or organizer URL before public catalog publication.",
+      "candidate_gate": "extraction",
+      "notes": "Added from source-research batch 3 as a reference layer. Use PDF parsing for discovery, then reconcile against Visit Saudi web pages or organizer evidence."
     },
     {
       "id": "qiddiya-events",
@@ -1160,8 +1002,7 @@
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Commission calendar or event URL with complete schedule and venue; reconcile with the main MoC Cultural Calendar.",
       "candidate_gate": "extraction",
-      "notes": "Added from source-research batch 3. Initial URLs include music.moc.gov.sa, heritage.moc.gov.sa, and archdesign.moc.gov.sa; build commission-specific extractors after current structures are checked. Geo-restricted 2026-08-05: unreachable from GitHub-hosted runners at TCP level (probe: connect timeout for every strategy including Chromium), while the same URLs answer 200 from inside Saudi Arabia. archive.org's US crawler also fails, so this is a geographic restriction rather than bot filtering. Collection resumes automatically once a Saudi egress is configured (EVENTLIVE_KSA_EGRESS_PROXY secret, or a self-hosted runner inside the Kingdom) — see EVENTME-SOURCE-ACQUISITION.md.",
-      "requires_ksa_egress": true
+      "notes": "Added from source-research batch 3. Initial URLs include music.moc.gov.sa, heritage.moc.gov.sa, and archdesign.moc.gov.sa; build commission-specific extractors after current structures are checked."
     },
     {
       "id": "historic-jeddah-albalad",
@@ -1412,34 +1253,7 @@
       "intake_policy": "monitor-public",
       "evidence_required": "Individual university or college event URL with complete schedule and public attendance path; no unified calendar should be assumed.",
       "candidate_gate": "source-evidence",
-      "notes": "Added from source-research batch 4. The active collector is limited to KAUST; KAU was split into its own first-class source after live verification on 2026-07-19. Other institutions require independent verification and source identities."
-    },
-    {
-      "id": "kau-events",
-      "name": "King Abdulaziz University Events",
-      "url": "https://kau.edu.sa/en/events",
-      "collector_url": "https://kau.edu.sa/en/events",
-      "owner": "King Abdulaziz University",
-      "source_type": "organizer-calendar",
-      "trust_level": "official",
-      "priority": 87,
-      "coverage": "Official public conferences, lectures, research events, community programs, and university activities in Jeddah.",
-      "cities": [
-        "Jeddah",
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "education",
-        "academic",
-        "research",
-        "conferences",
-        "community"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "King Abdulaziz University event detail URL with an explicit start and end date from the official events calendar.",
-      "candidate_gate": "duplicate-review",
-      "notes": "Verified live on 2026-07-19: the bilingual Next.js calendar is server-rendered, paginated, and exposes date-complete event cards. This source is independent from the KAUST collector and may auto-publish date-complete non-duplicate official events."
+      "notes": "Added from source-research batch 4. This is a discovery lane, not a single extractor; split into KAUST, KFUPM, KSU, PNU, and other institution-specific sources when each page pattern is verified."
     },
     {
       "id": "expofp-eventseye-saudi",
@@ -1614,8 +1428,6 @@
         "tourism"
       ],
       "fetch_method": "html-listing",
-      "max_candidates_per_run": 120,
-      "max_ended_per_run": 120,
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Riyadh.sa event detail URL with date range, city or venue, public attendance details, and duplicate check against Visit Saudi and Riyadh Season.",
       "candidate_gate": "extraction",
@@ -1651,7 +1463,7 @@
     {
       "id": "gea-entertainment-events",
       "name": "General Entertainment Authority Events",
-      "url": "https://gea.gov.sa/events/",
+      "url": "https://gea.gov.sa/en/events/",
       "owner": "General Entertainment Authority",
       "source_type": "government-calendar",
       "trust_level": "official",
@@ -1673,98 +1485,8 @@
       "fetch_method": "html-calendar",
       "intake_policy": "official-feed-preferred",
       "evidence_required": "GEA event page with title, start/end date or event window, city or venue, and duplicate check against Enjoy, Riyadh Season, Visit Saudi, and webook.",
-      "candidate_gate": "source-evidence",
-      "notes": "Added from source-research batch 6. Treat as authority-of-record for entertainment verification; keep separate from Enjoy Saudi because gea.gov.sa is the regulator/parent source. Strategic platform recon 2026-07-09: Arabic GEA events page is authority-of-record evidence and shows long-window venue/event entries, but terminal fetch can be protected; use for confirmation and partnership/API path, not blind scraping.",
-      "collector_pages": [
-        "https://gea.gov.sa/en/events/"
-      ]
-    },
-    {
-      "id": "scega-exhibitions-conferences",
-      "name": "SCEGA ePortal Events",
-      "url": "https://eportal.scega.gov.sa/home",
-      "collector_url": "https://eportal.scega.gov.sa/api/events/GetWithPaging?pageNumber=1&pageSize=500",
-      "collector_method": "POST",
-      "collector_body": {
-        "name": null,
-        "nameAr": null,
-        "isActive": true,
-        "eventDateFrom": null,
-        "eventDateTo": null,
-        "onlyUpcoming": true
-      },
-      "owner": "Saudi Conventions & Exhibitions General Authority",
-      "source_type": "government-calendar",
-      "trust_level": "official",
-      "priority": 56,
-      "coverage": "Exhibitions, conferences, SCEGA-licensed event ecosystem signals, authority news, and official business-event evidence.",
-      "cities": [
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "exhibitions",
-        "conferences",
-        "business events",
-        "licenses"
-      ],
-      "fetch_method": "json-api",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "SCEGA event detail URL or licensed event record with title, date, venue/city, and organizer or authority evidence.",
       "candidate_gate": "extraction",
-      "max_ended_per_run": 100,
-      "notes": "Activated 2026-07-10 after validating the public Angular event API and its request contract. Recurring six-hour syncs request upcoming authority rows only, merge overlapping records before candidate creation, and preserve SCEGA detail IDs as first-party evidence. Historical retrieval is an explicit manual maintenance mode and is never part of scheduled collection."
-    },
-    {
-      "id": "ministry-commerce-events",
-      "name": "Ministry of Commerce Upcoming Events",
-      "url": "https://mc.gov.sa/ar/mediacenter/Events/UpcomingEvents/pages/default.aspx",
-      "owner": "Ministry of Commerce",
-      "source_type": "government-calendar",
-      "trust_level": "official",
-      "priority": 57,
-      "coverage": "Official Ministry of Commerce public events, media-center events, and business/government event evidence when the page is maintained.",
-      "cities": [
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "commerce",
-        "government events",
-        "business events"
-      ],
-      "fetch_method": "html-calendar",
-      "intake_policy": "monitor-public",
-      "evidence_required": "Ministry event page or upcoming-event row with current date, title, and ministry URL.",
-      "candidate_gate": "source-evidence",
-      "notes": "Strategic platform recon 2026-07-09: SharePoint-style page is official but low-yield/stale in public view; monitor for freshness and use only as corroborating evidence unless active rows appear."
-    },
-    {
-      "id": "evento-sa-events",
-      "name": "Evento",
-      "url": "https://www.evento.sa/home",
-      "owner": "Evento",
-      "source_type": "ticketing-marketplace",
-      "trust_level": "official-marketplace",
-      "priority": 58,
-      "coverage": "Commercial ticketing/app marketplace signals, event pages, sports and registration surfaces, and mobile-app event leads.",
-      "cities": [
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "tickets",
-        "registration",
-        "sports",
-        "marketplace events"
-      ],
-      "fetch_method": "search-page",
-      "intake_policy": "candidate-only",
-      "evidence_required": "Evento event URL plus official organizer or authority confirmation before catalog promotion.",
-      "candidate_gate": "duplicate-review",
-      "notes": "Strategic platform recon 2026-07-09: Angular app bundle exposes api.evento.sa, auth.evento.sa, sport-api.evento.sa, registration and payment surfaces; use as discovery/partnership intelligence only until documented API permission exists.",
-      "collector_pages": [
-        "https://api.evento.sa",
-        "https://auth.evento.sa",
-        "https://sport-api.evento.sa"
-      ]
+      "notes": "Added from source-research batch 6. Treat as authority-of-record for entertainment verification; keep separate from Enjoy Saudi because gea.gov.sa is the regulator/parent source."
     },
     {
       "id": "sdaia-calendar-events",
@@ -1850,62 +1572,6 @@
       "evidence_required": "Qassim Chamber event detail or listing row with title, date, location, and chamber context.",
       "candidate_gate": "duplicate-review",
       "notes": "Added 2026-07-05 from the official /events-list page. The public list may reject automated HTML requests, so the collector uses the official tc.qcc.org.sa training/events surface while keeping qcc.org.sa as the canonical source lane."
-    },
-    {
-      "id": "qassim-university-events",
-      "name": "Qassim University Events",
-      "url": "https://www.qu.edu.sa/events/",
-      "collector_url": "https://www.qu.edu.sa/events/",
-      "owner": "Qassim University",
-      "source_type": "organizer-calendar",
-      "trust_level": "official",
-      "priority": 80,
-      "coverage": "Public university events, summer clubs, lectures, student programs, and community activities in Buraydah and Qassim.",
-      "cities": [
-        "Buraydah",
-        "Qassim",
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "education",
-        "student events",
-        "summer programs",
-        "workshops",
-        "community"
-      ],
-      "fetch_method": "html-calendar",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Qassim University event detail URL with explicit Gregorian date and time from the official calendar.",
-      "candidate_gate": "duplicate-review",
-      "notes": "Added after the official calendar exposed date-complete July 2026 public events. Administrative academic deadlines are excluded before candidate creation; event details are fetched for official summaries and images."
-    },
-    {
-      "id": "jouf-university-programs",
-      "name": "Jouf University Summer Programs",
-      "url": "https://ju.edu.sa/ar",
-      "collector_url": "https://ju.edu.sa/ar",
-      "owner": "Jouf University",
-      "source_type": "organizer-calendar",
-      "trust_level": "official",
-      "priority": 81,
-      "coverage": "Public summer programs, training, innovation, volunteering, sports, and community activities in Sakaka and Al Jouf.",
-      "cities": [
-        "Sakaka",
-        "Al Jouf",
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "education",
-        "summer programs",
-        "training",
-        "volunteering",
-        "sports"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Jouf University official program detail with an explicit launch date and end month or date.",
-      "candidate_gate": "duplicate-review",
-      "notes": "Added after the July 2026 official university announcement exposed a public summer program running through the end of August. Publish the umbrella program once; do not fabricate one row per activity without individual schedules."
     },
     {
       "id": "abha-chamber-events",
@@ -2021,7 +1687,6 @@
       "id": "northern-borders-chamber-events",
       "name": "Northern Borders Chamber Events",
       "url": "https://ncci.org.sa/category/events/",
-      "collector_url": "https://ncci.org.sa/wp-json/wp/v2/posts?categories=23&per_page=24&_embed=1",
       "owner": "Northern Borders Chamber of Commerce",
       "source_type": "venue-calendar",
       "trust_level": "official",
@@ -2041,7 +1706,7 @@
         "community",
         "regional events"
       ],
-      "fetch_method": "json-api",
+      "fetch_method": "html-listing",
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Northern Borders Chamber event post with title, event/published date, location or city, and official chamber context.",
       "candidate_gate": "extraction",
@@ -2051,7 +1716,6 @@
       "id": "tabuk-chamber-events",
       "name": "Tabuk Chamber Events",
       "url": "https://www.tabukchamber.sa/",
-      "collector_url": "https://www.tabukchamber.sa/activities",
       "owner": "Tabuk Chamber of Commerce",
       "source_type": "venue-calendar",
       "trust_level": "official",
@@ -2102,7 +1766,7 @@
       "intake_policy": "official-feed-preferred",
       "evidence_required": "Jazan Chamber calendar API row or official event detail URL with title, start/end datetime, location or delivery mode, and chamber context before candidate promotion.",
       "candidate_gate": "duplicate-review",
-      "notes": "Added 2026-07-05 after web verification of the official chamber site and public activity signals. Browser probe confirmed a stable monthly calendar API under /api/events/calendar/{month}/{year}. Every six-hour run checks the dynamically selected current month and next 12 months only. Historical sweeps require the explicit manual flags EVENTLIVE_SOURCE_COLLECT_ENDED_EVENTS=true and EVENTLIVE_JAZAN_HISTORY_MODE=full. Keep public detail links on events.jazancci.org.sa."
+      "notes": "Added 2026-07-05 after web verification of the official chamber site and public activity signals. Browser probe confirmed a stable monthly calendar API under /api/events/calendar/{month}/{year}; the collector sweeps official monthly API rows from 2022 onward and publishes only date-complete rows."
     },
     {
       "id": "hail-chamber-events",
@@ -2157,388 +1821,6 @@
       "evidence_required": "Najran Chamber official event/news record with title, date, venue or remote link, and chamber context before candidate promotion.",
       "candidate_gate": "source-evidence",
       "notes": "Added 2026-07-05 after web verification of the official site showing dated workshop/news cards. Start as evidence monitor and build extractor only after stable detail routes are identified."
-    },
-    {
-      "id": "leap-official-agendas",
-      "name": "LEAP Official Event and Agendas",
-      "url": "https://onegiantleap.com/",
-      "collector_pages": [
-        "https://onegiantleap.com/our-2026-agenda?field_swapcard_session_day_value=all",
-        "https://onegiantleap.com/faq",
-        "https://onegiantleap.com/about-us/key-information"
-      ],
-      "owner": "Tahaluf / LEAP",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 77,
-      "max_candidates_per_run": 300,
-      "coverage": "LEAP event identity, visitor hours, venue, multi-stage agenda, session times, rooms, tracks, and speakers.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "technology",
-        "artificial intelligence",
-        "startups",
-        "investment",
-        "conference"
-      ],
-      "fetch_method": "html-calendar",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "LEAP first-party event, FAQ, or agenda page with explicit event or session facts.",
-      "candidate_gate": "extraction",
-      "notes": "Added 2026-07-10. Direct HTTP is protected, while a standard public Playwright browser loads the agenda without bypassing controls. The production connector filters stale dates, normalizes Riyadh wall-clock times, deduplicates CMS copies, and retains one rotating raw snapshot."
-    },
-    {
-      "id": "fii10-official-program",
-      "name": "FII 10th Edition Official Program",
-      "url": "https://fii-institute.org/conference/fii-10th-edition/",
-      "owner": "FII Institute",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 78,
-      "coverage": "FII10 event identity, dates, factsheet, speakers, and the timed official programme when published.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "investment",
-        "economy",
-        "technology",
-        "conference"
-      ],
-      "fetch_method": "html-calendar",
-      "intake_policy": "monitor-public",
-      "evidence_required": "FII Institute first-party event page or official programme file with explicit dates, session times, and speakers.",
-      "candidate_gate": "extraction",
-      "notes": "Added 2026-07-10. The official page confirms 26-29 October 2026 and currently says to stay tuned; the six-hour agenda radar will promote it to extractor work only after a timed programme appears."
-    },
-    {
-      "id": "cityscape-global-official-program",
-      "name": "Cityscape Global Official Program",
-      "url": "https://cityscapeglobal.com/",
-      "owner": "Tahaluf / Cityscape Global",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 79,
-      "coverage": "Cityscape Global event identity, dates, venue, conference stages, speakers, and official programme.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "real estate",
-        "investment",
-        "urban development",
-        "conference",
-        "exhibition"
-      ],
-      "fetch_method": "partnership-api",
-      "intake_policy": "partnership-needed",
-      "evidence_required": "Cityscape Global first-party programme, approved export/API, or a normally accessible public page. Do not bypass edge protection.",
-      "candidate_gate": "source-evidence",
-      "notes": "Added 2026-07-10. Direct HTTP currently returns Cloudflare protection. The source stays in the six-hour agenda radar and partnership lane; no protection bypass or automatic session publication is allowed."
-    },
-    {
-      "id": "money2020-middle-east-agendas",
-      "name": "Money20/20 Middle East Official Agendas",
-      "url": "https://money2020middleeast.com/",
-      "collector_pages": [
-        "https://money2020middleeast.com/2025-agenda",
-        "https://money2020middleeast.com/2026-agenda",
-        "https://money2020middleeast.com/about-us/key-information"
-      ],
-      "owner": "Tahaluf / Money20/20 Middle East",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 82,
-      "max_candidates_per_run": 300,
-      "max_ended_per_run": 300,
-      "coverage": "Money20/20 Middle East event identity, official multi-stage agendas, session times, stages, speakers, and current-edition programme monitoring.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "fintech",
-        "banking",
-        "payments",
-        "investment",
-        "technology",
-        "conference"
-      ],
-      "fetch_method": "html-calendar",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Money20/20 Middle East first-party event or agenda page with explicit session dates and times.",
-      "candidate_gate": "extraction",
-      "notes": "Added 2026-07-10. The public 2025 agenda yields 242 official timed sessions across 11 stages and is published as a normal ended event. The same six-hour connector watches first-party 2026 agenda routes and will attach sessions to the current event only after at least three complete official rows are published. Timestamped raw-page accumulation is prohibited; only a rotating latest snapshot is retained."
-    },
-    {
-      "id": "my-gov-sa-events",
-      "name": "GOV.SA National Platform Events",
-      "url": "https://my.gov.sa/ar/events",
-      "collector_pages": [
-        "https://my.gov.sa/ar/events",
-        "https://my.gov.sa/en/events",
-        "https://my.gov.sa/ar/events/{id}",
-        "https://my.gov.sa/en/events/{id}",
-        "https://my.gov.sa/en/services/20045",
-        "https://my.gov.sa/en/services/22331",
-        "https://my.gov.sa/en/services/2531944",
-        "https://my.gov.sa/en/services/304535",
-        "https://my.gov.sa/en/services/304560",
-        "https://dga.gov.sa/en/listing-services/API-Inventory",
-        "https://dga.gov.sa/en/listing-services/platforms-management",
-        "https://dga.gov.sa/en/e-participation/open-data",
-        "https://login.nec.gov.sa/",
-        "https://login.nec.gov.sa/app/agreements",
-        "https://eservices-service.nec.gov.sa/",
-        "https://istitlaa.ncc.gov.sa/ar/Pages/default.aspx",
-        "https://istitlaa.ncc.gov.sa/ar/search/Pages/projects.aspx",
-        "https://web.archive.org/cdx?url=my.gov.sa/en/events/*",
-        "https://web.archive.org/cdx?url=my.gov.sa/ar/events/*"
-      ],
-      "owner": "Digital Government Authority / GOV.SA",
-      "source_type": "national-calendar",
-      "trust_level": "official",
-      "priority": 73,
-      "coverage": "Government platform index for Saudi public events, government-entity events, public consultations, ministries, organizer contact fields, date windows, locations, registration links, and related official detail pages.",
-      "cities": [
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "government",
-        "public events",
-        "public consultation",
-        "official index",
-        "ministries"
-      ],
-      "fetch_method": "partnership-api",
-      "intake_policy": "partnership-needed",
-      "evidence_required": "GOV.SA event detail URL such as https://my.gov.sa/ar/events/{id}, indexed search evidence, or an approved GOV.SA/NEC feed. Do not rely on direct scraping of the protected listing page.",
-      "candidate_gate": "source-evidence",
-      "notes": "Added 2026-07-09 after probing https://my.gov.sa/ar/events. Direct curl and browser access returned a Cloudflare challenge, so this is not promotable for automated scraping. Public search indexes expose detail URLs and useful fields including title, organizer, date range, location/contact, category, description, image, and registration/share links. Deeper recon found useful non-scraping lanes: Wayback archived-page radar with embedded Next/Drupal payload fields, DGA open-data/API governance, Istitlaa public-consultation confirmation links, and NEC National Calendar services as the likely authoritative backend lane. Second pass found the NEC Angular app catalog includes Add Event, View National Calendar Events, and National Calendar Dashboard; View National Calendar Events is the best export/API partnership ask. Treat GOV.SA as a partnership/evidence source and use indexed or archived detail pages only for manual review or official-source corroboration. See reports/mygov-platform-recon-2026-07-09.md, reports/mygov-platform-recon-second-pass-2026-07-09.md, and reports/mygov-wayback-radar.md."
-    },
-    {
-      "id": "middle-east-banking-ai-summit",
-      "name": "Middle East Banking AI & Analytics Summit Official",
-      "url": "https://mebankingai.com/sa/",
-      "owner": "Let's Talk B2B",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 74,
-      "coverage": "Official event identity, Riyadh date, venue, speakers, partners, registration, and edition changes for the Middle East Banking AI & Analytics Summit.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "banking",
-        "AI",
-        "data",
-        "fintech",
-        "conference"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "First-party page must contain the matching title, explicit edition date, and Riyadh venue before a discovery lead is promoted.",
-      "candidate_gate": "human-review",
-      "notes": "Added 2026-07-10. A six-hour official-evidence verifier reads the public first-party page and same-origin application bundle, then promotes matching discovery leads only when title, date, and venue tokens all agree."
-    },
-    {
-      "id": "middle-east-enterprise-ai-summit",
-      "name": "Middle East Enterprise AI & Analytics Summit Official",
-      "url": "https://meenterpriseai.com/sa/",
-      "owner": "Let's Talk B2B",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 75,
-      "coverage": "Official event identity, Riyadh date, venue, speakers, agenda, partners, registration, and edition changes for the Middle East Enterprise AI & Analytics Summit.",
-      "cities": [
-        "Riyadh"
-      ],
-      "categories": [
-        "enterprise AI",
-        "data",
-        "technology",
-        "conference"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "First-party page must contain the matching title, explicit edition date, and Riyadh venue before a discovery lead is promoted.",
-      "candidate_gate": "human-review",
-      "notes": "Added 2026-07-10. A six-hour official-evidence verifier reads the public first-party page and same-origin application bundle, then promotes matching discovery leads only when title, date, and venue tokens all agree."
-    },
-    {
-      "id": "umm-al-qura-events",
-      "name": "Umm Al-Qura University Events Center",
-      "url": "https://uqu.edu.sa/App/Events",
-      "owner": "Umm Al-Qura University",
-      "source_type": "government-calendar",
-      "trust_level": "official",
-      "priority": 76,
-      "coverage": "Public courses, workshops, research programs, innovation events, and date-complete university activities in Makkah.",
-      "cities": [
-        "Makkah"
-      ],
-      "categories": [
-        "education",
-        "training",
-        "research",
-        "innovation",
-        "workshops"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Official UQU event detail URL with an explicit event start, duration, title, and registration or organizer context. Publication dates alone are never treated as event dates.",
-      "candidate_gate": "duplicate-review",
-      "max_candidates_per_run": 40,
-      "max_ended_per_run": 80,
-      "notes": "Activated 2026-07-10 after validating that the public listing links to first-party detail pages carrying explicit starts, durations, remaining seats, summaries, and enrollment routes. The collector opens each recent detail page and rejects cards that only expose a publication date."
-    },
-    {
-      "id": "madinah-chamber-events",
-      "name": "Madinah Chamber Events",
-      "url": "https://www.mcci.org.sa/Event/events",
-      "collector_url": "https://services.mi.org.sa/api/events?PageNumber=1&PageSize=100",
-      "owner": "Madinah Chamber of Commerce",
-      "source_type": "venue-calendar",
-      "trust_level": "official",
-      "priority": 83,
-      "coverage": "Madinah Chamber meetings, workshops, forums, exhibitions, training programs, registrations, and the official event history.",
-      "cities": [
-        "Madinah",
-        "Online"
-      ],
-      "categories": [
-        "business",
-        "training",
-        "workshops",
-        "forums",
-        "exhibitions"
-      ],
-      "fetch_method": "json-api",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Official Chamber JSON row and first-party event detail URL with event ID, explicit datetime, title, location or online mode, and organizer context.",
-      "candidate_gate": "duplicate-review",
-      "max_candidates_per_run": 80,
-      "max_ended_per_run": 400,
-      "notes": "Activated 2026-07-10 from the public API used by the official Next.js events page. Recurring six-hour syncs read the newest page and retain current or upcoming rows only, including high-resolution event art and registration links. Full historical pagination is reserved for explicit manual maintenance mode."
-    },
-    {
-      "id": "madinah-architecture-festival",
-      "name": "Madinah International Architecture Festival",
-      "url": "https://mdc.almunawarah.sa/",
-      "owner": "Al-Madinah Region Development Authority",
-      "source_type": "organizer-calendar",
-      "trust_level": "official",
-      "priority": 84,
-      "coverage": "The official Madinah architecture festival, public final exhibition, award ceremony, competition stages, and first-party program evidence.",
-      "cities": [
-        "Madinah"
-      ],
-      "categories": [
-        "architecture",
-        "design",
-        "festival",
-        "culture"
-      ],
-      "fetch_method": "html-listing",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "Official Al-Munawarah/MDA page with the explicit festival date, Madinah identity, organizer, and public exhibition or award context.",
-      "candidate_gate": "duplicate-review",
-      "max_candidates_per_run": 10,
-      "max_ended_per_run": 20,
-      "notes": "Activated 2026-07-10 from the official bilingual competition site issued by the Madinah Region Development Authority. The first verified public festival date is 10 December 2026; application windows remain program metadata and are not published as separate events."
-    },
-    {
-      "id": "hayy-jameel-events",
-      "name": "Hayy Jameel What's On",
-      "url": "https://hayyjameel.org/whats-on/",
-      "owner": "Art Jameel / Hayy Jameel",
-      "source_type": "venue-calendar",
-      "trust_level": "venue-official",
-      "priority": 85,
-      "coverage": "Current and upcoming exhibitions, cinema programmes, workshops, learning activities, installations, and public cultural events at Hayy Jameel in Jeddah.",
-      "cities": [
-        "Jeddah"
-      ],
-      "categories": [
-        "culture",
-        "arts",
-        "film",
-        "workshops",
-        "exhibitions",
-        "families"
-      ],
-      "collector_url": "https://hayyjameel.org/whats-on-sitemap.xml",
-      "fetch_method": "sitemap-pages",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "First-party Hayy Jameel What's On card and detail page with an explicit date range, title, Jeddah venue context, and current or upcoming status.",
-      "sitemap_max_age_days": 90,
-      "candidate_gate": "duplicate-review",
-      "max_candidates_per_run": 120,
-      "max_ended_per_run": 100,
-      "notes": "Activated 2026-07-10 from the public first-party What's On calendar. Every six-hour run reads current/upcoming cards, opens their detail pages for precise sessions, registration, fees, room and high-resolution imagery, and rejects past-labelled or date-incomplete cards."
-    },
-    {
-      "id": "saudicon-events",
-      "name": "Saudicon Events",
-      "url": "https://saudicon.app/",
-      "collector_url": "https://saudicon.app/sitemap-events.xml",
-      "owner": "Saudicon",
-      "source_type": "conference-organizer",
-      "trust_level": "aggregator",
-      "priority": 88,
-      "coverage": "B2B and conference events published on Saudicon as a third-party event directory.",
-      "cities": [
-        "Saudi Arabia",
-        "Riyadh",
-        "Jeddah",
-        "Dammam"
-      ],
-      "categories": [
-        "conference",
-        "b2b",
-        "business",
-        "technology",
-        "networking"
-      ],
-      "fetch_method": "sitemap-pages",
-      "intake_policy": "candidate-only",
-      "evidence_required": "Saudicon event URL plus JSON-LD event payload with explicit dates and source URL validation. No auto-publish before human evidence review.",
-      "candidate_gate": "source-evidence",
-      "max_candidates_per_run": 40,
-      "max_ended_per_run": 100,
-      "notes": "Added 2026-07-19 for aggregated B2B conference discovery. Aggregator feed is discovery-only and requires candidate evidence review before promotion."
-    },
-    {
-      "id": "informa-connect-saudi-events",
-      "name": "Informa Connect Saudi Event Portfolio",
-      "url": "https://informaconnect.com/",
-      "collector_url": "https://informaconnect.com/sitemap-sites.xml",
-      "owner": "Informa Connect / Informa Group",
-      "source_type": "conference-organizer",
-      "trust_level": "official",
-      "priority": 86,
-      "coverage": "First-party Saudi conferences, exhibitions, summits, professional events, schedules, registration routes, and event imagery across Informa Connect event sites.",
-      "cities": [
-        "Riyadh",
-        "Jeddah",
-        "Dammam",
-        "Saudi Arabia"
-      ],
-      "categories": [
-        "conferences",
-        "exhibitions",
-        "business",
-        "technology",
-        "investment",
-        "professional events"
-      ],
-      "fetch_method": "sitemap-pages",
-      "intake_policy": "official-feed-preferred",
-      "evidence_required": "First-party Informa event page with Event structured data, an explicit start and end date, Saudi location evidence, organizer identity, and a canonical event URL.",
-      "candidate_gate": "duplicate-review",
-      "max_candidates_per_run": 40,
-      "notes": "Activated 2026-07-12 from Informa's public portfolio sitemap. The recurring collector inspects Saudi, Riyadh, and Jeddah event sites, preserves official high-resolution imagery and schedules, deduplicates Arabic and English editions, and rejects ended, cancelled, date-incomplete, non-Saudi, visa, invitation, and form pages."
     }
   ]
 }
