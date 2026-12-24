@@ -48,6 +48,9 @@ concurrency:
 jobs:
   sync-build-deploy:
     runs-on: ubuntu-latest
+    # Slowest successful run in the last 30 was 66 minutes. The limit keeps a hung
+    # run from holding the queue.
+    timeout-minutes: 120
     env:
       EVENTLIVE_PUBLIC_BASE_URL: https://eventme.live/
       EVENTLIVE_SOURCE_COLLECT_ENDED_EVENTS: "false"
@@ -66,18 +69,22 @@ jobs:
       EVENTLIVE_MAX_CRITICAL_SOURCE_ERRORS: "0"
     steps:
       - name: Checkout
+        timeout-minutes: 5
         uses: actions/checkout@v5
 
       - name: Setup Node
+        timeout-minutes: 5
         uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
 
       - name: Install
+        timeout-minutes: 5
         run: npm ci || npm install
 
       - name: Restore event image cache
+        timeout-minutes: 5
         uses: actions/cache@v5
         with:
           path: dist/assets/event-images
@@ -86,6 +93,7 @@ jobs:
             eventlive-event-images-${{ runner.os }}-
 
       - name: Restore incremental site cache
+        timeout-minutes: 5
         uses: actions/cache@v5
         with:
           path: |
@@ -102,6 +110,7 @@ jobs:
             eventlive-static-site-${{ runner.os }}-
 
       - name: Install Playwright browsers
+        timeout-minutes: 12
         # webkit is not optional here: this workflow now runs the shared
         # publish-quality battery (ci:publish-quality-gates), and
         # audit:browser-matrix exercises webkit. With chromium alone it does
@@ -109,9 +118,17 @@ jobs:
         # audit:ops-readiness fails on top of it because it reads the
         # browser-matrix report. Kept in lockstep with deploy.yml's install
         # step and asserted by test:publish-gate-drift.
-        run: npx playwright install --with-deps chromium webkit
+        # Normal ~50 s (slowest seen 301 s). A hung download is stopped after 5 minutes
+        # and tried once more.
+        run: |
+          timeout -k 30 300 npx playwright install --with-deps chromium webkit || {
+            echo "::warning::browser install failed or hung; retrying once"
+            sudo dpkg --configure -a || true
+            timeout -k 30 300 npx playwright install --with-deps chromium webkit
+          }
 
       - name: Install source document extractors
+        timeout-minutes: 5
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-ara poppler-utils
 
       - name: Source state preflight
@@ -126,6 +143,7 @@ jobs:
           npm run test:incremental-build
 
       - name: Collect trusted sources and publish catalog
+        timeout-minutes: 80
         env:
           # Optional Saudi egress for geo-restricted government origins
           # (scripts/ksa-egress.mjs). Absent by default: the flagged sources
@@ -136,6 +154,7 @@ jobs:
         run: npm run sources:sync
 
       - name: Second-opinion quality report (never blocking, no-op without the key)
+        timeout-minutes: 10
         # Reports; never writes catalog data and never fails the run. Dormant until
         # TYPESAFE_API_KEY exists as a repository secret — see scripts/jev-quality-reporter.mjs
         # for what three waves of measurement said this model may and may not be trusted with.
@@ -146,11 +165,13 @@ jobs:
         run: npm run quality:jev-report
 
       - name: Setup Python for autonomous content translation
+        timeout-minutes: 5
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Cache Argos translation models
+        timeout-minutes: 5
         uses: actions/cache@v5
         with:
           path: ~/.local/share/argos-translate
@@ -163,9 +184,11 @@ jobs:
             argos-translate-models-
 
       - name: Install Argos Translate (open-source offline MT, no keys)
+        timeout-minutes: 8
         run: pip install --quiet argostranslate
 
       - name: Translate new catalog content (autonomous, plan T7.1)
+        timeout-minutes: 20
         run: npm run translate:catalog
 
       - name: Regression checks
@@ -265,6 +288,7 @@ jobs:
           npm run test:event-page-reorg
           npm run test:attendance-mode-offline
           npm run test:venue-location
+          npm run test:today-page-expectations
           npm run test:image-cache-cap
           npm run test:image-cache
           npm run test:public-assets
@@ -343,6 +367,7 @@ jobs:
         run: npm run test:prelaunch-data-quality || echo "PRELAUNCH_DATA_QUALITY_DEBT (non-blocking)"
 
       - name: Publish quality gates battery (loud, non-blocking — shared with deploy.yml, see package.json ci:publish-quality-gates)
+        timeout-minutes: 10
         # Governance fix 2026-08-02: deploy.yml ("EventLive MVP Pipeline") is
         # the official gated pipeline and runs this exact battery blocking.
         # This workflow used to skip all ~40 of these checks entirely
@@ -391,11 +416,13 @@ jobs:
           fi
 
       - name: Autonomous surface-debt alerting (self-maintained GitHub issue)
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/report-surface-debt-issue.mjs
 
       - name: Autonomous chronic-collector alerting (self-maintained GitHub issue)
+        timeout-minutes: 5
         # Placed after the publish-quality battery, which is where
         # owner:command-center regenerates reports/source-harvest-os-status.json —
         # so this reads THIS run's collector outcomes, not a carried-over verdict.
@@ -407,6 +434,7 @@ jobs:
         run: node scripts/report-chronic-source-issue.mjs
 
       - name: Persist sync state back to the repository
+        timeout-minutes: 5
         run: |
           git config user.name "eventme-sync-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -456,6 +484,7 @@ jobs:
           fi
 
       - name: Upload source sync evidence
+        timeout-minutes: 10
         if: always()
         uses: actions/upload-artifact@v6
         with:
@@ -487,22 +516,27 @@ jobs:
             dist/**
 
       - name: Setup Pages
+        timeout-minutes: 5
         uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
+        timeout-minutes: 10
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
       - name: Deploy to GitHub Pages
+        timeout-minutes: 12
         id: deployment
         uses: actions/deploy-pages@v5
 
       - name: Notify search engines about changed URLs
+        timeout-minutes: 5
         continue-on-error: true
         run: npm run seo:indexnow
 
       - name: Upload IndexNow submission receipt
+        timeout-minutes: 5
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v6
@@ -513,6 +547,7 @@ jobs:
           path: reports/indexnow-submission-receipt.json
 
       - name: Production pipeline health check (Invariant A — official deploy.yml red must never be silent)
+        timeout-minutes: 5
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}

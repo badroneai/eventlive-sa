@@ -24,7 +24,7 @@ const pages = fs.readdirSync(dir).filter((name) => name.endsWith('.html'));
 assert.ok(pages.length > 100, `expected a real corpus of event pages, found ${pages.length}`);
 
 const withoutSection = [];
-const withoutLinks = [];
+const emptySections = [];
 const genericAnchors = [];
 const inbound = new Map();
 const currentEvents = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8')).events || [];
@@ -43,6 +43,16 @@ function verifiedStatusOnly(slug, html, report, history, publicBySlug) {
     && /<meta name="robots" content="noindex,follow">/i.test(html)
     && /<a href="\/events\.html">/i.test(html)
     && !/data-section="related"/.test(html);
+}
+// Mirrors the writer's choice (relatedEventsHtml): another edition, or a published
+// unfinished event sharing the city or the category. A section may be absent only
+// when there is none. A page with no current record cannot be judged, so it counts.
+function hasSomethingToOffer(event) {
+  if (!event) return true;
+  return currentEvents.some((row) => row.file_slug !== event.file_slug && row.approval_status === 'published' && (
+    row.title === event.title || (
+      row.status !== 'ended' && !(Date.parse(row.ends_at || row.starts_at) < referenceMs)
+      && (row.city === event.city || row.category === event.category))));
 }
 const seenStatusOnly = new Set();
 let ordinaryPages = 0;
@@ -66,7 +76,10 @@ for (const name of pages) {
   if (/http-equiv="refresh"/i.test(html)) continue;
   ordinaryPages++;
   const parts = html.split('data-section="related"');
-  if (parts.length < 2) { withoutSection.push(name); continue; }
+  if (parts.length < 2) {
+    if (hasSomethingToOffer(currentBySlug.get(path.basename(name, '.html')))) withoutSection.push(name);
+    continue;
+  }
   const block = parts[1].split('</section>')[0];
   // Other editions intentionally include archives, but the first list is the
   // current recommendation list and must never advertise an expired event.
@@ -77,7 +90,7 @@ for (const name of pages) {
       `${name}: related current recommendation ${match[1]} must not be expired`);
   }
   const links = [...block.matchAll(/href="\.\.\/events\/([^"]+)\.html"/g)].map((match) => match[1]);
-  if (!links.length) { withoutLinks.push(name); continue; }
+  if (!links.length) { emptySections.push(name); continue; }
   for (const target of links) inbound.set(target, (inbound.get(target) || 0) + 1);
   // Anchor text must be the event's own name. "اقرأ المزيد" / "Read more" is what
   // Google's own docs give as the bad example.
@@ -88,24 +101,18 @@ assert.equal(seenStatusOnly.size, reportedHolds.size, 'every reported status rou
 assert.ok(ordinaryPages > 100, 'expected a full corpus of actual event detail pages');
 assert.ok(
   withoutSection.length <= 1,
-  `${withoutSection.length} event pages ship no related-events section: ${withoutSection.slice(0, 5).join(', ')}`
+  `${withoutSection.length} event pages ship no related-events section although there is something to offer: ${withoutSection.slice(0, 5).join(', ')}`
 );
+assert.deepEqual(emptySections.slice(0, 5), [], `${emptySections.length} event pages render a related section with no links in it`);
 assert.deepEqual(
   genericAnchors.slice(0, 10),
   [],
   'related-event links must use the event name as anchor text, never a generic "read more"'
 );
-// A page with nothing to offer is allowed — but it must be the rare exception,
-// not the norm, or the section has quietly stopped working.
-assert.ok(
-  withoutLinks.length / ordinaryPages < 0.05,
-  `${withoutLinks.length}/${ordinaryPages} event pages have a related section with no links in it`
-);
-
 // The links must actually resolve. A related block pointing at pages that do not
 // exist would manufacture the very 404s this repo already fought once.
 const missing = [...inbound.keys()].filter((slug) => !fs.existsSync(path.join(dir, `${slug}.html`)));
 assert.deepEqual(missing.slice(0, 10), [], `${missing.length} related-event links point at pages that do not exist`);
 
 const totalLinks = [...inbound.values()].reduce((sum, n) => sum + n, 0);
-console.log(`INTERNAL_LINKING_OK pages=${ordinaryPages} status_only=${seenStatusOnly.size} links=${totalLinks} targets=${inbound.size} link_less=${withoutLinks.length}`);
+console.log(`INTERNAL_LINKING_OK pages=${ordinaryPages} status_only=${seenStatusOnly.size} links=${totalLinks} targets=${inbound.size}`);

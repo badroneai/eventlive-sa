@@ -68,6 +68,14 @@ try {
   assert.equal(second.totals.fetched, 20, 'deferred pictures must be downloaded by the next run');
   assert.equal(second.totals.deferred, 0);
   assert.equal(unrecorded(second).length, 0);
+
+  // A picture that leaves the site and comes back must return to the home shelves.
+  const [back] = built;
+  fs.writeFileSync(file('events.json'), JSON.stringify({ events: built.slice(1) }));
+  assert.equal((await run()).images[back.image_url].stale, true);
+  fs.writeFileSync(file('events.json'), JSON.stringify({ events: built }));
+  assert.equal((await run()).images[back.image_url].stale, undefined, 'a picture in use again must not stay stale');
+  assert.equal(JSON.parse(fs.readFileSync(file('report.json'), 'utf8')).requires_rebuild, true);
 } finally {
   await new Promise((resolve) => server.close(resolve));
   fs.rmSync(workspace, { recursive: true, force: true });
