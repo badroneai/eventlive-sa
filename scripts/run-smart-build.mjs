@@ -34,6 +34,7 @@ const templateInputs = [
   'scripts/generate-site.mjs',
   'scripts/event-prose-source.mjs',
   'scripts/tantora-source-correction.mjs',
+  'scripts/stale-date-text.mjs',
   'scripts/event-canonical-aliases.mjs',
   'scripts/home-shelf-quality.mjs',
   'scripts/home-board-live.mjs',

@@ -149,17 +149,17 @@ ${js('clock')}${js('ui')}${surface === 'page' ? '' : js(detail ? 'detail' : 'hom
 
 // Anchors the detail page already generated; the action row reuses them.
 function detailLinks(page) {
-  const href = re => (re.exec(page) || [])[1];
-  const actions = section => section ? [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]*)<\/a>/g)].map(m => ({ href: m[1], text: m[2].trim() })) : [];
+  // The page holds escaped attribute values; the bar escapes them again, so read them back first.
+  const plain = v => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const actions = section => section ? [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]*)<\/a>/g)].map(m => ({ href: plain(m[1]), text: m[2].trim() })) : [];
   const group = /<nav class="event-quick-actions"[\s\S]*?<\/nav>/.exec(page)?.[0];
   const list = actions(group);
   const ok = h => h && !h.startsWith('#') && /^(?:https?:|\.{0,2}\/|[^:]+$)/.test(h);
   const pick = test => list.find(a => ok(a.href) && test(a))?.href;
   const source = /data-section="source"[\s\S]*?<div class="meta"><a [^>]*href="([^"]+)"/.exec(page)?.[1];
-  void href;
   return {
     calendar: pick(a => /\.ics(?:[?#]|$)/.test(a.href)),
-    source: ok(source) ? source : undefined,
+    source: ok(source) ? plain(source) : undefined,
     share: pick(a => /\/share\.html(?:[?#]|$)/.test(a.href)),
     map: pick(a => /^(الاتجاهات|Directions)$/i.test(a.text))
   };
