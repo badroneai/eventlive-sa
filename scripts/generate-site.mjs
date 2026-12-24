@@ -2,6 +2,7 @@ import { officialEventTitleReview } from './official-event-title-review.mjs';
 import { fixedLineCacheText, reviewedTitleMap, isReviewedTitleMethod, reviewedReversePlaces } from './fixed-bilingual-lines.mjs';
 import { attachScene, installScene, sceneRecord } from './scene-surface.mjs';
 import { correctLegacyTantora, embedTantoraSavedSchedule, tantoraOfficial, tantoraRecurrence } from './tantora-source-correction.mjs';
+import { dropStaleDateText } from './stale-date-text.mjs';
 import { syncPublicSourceSnapshots } from './public-source-snapshots.mjs';
 import { applyReviewedEventEvidenceCorrection, suppressSourceAttendanceConflict, suppressDefaultedScheduleClock } from './reviewed-event-evidence-corrections.mjs';
 import crypto from 'node:crypto';
@@ -1103,7 +1104,7 @@ function sourceTrustProfile(raw = {}, previous = {}) {
     label = 'مؤكد من المنظم';
   } else if (sourceTrust === 'official') {
     tier = 'official';
-    label = 'مصدر حكومي أو رسمي';
+    label = 'مصدر رسمي';
   } else if (sourceTrust === 'venue-official') {
     tier = 'official-venue';
     label = 'مصدر المكان الرسمي';
@@ -1407,7 +1408,7 @@ function buildEvents() {
   const ended = readJson('data/source_ended_events.json', { ended_events: [] }).ended_events || [];
   const demoEvent = includeDemoEvent ? makeDemoEvent(readJson('data/demo_program.json', {})) : null;
   const quality = projectPublicCatalogQuality([
-    ...catalog.map((event) => [correctLegacyTantora(event), 'catalog']),
+    ...catalog.map((event) => [dropStaleDateText(correctLegacyTantora(event)), 'catalog']),
     ...ended.map((event) => [event, 'ended']),
     ...(demoEvent ? [[demoEvent, 'demo']] : [])
   ]);
@@ -1931,10 +1932,7 @@ function liveRuntimeScript() {
     var day = Math.floor(value / 86400000);
     var hour = Math.floor((value % 86400000) / 3600000);
     var minute = Math.floor((value % 3600000) / 60000);
-    if (day > 0) return arabicDaysLabel(day) + ' ' + arabicHoursLabel(hour);
-    if (hour > 0) return arabicHoursLabel(hour);
-    if (minute > 0) return arabicMinutesLabel(minute);
-    return 'أقل من دقيقة';
+    return arabicRemainingLabel(day, hour, minute);
   }
   function runtime(el) {
     var start = t(el.dataset.start);
@@ -1953,7 +1951,7 @@ function liveRuntimeScript() {
     }
     if (now < start) return { key: 'upcoming', label: 'قادمة', note: 'يبدأ بعد ' + remaining(start - now) };
     if (end && now <= end) {
-      if (kind === 'program') return { key: 'ongoing', label: 'برنامج جارٍ', note: 'نافذة البرنامج مفتوحة، ينتهي بعد ' + remaining(end - now) };
+      if (kind === 'program') return { key: 'ongoing', label: 'برنامج جارٍ', note: 'البرنامج جارٍ الآن، ينتهي بعد ' + remaining(end - now) };
       // Same line as canClaimLiveNow() in scripts/event-kind-utils.mjs. A window
       // longer than this has dark hours the data cannot describe, so the label
       // must not assert the hour. Interpolated from the shared constant on
@@ -2676,7 +2674,7 @@ function renderEventSessions(event, sessionsTitle, sessionsNote) {
       ? `<a class="session-source" data-session-calendar href="./session-calendars/${calendar.key}.ics">أضف هذه الجلسة للتقويم (ليس حجزًا)</a>` : '';
     return `<article class="session" id="${escapeHtml(sessionAnchor(session, index))}" data-session-item data-day="${escapeHtml(day)}" data-room="${escapeHtml(session.room || '')}" data-search="${escapeHtml(search)}" data-start="${escapeHtml(timed ? start : '')}" data-end="${escapeHtml(timed ? end : '')}"><div class="session-top"><div><b>${escapeHtml(session.title || session.session_title || 'جلسة')}</b>${session.speaker ? `<p class="session-speaker">${escapeHtml(session.speaker)}</p>` : ''}</div><time class="session-time" datetime="${escapeHtml(timed ? start : day)}">${timeText}</time></div><div class="meta">${session.room ? `<span class="chip">${escapeHtml(session.room)}</span>` : ''}${session.track ? `<span class="chip">${escapeHtml(session.track)}</span>` : ''}<span class="session-status" data-session-status>${timed ? escapeHtml(staticSessionStatus(start, end)) : ''}</span>${sourceLink}${calendarLink}</div></article>`;
   }).join('');
-  return `<section class="section" data-event-agenda data-section="schedule"><div class="wrap"><div class="agenda-head"><div><span class="eyebrow">برنامج موثق</span><h2>${sessionsTitle}</h2></div>${detailed ? `<p>${agendaSummary}</p>` : ''}</div>${sessionsNote}${toolbar}<div class="timeline">${timeline}</div></div></section>`;
+  return `<section class="section" data-event-agenda data-section="schedule"><div class="wrap"><div class="agenda-head"><div><span class="eyebrow">${/organizer-confirmed/.test(String(event.source_confidence || '')) ? 'برنامج موثق' : event.schedule_quality === 'basic-window' ? 'وقت الحضور' : 'البرنامج'}</span><h2>${sessionsTitle}</h2></div>${detailed ? `<p>${agendaSummary}</p>` : ''}</div>${sessionsNote}${toolbar}<div class="timeline">${timeline}</div></div></section>`;
 }
 
 // WO-6 section 2: "الآن" strip — the platform's live promise directly after
@@ -3344,8 +3342,8 @@ function renderFacetPage({ filePath, title, description, events, canonicalPath, 
 <body class="facet-page">
 ${header(relativePrefix)}
 <main>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>اكتشاف حسب السياق</span><h1>${escapeHtml(title)}</h1><p class="lead">${escapeHtml(description)}</p><div class="signal-strip"><div class="signal"><span>قادمة</span><b>${metrics.upcoming}</b></div><div class="signal"><span>مباشرة/جارية</span><b>${metrics.live}</b></div><div class="signal"><span>مصادر</span><b>${metrics.sources}</b></div></div></div></section>
-  <section class="section"${windowAttr}><div class="wrap">${selected ? `<article class="facet-focus facet-primary"><span>الأقرب الآن</span><h2>${escapeHtml(selected.title)}</h2><p>${escapeHtml(selected.summary)}</p><div class="activation-actions"><a class="cta" href="${relativePrefix}${selected.detail_url.replace(/^\.\//, '')}">افتح التفاصيل</a><a class="cta" href="${feedBase}.ics">أضف السياق للتقويم</a></div></article>` : ''}<div class="grid">${eventsGridHtml}</div><article class="facet-focus"><span>اشتراك مخصص</span><h2>تابع ${escapeHtml(title)}</h2><p>هذه الروابط تتحدث مع كل بناء وتعرض الفعاليات القادمة والجارية لهذا السياق فقط.</p>${subscriptionActions}</article></div></section>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>تصفّح الفعاليات</span><h1>${escapeHtml(title)}</h1><p class="lead">${escapeHtml(description)}</p><div class="signal-strip"><div class="signal"><span>قادمة</span><b>${metrics.upcoming}</b></div><div class="signal"><span>مباشرة/جارية</span><b>${metrics.live}</b></div><div class="signal"><span>مصادر</span><b>${metrics.sources}</b></div></div></div></section>
+  <section class="section"${windowAttr}><div class="wrap">${selected ? `<article class="facet-focus facet-primary"><span>الأقرب الآن</span><h2>${escapeHtml(selected.title)}</h2><p>${escapeHtml(selected.summary)}</p><div class="activation-actions"><a class="cta" href="${relativePrefix}${selected.detail_url.replace(/^\.\//, '')}">افتح التفاصيل</a><a class="cta" href="${feedBase}.ics">أضف إلى التقويم</a></div></article>` : ''}<div class="grid">${eventsGridHtml}</div><article class="facet-focus"><span>اشتراك مخصص</span><h2>تابع ${escapeHtml(title)}</h2><p>هذه الروابط تتحدث مع كل بناء وتعرض الفعاليات القادمة والجارية لهذه الصفحة فقط.</p>${subscriptionActions}</article></div></section>
   ${extraSectionHtml}
 </main>
 ${footer(relativePrefix)}
@@ -3778,7 +3776,7 @@ function cityDirectoryCard(row) {
   // 404, the same fallback renderFacetPage() already applies for its own
   // alternate/subscribe links on that city's page.
   const feedSlug = fs.existsSync(path.join(feedsDir, `city-${row.slug}.ics`)) ? `city-${row.slug}` : 'all';
-  return `<article class="activation-card"><h2><a href="${escapeHtml(row.url)}">${escapeHtml(row.label)}</a></h2><div class="signals"><div class="signal-check good"><b>${row.upcoming_or_active}</b><span>قادمة/نشطة</span></div><div class="signal-check ${row.live_ready ? 'good' : 'warn'}"><b>${row.live_ready}</b><span>جداول حية</span></div><div class="signal-check good"><b>${row.ended}</b><span>منتهية محفوظة</span></div><div class="signal-check good"><b>${row.sources_count}</b><span>مصادر</span></div></div>${nextLine}<div class="activation-actions"><a class="cta" href="${escapeHtml(row.url)}">فتح المدينة</a><a class="cta" href="./feeds/${feedSlug}.ics">تقويم المدينة</a></div></article>`;
+  return `<article class="activation-card"><h2><a href="${escapeHtml(row.url)}">${escapeHtml(row.label)}</a></h2><div class="signals"><div class="signal-check good"><b>${row.upcoming_or_active}</b> <span>قادمة/نشطة</span></div><div class="signal-check ${row.live_ready ? 'good' : 'warn'}"><b>${row.live_ready}</b><span>جداول حية</span></div><div class="signal-check good"><b>${row.ended}</b><span>منتهية محفوظة</span></div><div class="signal-check good"><b>${row.sources_count}</b><span>مصادر</span></div></div>${nextLine}<div class="activation-actions"><a class="cta" href="${escapeHtml(row.url)}">فتح المدينة</a><a class="cta" href="./feeds/${feedSlug}.ics">تقويم المدينة</a></div></article>`;
 }
 
 function writeCitiesIndexPage(events) {
@@ -3815,8 +3813,8 @@ function writeCitiesIndexPage(events) {
 <body>
 ${header('./')}
 <main>
-  <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><strong>المدن</strong></nav>
-  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>تغطية المدن</span><h1>فعاليات مدن السعودية</h1><p class="lead">ابدأ من مدينتك مباشرة. هذه الصفحة تجمع كل مدن EventLive وتوضح أين توجد فعاليات قادمة، أين توجد جداول حية، وأين حفظنا فعاليات منتهية كجزء طبيعي من مرجع المنصة.</p><div class="signal-strip"><div class="signal"><span>مدن مغطاة</span><b>${rows.length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
+  <nav class="breadcrumbs wrap" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><strong>المدن</strong></nav>
+  <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>تغطية المدن</span><h1>فعاليات مدن السعودية</h1><p class="lead">ابدأ من مدينتك مباشرة. هذه الصفحة تجمع كل مدن EventLive وتوضح أين توجد فعاليات قادمة، أين توجد جداول حية، وأين حفظنا فعاليات منتهية كجزء طبيعي من مرجع المنصة.</p><div class="signal-strip"><div class="signal"><span>مدن مغطاة</span><b>${rows.filter((row) => !['nationwide', 'saudi-arabia', 'global', 'online'].includes(row.slug)).length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
   <section class="section"><div class="wrap grid">${rows.map(cityDirectoryCard).join('')}</div></section>
 </main>
 ${footer('./')}
@@ -3884,7 +3882,7 @@ function categoryDirectoryCard(row) {
   const nextLine = row.next_event
     ? `<p><strong>الأقرب:</strong> <a href="${escapeHtml(row.next_event.url)}">${escapeHtml(row.next_event.title)}</a><br><span data-live-time ${runtimeAttrs(row.next_event)}>${escapeHtml(staticWhenText(row.next_event))}</span></p>`
     : '<p><strong>الأقرب:</strong> لا توجد فعالية قادمة مؤكدة حتى الآن.</p>';
-  return `<article class="activation-card"><h2><a href="${escapeHtml(row.url)}">${escapeHtml(row.label)}</a></h2><div class="signals"><div class="signal-check good"><b>${row.upcoming_or_active}</b><span>قادمة/نشطة</span></div><div class="signal-check ${row.live_ready ? 'good' : 'warn'}"><b>${row.live_ready}</b><span>جداول حية</span></div><div class="signal-check good"><b>${row.cities_count}</b><span>مدن</span></div><div class="signal-check good"><b>${row.sources_count}</b><span>مصادر</span></div></div>${nextLine}<p><strong>الجمهور:</strong> ${escapeHtml(row.audiences.slice(0, 4).join('، ') || 'عموم الجمهور')}</p><div class="activation-actions"><a class="cta" href="${escapeHtml(row.url)}">فتح التصنيف</a><a class="cta" href="./feeds/category-${escapeHtml(row.slug)}.ics">تقويم التصنيف</a></div></article>`;
+  return `<article class="activation-card"><h2><a href="${escapeHtml(row.url)}">${escapeHtml(row.label)}</a></h2><div class="signals"><div class="signal-check good"><b>${row.upcoming_or_active}</b> <span>قادمة/نشطة</span></div><div class="signal-check ${row.live_ready ? 'good' : 'warn'}"><b>${row.live_ready}</b><span>جداول حية</span></div><div class="signal-check good"><b>${row.cities_count}</b><span>مدن</span></div><div class="signal-check good"><b>${row.sources_count}</b><span>مصادر</span></div></div>${nextLine}<p><strong>الجمهور:</strong> ${escapeHtml(row.audiences.slice(0, 4).join('، ') || 'عموم الجمهور')}</p><div class="activation-actions"><a class="cta" href="${escapeHtml(row.url)}">فتح التصنيف</a><a class="cta" href="./feeds/category-${escapeHtml(row.slug)}.ics">تقويم التصنيف</a></div></article>`;
 }
 
 function writeCategoriesIndexPage(events) {
@@ -3921,7 +3919,7 @@ function writeCategoriesIndexPage(events) {
 <body>
 ${header('./')}
 <main>
-  <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><strong>التصنيفات</strong></nav>
+  <nav class="breadcrumbs wrap" aria-label="مسار الصفحة"><a href="./index.html">الرئيسية</a><span>/</span><strong>التصنيفات</strong></nav>
   <section class="hero"><div class="wrap"><span class="eyebrow"><span class="live-dot"></span>اكتشاف حسب الاهتمام</span><h1>تصنيفات فعاليات السعودية</h1><p class="lead">اختر نوع الفعالية بدل البحث في قائمة طويلة. كل تصنيف يربطك بفعالياته القادمة والمنتهية، ومدنه، ومصادره، وتقويم اشتراك يتحدث مع كل بناء.</p><div class="signal-strip"><div class="signal"><span>تصنيفات</span><b>${rows.length}</b></div><div class="signal"><span>قادمة/نشطة</span><b>${payload.totals.upcoming_or_active}</b></div><div class="signal"><span>منتهية</span><b>${payload.totals.ended}</b></div><div class="signal"><span>جداول حية</span><b>${payload.totals.live_ready}</b></div></div></div></section>
   <section class="section"><div class="wrap grid">${rows.map(categoryDirectoryCard).join('')}</div></section>
 </main>
@@ -4039,7 +4037,7 @@ function audienceDirectoryCard(row) {
   const categoriesLine = row.categories.length
     ? row.categories.slice(0, 4).join('، ')
     : 'بانتظار مصدر موثوق';
-  return `<article class="activation-card"><h2><a href="${escapeHtml(row.url)}">${escapeHtml(row.label)}</a></h2><div class="signals"><div class="signal-check ${row.upcoming_or_active ? 'good' : 'warn'}"><b>${row.upcoming_or_active}</b><span>قادمة/نشطة</span></div><div class="signal-check ${row.live_ready ? 'good' : 'warn'}"><b>${row.live_ready}</b><span>جداول حية</span></div><div class="signal-check ${row.cities_count ? 'good' : 'warn'}"><b>${row.cities_count}</b><span>مدن</span></div><div class="signal-check ${row.categories_count ? 'good' : 'warn'}"><b>${row.categories_count}</b><span>تصنيفات</span></div></div>${nextLine}<p><strong>الاهتمامات:</strong> ${escapeHtml(categoriesLine)}</p><div class="activation-actions"><a class="cta" href="${escapeHtml(row.url)}">فتح الجمهور</a><a class="cta" href="./feeds/for-${escapeHtml(row.slug)}.ics">تقويم الجمهور</a></div></article>`;
+  return `<article class="activation-card"><h2><a href="${escapeHtml(row.url)}">${escapeHtml(row.label)}</a></h2><div class="signals"><div class="signal-check ${row.upcoming_or_active ? 'good' : 'warn'}"><b>${row.upcoming_or_active}</b> <span>قادمة/نشطة</span></div><div class="signal-check ${row.live_ready ? 'good' : 'warn'}"><b>${row.live_ready}</b><span>جداول حية</span></div><div class="signal-check ${row.cities_count ? 'good' : 'warn'}"><b>${row.cities_count}</b><span>مدن</span></div><div class="signal-check ${row.categories_count ? 'good' : 'warn'}"><b>${row.categories_count}</b><span>تصنيفات</span></div></div>${nextLine}<p><strong>الاهتمامات:</strong> ${escapeHtml(categoriesLine)}</p><div class="activation-actions"><a class="cta" href="${escapeHtml(row.url)}">فتح الجمهور</a><a class="cta" href="./feeds/for-${escapeHtml(row.slug)}.ics">تقويم الجمهور</a></div></article>`;
 }
 
 function writeAudiencesIndexPage(events) {
@@ -5316,7 +5314,7 @@ function eventReadiness(event = {}) {
     activation_blockers: gaps.filter((gap) => /مصدر|اعتماد|جدول|جلسات/.test(gap)),
     readiness_score: readinessScore,
     action: event.live_schedule_ready
-      ? { label: 'فتح الجدول الحي', url: event.detail_url || './event.html' }
+      ? { label: 'فتح الجدول الحي', url: event.detail_url || './events.html' }
       : { label: 'فتح بطاقة الفعالية', url: event.detail_url || './events.html' }
   };
 }
@@ -5341,7 +5339,7 @@ function operationsEventRow(event = {}) {
     schedule_quality: event.schedule_quality || 'missing',
     sessions_count: Number(event.sessions_count || 0),
     detail_url: event.detail_url,
-    live_url: event.detail_url || './event.html',
+    live_url: event.detail_url || './events.html',
     calendar_url: event.ics_url,
     source_label: event.source_label,
     source_url: event.source_url,
@@ -5750,10 +5748,11 @@ function writeCompliancePolicyPages() {
       title: 'سياسة الخصوصية',
       description: 'سياسة EventLive لقياس الاستخدام وحماية بيانات الزوار والمنظمين على eventme.live.',
       sections: [
-        ['ما الذي نجمعه؟', 'نجمع قياسات استخدام عامة تساعدنا على فهم الصفحات الأكثر فائدة، مثل فتح صفحة فعالية أو استخدام البحث أو الانتقال لوضع الحضور. لا نطلب من الزائر إنشاء حساب في النسخة الحالية.'],
+        ['ما الذي نجمعه؟', 'نقيس استخدام الموقع بأداة Umami التي نستضيفها، دون ملفات تعريف ارتباط: الصفحات المفتوحة وضغط أزرار مثل البحث أو وضع الحضور. التصفح لا يحتاج إلى حساب.'],
+        ['ما يبقى على جهازك', 'الفعاليات التي تحفظها واختيار المظهر ومسودة نموذج إضافة فعالية تُحفظ في متصفحك، ويمكنك حذفها بمسح بيانات الموقع من المتصفح.'],
         ['بيانات المنظم', 'عندما يتواصل منظم أو يطلب إضافة فعالية، نستخدم معلومات التواصل والفعالية لغرض التحقق والنشر والتواصل التشغيلي فقط.'],
-        ['التحليلات', 'التحليلات يجب أن تستبعد صفحات المالك والملفات الخام، وتركز على الرحلات العامة للزائر والمنظم.'],
-        ['الدومين', `الدومين الرسمي هو ${platformDomain}. أي إشارات كتابية للمنتج تستخدم EventLive بينما يبقى الدومين كما هو.`]
+        ['خدمات خارجية', 'قد يسجل مزود الاستضافة ومزودو الخطوط والصور بيانات تقنية مثل عنوان IP. روابط المصادر والخرائط والتذاكر تنقلك إلى مواقع لها سياساتها الخاصة.'],
+        ['حقوقك والتواصل', 'تشغّل إلكسار منصة إيفنت لايف. يمكنك أن تسأل عما أرسلته إلينا من بيانات، أو تطلب تصحيحه أو حذفه، بمراسلة hello@eventme.live.']
       ]
     },
     {
@@ -5801,6 +5800,29 @@ ${footer('./')}
 </html>`;
     writeText(path.join(distDir, page.file), html);
   }
+}
+
+// The host serves dist/404.html at any depth, so every link is from the root.
+function writeNotFoundPage() {
+  writeText(path.join(distDir, '404.html'), `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,follow" />
+  <title>الصفحة غير موجودة | ${platformName}</title>
+  <style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:#f7f5ef;color:#10231d;line-height:1.8}a{display:inline-block;margin:6px;padding:11px 18px;border-radius:8px;background:#0d6b52;color:#fff;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#0f1a17;color:#eef3f1}}</style>
+</head>
+<body>
+  <main>
+    <p><strong>${platformName}</strong></p>
+    <h1>الصفحة غير موجودة</h1>
+    <p>قد يكون الرابط قديمًا أو فيه خطأ.</p>
+    <p><a href="/">العودة للرئيسية</a><a href="/events.html">كل الفعاليات</a></p>
+    <p lang="en" dir="ltr">Page not found. <a href="/en/">English home</a></p>
+  </main>
+</body>
+</html>`);
 }
 
 function writeTrustPage(events) {
@@ -6979,7 +7001,7 @@ function writeLiveOperationalFeeds(events) {
   const queue = activeEvents
     .map((event) => ({
       ...compactLiveEvent(event, referenceMs),
-      action_url: event.live_schedule_ready ? (event.detail_url || './event.html') : (event.detail_url || './events.html'),
+      action_url: event.detail_url || './events.html',
       action_label: event.live_schedule_ready ? 'فتح الجدول الحي' : 'فتح بطاقة الفعالية',
       priority_reason: event.live_schedule_ready ? 'أقرب جدول حي جاهز' : 'فعالية قادمة تحتاج متابعة'
     }))
@@ -7137,10 +7159,7 @@ function activationRuntimeScript() {
     var day = Math.floor(value / 86400000);
     var hour = Math.floor((value % 86400000) / 3600000);
     var minute = Math.floor((value % 3600000) / 60000);
-    if (day > 0) return arabicDaysLabel(day) + ' ' + arabicHoursLabel(hour);
-    if (hour > 0) return arabicHoursLabel(hour);
-    if (minute > 0) return arabicMinutesLabel(minute);
-    return 'أقل من دقيقة';
+    return arabicRemainingLabel(day, hour, minute);
   }
   function state(event) {
     var start = new Date(event.starts_at || '').getTime();
@@ -7150,7 +7169,7 @@ function activationRuntimeScript() {
     if (now < start) return { label: 'قادمة', note: 'تبدأ بعد ' + remaining(start - now) };
     if (Number.isFinite(end) && now <= end) {
       return event.event_kind === 'program'
-        ? { label: 'برنامج جارٍ', note: 'نافذة البرنامج مفتوحة، تنتهي بعد ' + remaining(end - now) }
+        ? { label: 'برنامج جارٍ', note: 'البرنامج جارٍ الآن، تنتهي بعد ' + remaining(end - now) }
         : { label: 'مباشرة الآن', note: 'تنتهي بعد ' + remaining(end - now) };
     }
     return { label: 'منتهية', note: 'انتهت منذ ' + remaining(now - (Number.isFinite(end) ? end : start)) };
@@ -7716,7 +7735,7 @@ function patchHomePage(events) {
     homeTimelineSection({ id: 'soon', windowName: 'today', title: 'اليوم في السعودية', events: featuredToday, catalogCount: homeDayCatalogIds(upcoming, 'today', now).size, slots: featured.today, href: './today-events.html', linkLabel: 'كل فعاليات اليوم' }),
     homeTimelineSection({ id: 'tomorrow', windowName: 'tomorrow', title: 'غدًا', events: featuredTomorrow, catalogCount: homeDayCatalogIds(upcoming, 'tomorrow', now).size, slots: featured.tomorrow, href: './saudi-events-tomorrow.html', linkLabel: 'كل فعاليات الغد' }),
     homeTimelineSection({ id: 'week', windowName: 'week', title: 'هذا الأسبوع', events: weekEvents.filter(event => !isFeatured(event)), catalogCount: weekEvents.length, href: './this-week.html', linkLabel: 'استعرض الأسبوع' }),
-    homeTimelineSection({ id: 'month', windowName: 'month', title: 'هذا الشهر', events: monthEvents.filter(event => !isFeatured(event)), catalogCount: monthEvents.length, href: './this-month.html', linkLabel: 'استعرض الشهر كاملًا', limit: 12, extraHtml: calendarStripHtml })
+    homeTimelineSection({ id: 'month', windowName: 'month', title: 'لاحقًا هذا الشهر', events: monthEvents.filter(event => !isFeatured(event)), catalogCount: monthEvents.length, href: './this-month.html', linkLabel: 'استعرض الشهر كاملًا', limit: 12, extraHtml: calendarStripHtml })
   ].join('\n');
   const tenDaysFromNow = now + (10 * 24 * 60 * 60 * 1000);
   const withinTenDays = upcoming.filter((event) => {
@@ -8680,6 +8699,7 @@ function writeSitemap(events = []) {
   const sitemapPaths = [...new Set(htmlFiles(distDir)
     .map((file) => file.replace(/\\/g, '/').normalize('NFC'))
     .filter((file) => !OWNER_ONLY_PAGES.has(file))
+    .filter((file) => file !== '404.html')
     // Public, reachable, but not search content — see noindex-public-pages.mjs.
     // A sitemap entry for a page that declares noindex is a self-contradiction.
     .filter((file) => !NOINDEX_PUBLIC_PAGES.has(file))
@@ -9259,6 +9279,13 @@ function pruneExcludedPublicArtifacts(events) {
 }
 
 const SCENE_PLAIN_PAGES = new Set(['print.html', 'screen.html', 'signage.html', 'event.html']);
+// Reversible: the menu link comes back on the first build that has an update.
+function hideEmptyUpdatesLinks(html, count) {
+  const open = html.replace(/ data-updates-empty hidden style="display:none"/g, '');
+  if (count > 0) return open;
+  return open.replace(/(<a\b[^>]*href="(?:\.\/|\.\.\/)?updates\.html")([^>]*>\s*التحديثات(?: الحية)?\s*<\/a>)/g, '$1 data-updates-empty hidden style="display:none"$2');
+}
+
 function decorateBrandHtml(html, filePath) {
   let next = normalizeBrandText(html);
   next = stripStandaloneWebSiteJsonLd(next, filePath);
@@ -9316,6 +9343,7 @@ function decorateBrandHtml(html, filePath) {
   next = next.replace(/<div class="brand">EventLive<\/div>/g, `<div class="brand brand-word-wrap">${brandVisual}</div>`);
   next = next.replace(/<a\b[^>]+href=["']\.\/current-release-bundle\.json["'][\s\S]*?<\/a>/g, '');
   next = protectTargetBlankLinks(next);
+  next = hideEmptyUpdatesLinks(next, liveUpdateCount);
   if (!isOwnerOnlyPage(filePath) && !/privacy\.html/.test(next) && /<\/footer>/i.test(next)) {
     next = next.replace(/<\/footer>/i, `<nav class="footer-links" aria-label="روابط الثقة"><a href="./saudi-events-insights.html">نبض الفعاليات</a><a href="./about.html">عن المنصة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./source-rights.html">حقوق المصادر</a></nav></footer>`);
   }
@@ -9439,6 +9467,7 @@ for (const [alias, primary] of qualityBuiltEvents.qualityAliases || []) {
 }
 const events = curatedDuplicates.events;
 const sceneBySlug = new Map(events.map(e => [e.file_slug.normalize('NFC'),e]));
+const liveUpdateCount = liveUpdateRows(events).length;
 function projectScene(e) {
   const sceneLabels = enTitleExactMap();
   const approvedVenue = reviewedSceneVenue(e.venue, 'Venue');
@@ -9561,6 +9590,7 @@ writeOwnerStatusPage(events, seoDiscovery);
 writeRegionsCoveragePage(events);
 writeReadinessPage(events);
 writeCompliancePolicyPages();
+writeNotFoundPage();
 writeTrustPage(events);
 writePublicSourcesPage(events);
 writeLiveUpdatesPage(events);

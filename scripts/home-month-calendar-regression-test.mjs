@@ -150,7 +150,7 @@ assert.ok(events.length >= 20, 'home month calendar test expects a useful public
 // literal-string splice, these markers silently stop appearing.
 const monthSectionMatch = indexHtml.match(/<section class="h-section" id="month"[^>]*data-home-window="month"[^>]*>([\s\S]*?)<\/section>/);
 assert.ok(monthSectionMatch, 'dist/index.html must expose the "month" timeline section — patchHomePage\'s splice may have no-oped');
-assert.match(monthSectionMatch[1], /<h2>هذا الشهر<\/h2>/, 'month section must have a clear public heading');
+assert.match(monthSectionMatch[1], /<h2>لاحقًا هذا الشهر<\/h2>/, 'month section must have a clear public heading');
 assert.match(monthSectionMatch[1], /class="cal-strip"/, 'the calendar strip must live inside the month section (same splice point, so it can never go stale independently)');
 
 const genSource = fs.readFileSync(path.join(root, 'scripts', 'generate-site.mjs'), 'utf8');

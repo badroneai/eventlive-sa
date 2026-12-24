@@ -239,6 +239,9 @@ const DISPLAY_PLACE_FIELDS = new Set(['venue', 'venue_address', 'room']);
 const PROPER_NAME_FIELDS = new Set([...DISPLAY_PLACE_FIELDS, 'organizer']);
 const CURATED_PLACE_CACHE_METHODS = new Set(['llm-agent', 'primary-source-factual-review', 'primary-source-name-review', 'official-venue-registry', 'official-organizer-registry']);
 
+// Brand names a literal translation turns into something else: kept as written.
+const KEEP_AS_WRITTEN = new Set(['Unstable', 'Beast House']);
+
 export function createContentTranslator() {
   const cache = loadContentTranslations();
   const pendingByKey = new Map();
@@ -247,6 +250,7 @@ export function createContentTranslator() {
   function translate(value, targetLang, { trackPending = true, titleField = false, organizerField = false } = {}) {
     const text = normalizeContentText(value);
     if (!text) return { text: value, translated: false, needed: false, method: null };
+    if (targetLang === 'ar' && KEEP_AS_WRITTEN.has(text)) return { text, translated: false, needed: false, method: 'brand-name' };
     const organizerName = organizerField ? registeredOrganizerName(text, targetLang) : null;
     if (organizerName) return { text: organizerName, translated: organizerName !== text, needed: organizerName !== text, method: 'official-organizer-registry' };
     // A registered venue has one official name in each language; an automatic one in the cache never replaces it.

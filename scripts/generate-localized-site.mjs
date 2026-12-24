@@ -328,7 +328,7 @@ const runtimeLiteralMap = {
   // shared liveRuntimeScript() countdown (script-literal fragment; the
   // "،" version is also a translateText() PATTERN for complete DOM text
   // nodes elsewhere, but that pattern layer never runs on <script> content).
-  'نافذة البرنامج مفتوحة، ينتهي بعد ': 'Program window open · ends in ',
+  'البرنامج جارٍ الآن، ينتهي بعد ': 'Program window open · ends in ',
   'تنتهي بعد ': 'Ends in ',
   'اكتملت الفعالية': 'Event completed',
   'X-WR-CALNAME:EventLive | سجل فعالياتي': 'X-WR-CALNAME:EventLive | My saved events',
@@ -381,7 +381,7 @@ const runtimeLiteralMap = {
   ' نتيجة مطابقة، من أصل ': ' matching results from ',
   ' فعالية في الكتالوج': ' catalog events',
   'عرض المزيد (': 'Show more (',
-  '<div class="empty">لا توجد فعاليات مطابقة الآن.<br /><br /><a href="./event.html">فتح الجدول التجريبي الحي</a></div>': '<div class="empty">No matching events right now.<br /><br /><a href="./event.html">Open the live schedule demo</a></div>',
+  '<div class="empty">لا توجد فعاليات مطابقة الآن.</div>': '<div class="empty">No matching events right now.</div>',
   '">فتح الجدول الحي</a>': '">Open live schedule</a>',
   '">تفاصيل الفعالية</a>': '">Event details</a>',
   '">التفاصيل</a>': '">Details</a>',
@@ -425,7 +425,7 @@ const runtimeLiteralMap = {
   'وقت غير مؤكد': 'Time not confirmed',
   'وقت الجلسة': 'Session time',
   'يبدأ بعد ': 'Starts in ',
-  'نافذة البرنامج مفتوحة، ينتهي بعد ': 'Program window open · ends in ',
+  'البرنامج جارٍ الآن، ينتهي بعد ': 'Program window open · ends in ',
   'ينتهي بعد ': 'Ends in ',
   'انتهت منذ ': 'Ended ',
   'تصفية وترتيب': 'Filter and sort',
@@ -448,12 +448,12 @@ const runtimeLiteralMap = {
   // sentence translateText() patterns already covering these same phrases
   // when they appear as a single DOM text node elsewhere.
   'لم يحدد الوقت': 'Time not set',
-  // Distinct from the existing 'نافذة البرنامج مفتوحة، ينتهي بعد ' /
+  // Distinct from the existing 'البرنامج جارٍ الآن، ينتهي بعد ' /
   // 'نافذة البرنامج مفتوحة وتنتهي بعد ' entries above: this is the
   // print/share/signage/screen kiosk shell's own wording variant (تنتهي,
   // not ينتهي — a grammatical-gender inconsistency already present in the
   // source, not introduced here).
-  'نافذة البرنامج مفتوحة، تنتهي بعد ': 'Program window open · ends in ',
+  'البرنامج جارٍ الآن، تنتهي بعد ': 'Program window open · ends in ',
   'لا توجد جلسات تفصيلية منشورة لهذه الفعالية حتى الآن.': 'No detailed sessions have been published for this event yet.',
   'جلسة': 'Session',
   'تجري الآن: ': 'Happening now: ',
@@ -617,7 +617,7 @@ function translateText(value = '', depth = 0) {
     [/^(.+)\s+·\s+حتى\s+(.+)$/u, '$1 · through $2', true],
     [/^يبدأ بعد\s+(.+)$/u, 'Starts in $1'],
     [/^ينتهي بعد\s+(.+)$/u, 'Ends in $1'],
-    [/^نافذة البرنامج مفتوحة، ينتهي بعد\s+(.+)$/u, 'Program window is open · ends in $1'],
+    [/^البرنامج جارٍ الآن، ينتهي بعد\s+(.+)$/u, 'Program window is open · ends in $1'],
     [/^(\d+)\s*يوم(?:\s+(\d+)\s*س(?:اعة)?)?$/u, (_, days, hours) => `${days} day${days === '1' ? '' : 's'}${hours ? ` ${hours} hr` : ''}`],
     [/^(\d+)\s*ساعة$/u, '$1 hr'],
     [/^(\d+)\s*دقيقة$/u, '$1 min'],

@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { arabicDaysLabel, arabicHoursLabel, arabicMinutesLabel } from './duration-label.mjs';
+import { arabicDaysLabel, arabicHoursLabel, arabicMinutesLabel, arabicRemainingLabel } from './duration-label.mjs';
+
+assert.equal(arabicRemainingLabel(5, 2, 0), '5 أيام وساعتين');
+assert.equal(arabicRemainingLabel(2, 23, 0), 'يومين و23 ساعة');
+assert.equal(arabicRemainingLabel(1, 0, 0), 'يوم واحد');
+assert.equal(arabicRemainingLabel(0, 2, 0), 'ساعتين');
+assert.equal(arabicRemainingLabel(0, 0, 2), 'دقيقتين');
 
 // WO: Arabic count-agreement for duration/countdown text -- live evidence
 // was "يبدأ بعد 3 ساعة" (must read "3 ساعات") and "يبدأ بعد 1 ساعة" (must

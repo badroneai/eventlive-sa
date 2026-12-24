@@ -50,9 +50,19 @@ export function arabicMinutesLabel(count) {
   return n + ' دقيقة';
 }
 
+// The countdown that follows «بعد» / «منذ»: parts joined with «و», and the dual
+// in its genitive form («يومين», not «يومان»). Zero parts are left out.
+export function arabicRemainingLabel(day, hour, minute) {
+  var genitive = function (label) { return label.replace(/ان$/, 'ين'); };
+  if (day > 0) return genitive(arabicDaysLabel(day)) + (hour > 0 ? ' و' + genitive(arabicHoursLabel(hour)) : '');
+  if (hour > 0) return genitive(arabicHoursLabel(hour));
+  if (minute > 0) return genitive(arabicMinutesLabel(minute));
+  return 'أقل من دقيقة';
+}
+
 // Full trio, for scripts (liveRuntimeScript/activationRuntimeScript) whose
 // `remaining()` composes day + hour + minute forms.
-export const DURATION_LABEL_RUNTIME_JS = [arabicHoursLabel, arabicDaysLabel, arabicMinutesLabel]
+export const DURATION_LABEL_RUNTIME_JS = [arabicHoursLabel, arabicDaysLabel, arabicMinutesLabel, arabicRemainingLabel]
   .map((fn) => fn.toString())
   .join('\n  ');
 
