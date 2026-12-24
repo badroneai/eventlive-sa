@@ -188,3 +188,13 @@ for (const stateFile of ['data/seo_page_state.json', 'data/published_url_ledger.
     `source-sync.yml must commit ${stateFile} back to the repository, or the state it holds resets every run`
   );
 }
+
+// A hung download held the queue for 38 minutes in silence on 2026-12-24.
+const jobLimit = Number(workflow.match(/^ {4}timeout-minutes:\s*(\d+)/m)?.[1]);
+assert.ok(jobLimit > 0 && jobLimit <= 150, 'the sync job must carry its own time limit');
+const networkBound = /uses:|npm ci|playwright install|apt-get|pip install|sources:sync|quality:jev|translate:catalog|run: npm run ci:publish-quality-gates|report-[a-z-]+\.mjs|git push|seo:indexnow|health-check\.mjs/;
+const unbounded = workflow.split(/\n(?= {6}- name: )/).slice(1)
+  .filter((step) => networkBound.test(step.replace(/^\s*#.*$/gm, '')) && !/^ {8}timeout-minutes:\s*\d+/m.test(step))
+  .map((step) => step.split('\n')[0].trim());
+assert.deepEqual(unbounded, [], 'every network-bound step needs its own timeout-minutes');
+assert.match(workflow, /timeout -k \d+ 300 npx playwright install[\s\S]*?retrying once[\s\S]*?timeout -k \d+ 300 npx playwright install/, 'the browser install must stop after 5 minutes and retry once');

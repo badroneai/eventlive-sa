@@ -2801,13 +2801,9 @@ function relatedEventsHtml(event, allEvents, relative) {
       return `<li><a href="${escapeHtml(`${relative}events/${row.file_slug}.html`)}"><b dir="auto">${escapeHtml(row.title)}</b><span class="muted">${when ? ` — ${escapeHtml(when)}` : ''}</span></a></li>`;
     }).join('')}</ul>`
     : '';
-  // A sparse archive may have no matching open event or other edition. Keep
-  // the navigation route honest instead of omitting the whole related section
-  // or advertising expired/unrelated events as recommendations.
-  if (!picked.length && !editions.length) {
-    return `
-  <section class="section" data-section="related"><div class="wrap"><article class="readiness" aria-label="فعاليات ذات صلة"><h2>فعاليات ذات صلة</h2><p>لا توجد فعاليات ذات صلة ضمن النتائج الحالية.</p><div class="meta"><a class="cta" href="${escapeHtml(`${relative}events.html`)}">تصفح كل الفعاليات</a></div></article></div></section>`;
-  }
+  // Nothing to offer: render no section rather than an empty one. The header and
+  // breadcrumbs still lead to the catalogue.
+  if (!picked.length && !editions.length) return '';
   const items = picked.map((row) => {
     const when = formatEventDate(row, row.starts_at);
     const where = cityLabel(row.city);

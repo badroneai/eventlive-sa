@@ -517,8 +517,14 @@ async function main() {
   await Promise.all(workers);
 
   const usedUrls = new Set(targets.map((target) => target.source_url));
-  for (const sourceUrl of Object.keys(manifest.images)) {
-    if (!usedUrls.has(sourceUrl)) manifest.images[sourceUrl].stale = true;
+  // "stale" means no built event uses the picture now. It must clear when one does again,
+  // and a change either way alters the home shelves, so the site is rebuilt.
+  let staleChanged = 0;
+  for (const [sourceUrl, record] of Object.entries(manifest.images)) {
+    const stale = !usedUrls.has(sourceUrl);
+    if (stale !== Boolean(record.stale)) staleChanged += 1;
+    if (stale) record.stale = true;
+    else delete record.stale;
   }
   manifest.generated_at = generatedAt;
   const unpublished = ledgerUnpublished(manifest, targets);
@@ -548,10 +554,12 @@ async function main() {
     skipped_recent_failures: skippedRecentFailures,
     failed,
     requires_rebuild: fetched.length > 0
+      || staleChanged > 0
       || rejectedRemoved.length > 0
       || missingRemoved.length > 0
       || failed.some((item) => item.skipped !== true),
     rebuild_reasons: [
+      ...(staleChanged ? [`stale-changed:${staleChanged}`] : []),
       ...(fetched.length ? [`fetched:${fetched.length}`] : []),
       ...(rejectedRemoved.length ? [`rejected-removed:${rejectedRemoved.length}`] : []),
       ...(missingRemoved.length ? [`missing-removed:${missingRemoved.length}`] : []),
