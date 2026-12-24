@@ -40,6 +40,7 @@ try {
   const env = {
     ...process.env,
     EVENTLIVE_EVENTS_DIST_FILE: path.relative(root, eventsFile),
+    EVENTLIVE_EVENTS_CATALOG_FILE: path.relative(root, path.join(workspaceDir, 'catalog.json')),
     EVENTLIVE_IMAGE_CACHE_MANIFEST_FILE: path.relative(root, manifestFile),
     EVENTLIVE_IMAGE_CACHE_DIR: path.relative(root, imageDir),
     EVENTLIVE_IMAGE_CACHE_REPORT_JSON_FILE: path.relative(root, reportJsonFile),

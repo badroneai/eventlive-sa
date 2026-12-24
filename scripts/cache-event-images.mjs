@@ -4,6 +4,7 @@ import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import { isLikelyImageAssetUrl, isRejectedImageAssetUrl, isSourcePageLikeImageUrl } from './image-asset-utils.mjs';
+import { discoveredCatalogImages, isImageRecorded, normalizedImageUrl } from './event-image-cache-ledger.mjs';
 import { ensureDir, readJson, rel, root, writeJson } from './program-lifecycle-utils.mjs';
 
 const eventsPath = process.env.EVENTLIVE_EVENTS_DIST_FILE
@@ -94,6 +95,56 @@ function existingManifest() {
     // listed here is silently dropped every images:cache run (the exact bug fixed here).
     pdf_crop_provenance: manifest.pdf_crop_provenance && typeof manifest.pdf_crop_provenance === 'object' ? manifest.pdf_crop_provenance : {}
   };
+}
+
+function ledgerEntry(manifest, url, fields) {
+  if (!manifest.failures) manifest.failures = {};
+  manifest.failures[url] = {
+    source_url: url,
+    failed_at: generatedAt,
+    attempts: Number(manifest.failures[url]?.attempts || 0),
+    ...fields
+  };
+}
+
+// The cap limits downloads only. Pictures already on disk and failures still in their
+// retry window cost nothing, so they never push a new picture out of the run.
+// Deferred pictures go first, oldest deferral first.
+function planRun(manifest, targets) {
+  const needsFetch = (target) => {
+    const current = manifest.images[target.source_url];
+    if (current?.file && fs.existsSync(path.join(root, current.file))) return false;
+    return !shouldSkipRecentFailure(manifest.failures?.[target.source_url]);
+  };
+  const waitingSince = (target) => {
+    const record = manifest.failures?.[target.source_url];
+    return record?.failure_kind === 'deferred' ? String(record.first_deferred_at || '') : '9999';
+  };
+  const pending = targets.filter(needsFetch)
+    .sort((a, b) => (waitingSince(a) < waitingSince(b) ? -1 : waitingSince(a) > waitingSince(b) ? 1 : 0));
+  const deferred = pending.slice(limit);
+  const held = new Set(deferred);
+  return { deferred, queue: [...pending.slice(0, limit), ...targets.filter((target) => !needsFetch(target) && !held.has(target))] };
+}
+
+// A catalogue row that has no public page (held, merged, not built) is never a download
+// target. Say so in the ledger instead of leaving its picture unmentioned.
+function ledgerUnpublished(manifest, targets) {
+  if (!fs.existsSync(catalogPath)) return [];
+  const targeted = new Set(targets.map((target) => target.source_url));
+  const added = [];
+  for (const { event, url } of discoveredCatalogImages(readJson(catalogPath).events || [])) {
+    if (targeted.has(normalizedImageUrl(url)) || isImageRecorded(url, manifest)) continue;
+    ledgerEntry(manifest, url, {
+      failure_kind: 'not-published',
+      reason: 'not cached: no public page uses this picture (row held, merged or not built)',
+      event_ids: [event.id].filter(Boolean),
+      titles: [event.title].filter(Boolean),
+      source_hosts: []
+    });
+    added.push(url);
+  }
+  return added;
 }
 
 function isRejectedManifestImage(record = {}, sourceUrl = '') {
@@ -342,7 +393,7 @@ function collectTargets(events) {
     try { row.source_hosts.push(new URL(url).hostname); } catch {}
     byUrl.set(url, row);
   }
-  return [...byUrl.values()].slice(0, limit);
+  return [...byUrl.values()];
 }
 
 async function main() {
@@ -442,10 +493,23 @@ async function main() {
     }
   }
 
+  const { queue, deferred } = planRun(manifest, targets);
+  for (const target of deferred) {
+    ledgerEntry(manifest, target.source_url, {
+      failure_kind: 'deferred',
+      reason: 'deferred: per-run limit',
+      deferred_at: generatedAt,
+      first_deferred_at: manifest.failures?.[target.source_url]?.first_deferred_at || generatedAt,
+      event_ids: [...new Set(target.event_ids)],
+      titles: [...new Set(target.titles)].slice(0, 8),
+      source_hosts: [...new Set(target.source_hosts)].slice(0, 4)
+    });
+  }
+
   let cursor = 0;
-  const workers = Array.from({ length: Math.min(concurrency, targets.length) }, async () => {
-    while (cursor < targets.length) {
-      const target = targets[cursor];
+  const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    while (cursor < queue.length) {
+      const target = queue[cursor];
       cursor += 1;
       await processTarget(target);
     }
@@ -457,6 +521,7 @@ async function main() {
     if (!usedUrls.has(sourceUrl)) manifest.images[sourceUrl].stale = true;
   }
   manifest.generated_at = generatedAt;
+  const unpublished = ledgerUnpublished(manifest, targets);
   manifest.totals = {
     targets: targets.length,
     cached_total: Object.values(manifest.images).filter((record) => record.file && fs.existsSync(path.join(root, record.file))).length,
@@ -464,6 +529,7 @@ async function main() {
     reused: reused.length,
     failed: failed.length,
     skipped_recent_failures: skippedRecentFailures.length,
+    deferred: deferred.length,
     remembered_failures: Object.keys(manifest.failures || {}).length
   };
 
@@ -509,6 +575,8 @@ async function main() {
     `- failed: ${manifest.totals.failed}`,
     `- skipped_recent_failures: ${manifest.totals.skipped_recent_failures}`,
     `- remembered_failures: ${manifest.totals.remembered_failures}`,
+    `- deferred_by_limit: ${manifest.totals.deferred} (limit ${limit} downloads per run)`,
+    `- unpublished_ledgered: ${unpublished.length}`,
     `- requires_rebuild: ${report.requires_rebuild}`,
     `- rebuild_reasons: ${report.rebuild_reasons.join(', ') || 'none'}`,
     `- concurrency: ${concurrency}`,
@@ -526,6 +594,8 @@ async function main() {
   console.log(`- Rejected removed: ${rejectedRemoved.length}`);
   console.log(`- Missing removed: ${missingRemoved.length}`);
   console.log(`- Rejected ledgered: ${rejectedLedgered.length}`);
+  console.log(`- Deferred by per-run limit: ${manifest.totals.deferred}`);
+  console.log(`- Unpublished ledgered: ${unpublished.length}`);
   console.log(`- Failed: ${manifest.totals.failed}`);
   console.log(`- Skipped recent failures: ${manifest.totals.skipped_recent_failures}`);
   console.log(`- Remembered failures: ${manifest.totals.remembered_failures}`);

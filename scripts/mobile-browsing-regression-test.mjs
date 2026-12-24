@@ -9,6 +9,8 @@ import { selectFeaturedHomeShelves, sourceImageIndex } from './home-shelf-qualit
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
 const port = Number(process.env.EVENTLIVE_MOBILE_TEST_PORT || 4193);
+// A day can legitimately have no events; the page then has no lead event to show.
+const todayCount = JSON.parse(fs.readFileSync(path.join(distDir, 'today-events.json'), 'utf8')).events.length;
 const widths = [360, 390, 430];
 const tabletWidth = 820;
 const envelope = JSON.parse(fs.readFileSync(path.join(distDir, 'events.json'), 'utf8'));
@@ -258,8 +260,13 @@ try {
 
     const today = await inspect(page, 'today-events.html', width);
     assert.ok(today.scrollWidth <= width + 1, `today page must not overflow horizontally at ${width}px`);
-    assert.ok(today.primaryFacet?.top <= 430, `today page must lead with the nearest event at ${width}px`);
-    assert.ok(today.firstFacetCard?.top < today.subscription?.top, `subscription controls must follow event results at ${width}px`);
+    if (todayCount > 0) {
+      assert.ok(today.primaryFacet?.top <= 430, `today page must lead with the nearest event at ${width}px`);
+      assert.ok(today.firstFacetCard?.top < today.subscription?.top, `subscription controls must follow event results at ${width}px`);
+    } else {
+      assert.equal(today.primaryFacet, null, `an empty day must not present a lead event at ${width}px`);
+      assert.ok(today.subscription, `an empty day must still offer the subscription controls at ${width}px`);
+    }
     assert.equal(today.smallTouchTargets.length, 0, `today page has undersized touch targets at ${width}px: ${JSON.stringify(today.smallTouchTargets)}`);
 
     const detailRoute = String(representativeEvent.detail_url).replace(/^\.\//, '');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { discoveredCatalogImages, isImageRecorded } from './event-image-cache-ledger.mjs';
 import { isRejectedImageAssetUrl, isSourcePageLikeImageUrl } from './image-asset-utils.mjs';
 
 const root = process.cwd();
@@ -29,14 +30,10 @@ const catalogEvents = fs.existsSync(catalogPath)
 const endedEvents = fs.existsSync(endedPath)
   ? JSON.parse(fs.readFileSync(endedPath, 'utf8')).ended_events || []
   : [];
-const discoveredCatalogImageUrls = catalogEvents
-  .filter((event) => event.image_discovered_at && /^https?:\/\//i.test(String(event.original_image_url || event.image_url || '')))
-  .map((event) => event.original_image_url || event.image_url);
-
 assert.ok(records.length > 0, 'image cache manifest must include at least one cached image');
-assert.equal(
-  discoveredCatalogImageUrls.every((url) => images[url] || manifest.failures?.[url]),
-  true,
+assert.deepEqual(
+  discoveredCatalogImages(catalogEvents).filter(({ url }) => !isImageRecorded(url, manifest)).map(({ url }) => url),
+  [],
   'discovered catalog image URLs must be visible to the image cache manifest or failure ledger'
 );
 

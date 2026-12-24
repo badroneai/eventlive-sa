@@ -148,6 +148,7 @@
     "test:event-page-reorg": "node scripts/event-page-reorg-regression-test.mjs",
     "test:event-agenda-ui": "node scripts/event-agenda-ui-regression-test.mjs",
     "test:image-cache": "node scripts/event-image-cache-regression-test.mjs",
+    "test:image-cache-cap": "node scripts/event-image-cache-cap-regression-test.mjs",
     "test:image-cache-failures": "node scripts/event-image-cache-failure-regression-test.mjs",
     "test:place-image-cache": "node scripts/place-image-cache-regression-test.mjs",
     "test:image-discovery": "node scripts/event-image-discovery-regression-test.mjs",
