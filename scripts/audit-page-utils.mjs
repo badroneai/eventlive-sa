@@ -23,7 +23,7 @@ export function representativeEvent() {
 
 export function representativeEventPath() {
   const event = representativeEvent();
-  if (!event?.detail_url) return '/event.html';
+  if (!event?.detail_url) return '/events.html';
   return `/${String(event.detail_url).replace(/^\.\//, '').replace(/^\//, '')}`;
 }
 

@@ -22,7 +22,7 @@ const representativePath = representativeEventPath();
 const pages = [
   { id: 'home', path: '/index.html', required: ['EventLive', 'فعاليات'] },
   { id: 'events', path: '/events.html', required: ['كل الفعاليات'] },
-  { id: 'event-shell', path: '/event.html', required: ['البرنامج الرسمي'] },
+  { id: 'event-shell', path: '/event.html', required: ['ليست فعالية حقيقية'] },
   { id: 'today', path: '/today.html', required: ['وضع الحضور'] },
   { id: 'today-events', path: '/today-events.html', required: ['فعاليات اليوم'] },
   { id: 'my-events', path: '/my-events.html', required: ['فعالياتي'] },

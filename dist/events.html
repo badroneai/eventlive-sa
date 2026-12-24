@@ -1000,19 +1000,6 @@ html[lang^="en"] [lang="ar"]{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,san
       </div>
       <div class="status-board" id="platformStatusBoard"></div>
     </section>
-<section class="live-alert-center" hidden="" data-updated="2026-07-03T05:20:00+03:00" aria-label="آخر تحديث حي مهم">
-      <div>
-        <div class="eyebrow alert-eyebrow">آخر تحديث حي</div>
-        <h2>تأكيد قاعة ورشة رحلة المستفيد</h2>
-        <p>تم تأكيد إقامة الورشة في قاعة الورش 1 بدلا من قاعة الورش 2.</p>
-        <div class="meta">تغيير مهم | تغيير قاعة | ورشة عمل: تصميم رحلة المستفيد في الخدمات الحكومية | 03‏/07‏/2026، 5:20 ص</div>
-      </div>
-      <div class="alert-actions">
-        <a class="primary" href="./updates.html">فتح التحديثات</a>
-        <a href="./event.html">فتح الفعالية</a>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Riyadh%20International%20Convention%20and%20Exhibition%20Center" target="_blank" rel="noopener noreferrer">الاتجاهات</a>
-      </div>
-    </section>
 <section class="trust" aria-label="ما يميز EventLive">
       <div class="trust-item"><strong>حي وقت الفعالية</strong><p>التركيز الأول هو لحظة الحضور: الحالة، المتبقي، القادم، والاتجاهات.</p></div>
       <div class="trust-item"><strong>قابل للتحقق</strong><p>كل فعالية مرتبطة بمصدر بيانات، آخر تحديث، وصفحة مشاركة وطباعة.<br></p></div>
@@ -1573,7 +1560,7 @@ function renderEvents() {
       if (!rows.length) {
         // Same rule: when the catalog never loaded, the server-rendered list is
         // the only content this page has. Do not replace it with "no events".
-        if (!catalogUnavailable) controls.grid.innerHTML = '<div class="empty">لا توجد فعاليات مطابقة الآن.<br /><br /><a href="./event.html">فتح الجدول التجريبي الحي</a></div>';
+        if (!catalogUnavailable) controls.grid.innerHTML = '<div class="empty">لا توجد فعاليات مطابقة الآن.</div>';
         if (controls.loadMore) controls.loadMore.hidden = true;
         return;
       }
