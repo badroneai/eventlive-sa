@@ -1808,7 +1808,7 @@ function header(relativePrefix = './') {
 }
 
 function footer(relativePrefix = './') {
-  return `<footer class="footer"><div class="wrap">EventLive يبقي الدومين الرسمي ${platformDomain} ويربط كل فعالية بمصدرها قدر الإمكان. آخر بناء: ${formatDate(buildAt)}<div class="footer-links"><a href="${relativePrefix}saudi-events-insights.html">نبض الفعاليات</a><a href="${relativePrefix}about.html">عن المنصة</a><a href="${relativePrefix}privacy.html">الخصوصية</a><a href="${relativePrefix}terms.html">الشروط</a><a href="${relativePrefix}source-rights.html">حقوق المصادر</a></div></div></footer>`;
+  return `<footer class="footer"><div class="wrap">EventLive يبقي الدومين الرسمي ${platformDomain} ويربط كل فعالية بمصدرها قدر الإمكان. آخر بناء: ${formatDate(buildAt)}<div class="footer-links"><a href="${relativePrefix}saudi-events-insights.html">نبض الفعاليات</a><a href="${relativePrefix}about.html">عن المنصة</a><a href="${relativePrefix}privacy.html">الخصوصية</a><a href="${relativePrefix}terms.html">الشروط</a><a href="${relativePrefix}source-rights.html">حقوق المصادر</a><a href="https://elixar.sa/?utm_source=eventme.live">من إلكسار الرقمية</a></div></div></footer>`;
 }
 
 // Strips any <a href> pointing at an OWNER_ONLY_PAGES page from public HTML,
