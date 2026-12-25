@@ -1,9 +1,9 @@
 # EventLive Official Resolver Report
 
-- generated_at: 2026-12-24T02:07:03.133Z
+- generated_at: 2026-12-25T09:36:33.071Z
 - source_ops_report: reports/source-ops-report.json
 - leads_seen: 10
-- resolver_tasks: 8
+- resolver_tasks: 6
 - high_priority: 2
 
 ## Resolver Tasks
@@ -15,9 +15,7 @@
 | 107 | Livestock Future Expo & Confrence 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 107 | Smart Cities Saudi Expo | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 84 | AOR – The Bridge Between Design and Approval | Eventbrite Saudi Arabia | Khobar | watch-lead/60 | abha-chamber-events, baha-chamber-events, future-skills-catalog, hail-chamber-events, informa-connect-saudi-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
-| 79 | التعليم العالي في ماليزيا | Eventbrite Saudi Arabia | Khobar | watch-lead/55 | asharqia-chamber-events, dhahran-expo-calendar, abha-chamber-events, aseer-season-asda, baha-amanah-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 72 | Family Office Investment - Riyadh, Saudi Arabia | Eventbrite Saudi Arabia | Riyadh | watch-lead/60 | informa-connect-saudi-events, invest-saudi-events, jouf-chamber-events, madinah-chamber-events, monshaat-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
-| 72 | WMIEC Riyadh 2027 | Eventbrite Saudi Arabia | Riyadh | watch-lead/60 | future-skills-catalog, informa-connect-saudi-events, saudi-digital-academy, sdaia-academy-programs, sdaia-calendar-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 
 ## Search Pack
 
@@ -76,17 +74,6 @@
 - ["AOR – The Bridge Between Design and Approval" "Khobar" organizer](https://www.google.com/search?q=%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22%20organizer)
 - ["AOR – The Bridge Between Design and Approval" "Khobar" tickets](https://www.google.com/search?q=%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22%20tickets)
 
-### التعليم العالي في ماليزيا
-
-- [site:chamber.org.sa "التعليم العالي في ماليزيا" "Khobar"](https://www.google.com/search?q=site%3Achamber.org.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22)
-- [site:dhahranexpo.com.sa "التعليم العالي في ماليزيا" "Khobar"](https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22)
-- [site:abhacci.org.sa "التعليم العالي في ماليزيا" "Khobar"](https://www.google.com/search?q=site%3Aabhacci.org.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22)
-- [site:asda.gov.sa "التعليم العالي في ماليزيا" "Khobar"](https://www.google.com/search?q=site%3Aasda.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22)
-- [site:baha.gov.sa "التعليم العالي في ماليزيا" "Khobar"](https://www.google.com/search?q=site%3Abaha.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22)
-- ["التعليم العالي في ماليزيا" "Khobar" official](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22%20official)
-- ["التعليم العالي في ماليزيا" "Khobar" organizer](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22%20organizer)
-- ["التعليم العالي في ماليزيا" "Khobar" tickets](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Khobar%22%20tickets)
-
 ### Family Office Investment - Riyadh, Saudi Arabia
 
 - [site:informaconnect.com "Family Office Investment - Riyadh, Saudi Arabia" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22)
@@ -97,14 +84,4 @@
 - ["Family Office Investment - Riyadh, Saudi Arabia" "Riyadh" official](https://www.google.com/search?q=%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22%20official)
 - ["Family Office Investment - Riyadh, Saudi Arabia" "Riyadh" organizer](https://www.google.com/search?q=%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22%20organizer)
 - ["Family Office Investment - Riyadh, Saudi Arabia" "Riyadh" tickets](https://www.google.com/search?q=%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22%20tickets)
-
-### WMIEC Riyadh 2027
-
-- [site:futureskills.mcit.gov.sa "WMIEC Riyadh 2027" "Riyadh"](https://www.google.com/search?q=site%3Afutureskills.mcit.gov.sa%20%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22)
-- [site:informaconnect.com "WMIEC Riyadh 2027" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22)
-- [site:sda.edu.sa "WMIEC Riyadh 2027" "Riyadh"](https://www.google.com/search?q=site%3Asda.edu.sa%20%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22)
-- [site:sdaia.gov.sa "WMIEC Riyadh 2027" "Riyadh"](https://www.google.com/search?q=site%3Asdaia.gov.sa%20%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22)
-- ["WMIEC Riyadh 2027" "Riyadh" official](https://www.google.com/search?q=%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22%20official)
-- ["WMIEC Riyadh 2027" "Riyadh" organizer](https://www.google.com/search?q=%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22%20organizer)
-- ["WMIEC Riyadh 2027" "Riyadh" tickets](https://www.google.com/search?q=%22WMIEC%20Riyadh%202027%22%20%22Riyadh%22%20tickets)
 

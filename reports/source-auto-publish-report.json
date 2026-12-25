@@ -1,15 +1,15 @@
 {
-  "published_at": "2026-12-24T01:59:28.943Z",
+  "published_at": "2026-12-25T09:29:46.259Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 248,
+  "candidates_seen": 247,
   "totals": {
-    "candidates_seen": 248,
-    "published": 4,
-    "linked_existing": 161,
-    "blocked": 83,
+    "candidates_seen": 247,
+    "published": 1,
+    "linked_existing": 164,
+    "blocked": 82,
     "duplicate_review_alerts": 4,
     "category_fallback_alerts": 0,
     "reconciled": 165,
@@ -97,24 +97,9 @@
   ],
   "published": [
     {
-      "candidate_id": "candidate-ithra-events-ithra-winter-season-2026-20261227-8b51f2a2",
-      "event_id": "event-ithra-winter-season-2026-2",
-      "title": "Ithra Winter Season 2026"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-إعداد-التقارير-الاحصائية-2-20270105-3074f2a5",
-      "event_id": "event-إعداد-التقارير-الاحصائية-2",
-      "title": "إعداد التقارير الاحصائية (2)"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2-20270105-6bd4d726",
-      "event_id": "event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2",
-      "title": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التهيئة-لاستقبال-رمضان-20270127-fbf9ab34",
-      "event_id": "event-التهيئة-لاستقبال-رمضان",
-      "title": "التهيئة لاستقبال رمضان"
+      "candidate_id": "candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806",
+      "event_id": "event-18th-kleija-international-festival",
+      "title": "18th Kleija International Festival"
     }
   ],
   "linked_existing": [
@@ -140,12 +125,6 @@
       "candidate_id": "candidate-moc-cultural-subportals-culinary-manufacturing-hubs-20250811-d7214bd9",
       "event_id": "event-culinary-manufacturing-hubs",
       "title": "Culinary Manufacturing Hubs",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-riyadh-city-events-immersive-experience-flying-over-saudi-20251224-5f459910",
-      "event_id": "event-immersive-experience-flying-over-saudi",
-      "title": "Immersive Experience: Flying Over Saudi",
       "reason": "already linked to catalog event"
     },
     {
@@ -278,12 +257,6 @@
       "candidate_id": "candidate-sdaia-calendar-events-priorities-for-supporting-ai-adoption-in-the-nonprofit-sector-20261004-ff6a07ef",
       "event_id": "event-priorities-for-supporting-ai-adoption-in-the-nonprofit-sector",
       "title": "Priorities for Supporting AI Adoption in the Nonprofit Sector",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-tuwaiq-academy-bootcamps-معسكر-تطوير-حلول-الذكاء-الاصطناعي-20261004-dbd53610",
-      "event_id": "event-معسكر-تطوير-حلول-الذكاء-الاصطناعي",
-      "title": "معسكر تطوير حلول الذكاء الاصطناعي",
       "reason": "already linked to catalog event"
     },
     {
@@ -755,22 +728,22 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-العمدة-20261224-4a38d19e",
-      "event_id": "event-العمدة",
-      "title": "العمدة",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-roaming-kutubiya-20261224-b556aa25",
       "event_id": "event-roaming-kutubiya",
       "title": "Roaming Kutubiya",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-mdlbeast-events-beast-house-20261224-83049a2a",
-      "event_id": "event-beast-house",
-      "title": "Beast House",
-      "reason": "already linked to catalog event"
+      "candidate_id": "candidate-ithra-events-aramcorama-exhibit-20261225-854df5c1",
+      "event_id": "event-aramcorama-exhibit",
+      "title": "Aramcorama Exhibit",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-ithra-art-prize-exhibition-20261225-83c2ab55",
+      "event_id": "event-ithra-art-prize-exhibition",
+      "title": "Ithra Art Prize Exhibition",
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-قاعة-عطور-اإلرث-20261226-4a38d19e",
@@ -782,6 +755,12 @@
       "candidate_id": "candidate-visit-saudi-calendar-pdf-six-kings-slam-20261227-4a38d19e",
       "event_id": "event-six-kings-slam-2",
       "title": "Six Kings Slam",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-ithra-winter-season-2026-20261227-8b51f2a2",
+      "event_id": "event-ithra-winter-season-2026-2",
+      "title": "Ithra Winter Season 2026",
       "reason": "already linked to catalog event"
     },
     {
@@ -845,10 +824,28 @@
       "reason": "already linked to catalog event"
     },
     {
+      "candidate_id": "candidate-mdlbeast-events-beast-house-20261231-83049a2a",
+      "event_id": "event-beast-house",
+      "title": "Beast House",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
       "candidate_id": "candidate-ithra-events-childrens-museum-free-monday-20270104-15ad7731",
       "event_id": "event-childrens-museum-free-monday",
       "title": "Children's Museum - Free Monday",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-إعداد-التقارير-الاحصائية-2-20270105-3074f2a5",
+      "event_id": "event-إعداد-التقارير-الاحصائية-2",
+      "title": "إعداد التقارير الاحصائية (2)",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2-20270105-6bd4d726",
+      "event_id": "event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2",
+      "title": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)",
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-seasons-20th-al-jouf-international-olive-festival-20270107-b6241465",
@@ -908,6 +905,12 @@
       "candidate_id": "candidate-experience-alula-events-alula-tour-20270126-cf866ee5",
       "event_id": "event-alula-tour",
       "title": "AlUla Tour",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-umm-al-qura-events-التهيئة-لاستقبال-رمضان-20270127-fbf9ab34",
+      "event_id": "event-التهيئة-لاستقبال-رمضان",
+      "title": "التهيئة لاستقبال رمضان",
       "reason": "already linked to catalog event"
     },
     {
@@ -1413,21 +1416,6 @@
       "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
-      "candidate_id": "candidate-saudicon-events-قمة-أثليت-360-للأداء-الرياضي-والصحة-2027-20270110-ec0dda6d",
-      "title": "قمة أثليت 360 للأداء الرياضي والصحة 2027",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
-      "candidate_id": "candidate-saudicon-events-athlete-360-summit-2027-20270110-1805561c",
-      "title": "Athlete 360 Summit 2027",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
-      "candidate_id": "candidate-saudicon-events-2027-athlete-360-athlete-360-summit-2027-20270110-a2b6c71f",
-      "title": "2027年Athlete 360运动表现与健康峰会（Athlete 360 Summit 2027）",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
       "candidate_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270118-0b3055eb",
       "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
       "reason": "unknown category requires review"
@@ -1463,11 +1451,6 @@
       "reason": "possible duplicate requires review: exact-title-city-source-conflict",
       "kind": "exact-title-city-source-conflict",
       "possible_event_id": "event-saudi-cup-2027"
-    },
-    {
-      "candidate_id": "candidate-saudicon-events-المؤتمر-الدولي-للابتكار-في-الهندسة-الجيوتقنية-2027-20270322-c56bf913",
-      "title": "المؤتمر الدولي للابتكار في الهندسة الجيوتقنية 2027",
-      "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
       "candidate_id": "candidate-eventbrite-saudi-livestock-future-expo-confrence-2027-20270328-556654be",
@@ -1508,6 +1491,21 @@
       "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-في-جازان-بالتعاون-مع-أكاديمية-غر-20271201-5cace3ad",
       "title": "الترشح للدبلوم المتوسط في التحول الرقمي في جازان بالتعاون مع أكاديمية غرفة جازان.",
       "reason": "MCCI own detail title is not confirmed for this exact circular"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-معرض-الطيران-العام-2027-20271207-b6986a98",
+      "title": "معرض الطيران العام 2027",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-aero-middle-east-x-sand-fun-2027-20271207-f189fba9",
+      "title": "AERO Middle East x Sand & Fun 2027",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-2027-aero-middle-east-x-sand-fun-2027-20271207-8813e37a",
+      "title": "2027年中东通用航空展暨沙漠欢乐节（AERO Middle East x Sand & Fun 2027）",
+      "reason": "publication gate source-evidence is not auto-publishable"
     }
   ]
 }

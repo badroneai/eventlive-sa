@@ -1,6 +1,6 @@
 # EventLive Official Agenda Radar
 
-Generated at: 2026-12-24T01:23:46.209Z
+Generated at: 2026-12-25T09:08:36.326Z
 
 Time scope: current-and-upcoming-only
 

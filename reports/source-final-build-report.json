@@ -1,9 +1,9 @@
 {
   "schema": "eventlive.source-final-build.v1",
-  "generated_at": "2026-12-24T02:12:16.252Z",
+  "generated_at": "2026-12-25T09:41:46.067Z",
   "image_cache_report": "reports/event-image-cache-report.json",
   "decision": "rebuilt",
-  "duration_ms": 74973,
+  "duration_ms": 75670,
   "exit_code": 0,
   "cache_totals": {
     "targets": 984,
@@ -16,8 +16,9 @@
     "remembered_failures": 40
   },
   "reasons": [
+    "stale-changed:442",
     "fetched:127",
-    "missing-removed:64",
+    "missing-removed:127",
     "new-failures:8"
   ]
 }

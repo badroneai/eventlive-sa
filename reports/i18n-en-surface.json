@@ -1,7 +1,7 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-24T02:17:38.727Z",
-  "pages_scanned": 2312,
+  "generated_at": "2026-12-25T09:46:47.900Z",
+  "pages_scanned": 2313,
   "pages_with_arabic": 1906,
   "template_regressions": [],
   "script_template_regressions": [],
@@ -75,12 +75,12 @@
     },
     {
       "text": "Organizer: الهيئة السعودية للسياحة",
-      "pages": 61,
-      "example": "events/event-20th-al-jouf-international-olive-festival.html"
+      "pages": 62,
+      "example": "events/event-18th-kleija-international-festival.html"
     },
     {
       "text": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
-      "pages": 49,
+      "pages": 50,
       "example": "categories/community-occasions.html"
     },
     {
@@ -151,5 +151,5 @@
     }
   ],
   "recurring_total": 27,
-  "content_prose_lines": 9710
+  "content_prose_lines": 9709
 }

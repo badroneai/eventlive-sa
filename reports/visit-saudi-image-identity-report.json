@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:59:34.221Z",
+  "generated_at": "2026-12-25T09:29:50.931Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,10 +9,10 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 21,
-    "verified": 16,
-    "struck": 5,
-    "slots_seen_this_cycle": 30
+    "pdf_crop_assignments": 19,
+    "verified": 15,
+    "struck": 4,
+    "slots_seen_this_cycle": 29
   },
   "struck": [
     {
@@ -41,18 +41,11 @@
       "detail": "no dated card currently occupies page 4 bottom-right of https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1"
     },
     {
-      "id": "event-عىل-خطى-ابن-بطوطة",
-      "title": "على خطى ابن بطوطة",
-      "file": "visit-saudi-summer-2026-p041-top-left.jpg",
+      "id": "event-العمدة",
+      "title": "العمدة",
+      "file": "visit-saudi-summer-2026-p008-bottom-left.jpg",
       "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 41 top-left of https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta"
-    },
-    {
-      "id": "event-الدويتو",
-      "title": "الدويتو",
-      "file": "visit-saudi-summer-2026-p008-bottom-right.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 8 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+      "detail": "no dated card currently occupies page 8 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     }
   ],
   "verified": [
@@ -175,14 +168,6 @@
       "matched_tokens": [
         "فروستي",
         "الند"
-      ]
-    },
-    {
-      "id": "event-العمدة",
-      "title": "العمدة",
-      "file": "visit-saudi-summer-2026-p008-bottom-left.jpg",
-      "matched_tokens": [
-        "العمده"
       ]
     },
     {

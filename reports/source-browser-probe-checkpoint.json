@@ -1,7 +1,7 @@
 {
   "schema": "eventlive.source-browser-probe-checkpoint.v1",
-  "checkpointed_at": "2026-12-24T01:43:06.938Z",
-  "generated_at": "2026-12-24T01:33:29.888Z",
+  "checkpointed_at": "2026-12-25T09:21:12.079Z",
+  "generated_at": "2026-12-25T09:18:09.910Z",
   "source_registry": "data/source_registry.json",
   "output_dir": "data/raw/browser-probes",
   "sources_planned": 8,
@@ -11,131 +11,23 @@
     "browser_network_api": 1,
     "browser_hydration_payload": 0,
     "rendered_html_candidates": 1,
-    "blocked_or_protected": 0,
+    "blocked_or_protected": 1,
     "policy_skipped": 0
   },
   "completed_ids": [
-    "moc-cultural-calendar",
-    "mos-events",
-    "monshaat-events",
     "tuwaiq-academy-bootcamps",
-    "future-skills-catalog",
-    "saudi-pro-league-fixtures",
     "saudi-space-agency-events",
-    "moc-cultural-subportals"
+    "saudi-water-authority-events",
+    "madinah-architecture-festival",
+    "invest-saudi-events",
+    "rfecc-whats-on",
+    "eye-of-riyadh-events",
+    "eventbrite-saudi"
   ],
   "sources": [
     {
-      "id": "moc-cultural-calendar",
-      "probed_at": "2026-12-24T01:35:44.575Z",
-      "name": "Ministry of Culture Cultural Calendar",
-      "priority": 3,
-      "url": "https://www.moc.gov.sa/en/Modules/Pages/Cultural-Calendar",
-      "final_url": "chrome-error://chromewebdata/",
-      "status": "error",
-      "http_status": 0,
-      "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.moc.gov.sa/en/Modules/Pages/Cultural-Calendar\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 134298,
-      "classification": "empty-or-shell",
-      "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
-      "title": "",
-      "text_bytes": 0,
-      "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/moc-cultural-calendar-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "",
-      "signals": {
-        "has_next_data": false,
-        "has_nuxt": false,
-        "has_json_ld": false,
-        "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": []
-      },
-      "script_signals": {
-        "next_data_scripts": 0,
-        "nuxt_scripts": 0,
-        "json_ld_scripts": 0,
-        "large_inline_scripts": 0
-      },
-      "network_total": 0,
-      "network_endpoints": [],
-      "network_sample": []
-    },
-    {
-      "id": "mos-events",
-      "probed_at": "2026-12-24T01:37:59.737Z",
-      "name": "Ministry of Sport Events",
-      "priority": 4,
-      "url": "https://www.mos.gov.sa/en/media/events",
-      "final_url": "chrome-error://chromewebdata/",
-      "status": "error",
-      "http_status": 0,
-      "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.mos.gov.sa/en/media/events\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 135127,
-      "classification": "empty-or-shell",
-      "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
-      "title": "",
-      "text_bytes": 0,
-      "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/mos-events-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "",
-      "signals": {
-        "has_next_data": false,
-        "has_nuxt": false,
-        "has_json_ld": false,
-        "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": []
-      },
-      "script_signals": {
-        "next_data_scripts": 0,
-        "nuxt_scripts": 0,
-        "json_ld_scripts": 0,
-        "large_inline_scripts": 0
-      },
-      "network_total": 0,
-      "network_endpoints": [],
-      "network_sample": []
-    },
-    {
-      "id": "monshaat-events",
-      "probed_at": "2026-12-24T01:40:14.908Z",
-      "name": "Monsha'at All Events",
-      "priority": 9,
-      "url": "https://www.monshaat.gov.sa/en/events-list",
-      "final_url": "chrome-error://chromewebdata/",
-      "status": "error",
-      "http_status": 0,
-      "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.monshaat.gov.sa/en/events-list\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 135138,
-      "classification": "empty-or-shell",
-      "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
-      "title": "",
-      "text_bytes": 0,
-      "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/monshaat-events-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "",
-      "signals": {
-        "has_next_data": false,
-        "has_nuxt": false,
-        "has_json_ld": false,
-        "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": []
-      },
-      "script_signals": {
-        "next_data_scripts": 0,
-        "nuxt_scripts": 0,
-        "json_ld_scripts": 0,
-        "large_inline_scripts": 0
-      },
-      "network_total": 0,
-      "network_endpoints": [],
-      "network_sample": []
-    },
-    {
       "id": "tuwaiq-academy-bootcamps",
-      "probed_at": "2026-12-24T01:40:21.456Z",
+      "probed_at": "2026-12-25T09:18:17.419Z",
       "name": "Tuwaiq Academy Bootcamps and Programs",
       "priority": 16,
       "url": "https://tuwaiq.edu.sa/api/GetInitiativePublishesShorten/12/1?category=ac41152d-f228-8af4-8406-e0cda6df6c35&type=NORMAL",
@@ -143,14 +35,14 @@
       "status": "ok",
       "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 6515,
+      "duration_ms": 7146,
       "classification": "browser-network-api",
       "next_action": "ثبت endpoint مرشحًا كجامع مباشر، ثم اكتب extractor من JSON مع اختبار انحدار.",
       "title": "",
-      "text_bytes": 11393,
-      "html_bytes": 11556,
-      "html_snapshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-24T01-33-29-888Z.png",
+      "text_bytes": 11385,
+      "html_bytes": 11548,
+      "html_snapshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-25T09-18-09-910Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -163,8 +55,8 @@
           "nStartDate\":null,\"registrationEndDate\":\"2027-01-11T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\"",
           "tems Development Bootcamp\",\"startDate\":\"2027-01-24T17:00:00+03:00\",\"endDate\":\"2027-04-29T21:00:00+03:00\",\"autoCloseRegistration\":f",
           "nStartDate\":null,\"registrationEndDate\":\"2027-01-03T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\"",
-          "and Automation Bootcamp \",\"startDate\":\"2027-01-24T18:00:00+03:00\",\"endDate\":\"2027-04-01T22:00:00+03:00\",\"autoCloseRegistration\":f",
-          "nStartDate\":null,\"registrationEndDate\":\"2027-01-03T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":false,\"isPaid\""
+          "eering Solutions Bootcamp\",\"startDate\":\"2027-01-31T17:00:00+03:00\",\"endDate\":\"2027-06-24T21:00:00+03:00\",\"autoCloseRegistration\":f",
+          "nStartDate\":null,\"registrationEndDate\":\"2027-01-03T12:00:00+03:00\",\"requireProfileCompletion\":true,\"isMergePublish\":null,\"isPaid\":"
         ],
         "event_like_links": []
       },
@@ -201,172 +93,8 @@
       ]
     },
     {
-      "id": "future-skills-catalog",
-      "probed_at": "2026-12-24T01:40:35.107Z",
-      "name": "Future Skills MCIT Catalogue",
-      "priority": 17,
-      "url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
-      "final_url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
-      "status": "ok",
-      "http_status": 200,
-      "navigation_error": "",
-      "duration_ms": 13615,
-      "classification": "rendered-html-candidates",
-      "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
-      "title": "التدريب | بوابة مهارات المستقبل",
-      "text_bytes": 10774,
-      "html_bytes": 86492,
-      "html_snapshot": "data/raw/browser-probes/future-skills-catalog-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "data/raw/browser-probes/future-skills-catalog-2026-12-24T01-33-29-888Z.png",
-      "signals": {
-        "has_next_data": false,
-        "has_nuxt": false,
-        "has_json_ld": false,
-        "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": [
-          {
-            "text": "تجاوز إلى المحتوى الرئيسي",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#main-content"
-          },
-          {
-            "text": "English",
-            "href": "https://futureskills.mcit.gov.sa/en/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All"
-          },
-          {
-            "text": "",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "عن الوزارة",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "مجتمع رقمي",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "مهارات المستقبل",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "الأعمال والاستثمار",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "المركز الإعلامي",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "الفعاليات",
-            "href": "https://www.mcit.gov.sa/ar/events"
-          },
-          {
-            "text": "",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "",
-            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
-          },
-          {
-            "text": "البرنامج المتخصص في العمل الحر",
-            "href": "http://futureskills.mcit.gov.sa/ar/node/20481"
-          },
-          {
-            "text": "معسكرات مهارات المستقبل",
-            "href": "http://futureskills.mcit.gov.sa/ar/node/17349"
-          },
-          {
-            "text": "مستوى متوسط\nIntroduction to APIs and Web Services\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 27-09-2026 إلى 01-10-2026 لمدة 20 س",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13067"
-          },
-          {
-            "text": "مستوى متوسط\n⁠Data Preparation & Cleaning Essentials\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 13-09-2026 إلى 15-09-2026 لمدة 12",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13064"
-          },
-          {
-            "text": "مستوى متوسط\n⁠Cloud Security and Compliance Fundamentals\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 13-09-2026 إلى 15-09-2026 لمد",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13065"
-          },
-          {
-            "text": "مستوى متوسط\n⁠Data Science Foundations\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 13-09-2026 إلى 16-09-2026 لمدة 16 ساعات",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13066"
-          },
-          {
-            "text": "مستوى متوسط\n⁠CCNP\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 06-09-2026 إلى 10-09-2026 لمدة 20 ساعات",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13061"
-          },
-          {
-            "text": "مستوى متوسط\n⁠Data Analysis with Python\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 06-09-2026 إلى 09-09-2026 لمدة 16 ساعات",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13062"
-          },
-          {
-            "text": "مستوى متوسط\n⁠Red Hat Certified System Administrator (RHCSA)\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 06-09-2026 إلى 10-09-2026",
-            "href": "https://futureskills.mcit.gov.sa/ar/group/13063"
-          }
-        ]
-      },
-      "script_signals": {
-        "next_data_scripts": 0,
-        "nuxt_scripts": 0,
-        "json_ld_scripts": 0,
-        "large_inline_scripts": 0
-      },
-      "network_total": 1,
-      "network_endpoints": [],
-      "network_sample": [
-        {
-          "method": "GET",
-          "status": 200,
-          "url": "https://futureskills.mcit.gov.sa/ar/api2/cities?field_aldwlt_target_id=672",
-          "content_type": "application/json",
-          "resource_type": "xhr",
-          "request_post_data": "",
-          "response_shape": "json-like-invalid",
-          "preview": "[{\"tid_1\":\"68\",\"name\":\"\\u0627\\u0644\\u0631\\u064a\\u0627\\u0636\"},{\"tid_1\":\"69\",\"name\":\"\\u0627\\u0644\\u062f\\u0645\\u0627\\u0645\"},{\"tid_1\":\"70\",\"name\":\"\\u062c\\u062f\\u0629\"},{\"tid_1\":\"71\",\"name\":\"\\u0623\\u0628\\u0647\\u0627\"},{\"tid_1\":\"171\",\"name\":\"\\u0627\\u0644\\u062c\\u0628\\u064a\\u0644\"},{\"tid_1\":\"172\",\"name\":\"\\u0627\\u0644\\u0628\\u0627\\u062d\\u0629\"},{\"tid_1\":\"176\",\"name\":\"\\u0627\\u0644\\u0637\\u0627\\u0626\\u0641\"},{\"tid_1\":\"177\",\"name\":\"\\u0627\\u0644\\u0638\\u0647\\u0631\\u0627\\u0646\"},{\"tid_1\":\"182\",\"name\":\"\\u0627\\u0644\\u0645\\u0628\\u0631\\u0632\"},{\"tid_1\":\"183\",\"name\":\"\\u0627\\u0644\\u0645\\u062f\\u064a\\u0646\\u0629 \\u0627\\u0644\\u0645\\u0646\\u0648\\u0631\\u0629\"},{\"tid_1\":\"187\",\"name\":\"\\u062a\\u0628\\u0648\\u0643\"},{\"tid_1\":\"191\",\"name\":\"\\u0631\\u0641\\u062d\\u0627\\u0621\"},{\"tid_1\":\"192\",\"name\":\"\\u0633\\u0643\\u0627\\u0643\\u0627\"},{\"tid_1\":\"194\",\"name\":\"\\u0642\\u0644\\u0639\\u0629 \\u0628\\u064a\\u0634\\u0629\"},{\"tid_1\":\"196\",\"name\":\"\\u0646\\u062c\\u0631\\u0627\\u0646\"},{\"tid_1\":\"197\",\"name\":\"\\u062d\\u0627\\u0626\\u0644\"},{\"tid_1\":\"198\",\"name\":\"\\u064a\\u0646\\u0628\\u0639\"},{\"tid_1\":\"5042\",\"name\":\"\\u0627\\u0644\\u0623\\u062d\\u0633\\u0627\\u0621\"},{\"tid_1\":\"7319\",\"name\":\"\\u0639\\u0633\\u064a\\u0631\"},{\"tid_1\":\"10545\",\"name\":\"\\u0645\\u0643\\u0629 \\u0627\\u0644\\u0645\\u0643\\u0631\\u0645\\u0629\"},{\"tid_1\":\"10635\",\"name\":\"\\u0627\\u0644\\u062d\\u0644\\u0629\"},{\"tid_1\":\"10638\",\"name\":\"\\u0627\\u0644\\u062e\\u0631\\u062c\"},{\"tid_1\":\"10641\",\"name\":\"\\u0627\\u0644\\u0633\\u0644\\u064a\\u0644\"},{\"tid_1\":\"10647\",\"name\":\"\\u0627\\u0644\\u0642\\u0631\\u064a\\u0627\\u062a\"},{\"tid_1\":\"10650\",\"name\":\"\\u0627\\u0644\\u0642\\u0637\\u064a\\u0641\"},{\"tid_1\":\"10653\",\"name\":\"\\u0627\\u0644\\u0642\\u0646\\u0641\\u0630\\u0629\"},{\"tid_1\":\"10656\",\"name\":\"\\u0627\\u0644\\u0642\\u0648\\u064a\\u0639\\u064a\\u0629\"},{\"tid_1\":\"10659\",\"name\":\"\\u0627\\u0644\\u0647\\u0641\\u0648\\u0641\"},{\"tid_1\":\"10662\",\"name\":\"\\u062"
-        }
-      ]
-    },
-    {
-      "id": "saudi-pro-league-fixtures",
-      "probed_at": "2026-12-24T01:40:46.363Z",
-      "name": "Saudi Pro League Fixtures",
-      "priority": 30,
-      "url": "https://api.saudi-pro-league.pulselive.com/football/fixtures?comps=215&compSeasons=859&pageSize=100&statuses=C,U,L&sort=asc",
-      "final_url": "chrome-error://chromewebdata/",
-      "status": "error",
-      "http_status": 0,
-      "navigation_error": "page.goto: net::ERR_NAME_NOT_RESOLVED at https://api.saudi-pro-league.pulselive.com/football/fixtures?comps=215&compSeasons=859&pageSize=100&statuses=C,U,L&sort=asc\nCall log:\n  - navigating to \"https://api.saudi-pro-league.pulselive.com/football/fixtures?comps=215&compSeasons=859&pageSize=100&statuses=C,U,L&sort=asc\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 11220,
-      "classification": "empty-or-shell",
-      "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
-      "title": "",
-      "text_bytes": 0,
-      "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/saudi-pro-league-fixtures-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "",
-      "signals": {
-        "has_next_data": false,
-        "has_nuxt": false,
-        "has_json_ld": false,
-        "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": []
-      },
-      "script_signals": {
-        "next_data_scripts": 0,
-        "nuxt_scripts": 0,
-        "json_ld_scripts": 0,
-        "large_inline_scripts": 0
-      },
-      "network_total": 0,
-      "network_endpoints": [],
-      "network_sample": []
-    },
-    {
       "id": "saudi-space-agency-events",
-      "probed_at": "2026-12-24T01:40:52.365Z",
+      "probed_at": "2026-12-25T09:18:23.347Z",
       "name": "Saudi Space Agency Events",
       "priority": 32,
       "url": "https://ssa.gov.sa/APIGW/en/api/EventsSearch/SearchEvents",
@@ -374,14 +102,14 @@
       "status": "ok",
       "http_status": 405,
       "navigation_error": "",
-      "duration_ms": 5966,
+      "duration_ms": 5892,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 536,
       "html_bytes": 687,
-      "html_snapshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-24T01-33-29-888Z.html",
-      "screenshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-24T01-33-29-888Z.png",
+      "html_snapshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-25T09-18-09-910Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -412,22 +140,58 @@
       ]
     },
     {
-      "id": "moc-cultural-subportals",
-      "probed_at": "2026-12-24T01:43:06.938Z",
-      "name": "Ministry of Culture Commission Calendars",
-      "priority": 37,
-      "url": "https://music.moc.gov.sa/Cultural-Calendar",
+      "id": "saudi-water-authority-events",
+      "probed_at": "2026-12-25T09:18:29.881Z",
+      "name": "Saudi Water Authority Events",
+      "priority": 44,
+      "url": "https://www.swa.gov.sa/en/events",
+      "final_url": "https://www.swa.gov.sa/en/events",
+      "status": "ok",
+      "http_status": 403,
+      "navigation_error": "",
+      "duration_ms": 6505,
+      "classification": "blocked-or-protected",
+      "next_action": "لا تلتف على الحماية؛ صنف المصدر partnership/API أو ابحث عن مسار رسمي.",
+      "title": "Attention Required! | Cloudflare",
+      "text_bytes": 691,
+      "html_bytes": 4337,
+      "html_snapshot": "data/raw/browser-probes/saudi-water-authority-events-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/saudi-water-authority-events-2026-12-25T09-18-09-910Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [],
+        "event_like_links": []
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 0,
+      "network_endpoints": [],
+      "network_sample": []
+    },
+    {
+      "id": "madinah-architecture-festival",
+      "probed_at": "2026-12-25T09:20:45.326Z",
+      "name": "Madinah International Architecture Festival",
+      "priority": 84,
+      "url": "https://mdc.almunawarah.sa/",
       "final_url": "chrome-error://chromewebdata/",
       "status": "error",
       "http_status": 0,
-      "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://music.moc.gov.sa/Cultural-Calendar\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 134543,
+      "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://mdc.almunawarah.sa/\", waiting until \"domcontentloaded\"\n",
+      "duration_ms": 135414,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 0,
       "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/moc-cultural-subportals-2026-12-24T01-33-29-888Z.html",
+      "html_snapshot": "data/raw/browser-probes/madinah-architecture-festival-2026-12-25T09-18-09-910Z.html",
       "screenshot": "",
       "signals": {
         "has_next_data": false,
@@ -446,6 +210,388 @@
       "network_total": 0,
       "network_endpoints": [],
       "network_sample": []
+    },
+    {
+      "id": "invest-saudi-events",
+      "probed_at": "2026-12-25T09:20:50.811Z",
+      "name": "Invest Saudi Events",
+      "priority": 10,
+      "url": "https://investsaudi.sa/backend/wp-json/v3/events?time_frame=all",
+      "final_url": "https://investsaudi.sa/backend/wp-json/v3/events?time_frame=all",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 5454,
+      "classification": "rendered-text-review",
+      "next_action": "راجع الصفحة يدويًا وحدد هل هي مصدر أدلة أم صفحة تعريفية فقط.",
+      "title": "",
+      "text_bytes": 6078,
+      "html_bytes": 6257,
+      "html_snapshot": "data/raw/browser-probes/invest-saudi-events-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/invest-saudi-events-2026-12-25T09-18-09-910Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [],
+        "event_like_links": []
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 0,
+      "network_endpoints": [],
+      "network_sample": []
+    },
+    {
+      "id": "rfecc-whats-on",
+      "probed_at": "2026-12-25T09:20:58.150Z",
+      "name": "RFECC What's On",
+      "priority": 11,
+      "url": "https://rfecc.sa/whats-on/",
+      "final_url": "https://rfecc.sa/whats-on/",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 7309,
+      "classification": "browser-structured-html",
+      "next_action": "اكتب extractor من JSON-LD أو structured scripts مع fallback للبطاقات.",
+      "title": "What's on? - RFECC Riyadh Front Exhibition & Conference Center",
+      "text_bytes": 652,
+      "html_bytes": 154473,
+      "html_snapshot": "data/raw/browser-probes/rfecc-whats-on-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/rfecc-whats-on-2026-12-25T09-18-09-910Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": true,
+        "has_event_schema": true,
+        "date_snippets": [
+          "at’s on? NOVEMBER December 2026 JANUARY 12 - 17 DEC ALL DAY Natural World Expo 20 - 22 DEC ALL DAY China Homelife Saudi Arabia 2026"
+        ],
+        "event_like_links": [
+          {
+            "text": "Skip to content",
+            "href": "https://rfecc.sa/whats-on/#content"
+          },
+          {
+            "text": "العربية",
+            "href": "https://rfecc.sa/ar/whats-on/"
+          },
+          {
+            "text": "العربية",
+            "href": "https://rfecc.sa/ar/whats-on/"
+          },
+          {
+            "text": "Event Enquiry",
+            "href": "https://rfecc.sa/venue-enquiry/"
+          },
+          {
+            "text": "What’s On",
+            "href": "https://rfecc.sa/whats-on/"
+          },
+          {
+            "text": "Event Enquiry",
+            "href": "https://rfecc.sa/venue-enquiry/"
+          },
+          {
+            "text": "What’s On",
+            "href": "https://rfecc.sa/whats-on/"
+          },
+          {
+            "text": "NOVEMBER",
+            "href": "https://rfecc.sa/whats-on/#"
+          },
+          {
+            "text": "JANUARY",
+            "href": "https://rfecc.sa/whats-on/#"
+          },
+          {
+            "text": "What’s On?",
+            "href": "https://rfecc.sa/whats-on/"
+          },
+          {
+            "text": "What’s On?",
+            "href": "https://rfecc.sa/whats-on/"
+          },
+          {
+            "text": "Book an Event",
+            "href": "https://rfecc.sa/venue-enquiry/"
+          },
+          {
+            "text": "Book an Event",
+            "href": "https://rfecc.sa/venue-enquiry/"
+          }
+        ]
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 3,
+        "large_inline_scripts": 0
+      },
+      "network_total": 3,
+      "network_endpoints": [],
+      "network_sample": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://maps.googleapis.com/maps/api/js?libraries=places&language=en&region=US&ver=6.6.2",
+          "content_type": "text/javascript",
+          "resource_type": "script",
+          "request_post_data": "",
+          "response_shape": "text",
+          "preview": "window.google = window.google || {}; google.maps = google.maps || {}; (function() { var modules = google.maps.modules = {}; google.maps.__gjsload__ = function(name, text) { modules[name] = text; }; google.maps.Load = function(apiLoad) { delete google.maps.Load; apiLoad([0.009999999776482582,[null,[[\"https://khms0.googleapis.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.googleapis.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\"],null,null,null,1,\"1018\",[\"https://khms0.google.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.google.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\"]],null,null,null,null,[[\"https://cbks0.googleapis.com/cbk?\",\"https://cbks1.googleapis.com/cbk?\"]],[[\"https://khms0.googleapis.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.googleapis.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\"],null,null,null,null,\"170\",[\"https://khms0.google.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.google.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\"]],null,null,null,null,null,null,null,[[\"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?hl=en\\u0026gl=US\\u0026\",\"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?hl=en\\u0026gl=US\\u0026\"]]],[\"en\",\"US\",null,0,null,null,\"https://maps.gstatic.com/mapfiles/\",null,\"https://maps.googleapis.com\",\"https://maps.googleapis.com\",null,\"https://maps.google.com\",null,\"https://maps.gstatic.com/maps-api-v3/api/images/\",\"https://www.google.com/maps\",null,\"https://www.google.com\",1,\"https://maps.googleapis.com/maps_api_js_slo/log?hasfast=true\",0,0],[\"https://maps.googleapis.com/maps-api-v3/api/js/67/5c\",\"3.67.5c\"],[1280091578],null,null,null,[112],null,null,\"\",[\"places\"],null,1,\"https://khms.googleapis.com/mz?v=1018\\u0026\",null,\"https://earthbuilder.googleapis.com\",\"https://earth"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:",
+          "preview": "{}"
+        },
+        {
+          "method": "POST",
+          "status": 403,
+          "url": "https://rfecc.sa/wp-admin/admin-ajax.php",
+          "content_type": "text/html",
+          "resource_type": "xhr",
+          "request_post_data": "action=mec_tile_load_month&mec_year=2027&mec_month=01&atts%5Bskin%5D=tile&atts%5Bsk-options%5D%5Btile%5D%5Bskin%5D=tile&atts%5Bsk-options%5D%5Btile%5D%5Bbooking_button%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bstart_date_type%5D=start_current_month&atts%5Bsk-options%5D%5Btile%5D%5Bclean_date_format1%5D=j&atts%5Bsk-options%5D%5Btile%5D%5Bclean_date_format2%5D=M&atts%5Bsk-options%5D%5Btile%5D%5Bsed_method%5D=no&atts%5Bsk-options%5D%5Btile%5D%5Bcount%5D=3&atts%5Bsk-options%5D%5Btile%5D%5Blist%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bgrid%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Btile%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Byearly%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bmonthly%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bweekly%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bdaily%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bdisplay_price%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Btile%5D%5Btile_like_grid%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bload_more_button%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Binclude_local_time%5D=0",
+          "response_shape": "html",
+          "preview": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]--> <head> <title>Attention Required! | Cloudflare</title> <meta charset=\"UTF-8\" /> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> <link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" /> <!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]--> <style>body{margin:0;padding:0}</style> <!--[if gte IE 10]><!--> <script> if (!navigator.cookieEnabled) { window.addEventListener('DOMContentLoaded', function () { var cookieEl = document.getElementById('cookie-alert'); cookieEl.style.display = 'block'; }) } </script> <!--<![endif]--> </head> <body> <div id=\"cf-wrapper\"> <div class=\"cf-alert cf-alert-error cf-cookie-error\" id=\"cookie-alert\" data-translate=\"enable_cookies\">Please enable cookies.</div> <div id=\"cf-error-details\" class=\"cf-error-details-wrapper\"> <div class=\"cf-wrapper cf-header cf-error-overview\"> <h1 data-translate=\"block_headline\">Sorry, you have been blocked</h1> <h2 class=\"cf-subheadline\"><span data-translate=\"unable_to_access\">You are unable to access</span> rfecc.sa</h2> </div><!-- /.header --> <div class=\"cf-section cf-highlight\"> <div class=\"cf-wrapper\"> <div class=\"cf-screenshot-cont"
+        }
+      ]
+    },
+    {
+      "id": "eye-of-riyadh-events",
+      "probed_at": "2026-12-25T09:21:05.869Z",
+      "name": "Eye of Riyadh Events",
+      "priority": 12,
+      "url": "https://www.eyeofriyadh.com/events/",
+      "final_url": "https://www.eyeofriyadh.com/events/",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 7686,
+      "classification": "rendered-html-candidates",
+      "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
+      "title": "Events | Exhibitions |Festivals | Seminars Riyadh Saudi Arabia",
+      "text_bytes": 8674,
+      "html_bytes": 152189,
+      "html_snapshot": "data/raw/browser-probes/eye-of-riyadh-events-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/eye-of-riyadh-events-2026-12-25T09-18-09-910Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [
+          "15 Rajab 1448 - 25 December 2026 Sign In/Sign Up Advertise with us Sign-up for newsletter HOME NEWS EVENTS BUSIN",
+          "X LinkedIn Facebook Email Share Share: 25 - 27 Jan, 2027 Real Estate Future Forum Four Seasons Hotel , Riyadh | Forum The Real Est",
+          "e Oxford Future of Real... More Details 4 - 5 Apr, 2027 Global Proptech Summit 2027 Mandarin Oriental Al Faisaliah , Riyadh | Sum",
+          "amine the technologies,... More Details 7 - 8 Apr, 2027 Real Estate Supply Chain Forum Mandarin Oriental Al Faisaliah , Riyadh |",
+          "chains—advancing Saudi... More Details 7 - 8 Apr, 2027 CIPS MENA Procurement and Supply Chain Futures conference and awards Mand",
+          "d-looking dialogue, the... More Details 4 - 9 Jan, 2027 Men's Fabrics and Accessories Exhibition 2027 Riyadh International Conven",
+          "d efforts to refine and... More Details 6 - 11 Jan, 2027 Coffee and Chocolate Exhibition Princess Nourah Bint Abdulrahman Universi",
+          ", sponsored by the most... More Details 6 - 8 Jan, 2027 Saudi International Digital Marketing & E-Commerce Expo Jeddah Superdome"
+        ],
+        "event_like_links": [
+          {
+            "text": "EVENTS",
+            "href": "https://www.eyeofriyadh.com/events/"
+          },
+          {
+            "text": "عربي",
+            "href": "https://www.eyeofriyadh.com/ar/events/"
+          },
+          {
+            "text": "Award",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=15"
+          },
+          {
+            "text": "Ceremony",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=21"
+          },
+          {
+            "text": "Championship",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=13"
+          },
+          {
+            "text": "Conference",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=1"
+          },
+          {
+            "text": "Congress",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=28"
+          },
+          {
+            "text": "Convention",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=17"
+          },
+          {
+            "text": "Exhibition",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=2"
+          },
+          {
+            "text": "Festival",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=5"
+          },
+          {
+            "text": "Forum",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=3"
+          },
+          {
+            "text": "Initiative",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=20"
+          },
+          {
+            "text": "Professional Development Programme",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=32"
+          },
+          {
+            "text": "Show",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=24"
+          },
+          {
+            "text": "Summit",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=4"
+          },
+          {
+            "text": "AWARD",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=15"
+          },
+          {
+            "text": "CEREMONY",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=21"
+          },
+          {
+            "text": "CHAMPIONSHIP",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=13"
+          },
+          {
+            "text": "CONFERENCE",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=1"
+          },
+          {
+            "text": "CONGRESS",
+            "href": "https://www.eyeofriyadh.com/events/?fcat=28"
+          }
+        ]
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 3,
+      "network_endpoints": [],
+      "network_sample": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gpt&tv=m202612100101&st=env&sjk=7455948571135944",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"sodar_query_id\":\"ezUua4DzCPW2-_sPmoPO4Qs\",\"injector_basename\":\"sodar2\",\"bg_hash_basename\":\"uyvM2qMf13S8CkHjSIMFAXszi4KszAOJSxDDlQM_qTc\",\"bg_binary\":\"aveytAPwcAPq9hZ9G1kOmEezY0SFMSadPUIWod/+gfvedKW8vfo0pFrBagHHf/HK9gbm3Kn53iJ+dE+f7QRB4LcylOLNujXVjAd3Pba4HO/jbUtMaSeDOkDlKvTfIAyeb7g7TUKtrNL+sseVcll9/pBH/M9jsEDlAMLjORcon9mSmlZTLDuJL/NqO/eMWxH2ZWcYnL+pS3J8MmlMW405b88j3GsRpvpIh0M2r9pmI1SOWZjxiKbKKQoL6VknNuCezEErHz1Ns8DiSMX8FxUNhoMaGMwBuVQJjRv9UFpMYfRWZto3GvfnNfwdpr8mvKdxvvsTqHtmnXim5NmLRn/mqsJ5RKuKXgXT2CApQGUj9QyMMGjrSYh2Q3pSjGMuWuwASUXMmPv9j5lwlzpKCQ8hD7xlzgPzXaTXr4G2fA8yLuNgaXmblLCk5m7gOTtkNFBrWphAX6cNBMT3/Qc8llJvqHzdX39WGDr5FXFl7qQcuuIt943rJhLwG/XFJUQAeJuwJ9DCQTUYrr+HOheEQKJ4eeJ8HAsSihxDANxRnu1CBfEOnZAy14rXQABNzZQlu+wVzhN96m1kwjJjpqULHfDFAidvLNVC/DtKmPiAp81jWXNGai+oitQ9Gv1FJRSO1q8JOZ5075VjJyd/GVWOPwDK1rSNAPsZ0PTRrS7ZArqNsiyLMLuHHM74us0nz2xLZOYKT/XjxY2577MuobBxfDR3AQfYK+mh6UhcESo7EPcvE4cjWTi5nhVhXEnTIkHi1xXhi7ef8N2aU41P9H9EWuWGsdHnAATVyHA03+M4oNrrYHlqMaG6RAeEZA1EWAo1xzL9GqAdbqxoayurkXKRIU+Ra0Um+2/QDtVKQ8r+pYSczDsIctWsC4ZMX3rcaIVvj4nzXh1MRH8vwqNm6BcnEI98cFK9QbVlheRdpEHgy+5km6taIIDKkRgpQ/R3wl6BwHupkwQtUAW72LM1xFByHug47VuyrLt/DLRyaCqbP6rElU6yQELIWuQYypF2RWNANSXZpIfvicder/9rOrhqu5IrHNIGvHZuAfIIV4SI2FupuqG1Mow5y0hpIFFdLuzslmUbhtzvEy+XST+WY6Rbz7FhuehuRYiflb+rddKtaR3b1bJa9RpFQTiYQoMq8vgD74WyWEVIyrVoMHjTbS31X4WNtIBrBjaf4/Uw4WhZkXMUKyic2tS9ueC8gZp7VR3Y3oHJSXOO9aDN7gfko6x6W3uF5aXfx5YA567SdxKhOuUnpydxppFk60Va9XozYM61JIhylrC3WFeVDFbvA518nMcNisViky5U2289pR/yBfR5L1ANwjHbUhAvNOj7TbJjYVEKxm1KauvRepdWB6yH7VCU14l8/IRM3RKw0O3wxKAgt5zCPtUTQg4WPAAFs2X1jrFKi94cWQCaFbUw6bzWt2B/ufmB6RRZ33c0ZaDoehrjV3SskFuGMGZUwCegSqL8zYFaLzV4ia4hU3EcPIaCB7t/pjuf0vDVFHpk7FnSY5yNkVvU7dOJkaKj5MIlxISywTEhJN+fg/GOgLcJjlu62iOXtJswEbidU97VRje2TNiVwksudrWT15/Dkvx85oKwWqzdfovxE+euVgHp+8ZW5GAbwerry7I00AxCLXHjeIWE6J1/ZeilJ"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://bootstrap.smartsuppchat.com/widget/2509ea3487b655fdefb67761d4610393011e3a91.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:aiRatingEnabled,allowedDomains,buttonStyle,color,color2,colorGradient,consentModeEnabled,crossDomainEnabled",
+          "preview": "{\"aiRatingEnabled\":false,\"allowedDomains\":[],\"buttonStyle\":\"greeting\",\"color\":\"#f5a623\",\"color2\":null,\"colorGradient\":true,\"consentModeEnabled\":false,\"crossDomainEnabled\":false,\"customBrandingEnabled\":false,\"customBrandingLink\":\"\",\"customBrandingText\":\"\",\"emailControl\":true,\"features\":{\"api\":false,\"customize\":false,\"ga\":false,\"groups\":false,\"rating\":false,\"whiteLabel\":false},\"googleAnalyticsEnabled\":false,\"googleAnalyticsManual\":false,\"googleAnalyticsMeasurementIds\":[],\"groupSelectEnabled\":false,\"headerStyle\":\"standard\",\"hideOfflineChat\":false,\"hideWidget\":false,\"host\":\"websocket-visitors.smartsupp.com\",\"internalAnalyticsEnabled\":false,\"isBlocked\":false,\"lang\":\"en\",\"mobilePopupsEnabled\":false,\"nameControl\":true,\"numberControl\":false,\"openOnTrigger\":false,\"orientation\":\"right\",\"packageName\":\"free\",\"popupTextareaEnabled\":false,\"privacyNoticeCheckRequired\":false,\"privacyNoticeEnabled\":true,\"privacyNoticeUrl\":\"\",\"ratingEnabled\":false,\"requireLogin\":false,\"translates\":{\"en\":{\"topBar.online.hello\":\"Eyeofriyadh\"}},\"urlCardsEnabled\":true,\"widgetVersion\":3,\"hasInternalApi\":false,\"config\":{},\"browserLang\":\"ar\",\"widgetTrackerUrl\":\"https://widget-tracker.smartsupp.com\",\"translationsBaseUrl\":\"https://translations.smartsuppcdn.com\",\"widgetTrackerEnabled\":false}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://widget-v3.smartsuppcdn.com/manifest.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{ \"_WidgetMessengerInput-Df7S36--.js\": { \"file\": \"assets/WidgetMessengerInput-Df7S36--.js\", \"name\": \"WidgetMessengerInput\", \"imports\": [ \"src/main.ts\" ], \"dynamicImports\": [ \"node_modules/.pnpm/emoji-mart@5.6.0/node_modules/emoji-mart/dist/module.js\" ] }, \"node_modules/.pnpm/@thumbmarkjs+thumbmarkjs@1.13.0/node_modules/@thumbmarkjs/thumbmarkjs/dist/thumbmark.esm.js\": { \"file\": \"assets/thumbmark.esm-U_XacN69.js\", \"name\": \"thumbmark.esm\", \"src\": \"node_modules/.pnpm/@thumbmarkjs+thumbmarkjs@1.13.0/node_modules/@thumbmarkjs/thumbmarkjs/dist/thumbmark.esm.js\", \"isDynamicEntry\": true }, \"node_modules/.pnpm/emoji-mart@5.6.0/node_modules/emoji-mart/dist/module.js\": { \"file\": \"assets/module-CdigpDrY.js\", \"name\": \"module\", \"src\": \"node_modules/.pnpm/emoji-mart@5.6.0/node_modules/emoji-mart/dist/module.js\", \"isDynamicEntry\": true }, \"src/frames/messenger/WidgetMessenger.svelte\": { \"file\": \"assets/WidgetMessenger-B4Jav04L.js\", \"name\": \"WidgetMessenger\", \"src\": \"src/frames/messenger/WidgetMessenger.svelte\", \"isDynamicEntry\": true, \"imports\": [ \"src/main.ts\", \"_WidgetMessengerInput-Df7S36--.js\" ] }, \"src/frames/popup/WidgetPopup.svelte\": { \"file\": \"assets/WidgetPopup-CKdCK-SV.js\", \"name\": \"WidgetPopup\", \"src\": \"src/frames/popup/WidgetPopup.svelte\", \"isDynamicEntry\": true, \"imports\": [ \"src/main.ts\", \"_WidgetMessengerInput-Df7S36--.js\" ] }, \"src/main.ts\": { \"file\": \"assets/main-Ce6Dbugf.js\", \"name\": \"main\", \"src\": \"src/main.ts\", \"isEntry\": true, \"dynamicImports\": [ \"node_modules/.pnpm/@thumbmarkjs+thumbmarkjs@1.13.0/node_modules/@thumbmarkjs/thumbmarkjs/dist/thumbmark.esm.js\", \"src/translates/a"
+        }
+      ]
+    },
+    {
+      "id": "eventbrite-saudi",
+      "probed_at": "2026-12-25T09:21:12.079Z",
+      "name": "Eventbrite Saudi Arabia",
+      "priority": 14,
+      "url": "https://www.eventbrite.com/d/saudi-arabia/events/",
+      "final_url": "https://www.eventbrite.com/d/saudi-arabia/events/",
+      "status": "ok",
+      "http_status": 405,
+      "navigation_error": "",
+      "duration_ms": 6171,
+      "classification": "rendered-text-review",
+      "next_action": "راجع الصفحة يدويًا وحدد هل هي مصدر أدلة أم صفحة تعريفية فقط.",
+      "title": "Let's confirm you are human",
+      "text_bytes": 376,
+      "html_bytes": 12353,
+      "html_snapshot": "data/raw/browser-probes/eventbrite-saudi-2026-12-25T09-18-09-910Z.html",
+      "screenshot": "data/raw/browser-probes/eventbrite-saudi-2026-12-25T09-18-09-910Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": false,
+        "has_event_schema": false,
+        "date_snippets": [],
+        "event_like_links": []
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 0,
+        "large_inline_scripts": 0
+      },
+      "network_total": 3,
+      "network_endpoints": [],
+      "network_sample": [
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://0af0bdf40465.bb81f591.us-east-1.token.awswaf.com/0af0bdf40465/e3e3fa888aeb/63e329aa85c9/mp_verify?region=us-east-1",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "------WebKitFormBoundaryOdcAFMMom8o2z15i Content-Disposition: form-data; name=\"solution_metadata\" {\"challenge\":{\"input\":\"22c73fa8-250e-45e3-9ccc-29670ace6f16:EQoAlFppr9A9IwAA:NWzjUmQf0yxes0LuXPn90Dny6SaG5EpNvs1vTIYOkRGet9/eKQBfzh7jum3rD0dBE4Q8jlqe/x0mPShA7h+AivUaaGodLOikv2R+YMAKSlvk8bLcqi3vtr8DniwEz+bU/gQAAR5DzklCGDw4AKXXbY69brfw9i33dK0csDupUyt5t438H72jlkkixvD4VklhUPVwjJvS9WtD1qkS/K8Y9Lzt32A8OPKB5K6+tkBXr5AWdj1D+AeLq9BXE2e4hlbdLDknznVl9AK4j5t5zmH/Xj6uS1LFAka3OEEetv60KmaHkcaIZyHuHggCbYoNxDHy/YIb3txmUhgMu15KIF1e/zhnbsB7JOXPjc85PE/9WkP56ErrCT1wt48exWuOdh+YhOZSCZLvkEZOJ8sBvtPWau96uYqTHKHsjMDgKBXc0mtvS2dNXfA8V8uOHscacEmCDhCyplW/PmeeS5LZMZ+V8x9l8p37ZlMNJ7M53XGY6Bagv8BrRtmtKGsgdga8lWAzoyhr7KhmJf780QNapwgKN6KjYndvkRo99y/Q7lCWeLQ0TzyccD58fA==\",\"hmac\":\"\",\"region\":\"us-east-1\"},\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"OC/CSiW3L+jtkvsS::c01d6327bdd8801931af7e08d16584c88c93d5aa9502682bbbc5dc20888ad6e365e5222fa3601124c406a56fcfccfea6f16338a0d8fcb97850e3d46222bade54f89428f8683c5564bef50aac23f286f56c8209b34be17b371a0bfe8df574bd2f0d434a51cd82ab06168121a6724bb9b7280caf2d1e9c4507e9961436f7ff9efb19910d46296885b9b6beee3cebdd35f62b63d27984540f97911c6bc69ad1f3b4f068882420e3b7d6c961277afcdf7369f343675",
+          "response_shape": "json-object:token,inputs",
+          "preview": "{\"token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAny5qJ4AxTAAA:ylu0QmDcfUPIGjxvLk/v1qYJuyA2VzgNpt56CTKTKrSd0NyqtxNZ8g+NBWAPs/V/GHLoyHNZHI1gBpWC/VgmGuh59/pqzEDGxHx1eS1Pf5ZecZszdZJnqk8URqaDkKa80FtS+ttrVY0NkOpaEjDunKL2SI6SlDec+kH8mskF4nwSlJd64N/EWUy/BIjiTo11uGimlO2jyRghUW6obcrFlYfvx+g6MdmeBSXNyqVcukRJZaoNijJFIAc2HHNvLMzzUu6/19YQ0ETLZNF0sVSZBmip2VjXBlNcifDPLjX74l75rwEq3zPHNglJ3l3A8KuSZQg48YSmYSj7yNw5pU/Y6leDLUFRqCGUrylu7vZsBlv+99A=\",\"inputs\":null}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://0af0bdf40465.bb81f591.us-east-1.token.awswaf.com/0af0bdf40465/e3e3fa888aeb/63e329aa85c9/telemetry",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"existing_token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAny5qJ4AxTAAA:ylu0QmDcfUPIGjxvLk/v1qYJuyA2VzgNpt56CTKTKrSd0NyqtxNZ8g+NBWAPs/V/GHLoyHNZHI1gBpWC/VgmGuh59/pqzEDGxHx1eS1Pf5ZecZszdZJnqk8URqaDkKa80FtS+ttrVY0NkOpaEjDunKL2SI6SlDec+kH8mskF4nwSlJd64N/EWUy/BIjiTo11uGimlO2jyRghUW6obcrFlYfvx+g6MdmeBSXNyqVcukRJZaoNijJFIAc2HHNvLMzzUu6/19YQ0ETLZNF0sVSZBmip2VjXBlNcifDPLjX74l75rwEq3zPHNglJ3l3A8KuSZQg48YSmYSj7yNw5pU/Y6leDLUFRqCGUrylu7vZsBlv+99A=\",\"awswaf_session_storage\":\"null\",\"client\":\"Browser\",\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"Y8BswMUgdDnm/wqP::c736f6167ad8143407240344c135b63f4908d759a14a5ece4a4d5f77acbfcffd60495635b9bc26cb50e5ec21bbd4b923c8424e6f28e3e7b3dd6ddc82421988811e60b52b92c8d9873d777e8f4529b5d7dd8660c67af19bc9d4b6fb875bbc6106dc534ce44b758ce36d5ffa6094e66c03e2881e665d74244372c898cab7ac044afa0a21c84cf8c61557f3f79cae86544ef81d7ed6e4d37c8685972a99d6c212bc3953be9db02e127470401b1b88decbc95fb38d653ec9a7d6417674cdb146c96db06289df06d1a585ca8e336d569cbcd71b8aa52db8bd0dcfd9f880f237ca4c8437c36ed66751242beb185718bceaf75b0cadfee0eef27469927a0ebeaba1094a3362b72c8b\"}}],\"checksum\":\"48ED798B\",\"metrics\":[{\"name\":\"12\",\"value\":0.10000000009313226,\"unit\":\"2\"},{\"name\":\"200\",\"value\":0,\"unit",
+          "response_shape": "json-object:token,next_interval,awswaf_session_storage",
+          "preview": "{\"token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTGuSwAA:PQTu0PNCj8TUvavmDtq7AmaN2NMC0S3AlZ+4FIqwG2ziQ1Z+3m+acGsuU2vx/U4x6eGMqeRIYrKdnLVmjkZj/R0yoorm0M9N1dxe/jEeGzH/+t616KCvALwv1l6XoR3uJoH6Jxk9hVugnHAmMa3IyH1A8sYf9pTk3j/IY6Azg28C2ufu+1TXqTJoFT3wtuCeiK8KqXgrdqLvIubU09ba9YLoHsBST36KSC+sACxp09M/lRfhP3hfsK710kAylwmJVDy9k14Dfm4DTzAc/C9Ry7XViGsxXtN9PA3UZfXYkJ3oyhGXzOAnurw0f/or17iXX1uczFQ4nWbIj7JnG93gPYQtNHdA4DHTrw395WoBsrs6vVmaSG70zo0wKTm8+ZdMnhmRLpCeDmv8CupLxYms+ROFNH5KGHK6dBo=\",\"next_interval\":100,\"awswaf_session_storage\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTKuSwAA:EEBgsWVziIW2YXTzG0IJzmbzAgA9OR3aczEHI9fVLvCzJQbvL57XXdEypS51BouCdiLoF9oVEcwXH0R9E7ugNIaDYYLIJW2//mObFMuqwF/IYQuRK6RONFlHFIYhc8oz0TKKlVJYdn++rGzgRGoaCtV6L85Tdc1aYzpXUrMR7T5Pnpu95+ShN8vkjRc/WNT5PFeBsb8c8lyZOICpw/wTuDSYgKV5q+gnasvTWC2W4X7gXsI3ePuMB1bYZedYMCIyYi7aU5LHyytEaIaOflk/4Q+cth+3Xes4s/LudUeePI31G0BRCFPn1caJqW8U+tKrL4FMuPPXx0NHSLpna8KNFrgnrPDm8BNtSGQHTGERXvLAfPUGjjjSzuaTlyL/+0YYC8ENV2/KIqFvhNv9ZBYtAQCf7/VD1uqgj8Uv9lJPq5T8+bEFT/9Crn5mNjpuMAXAw4/KVBw+2WMjH5bfBXxqXMQmfleLN/okeX/BWYCfYl4MoTQhzh4WAy8=\"}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://0af0bdf40465.bb81f591.us-east-1.token.awswaf.com/0af0bdf40465/e3e3fa888aeb/63e329aa85c9/telemetry",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"existing_token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTGuSwAA:PQTu0PNCj8TUvavmDtq7AmaN2NMC0S3AlZ+4FIqwG2ziQ1Z+3m+acGsuU2vx/U4x6eGMqeRIYrKdnLVmjkZj/R0yoorm0M9N1dxe/jEeGzH/+t616KCvALwv1l6XoR3uJoH6Jxk9hVugnHAmMa3IyH1A8sYf9pTk3j/IY6Azg28C2ufu+1TXqTJoFT3wtuCeiK8KqXgrdqLvIubU09ba9YLoHsBST36KSC+sACxp09M/lRfhP3hfsK710kAylwmJVDy9k14Dfm4DTzAc/C9Ry7XViGsxXtN9PA3UZfXYkJ3oyhGXzOAnurw0f/or17iXX1uczFQ4nWbIj7JnG93gPYQtNHdA4DHTrw395WoBsrs6vVmaSG70zo0wKTm8+ZdMnhmRLpCeDmv8CupLxYms+ROFNH5KGHK6dBo=\",\"awswaf_session_storage\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTKuSwAA:EEBgsWVziIW2YXTzG0IJzmbzAgA9OR3aczEHI9fVLvCzJQbvL57XXdEypS51BouCdiLoF9oVEcwXH0R9E7ugNIaDYYLIJW2//mObFMuqwF/IYQuRK6RONFlHFIYhc8oz0TKKlVJYdn++rGzgRGoaCtV6L85Tdc1aYzpXUrMR7T5Pnpu95+ShN8vkjRc/WNT5PFeBsb8c8lyZOICpw/wTuDSYgKV5q+gnasvTWC2W4X7gXsI3ePuMB1bYZedYMCIyYi7aU5LHyytEaIaOflk/4Q+cth+3Xes4s/LudUeePI31G0BRCFPn1caJqW8U+tKrL4FMuPPXx0NHSLpna8KNFrgnrPDm8BNtSGQHTGERXvLAfPUGjjjSzuaTlyL/+0YYC8ENV2/KIqFvhNv9ZBYtAQCf7/VD1uqgj8Uv9lJPq5T8+bEFT/9Crn5mNjpuMAXAw4/KVBw+2WMjH5bfBXxqXMQmfleLN/okeX/BWYCfYl4MoTQhzh4WAy8=\",\"client\":\"Browser\",\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"MwFRpnHlR3nXaN+4::e350fe5131ebdadaea8e02eeb212030d4ff7",
+          "response_shape": "json-object:token,next_interval,awswaf_session_storage",
+          "preview": "{\"token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAlFpprVZBTAAA:7CkApXcCCKZOxyOT1FeXtdTUqokUQ5uv0aT9YfdFSLCCY6CES9IXFPxG8QlwhChwxqGfkD2mYS8yxe0dLbO+r0tb8+sYN64nnh1zBkSHa4/BPfHlg+DnUA6S6AfgkdQxjZ8uD4/DjQSK7nEQ3qLyBxRxFOnUqX9Kk/6cRis3MolX5PYEm9O6Lcrt5bjCd1tQZCVqXXQ2Ark45bSLnqpVwOSn9+G55ZmJKnBz540XQ88nKuADhsVaHLw5+lBZ1KpWd1jDyXcP0sV5g01OOJ/bGTFcHOXrcC3BHsqZ4m3+fq7FlKr+lf20x/IG0FotNpXO1rWSo3pvnBSFToft1b6BF1Y1J4fWKbgjYki+93QMTh5e7/Bc/DidzbhGu0IbAHpqi4lQfl/vcWMIoVAmXSe7ZDeAgmc8KnNMjVI=\",\"next_interval\":200,\"awswaf_session_storage\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAlFpprVdBTAAA:2u6hxrXLYl1jkgc2FFANRLIEqMTULFjNC3+yjeNX7iL0oVmaeuCTDDDoXoaIOjMcB8yOymutRG7Ed+/jk/k0MBR6I5BgrMxrsRumPAzjBGyauqJE+fbTpWd1JKHB1jmZDGDVA6MgYiWq/otDcdX3GNYBzDVwM5VUaEASM/U/7T1GRy8D1qXTA09KEMHhIJpKUe/DrwRnbum7NbXEPLh5gLYOGzY4XLgBl1GEuGKlFeK8EFvlCn6kQdArxTVD+od4Xh9NjqtUJdNI5ZzviBdzIUvw4MedpaNwybrixtcobezrE1OWIZYs0uckQXhbX3cTl7Ewu0Mg6Qug5lzxkkU+P3ROXQ1WLdlKn8OtWyCuoNpf5OiQ92S67Qh6NbOyfBK+5RDEGT+ayABl4VCeOaboSb5zIdtAPlusFRsfaWkms0/Ae3+Esnp/R22i2Wl+UGTpM1bCJIRDgXVDdd2mzPtxwIP5DLF2FqaoNJMeSnoGH+KPAQQhuLq6Z/pr3URu1/WXfL40tvjXcJDk5VdWuq9tcwN+kLx4QqHL38pRnRGEnfl/zaT2rLie5HGgC5qTvTwAmFXnPL00PNtAahg=\"}"
+        }
+      ]
     }
   ]
 }

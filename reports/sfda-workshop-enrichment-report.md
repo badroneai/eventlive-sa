@@ -1,6 +1,6 @@
 # SFDA Workshop Enrichment Report
 
-- generated_at: 2026-12-24T02:02:20.761Z
+- generated_at: 2026-12-25T09:32:33.984Z
 - targets: 17
 - enriched: 0
 - failed: 17

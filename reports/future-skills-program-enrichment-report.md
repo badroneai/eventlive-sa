@@ -1,6 +1,6 @@
 # Future Skills Program Enrichment Report
 
-- generated_at: 2026-12-24T01:59:38.613Z
+- generated_at: 2026-12-25T09:29:54.812Z
 - targets: 29
 - enriched: 20
 - failed: 9
@@ -12,14 +12,14 @@
 - Security Operations, Threat Detection & Incident Response - عمليات الأمن السيبراني، واكتشاف التهديدات، والاستجابة للحوادث (13040) - outcomes=1, topics=3, requirements=4, metadata=8
 - أساسيات الحوسبة السحابية - Cloud Computing Essentials (13035) - outcomes=6, topics=13, requirements=3, metadata=8
 - Advanced Excel for Data Analysis - دورة اكسيل لتحليل البيانات (13041) - outcomes=1, topics=4, requirements=4, metadata=8
-- CompTIA A+ (13042) - outcomes=1, topics=7, requirements=4, metadata=8
-- Cloud Computing Essentials - أساسيات الحوسبة السحابية (13043) - outcomes=1, topics=4, requirements=4, metadata=8
-- Duplicate of Cloud Computing Essentials - أساسيات الحوسبة السحابية (13044) - outcomes=1, topics=4, requirements=4, metadata=8
-- Cloud Storage and Databases Fundamentals - أساسيات التخزين السحابي وقواعد البيانات (13045) - outcomes=1, topics=7, requirements=4, metadata=8
-- DevOps Fundamentals for Cloud Environments-أساسيات ديفوبس لبيئات السحابة (13046) - outcomes=1, topics=3, requirements=4, metadata=8
-- Cloud Security Operations and Identity Management - عمليات أمان السحابة وإدارة الهوية (13047) - outcomes=1, topics=3, requirements=4, metadata=8
-- Machine Learning - التعلم الالي (13048) - outcomes=1, topics=5, requirements=4, metadata=8
-- GenAI for Data Analysis and Decision Support - الذكاء الاصطناعي التوليدي لتحليل البيانات ودعم اتخاذ القرار (13049) - outcomes=1, topics=2, requirements=4, metadata=8
+- CompTIA Cloud+ (13050) - outcomes=1, topics=19, requirements=4, metadata=8
+- Virtualization & Cloud Infrastructure Basics - الافتراضية والبنية التحتية السحابية (13051) - outcomes=1, topics=3, requirements=4, metadata=8
+- SQL Fundamentals (13052) - outcomes=1, topics=15, requirements=4, metadata=8
+- CompTIA IT Fundamentals (13053) - outcomes=1, topics=1, requirements=4, metadata=8
+- AWS Solutions Architect – Associate Practical (13054) - outcomes=1, topics=1, requirements=4, metadata=8
+- CompTIA Network+ (13055) - outcomes=1, topics=1, requirements=4, metadata=8
+- Power BI for Beginners (13056) - outcomes=1, topics=1, requirements=4, metadata=8
+- CCNA (13058) - outcomes=1, topics=1, requirements=4, metadata=8
 - Responsible AI, Ethics and AI Governance (13059) - outcomes=1, topics=1, requirements=4, metadata=8
 - Cloud for AI, Big Data & Machine Learning (13060) - outcomes=1, topics=1, requirements=4, metadata=8
 - CCNP (13061) - outcomes=1, topics=1, requirements=4, metadata=8
@@ -30,12 +30,12 @@
 
 ## Failed
 
-- CompTIA Cloud+ (13050) - The operation was aborted due to timeout
-- Virtualization & Cloud Infrastructure Basics - الافتراضية والبنية التحتية السحابية (13051) - The operation was aborted due to timeout
-- SQL Fundamentals (13052) - The operation was aborted due to timeout
-- CompTIA IT Fundamentals (13053) - The operation was aborted due to timeout
-- AWS Solutions Architect – Associate Practical (13054) - The operation was aborted due to timeout
-- CompTIA Network+ (13055) - The operation was aborted due to timeout
-- Power BI for Beginners (13056) - The operation was aborted due to timeout
+- CompTIA A+ (13042) - The operation was aborted due to timeout
+- Cloud Computing Essentials - أساسيات الحوسبة السحابية (13043) - The operation was aborted due to timeout
+- Duplicate of Cloud Computing Essentials - أساسيات الحوسبة السحابية (13044) - The operation was aborted due to timeout
+- Cloud Storage and Databases Fundamentals - أساسيات التخزين السحابي وقواعد البيانات (13045) - The operation was aborted due to timeout
+- DevOps Fundamentals for Cloud Environments-أساسيات ديفوبس لبيئات السحابة (13046) - The operation was aborted due to timeout
+- Cloud Security Operations and Identity Management - عمليات أمان السحابة وإدارة الهوية (13047) - The operation was aborted due to timeout
+- Machine Learning - التعلم الالي (13048) - The operation was aborted due to timeout
+- GenAI for Data Analysis and Decision Support - الذكاء الاصطناعي التوليدي لتحليل البيانات ودعم اتخاذ القرار (13049) - The operation was aborted due to timeout
 - Linux Administration (13057) - HTTP 404
-- CCNA (13058) - The operation was aborted due to timeout

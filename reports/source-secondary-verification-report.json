@@ -1,20 +1,35 @@
 {
   "schema": "eventlive.source-secondary-verification.v1",
-  "generated_at": "2026-12-24T01:59:28.784Z",
+  "generated_at": "2026-12-25T09:29:46.114Z",
   "source_candidates": "data/source_candidates.json",
   "source_ops_report": "reports/source-ops-report.json",
   "totals": {
-    "candidates_seen": 248,
-    "candidates_considered": 43,
-    "promoted": 0,
-    "official_evidence_promoted": 0,
+    "candidates_seen": 247,
+    "candidates_considered": 41,
+    "promoted": 2,
+    "official_evidence_promoted": 2,
     "official_programs_promoted": 0,
     "official_catalog_matches_promoted": 0,
-    "still_blocked": 43
+    "still_blocked": 39
   },
-  "promoted": [],
+  "promoted": [
+    {
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20260114-f68bba8b",
+      "title": "الترشح للدبلوم المتوسط في الصحة والسلامة المهنية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "kind": "official-source-evidence",
+      "evidence": "https://uqu.edu.sa/App/Events/41492",
+      "matched_catalog_event_id": ""
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-open-call-art-jameel-research-grant-mapping-the-arts-in-ksa-1940-2000-20261222-57fe86f3",
+      "title": "Open Call | Art Jameel Research Grant: Mapping the Arts in KSA (1940-2000)",
+      "kind": "official-source-evidence",
+      "evidence": "https://hayyjameel.org/whats-on/open-call-art-jameel-research-grant-mapping-the-arts-in-ksa-1940-2000/",
+      "matched_catalog_event_id": ""
+    }
+  ],
   "still_blocked_by_reason": {
-    "not-secondary-verifiable": 13,
-    "needs-secondary-official-proof": 30
+    "not-secondary-verifiable": 10,
+    "needs-secondary-official-proof": 29
   }
 }
