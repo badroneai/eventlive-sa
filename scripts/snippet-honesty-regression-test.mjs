@@ -41,6 +41,21 @@ function schemaRuntimeIsPast(startDate, endDate, precision, at) {
     time_precision: precision
   }, at).status.key === 'ended';
 }
+// The dates of the page's own Event, never of a session inside it. When the
+// event has no published end of its own, the first "endDate" in the page belongs
+// to one of its sessions: on 2026-12-26 the last finished session of a
+// programme that is still open was read as the end of the programme, and the site did
+// not publish that day.
+export function pageEventSchema(html) {
+  for (const [, text] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    const item = JSON.parse(text);
+    if (item['@type'] === 'Event') return item;
+  }
+  return null;
+}
+const twoLevels = (own) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'Event', startDate: '2026-07-27', ...own, subEvent: [{ '@type': 'Event', startDate: '2026-12-25T16:30:00+03:00', endDate: '2026-12-25T22:00:00+03:00' }] })}</script>`;
+assert.equal(pageEventSchema(twoLevels({})).endDate, undefined, 'a session end must not stand in for an unpublished event end');
+assert.equal(pageEventSchema(twoLevels({ endDate: '2026-12-31' })).endDate, '2026-12-31', 'the event keeps its own published end');
 const mixedStart = '2024-10-01T21:00:00+03:00';
 const mixedEnd = '2024-10-01';
 assert.equal(schemaRuntimeIsPast(mixedStart, mixedEnd, 'exact-start-estimated-end', Date.parse('2024-10-01T23:59:59.999+03:00')), false);
@@ -65,10 +80,13 @@ for (const locale of LOCALES) {
   for (const name of fs.readdirSync(locale.dir)) {
     if (!name.endsWith('.html')) continue;
     const html = fs.readFileSync(path.join(locale.dir, name), 'utf8');
-    const endDate = html.match(/"endDate":\s*"([^"]+)"/)?.[1];
-    if (!endDate) continue;
+    const { startDate, endDate, eventStatus } = pageEventSchema(html) || {};
+    if (!endDate) {
+      // No end to judge against: the page must still agree with itself.
+      if (eventStatus) assertEventSeoStatus(html, eventStatus.endsWith('/EventCompleted'), locale.label, `${locale.label}/${name}`, sourceByFile.get(name.normalize('NFC')));
+      continue;
+    }
     checked += 1;
-    const startDate = html.match(/"startDate":\s*"([^"]+)"/)?.[1];
     const precision = html.match(/data-time-precision="([^"]*)"/)?.[1];
     const isPast = schemaRuntimeIsPast(startDate, endDate, precision, now);
     const { authoredTitle } = assertEventSeoStatus(html, isPast, locale.label, `${locale.label}/${name}`, sourceByFile.get(name.normalize('NFC')));
