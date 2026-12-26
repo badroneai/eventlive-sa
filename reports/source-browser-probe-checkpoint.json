@@ -1,16 +1,16 @@
 {
   "schema": "eventlive.source-browser-probe-checkpoint.v1",
-  "checkpointed_at": "2026-12-25T09:21:12.079Z",
-  "generated_at": "2026-12-25T09:18:09.910Z",
+  "checkpointed_at": "2026-12-26T16:05:40.841Z",
+  "generated_at": "2026-12-26T16:04:22.618Z",
   "source_registry": "data/source_registry.json",
   "output_dir": "data/raw/browser-probes",
   "sources_planned": 8,
   "sources_completed": 8,
   "totals": {
     "probed": 8,
-    "browser_network_api": 1,
+    "browser_network_api": 3,
     "browser_hydration_payload": 0,
-    "rendered_html_candidates": 1,
+    "rendered_html_candidates": 2,
     "blocked_or_protected": 1,
     "policy_skipped": 0
   },
@@ -18,16 +18,16 @@
     "tuwaiq-academy-bootcamps",
     "saudi-space-agency-events",
     "saudi-water-authority-events",
-    "madinah-architecture-festival",
-    "invest-saudi-events",
+    "asharqia-chamber-events",
     "rfecc-whats-on",
     "eye-of-riyadh-events",
-    "eventbrite-saudi"
+    "eventbrite-saudi",
+    "future-skills-catalog"
   ],
   "sources": [
     {
       "id": "tuwaiq-academy-bootcamps",
-      "probed_at": "2026-12-25T09:18:17.419Z",
+      "probed_at": "2026-12-26T16:04:28.717Z",
       "name": "Tuwaiq Academy Bootcamps and Programs",
       "priority": 16,
       "url": "https://tuwaiq.edu.sa/api/GetInitiativePublishesShorten/12/1?category=ac41152d-f228-8af4-8406-e0cda6df6c35&type=NORMAL",
@@ -35,14 +35,14 @@
       "status": "ok",
       "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 7146,
+      "duration_ms": 5777,
       "classification": "browser-network-api",
       "next_action": "ثبت endpoint مرشحًا كجامع مباشر، ثم اكتب extractor من JSON مع اختبار انحدار.",
       "title": "",
       "text_bytes": 11385,
       "html_bytes": 11548,
-      "html_snapshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-25T09-18-09-910Z.png",
+      "html_snapshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/tuwaiq-academy-bootcamps-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -94,7 +94,7 @@
     },
     {
       "id": "saudi-space-agency-events",
-      "probed_at": "2026-12-25T09:18:23.347Z",
+      "probed_at": "2026-12-26T16:04:34.958Z",
       "name": "Saudi Space Agency Events",
       "priority": 32,
       "url": "https://ssa.gov.sa/APIGW/en/api/EventsSearch/SearchEvents",
@@ -102,14 +102,14 @@
       "status": "ok",
       "http_status": 405,
       "navigation_error": "",
-      "duration_ms": 5892,
+      "duration_ms": 6205,
       "classification": "empty-or-shell",
       "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
       "title": "",
       "text_bytes": 536,
       "html_bytes": 687,
-      "html_snapshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-25T09-18-09-910Z.png",
+      "html_snapshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/saudi-space-agency-events-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -141,7 +141,7 @@
     },
     {
       "id": "saudi-water-authority-events",
-      "probed_at": "2026-12-25T09:18:29.881Z",
+      "probed_at": "2026-12-26T16:04:41.542Z",
       "name": "Saudi Water Authority Events",
       "priority": 44,
       "url": "https://www.swa.gov.sa/en/events",
@@ -149,14 +149,14 @@
       "status": "ok",
       "http_status": 403,
       "navigation_error": "",
-      "duration_ms": 6505,
+      "duration_ms": 6555,
       "classification": "blocked-or-protected",
       "next_action": "لا تلتف على الحماية؛ صنف المصدر partnership/API أو ابحث عن مسار رسمي.",
       "title": "Attention Required! | Cloudflare",
       "text_bytes": 691,
       "html_bytes": 4337,
-      "html_snapshot": "data/raw/browser-probes/saudi-water-authority-events-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/saudi-water-authority-events-2026-12-25T09-18-09-910Z.png",
+      "html_snapshot": "data/raw/browser-probes/saudi-water-authority-events-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/saudi-water-authority-events-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -176,66 +176,71 @@
       "network_sample": []
     },
     {
-      "id": "madinah-architecture-festival",
-      "probed_at": "2026-12-25T09:20:45.326Z",
-      "name": "Madinah International Architecture Festival",
-      "priority": 84,
-      "url": "https://mdc.almunawarah.sa/",
-      "final_url": "chrome-error://chromewebdata/",
-      "status": "error",
-      "http_status": 0,
-      "navigation_error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://mdc.almunawarah.sa/\", waiting until \"domcontentloaded\"\n",
-      "duration_ms": 135414,
-      "classification": "empty-or-shell",
-      "next_action": "اعتبرها shell وابحث عن API أو مسار بديل قبل أي collector.",
-      "title": "",
-      "text_bytes": 0,
-      "html_bytes": 0,
-      "html_snapshot": "data/raw/browser-probes/madinah-architecture-festival-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "",
-      "signals": {
-        "has_next_data": false,
-        "has_nuxt": false,
-        "has_json_ld": false,
-        "has_event_schema": false,
-        "date_snippets": [],
-        "event_like_links": []
-      },
-      "script_signals": {
-        "next_data_scripts": 0,
-        "nuxt_scripts": 0,
-        "json_ld_scripts": 0,
-        "large_inline_scripts": 0
-      },
-      "network_total": 0,
-      "network_endpoints": [],
-      "network_sample": []
-    },
-    {
-      "id": "invest-saudi-events",
-      "probed_at": "2026-12-25T09:20:50.811Z",
-      "name": "Invest Saudi Events",
-      "priority": 10,
-      "url": "https://investsaudi.sa/backend/wp-json/v3/events?time_frame=all",
-      "final_url": "https://investsaudi.sa/backend/wp-json/v3/events?time_frame=all",
+      "id": "asharqia-chamber-events",
+      "probed_at": "2026-12-26T16:04:55.574Z",
+      "name": "Asharqia Chamber Events",
+      "priority": 59,
+      "url": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/AllChamberEvents.aspx",
+      "final_url": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/AllChamberEvents.aspx",
       "status": "ok",
-      "http_status": 200,
+      "http_status": 404,
       "navigation_error": "",
-      "duration_ms": 5454,
-      "classification": "rendered-text-review",
-      "next_action": "راجع الصفحة يدويًا وحدد هل هي مصدر أدلة أم صفحة تعريفية فقط.",
-      "title": "",
-      "text_bytes": 6078,
-      "html_bytes": 6257,
-      "html_snapshot": "data/raw/browser-probes/invest-saudi-events-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/invest-saudi-events-2026-12-25T09-18-09-910Z.png",
+      "duration_ms": 14005,
+      "classification": "browser-network-api",
+      "next_action": "ثبت endpoint مرشحًا كجامع مباشر، ثم اكتب extractor من JSON مع اختبار انحدار.",
+      "title": "Page not found | غرفة الشرقية",
+      "text_bytes": 925,
+      "html_bytes": 60226,
+      "html_snapshot": "data/raw/browser-probes/asharqia-chamber-events-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/asharqia-chamber-events-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
         "has_json_ld": false,
         "has_event_schema": false,
         "date_snippets": [],
-        "event_like_links": []
+        "event_like_links": [
+          {
+            "text": "من نحن",
+            "href": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/AllChamberEvents.aspx#"
+          },
+          {
+            "text": "المناسبات",
+            "href": "https://www.chamber.org.sa/events/"
+          },
+          {
+            "text": "اخبار المناسبات",
+            "href": "https://www.chamber.org.sa/events/events-news/"
+          },
+          {
+            "text": "مواقع المناسبات",
+            "href": "https://www.chamber.org.sa/events/event-sites/"
+          },
+          {
+            "text": "الوفود التجارية",
+            "href": "https://www.chamber.org.sa/events/delegations/"
+          },
+          {
+            "text": "المؤتمرات الدولية",
+            "href": "https://www.chamber.org.sa/events/international-events/"
+          },
+          {
+            "text": "أرشيف المناسبات والأحداث",
+            "href": "https://www.chamber.org.sa/events/archive/"
+          },
+          {
+            "text": "المركز الاعلامى",
+            "href": "https://www.chamber.org.sa/sites/Arabic/Events/ChamberEvents/Pages/AllChamberEvents.aspx#"
+          },
+          {
+            "text": "الوفود",
+            "href": "https://www.chamber.org.sa/events/delegations/"
+          },
+          {
+            "text": "المناسبات",
+            "href": "https://www.chamber.org.sa/events/"
+          }
+        ]
       },
       "script_signals": {
         "next_data_scripts": 0,
@@ -243,13 +248,75 @@
         "json_ld_scripts": 0,
         "large_inline_scripts": 0
       },
-      "network_total": 0,
-      "network_endpoints": [],
-      "network_sample": []
+      "network_total": 5,
+      "network_endpoints": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://api-cdn.mypurecloud.ie/webdeployments/v1/deployments/bf04c4ac-89eb-4d7b-9061-14343d788e27/config.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:id,version,headlessMode,languages,defaultLanguage,apiEndpoint,messenger,position",
+          "preview": "{\"id\":\"35941ef8-d3b4-4cac-b011-f0e5bf3d7569\",\"version\":\"4\",\"headlessMode\":{\"enabled\":false},\"languages\":[\"ar\"],\"defaultLanguage\":\"ar\",\"apiEndpoint\":\"https://api.mypurecloud.ie\",\"messenger\":{\"enabled\":true,\"apps\":{\"conversations\":{\"enabled\":true,\"messagingEndpoint\":\"wss://webmessaging.mypurecloud.ie\",\"showAgentTypingIndicator\":true,\"showUserTypingIndicator\":true,\"autoStart\":{\"enabled\":true},\"markdown\":{\"enabled\":true},\"conversationDisconnect\":{\"enabled\":false,\"type\":\"Send\"},\"conversationClear\":{\"enabled\":true},\"humanize\":{\"enabled\":false,\"bot\":{\"name\":\"\",\"avatarUrl\":\"\"}}}},\"styles\":{\"primaryColor\":\"#015599\"},\"launcherButton\":{\"visibility\":\"On\"},\"fileUpload\":{\"enableAttachments\":true,\"modes\":[{\"fileTypes\":[\"image/jpeg\",\"image/gif\",\"image/png\"],\"maxFileSizeKB\":10240}]},\"homeScreen\":{\"enabled\":false,\"logoUrl\":\"\"}},\"position\":{\"alignment\":\"Auto\",\"sideSpace\":20,\"bottomSpace\":12},\"customI18NLabels\":[],\"journeyEvents\":{\"enabled\":false},\"status\":\"Active\",\"cobrowse\":{\"enabled\":false,\"allowAgentControl\":true,\"allowAgentNavigation\":true,\"maskSelectors\":[],\"readonlySelectors\":[],\"channels\":[]},\"auth\":{\"enabled\":false,\"allowSessionUpgrade\":false}}"
+        }
+      ],
+      "network_sample": [
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://bam.eu01.nr-data.net/1/NRJS-63ad9662344bba3672e?a=538748657&sa=1&v=1.318.0&t=Unnamed%20Transaction&rst=139&ck=0&s=0&ref=https://apps.mypurecloud.ie/messenger/thirdparty-plugins.html&ptid=121deff0b6026b5e&af=err,spa,xhr,stn,ins&be=21&fe=83&dc=5&perf=%7B%22timing%22:%7B%22of%22:1798301083692,%22n%22:0,%22f%22:1,%22dn%22:1,%22dne%22:1,%22c%22:1,%22s%22:1,%22ce%22:1,%22rq%22:1,%22rp%22:22,%22rpe%22:22,%22di%22:26,%22ds%22:26,%22de%22:26,%22dc%22:103,%22l%22:103,%22le%22:105%7D,%22navigation%22:%7B%7D%7D",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "{\"ja\":{\"nrAgentProvider\":\"index-cannula-cli\",\"webdriverDetected\":true}}",
+          "response_shape": "json-object:stn,err,ins,spa,sr,srs,st,sts",
+          "preview": "{\"stn\":1,\"err\":1,\"ins\":1,\"spa\":1,\"sr\":0,\"srs\":0,\"st\":1,\"sts\":0,\"log\":2,\"logapi\":2,\"app\":{\"agents\":[{\"entityGuid\":\"NDYyMzExNHxCUk9XU0VSfEFQUExJQ0FUSU9OfDUzODc0ODY1Nw\"}],\"nrServerTime\":1798301083932}}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://api-cdn.mypurecloud.ie/webdeployments/v1/deployments/bf04c4ac-89eb-4d7b-9061-14343d788e27/domains.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:allowAllDomains,allowedDomains",
+          "preview": "{\"allowAllDomains\":true,\"allowedDomains\":[]}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://api-cdn.mypurecloud.ie/webdeployments/v1/deployments/bf04c4ac-89eb-4d7b-9061-14343d788e27/config.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:id,version,headlessMode,languages,defaultLanguage,apiEndpoint,messenger,position",
+          "preview": "{\"id\":\"35941ef8-d3b4-4cac-b011-f0e5bf3d7569\",\"version\":\"4\",\"headlessMode\":{\"enabled\":false},\"languages\":[\"ar\"],\"defaultLanguage\":\"ar\",\"apiEndpoint\":\"https://api.mypurecloud.ie\",\"messenger\":{\"enabled\":true,\"apps\":{\"conversations\":{\"enabled\":true,\"messagingEndpoint\":\"wss://webmessaging.mypurecloud.ie\",\"showAgentTypingIndicator\":true,\"showUserTypingIndicator\":true,\"autoStart\":{\"enabled\":true},\"markdown\":{\"enabled\":true},\"conversationDisconnect\":{\"enabled\":false,\"type\":\"Send\"},\"conversationClear\":{\"enabled\":true},\"humanize\":{\"enabled\":false,\"bot\":{\"name\":\"\",\"avatarUrl\":\"\"}}}},\"styles\":{\"primaryColor\":\"#015599\"},\"launcherButton\":{\"visibility\":\"On\"},\"fileUpload\":{\"enableAttachments\":true,\"modes\":[{\"fileTypes\":[\"image/jpeg\",\"image/gif\",\"image/png\"],\"maxFileSizeKB\":10240}]},\"homeScreen\":{\"enabled\":false,\"logoUrl\":\"\"}},\"position\":{\"alignment\":\"Auto\",\"sideSpace\":20,\"bottomSpace\":12},\"customI18NLabels\":[],\"journeyEvents\":{\"enabled\":false},\"status\":\"Active\",\"cobrowse\":{\"enabled\":false,\"allowAgentControl\":true,\"allowAgentNavigation\":true,\"maskSelectors\":[],\"readonlySelectors\":[],\"channels\":[]},\"auth\":{\"enabled\":false,\"allowSessionUpgrade\":false}}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://apps.mypurecloud.ie/messenger/i18n/ar.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{ \"language\": \"ar\", \"home\": { \"headerTitle\": \"مرحبًا\", \"headerSubTitle\": \"نحن هنا للمساعدة\", \"ariaHomeScreenOpenStatus\": \"تم فتح الشاشة الرئيسية\", \"ariaExpandMenu\": \"توسيع القائمة\" }, \"conversations\": { \"headerTitle\": \"راسلنا\", \"headerConversationTitle\": \"محادثة\", \"inputMessagePlaceholder\": \"أرسل رسالة...\", \"typeMessagePlaceholder\": \"اكتب رسالتك هنا\", \"inputMessageTitle\": \"حقل إدخال الرسالة\", \"startConversationMessage\": \"هذه بداية حديثك معنا. يرجى إرسال رسالة للبدء.\", \"autoStartConversationMessage\": \"هذه هي بداية محادثتك معنا.\", \"sessionExpirationWarningMessage\": \"يرجى العلم أن الجلسة ستنتهي بعد <%sessionMinutes%> دقيقة من عدم النشاط.\", \"notSignedInMessage\": \"أنت تعمل غير محدد الهوية.\", \"signedInMessage\": \"تم تسجيل دخولك.\", \"signedInMessageWithName\": \"تم تسجيل دخولك باسم <%username%>\", \"signedOutMessage\": \"لقد تم تسجيل خروجك من هذه الجلسة.\", \"agentDefaultName\": \"وكيل\", \"botDefaultName\": \"الروبوت\", \"customerDefaultName\": \"أنت\", \"cancelButton\": \"إلغاء الأمر\", \"closeButton\": \"إغلاق\", \"startConversationButtonTitle\": \"راسلنا\", \"continueConversationButtonTitle\": \"متابعة\", \"openConversationButtonTitle\": \"فتح\", \"startNewConversation\": \"بدء من جديد\", \"startConversationCardTitle\": \"بدء محادثة\", \"continueConversationCardTitle\": \"تابع المحادثة\", \"yourConversationCardTitle\": \"محادثتك\", \"yesButton\": \"نعم\", \"noButton\": \"لا\", \"okButton\": \"حسنًا\", \"sureButton\": \"نعم، أنا متأكد\", \"downloadButton\": \"تنزيل\", \"openInNewTabButton\": \"فتح في علامة تبويب جديدة\", \"signInButton\": \"تسجيل الدخول\", \"clearButton\": \"مسح\", \"previewFile\": \"انقر لمعاينة الملف\", \"pdfPreviewTitle\": \"معاينة PDF الخاص بـ Messenger\", \"textFilePreviewTitle\": \"معاينة"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://apps.mypurecloud.ie/messenger/i18n/ar.json",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{ \"language\": \"ar\", \"home\": { \"headerTitle\": \"مرحبًا\", \"headerSubTitle\": \"نحن هنا للمساعدة\", \"ariaHomeScreenOpenStatus\": \"تم فتح الشاشة الرئيسية\", \"ariaExpandMenu\": \"توسيع القائمة\" }, \"conversations\": { \"headerTitle\": \"راسلنا\", \"headerConversationTitle\": \"محادثة\", \"inputMessagePlaceholder\": \"أرسل رسالة...\", \"typeMessagePlaceholder\": \"اكتب رسالتك هنا\", \"inputMessageTitle\": \"حقل إدخال الرسالة\", \"startConversationMessage\": \"هذه بداية حديثك معنا. يرجى إرسال رسالة للبدء.\", \"autoStartConversationMessage\": \"هذه هي بداية محادثتك معنا.\", \"sessionExpirationWarningMessage\": \"يرجى العلم أن الجلسة ستنتهي بعد <%sessionMinutes%> دقيقة من عدم النشاط.\", \"notSignedInMessage\": \"أنت تعمل غير محدد الهوية.\", \"signedInMessage\": \"تم تسجيل دخولك.\", \"signedInMessageWithName\": \"تم تسجيل دخولك باسم <%username%>\", \"signedOutMessage\": \"لقد تم تسجيل خروجك من هذه الجلسة.\", \"agentDefaultName\": \"وكيل\", \"botDefaultName\": \"الروبوت\", \"customerDefaultName\": \"أنت\", \"cancelButton\": \"إلغاء الأمر\", \"closeButton\": \"إغلاق\", \"startConversationButtonTitle\": \"راسلنا\", \"continueConversationButtonTitle\": \"متابعة\", \"openConversationButtonTitle\": \"فتح\", \"startNewConversation\": \"بدء من جديد\", \"startConversationCardTitle\": \"بدء محادثة\", \"continueConversationCardTitle\": \"تابع المحادثة\", \"yourConversationCardTitle\": \"محادثتك\", \"yesButton\": \"نعم\", \"noButton\": \"لا\", \"okButton\": \"حسنًا\", \"sureButton\": \"نعم، أنا متأكد\", \"downloadButton\": \"تنزيل\", \"openInNewTabButton\": \"فتح في علامة تبويب جديدة\", \"signInButton\": \"تسجيل الدخول\", \"clearButton\": \"مسح\", \"previewFile\": \"انقر لمعاينة الملف\", \"pdfPreviewTitle\": \"معاينة PDF الخاص بـ Messenger\", \"textFilePreviewTitle\": \"معاينة"
+        }
+      ]
     },
     {
       "id": "rfecc-whats-on",
-      "probed_at": "2026-12-25T09:20:58.150Z",
+      "probed_at": "2026-12-26T16:05:03.299Z",
       "name": "RFECC What's On",
       "priority": 11,
       "url": "https://rfecc.sa/whats-on/",
@@ -257,14 +324,14 @@
       "status": "ok",
       "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 7309,
+      "duration_ms": 7698,
       "classification": "browser-structured-html",
       "next_action": "اكتب extractor من JSON-LD أو structured scripts مع fallback للبطاقات.",
       "title": "What's on? - RFECC Riyadh Front Exhibition & Conference Center",
       "text_bytes": 652,
-      "html_bytes": 154473,
-      "html_snapshot": "data/raw/browser-probes/rfecc-whats-on-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/rfecc-whats-on-2026-12-25T09-18-09-910Z.png",
+      "html_bytes": 154450,
+      "html_snapshot": "data/raw/browser-probes/rfecc-whats-on-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/rfecc-whats-on-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
@@ -345,7 +412,7 @@
           "resource_type": "script",
           "request_post_data": "",
           "response_shape": "text",
-          "preview": "window.google = window.google || {}; google.maps = google.maps || {}; (function() { var modules = google.maps.modules = {}; google.maps.__gjsload__ = function(name, text) { modules[name] = text; }; google.maps.Load = function(apiLoad) { delete google.maps.Load; apiLoad([0.009999999776482582,[null,[[\"https://khms0.googleapis.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.googleapis.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\"],null,null,null,1,\"1018\",[\"https://khms0.google.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.google.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\"]],null,null,null,null,[[\"https://cbks0.googleapis.com/cbk?\",\"https://cbks1.googleapis.com/cbk?\"]],[[\"https://khms0.googleapis.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.googleapis.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\"],null,null,null,null,\"170\",[\"https://khms0.google.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.google.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\"]],null,null,null,null,null,null,null,[[\"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?hl=en\\u0026gl=US\\u0026\",\"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?hl=en\\u0026gl=US\\u0026\"]]],[\"en\",\"US\",null,0,null,null,\"https://maps.gstatic.com/mapfiles/\",null,\"https://maps.googleapis.com\",\"https://maps.googleapis.com\",null,\"https://maps.google.com\",null,\"https://maps.gstatic.com/maps-api-v3/api/images/\",\"https://www.google.com/maps\",null,\"https://www.google.com\",1,\"https://maps.googleapis.com/maps_api_js_slo/log?hasfast=true\",0,0],[\"https://maps.googleapis.com/maps-api-v3/api/js/67/5c\",\"3.67.5c\"],[1280091578],null,null,null,[112],null,null,\"\",[\"places\"],null,1,\"https://khms.googleapis.com/mz?v=1018\\u0026\",null,\"https://earthbuilder.googleapis.com\",\"https://earth"
+          "preview": "window.google = window.google || {}; google.maps = google.maps || {}; (function() { var modules = google.maps.modules = {}; google.maps.__gjsload__ = function(name, text) { modules[name] = text; }; google.maps.Load = function(apiLoad) { delete google.maps.Load; apiLoad([0.009999999776482582,[null,[[\"https://khms0.googleapis.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.googleapis.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\"],null,null,null,1,\"1018\",[\"https://khms0.google.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.google.com/kh?v=1018\\u0026hl=en\\u0026gl=US\\u0026\"]],null,null,null,null,[[\"https://cbks0.googleapis.com/cbk?\",\"https://cbks1.googleapis.com/cbk?\"]],[[\"https://khms0.googleapis.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.googleapis.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\"],null,null,null,null,\"170\",[\"https://khms0.google.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\",\"https://khms1.google.com/kh?v=170\\u0026hl=en\\u0026gl=US\\u0026\"]],null,null,null,null,null,null,null,[[\"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?hl=en\\u0026gl=US\\u0026\",\"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?hl=en\\u0026gl=US\\u0026\"]]],[\"en\",\"US\",null,0,null,null,\"https://maps.gstatic.com/mapfiles/\",null,\"https://maps.googleapis.com\",\"https://maps.googleapis.com\",null,\"https://maps.google.com\",null,\"https://maps.gstatic.com/maps-api-v3/api/images/\",\"https://www.google.com/maps\",null,\"https://www.google.com\",1,\"https://maps.googleapis.com/maps_api_js_slo/log?hasfast=true\",0,0],[\"https://maps.googleapis.com/maps-api-v3/api/js/67/5c\",\"3.67.5c\"],[1312328246],null,null,null,[112],null,null,\"\",[\"places\"],null,1,\"https://khms.googleapis.com/mz?v=1018\\u0026\",null,\"https://earthbuilder.googleapis.com\",\"https://earth"
         },
         {
           "method": "GET",
@@ -371,7 +438,7 @@
     },
     {
       "id": "eye-of-riyadh-events",
-      "probed_at": "2026-12-25T09:21:05.869Z",
+      "probed_at": "2026-12-26T16:05:15.471Z",
       "name": "Eye of Riyadh Events",
       "priority": 12,
       "url": "https://www.eyeofriyadh.com/events/",
@@ -379,21 +446,21 @@
       "status": "ok",
       "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 7686,
+      "duration_ms": 12128,
       "classification": "rendered-html-candidates",
       "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
       "title": "Events | Exhibitions |Festivals | Seminars Riyadh Saudi Arabia",
       "text_bytes": 8674,
-      "html_bytes": 152189,
-      "html_snapshot": "data/raw/browser-probes/eye-of-riyadh-events-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/eye-of-riyadh-events-2026-12-25T09-18-09-910Z.png",
+      "html_bytes": 152160,
+      "html_snapshot": "data/raw/browser-probes/eye-of-riyadh-events-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/eye-of-riyadh-events-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
         "has_json_ld": false,
         "has_event_schema": false,
         "date_snippets": [
-          "15 Rajab 1448 - 25 December 2026 Sign In/Sign Up Advertise with us Sign-up for newsletter HOME NEWS EVENTS BUSIN",
+          "16 Rajab 1448 - 26 December 2026 Sign In/Sign Up Advertise with us Sign-up for newsletter HOME NEWS EVENTS BUSIN",
           "X LinkedIn Facebook Email Share Share: 25 - 27 Jan, 2027 Real Estate Future Forum Four Seasons Hotel , Riyadh | Forum The Real Est",
           "e Oxford Future of Real... More Details 4 - 5 Apr, 2027 Global Proptech Summit 2027 Mandarin Oriental Al Faisaliah , Riyadh | Sum",
           "amine the technologies,... More Details 7 - 8 Apr, 2027 Real Estate Supply Chain Forum Mandarin Oriental Al Faisaliah , Riyadh |",
@@ -497,12 +564,12 @@
         {
           "method": "GET",
           "status": 200,
-          "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gpt&tv=m202612100101&st=env&sjk=7455948571135944",
+          "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gpt&tv=m202612100101&st=env&sjk=3667258464327430",
           "content_type": "application/json",
           "resource_type": "xhr",
           "request_post_data": "",
           "response_shape": "json-like-invalid",
-          "preview": "{\"sodar_query_id\":\"ezUua4DzCPW2-_sPmoPO4Qs\",\"injector_basename\":\"sodar2\",\"bg_hash_basename\":\"uyvM2qMf13S8CkHjSIMFAXszi4KszAOJSxDDlQM_qTc\",\"bg_binary\":\"aveytAPwcAPq9hZ9G1kOmEezY0SFMSadPUIWod/+gfvedKW8vfo0pFrBagHHf/HK9gbm3Kn53iJ+dE+f7QRB4LcylOLNujXVjAd3Pba4HO/jbUtMaSeDOkDlKvTfIAyeb7g7TUKtrNL+sseVcll9/pBH/M9jsEDlAMLjORcon9mSmlZTLDuJL/NqO/eMWxH2ZWcYnL+pS3J8MmlMW405b88j3GsRpvpIh0M2r9pmI1SOWZjxiKbKKQoL6VknNuCezEErHz1Ns8DiSMX8FxUNhoMaGMwBuVQJjRv9UFpMYfRWZto3GvfnNfwdpr8mvKdxvvsTqHtmnXim5NmLRn/mqsJ5RKuKXgXT2CApQGUj9QyMMGjrSYh2Q3pSjGMuWuwASUXMmPv9j5lwlzpKCQ8hD7xlzgPzXaTXr4G2fA8yLuNgaXmblLCk5m7gOTtkNFBrWphAX6cNBMT3/Qc8llJvqHzdX39WGDr5FXFl7qQcuuIt943rJhLwG/XFJUQAeJuwJ9DCQTUYrr+HOheEQKJ4eeJ8HAsSihxDANxRnu1CBfEOnZAy14rXQABNzZQlu+wVzhN96m1kwjJjpqULHfDFAidvLNVC/DtKmPiAp81jWXNGai+oitQ9Gv1FJRSO1q8JOZ5075VjJyd/GVWOPwDK1rSNAPsZ0PTRrS7ZArqNsiyLMLuHHM74us0nz2xLZOYKT/XjxY2577MuobBxfDR3AQfYK+mh6UhcESo7EPcvE4cjWTi5nhVhXEnTIkHi1xXhi7ef8N2aU41P9H9EWuWGsdHnAATVyHA03+M4oNrrYHlqMaG6RAeEZA1EWAo1xzL9GqAdbqxoayurkXKRIU+Ra0Um+2/QDtVKQ8r+pYSczDsIctWsC4ZMX3rcaIVvj4nzXh1MRH8vwqNm6BcnEI98cFK9QbVlheRdpEHgy+5km6taIIDKkRgpQ/R3wl6BwHupkwQtUAW72LM1xFByHug47VuyrLt/DLRyaCqbP6rElU6yQELIWuQYypF2RWNANSXZpIfvicder/9rOrhqu5IrHNIGvHZuAfIIV4SI2FupuqG1Mow5y0hpIFFdLuzslmUbhtzvEy+XST+WY6Rbz7FhuehuRYiflb+rddKtaR3b1bJa9RpFQTiYQoMq8vgD74WyWEVIyrVoMHjTbS31X4WNtIBrBjaf4/Uw4WhZkXMUKyic2tS9ueC8gZp7VR3Y3oHJSXOO9aDN7gfko6x6W3uF5aXfx5YA567SdxKhOuUnpydxppFk60Va9XozYM61JIhylrC3WFeVDFbvA518nMcNisViky5U2289pR/yBfR5L1ANwjHbUhAvNOj7TbJjYVEKxm1KauvRepdWB6yH7VCU14l8/IRM3RKw0O3wxKAgt5zCPtUTQg4WPAAFs2X1jrFKi94cWQCaFbUw6bzWt2B/ufmB6RRZ33c0ZaDoehrjV3SskFuGMGZUwCegSqL8zYFaLzV4ia4hU3EcPIaCB7t/pjuf0vDVFHpk7FnSY5yNkVvU7dOJkaKj5MIlxISywTEhJN+fg/GOgLcJjlu62iOXtJswEbidU97VRje2TNiVwksudrWT15/Dkvx85oKwWqzdfovxE+euVgHp+8ZW5GAbwerry7I00AxCLXHjeIWE6J1/ZeilJ"
+          "preview": "{\"sodar_query_id\":\"r-Uva_qvNb7Ek-4P-sZH\",\"injector_basename\":\"sodar2\",\"bg_hash_basename\":\"8BTquBDRbQVIaI-okwd2l9iVEg_-u0V4SJO66At1H6A\",\"bg_binary\":\"ive+g6d1+aa/5oWtZGbyFjRu+te1xk4PlTTF4wXo05VkcRH0OAdM03MxmKJkb8aUkSRhSaWhs6WbrdKVvsnDLs7SnG0rSJ93BL8HtSJHewfagHysMw3w4dgmbRqHYDhjIjaWX8AItdtxLoNJO1SuWFYh/uZR2b4iBju1J0deC4gIp75BiMke/d/k+omLBQFoeHzjDNeMTArEJ26MUvtY6uP60S6hgJ7FH3MmjU4J67hCTZd99GAyBzmDHDa/I9XrBGRDBWxCUjxEpcuEpeXVVJuVnUVHRANhG7Ie2MithcNdedST52KQeyqHHOqSJRvQ11wA8yFHKgadSvRzihHINojfynKOq2wyLA5Jmv4+JHkYUJbMJATZeK2cGedU6voHi+Gp3k8hVyPPfz2U8RVNm+kXgsY9tuO/saQAF0199QeNfQ5G5YaACdpVtu6hzLeP9+SbD8UW94GPO1z49oTEkNs8x3rNQB6rU/I60ouhrfSU760Kyke5ytpVAl/9muwTwhGfpu+LdQgxUNO4iIL+FT78lhHrh0uX2U9+cuWgKdjayEYtJ0qtK3aiTQ2FMIMoAIqxm5U9jMaamEAGekwf1Aw+pCfcOQoE0Trcfl7iguxaxiNm1lgw52uPRcq9/pOk7mfJ9sU9ruJVcjcu3osaETTfVnYVrQ04LlYjdTZMTz80rTxz2ikChI2X4sTuKgEmY0aOHVGk+hgAU+g3CGJNiUJCoyt1ItfrJN3fIH3N3CHlVHnZNHdjclBtrwaRcLB9R3tXVKkhnuHv00WJpakgqdRD+S3agAgYJj3EkuRBiP3YQM/RHoo3/PgBbIPbZ1H5CQ/QPfDiv3xdhPQ6ITVsZWBrS9+7f8xLiYEIlJBxSTJbThkgJzLV3HvhV+sizaGWR66VPnH8xCkoT1kn0KL2c75Ydsb6/1Ypt7/xBEMZmN5y67hPZ47Pe9q9WKvEPQKTXJCILekycaPyBkinD0jEW0LLMMs2rYr3HXKc+KfCRnAH/olC/j4i7NwnHg4oYZQGq1N8UCyWDs/szfXvY5B5hXEa2RePtnhv0U33CSBFazkRXXcbqS8NtFtvFhcmu2OXR6AiQV0hOVjaWDJ4hIRn1EJxOEW/YKBGJEjDFUj4bVwdvw0G5N4Duucn74FyKOG7XtDBIWXk16+Lsdt3ku9VlgdQkjZpJidlwyTt1ZvNkabKmTN3s+RCyl66/WrTieSZTFCmSxTJJ7GwVrlpE6gAw/DeJFzsnaQ9ItXxU1svgT9Atg1L8blQTvm2PVbZo9Uo4KoI7SaYNaa09VkDA/mnH40O4PX2NR1ux0V2epB+yJ5b1eb8wxiofdaWJJjcWiPwEfJ8q8z7hSPw86psmZhMaGBZjOoiuNFj97s++3DWGCeZZHVjj/iXerwLQzoYoHXQLuSVqglqwquUbUqefupVDheP0YeOYkKPRw0ZaLsGHZiMA7uN8b8FE67ihQoMjrDbML0IL5HNdsJHffPilsbRHJmiOe++tCohTYC9xFNWaI7zGpwSUenzsKUQIzg8KihtN0rIOqTI3gIK5EpOV3O5RHe/vhjHEZ7kNVAldTUGWAtrzOFNmlazlbqDR+/15ii+D05hWmLTRXZQGSych6bapZE1ONM46yXStxNmPCszPgqffssQQGWM"
         },
         {
           "method": "GET",
@@ -528,29 +595,539 @@
     },
     {
       "id": "eventbrite-saudi",
-      "probed_at": "2026-12-25T09:21:12.079Z",
+      "probed_at": "2026-12-26T16:05:27.722Z",
       "name": "Eventbrite Saudi Arabia",
       "priority": 14,
       "url": "https://www.eventbrite.com/d/saudi-arabia/events/",
       "final_url": "https://www.eventbrite.com/d/saudi-arabia/events/",
       "status": "ok",
-      "http_status": 405,
+      "http_status": 200,
       "navigation_error": "",
-      "duration_ms": 6171,
-      "classification": "rendered-text-review",
-      "next_action": "راجع الصفحة يدويًا وحدد هل هي مصدر أدلة أم صفحة تعريفية فقط.",
-      "title": "Let's confirm you are human",
-      "text_bytes": 376,
-      "html_bytes": 12353,
-      "html_snapshot": "data/raw/browser-probes/eventbrite-saudi-2026-12-25T09-18-09-910Z.html",
-      "screenshot": "data/raw/browser-probes/eventbrite-saudi-2026-12-25T09-18-09-910Z.png",
+      "duration_ms": 12222,
+      "classification": "browser-network-api",
+      "next_action": "ثبت endpoint مرشحًا كجامع مباشر، ثم اكتب extractor من JSON مع اختبار انحدار.",
+      "title": "Saudi Arabia Events, Calendar & Tickets | Eventbrite",
+      "text_bytes": 9535,
+      "html_bytes": 782803,
+      "html_snapshot": "data/raw/browser-probes/eventbrite-saudi-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/eventbrite-saudi-2026-12-26T16-04-22-618Z.png",
+      "signals": {
+        "has_next_data": false,
+        "has_nuxt": false,
+        "has_json_ld": true,
+        "has_event_schema": true,
+        "date_snippets": [],
+        "event_like_links": [
+          {
+            "text": "upgrade your browser",
+            "href": "https://www.eventbrite.com/support/articles/en_US/Troubleshooting/how-to-troubleshoot-internet-browser-issues"
+          },
+          {
+            "text": "Eventbrite",
+            "href": "https://www.eventbrite.com/"
+          },
+          {
+            "text": "Eventbrite",
+            "href": "https://www.eventbrite.com/"
+          },
+          {
+            "text": "Updates",
+            "href": "https://www.eventbrite.com/product-updates"
+          },
+          {
+            "text": "Find Events",
+            "href": "https://www.eventbrite.com/d/local/events/"
+          },
+          {
+            "text": "Create Events",
+            "href": "https://www.eventbrite.com/organizer/overview/"
+          },
+          {
+            "text": "Help Center",
+            "href": "https://www.eventbrite.com/help/en-us/"
+          },
+          {
+            "text": "Find your tickets",
+            "href": "https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tickets/"
+          },
+          {
+            "text": "Contact your event organizer",
+            "href": "https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-the-event-organizer/"
+          },
+          {
+            "text": "Find my tickets",
+            "href": "https://www.eventbrite.com/signin/signup/?referrer=%2Fmytickets"
+          },
+          {
+            "text": "Sign In",
+            "href": "https://www.eventbrite.com/signin/?referrer=%2Fd%2Fsaudi-arabia%2Fevents%2F"
+          },
+          {
+            "text": "Updates",
+            "href": "https://www.eventbrite.com/product-updates"
+          },
+          {
+            "text": "Find Events",
+            "href": "https://www.eventbrite.com/d/local/events/"
+          },
+          {
+            "text": "Create Events",
+            "href": "https://www.eventbrite.com/organizer/overview/"
+          },
+          {
+            "text": "Find my tickets",
+            "href": "https://www.eventbrite.com/signin/signup/?referrer=%2Fmytickets"
+          },
+          {
+            "text": "Sign In",
+            "href": "https://www.eventbrite.com/signin/?referrer=%2Fd%2Fsaudi-arabia%2Fevents%2F"
+          },
+          {
+            "text": "Updates",
+            "href": "https://www.eventbrite.com/product-updates"
+          },
+          {
+            "text": "Find Events",
+            "href": "https://www.eventbrite.com/d/local/events/"
+          },
+          {
+            "text": "Create Events",
+            "href": "https://www.eventbrite.com/organizer/overview/"
+          },
+          {
+            "text": "Help Center",
+            "href": "https://www.eventbrite.com/help/en-us/"
+          }
+        ]
+      },
+      "script_signals": {
+        "next_data_scripts": 0,
+        "nuxt_scripts": 0,
+        "json_ld_scripts": 1,
+        "large_inline_scripts": 3
+      },
+      "network_total": 19,
+      "network_endpoints": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://cdntranscend.eventbrite.com/cm/f2747157-cf59-4ef1-8703-018defe51764/translations/en.json",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"purpose.trackingType.Advertising.description\":\"Helps us and others serve ads relevant to you.\",\"purpose.trackingType.Analytics.description\":\"Help us learn how our site is used and how it performs.\",\"purpose.trackingType.Essential.description\":\"No Consent Needed\",\"purpose.trackingType.Functional.description\":\"Personalization, autofilled forms, etc.\",\"purpose.trackingType.SaleOfInfo.description\":\"Targeted Advertising\",\"ui.src.bottomMenu.backButtonText\":\"Go back\",\"ui.src.bottomMenu.backButtonTooltip\":\"Go back\",\"ui.src.bottomMenu.moreChoicesButtonLabel\":\"Click to show more choices\",\"ui.src.bottomMenu.moreChoicesButtonPrimary\":\"More choices\",\"ui.src.bottomMenu.showPolicyButtonAcceptAll\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptAllOrMoreChoices\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptAllRejectAllToggle\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAdvertising\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAll\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAllOrMoreChoices\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAnalytics\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonCompleteOptions\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonCompleteOptionsInverted\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonCompleteOptionsToggles\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonDoNotSellDisclosure\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonDoNotSellExplainer\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonLabel\":\"Visit our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonLanguageOptions\":\"See our privacy policy\",\"ui.src.bottomMe"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://eventbrite.pxf.io/xur/21676",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "missingIdentifyInfo=true&_ir=U49%7C%7C1798301119314%7C80d9e068",
+          "response_shape": "json-object:tps,fpc",
+          "preview": "{\"tps\":[{\"u\":\"https://www.ojrq.net/p/?return=&cid=21676&tpsync=no&auth=\"}],\"fpc\":\"25b0839d-0146-11f2-b4c2-8daf44652cd3\"}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/system/rokt/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:api_key,jurisdiction",
+          "preview": "{\"api_key\":\"us2-56fd0de921078242b73ab7734aa778d2\",\"jurisdiction\":\"ROW\"}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/geo/place_from_request/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:place",
+          "preview": "{\"place\":{\"latitude\":45.8401,\"longitude\":-119.705,\"slug\":\"or--boardman\",\"place_type\":\"locality\",\"place_id\":\"101716093\",\"current_place\":\"Boardman\",\"current_place_parent\":\"OR\",\"country\":\"United States\"}}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/orion/v3/identity/settings",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"local_storage_id\":\"dab8f383-8cd9-401b-82ef-673cafe42f53\",\"stable_id\":\"c8741838-ffca-4b1b-8e01-dde2376d20ca\",\"is_logged_in\":false,\"hostname\":\"www.eventbrite.com\",\"eb_domain_tld\":\".com\",\"eb_domain\":\"eventbrite\",\"residual_sort_bucket\":9783,\"bsp_id\":\"eventbrite_web\"}",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"settings\":{\"orion_setup_enabled\":false,\"enable_promote_step_in_event_creation_flow\":true,\"checkout_improvements_segment\":\"control\",\"enable_increase_impressions_on_related_events\":true,\"enable_default_campaign_goal_experiment\":false,\"checkout_performance_improvements_enabled\":false,\"enable_order_confirmation_mobile_improvements\":true,\"enable_promote_event_share_modal_cta\":true,\"enable_promote_entrypoint_out_of_dropdown\":false,\"checkout_trustpilot_popup_enabled\":false,\"enable_sentiment_survey\":true,\"test_organization_segmentation\":\"Control\",\"enable_in_product_announcements\":true,\"available_plans_organizer_subscription\":[{\"plan_price_ids\":[\"price_1PqTQq2jnhhJ9Oi8pLW63RHB\",\"price_1PqTQq2jnhhJ9Oi8xW8YvZ6v\",\"price_1PqTQq2jnhhJ9Oi8HCgCiqIr\",\"price_1PqTQq2jnhhJ9Oi8Ea5uG4UL\",\"price_1PqTQp2jnhhJ9Oi8PR3ErF1E\",\"price_1PqTQq2jnhhJ9Oi864hsNdvu\",\"price_1PqTQp2jnhhJ9Oi8wnjLkH62\",\"price_1PqTQp2jnhhJ9Oi85i2Qb4lP\",\"price_1PqTQp2jnhhJ9Oi8bKP3CXJv\",\"price_1PqTQp2jnhhJ9Oi82pQv7ieQ\",\"price_1PqTQp2jnhhJ9Oi89OjjPwtD\",\"price_1PqTQp2jnhhJ9Oi8BlcGuVQQ\",\"price_1PpdPu2jnhhJ9Oi8rLizKQGS\",\"price_1PpdSN2jnhhJ9Oi80ewTbbf3\",\"price_1PpdRP2jnhhJ9Oi8s0pOyrIv\",\"price_1PpdQl2jnhhJ9Oi8LM8J7ImJ\",\"price_1PpdSi2jnhhJ9Oi8OV5hWukp\",\"price_1PpdRx2jnhhJ9Oi8mUiVv5Wn\",\"price_1PpdTI2jnhhJ9Oi8NR6pDP0H\",\"price_1PpdVy2jnhhJ9Oi8vXbXzbo7\",\"price_1PpdUn2jnhhJ9Oi8TgbCn8xj\",\"price_1PpdUQ2jnhhJ9Oi8Z5WQeHAB\",\"price_1PpdTd2jnhhJ9Oi8TIBDN04b\",\"price_1PpdVA2jnhhJ9Oi8OlLto3Mg\"]},{\"plan_price_ids\":[\"price_1PqTRB2jnhhJ9Oi8LOikkJb6\",\"price_1PqTRB2jnhhJ9Oi8YDOGnA4U\",\"price_1PqTRB2jnhhJ9Oi8aSk0YULk\",\"price_1PqTRB2jnhhJ9Oi8IDu4fmK9\",\"price_1PqTRB2jnhhJ9Oi8bNIIm3lS\",\"price_1PqTRB2jnhhJ9Oi8G2dZZIYT\",\"price_1PqTRB2jnhhJ9Oi8xkiPM8bW\",\"price_1PqTRB2jnhhJ9Oi8eTKm56Gv\",\"price_1PqTRB2jnhhJ9Oi84kqiIqdd\",\"price_1PqTRB2jnhhJ9Oi8XHwhCc8M\",\"price_1Pq"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://cta-service-cms2.hubspot.com/web-interactives/public/v1/embed/combinedConfigs?portalId=8020908&currentUrl=https%3A%2F%2Fwww.eventbrite.com%2Fd%2Fsaudi-arabia%2Fevents%2F",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:sortedAudienceConfigs,requestedConfigs,gates",
+          "preview": "{\"sortedAudienceConfigs\":[],\"requestedConfigs\":[],\"gates\":[]}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://ct.pinterest.com/user/?event=pagevisit&ed=%7B%22np%22%3A%22gtm%22%2C%22gtm_version%22%3A%22legacy%22%7D&tid=2613548787240&cb=1798301119800&dep=5%2CEVENT_TAGS_ABSENT",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:aemEnabled,aemFnLnEnabled,aemPhEnabled,aemGeEnabled,aemDbEnabled,aemLocEnabled,aemExternalIdEnabled,aemProductMetadataEnabled",
+          "preview": "{\"aemEnabled\":true,\"aemFnLnEnabled\":true,\"aemPhEnabled\":true,\"aemGeEnabled\":true,\"aemDbEnabled\":true,\"aemLocEnabled\":true,\"aemExternalIdEnabled\":true,\"aemProductMetadataEnabled\":true,\"aemCookieScrapingEnabled\":true,\"ctEpikIframeEnabled\":true,\"chromeNewUserAgentEnabled\":true,\"isEu\":false,\"isUtilizingAdvertiser1pEnabled\":true,\"aemStorageEnabled\":true,\"isRestrictedRegion\":false,\"gaClientIdEnabled\":false,\"mdFrequency\":0.0,\"piaaEndPoint\":\"\",\"noCodeCapiDomains\":[]}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://sl-11a463aaedf44600a99367660fd6fa70.ecs.us-east-1.on.aws/events?cee=no",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"event_name\":\"PageView\",\"event_id\":\"ob3_plugin-set_12eaa3e5796325a8a582305d04f312e82b6e71b4e9b2774a8c8601537671216e\",\"fb.pixel_id\":\"860573327346891\",\"fb.website_variable_advanced_matching\":{\"em\":[{\"v\":\"42ab12525f1dd4133e36301f0f825f11424ddf46276adc620a280f4151ccbf43\",\"s\":1},{\"v\":\"8130d077b11e28abfeecdb214de7d4672e8a43fa5521976401d379d79d5409e1\",\"s\":1},{\"v\":\"6aba5dc68349c0c73f9bb3e2d98d292b8b9477e7f22ecf4b0d8d2d447536be9e\",\"s\":1}],\"ph\":[{\"v\":\"14274110e916910482faf724a633bcffd1ea386a1bbfd49b10ffbc63689203e4\",\"s\":1}]},\"website_context\":{\"location\":\"https://www.eventbrite.com/d/saudi-arabia/events/\",\"referrer\":\"\",\"isInIFrame\":false},\"fb.fbp\":\"fb.1.1798301119858.444046639515664004\",\"event_meta_info\":{\"cs_est\":true}}",
+          "response_shape": "empty",
+          "preview": ""
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/promoted/events",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"slots\":2,\"interface\":\"city_browse\",\"sub_interface\":\"online_events\",\"page\":1,\"search\":{\"dates\":[\"current_future\"],\"place\":{\"is_online\":true,\"place_id\":null},\"organizers_i_follow\":false,\"client_timezone\":\"UTC\"},\"app\":\"web\",\"personalized_options\":{\"recent_searches\":[],\"recent_views\":[]}}",
+          "response_shape": "json-array:0",
+          "preview": "[]"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://js.zi-scripts.com/unified/v1/master/getSubscriptions",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:err,subscriptions,_zitok,_vtok,evi,productUrls,fcForms,domainId",
+          "preview": "{\"err\":false,\"subscriptions\":{\"ws\":{\"websiteId\":\"68b22ad41e0310fd11290cab\"}},\"_zitok\":\"3afe1ae996713bf4b4f01798301120\",\"_vtok\":\"My40Mi4xNTcuMTMy\",\"evi\":false,\"productUrls\":{\"sch\":\"https://schedule.zoominfo.com/zischedule.js\",\"fc\":\"https://ws-assets.zoominfo.com/formcomplete.js\",\"ws\":\"https://ws.zoominfo.com/pixel/\"},\"fcForms\":[],\"domainId\":\"2bdf7b65-722e-4f15-bb9d-64db441e95d9\",\"sessionId\":\"b008f62d617b9e3066d637427fcd89663c6514128b85ba9af797c0b24cd07366\",\"eventId\":\"553f96d5-20eb-4237-ae67-37296b2bf639\"}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/destination/city-browse/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"place_id\":\"85632253\",\"online_events_only\":false,\"buckets_to_exclude\":[\"user_saved_events\",\"based_on_user_saved_events\",\"personalized_events\",\"from_attended_event\",\"discounted_events\",\"city_collections\",\"neighbourhood_events\",\"followed_profiles\",\"nightlife_events\",\"best_of_city_events\",\"popular_events\",\"online_events\",\"this_weekend\",\"trending_topic_events\",\"category_search\"],\"post_retrieval_sort\":\"residual_demand\",\"expand.destination_event\":[\"event_sales_status\",\"image\",\"primary_venue\",\"saves\",\"series\",\"ticket_availability\",\"primary_organizer\"]}",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"buckets\":[{\"events\":[{\"id\":\"2004311034258\",\"eid\":\"2004311034258\",\"eventbrite_event_id\":\"2004311034258\",\"name\":\"12th Middle East Banking AI & Analytics Summit 2027\",\"summary\":\"LEADING SUMMIT & AWARDS FOR LEADERS IN BANKING\",\"full_description\":null,\"start_time\":\"08:30\",\"end_time\":\"16:30\",\"start_date\":\"2027-01-20\",\"end_date\":\"2027-01-20\",\"published\":\"2026-11-03T17:04:22Z\",\"hide_start_date\":false,\"hide_end_date\":false,\"language\":\"en-us\",\"timezone\":\"Asia/Riyadh\",\"url\":\"https://www.eventbrite.com/e/12th-middle-east-banking-ai-analytics-summit-2027-tickets-2004311034258\",\"parent_url\":null,\"tickets_url\":\"https://www.eventbrite.com/checkout-external?eid=2004311034258\",\"tickets_by\":\"Eventbrite\",\"is_cancelled\":null,\"is_online_event\":false,\"is_protected_event\":false,\"primary_venue_id\":\"300097584\",\"primary_organizer_id\":\"75385015923\",\"series_id\":null,\"tags\":[{\"display_name\":\"Finance\",\"prefix\":\"EventbriteSubCategory\",\"tag\":\"EventbriteSubCategory/1002\"},{\"display_name\":\"Business & Professional\",\"prefix\":\"EventbriteCategory\",\"tag\":\"EventbriteCategory/101\",\"localized\":{\"display_name\":\"Business & Professional\"}},{\"display_name\":\"Conference\",\"prefix\":\"EventbriteFormat\",\"tag\":\"EventbriteFormat/1\"},{\"_type\":\"tag\",\"display_name\":\"analyticsinsights\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/analyticsinsights\"},{\"_type\":\"tag\",\"display_name\":\"aianalyticsme\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/aianalyticsme\"},{\"_type\":\"tag\",\"display_name\":\"middleeastbankingai\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/middleeastbankingai\"},{\"_type\":\"tag\",\"display_name\":\"bankingai2027\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/bankingai2027\"},{\"_type\":\"tag\",\"display_name\":\"mebankingsummit\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/mebankingsummit\"}],\"image_id\":\"1197185508\",\"checkout_flow\":\"widge"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/switchyard/6ee10b4f-f000-4d2e-be3d-9ff3475354e2",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"events\":[{\"event_id\":\"663d5d06-6c63-47d2-ba83-a3b0f64cd8e6\",\"event_name\":\"ping_web\",\"payload\":{\"ping_type\":\"tab_created\"},\"identifiers\":{\"local_storage_id\":\"87944744-10ed-4229-a15e-fa7720dfea35\",\"session_storage_id\":\"3dde7617-7b12-419b-a574-f69c54516c45\",\"cookie_storage_id\":\"ca47fdad-4f3b-4425-bd4e-1e0617d775bb\",\"public_eb_user_id\":null,\"public_eb_organization_id\":null,\"eb_organization_created_at\":null,\"stable_id\":\"c8741838-ffca-4b1b-8e01-dde2376d20ca\",\"heap_user_id\":\"6729405134328281\"},\"context\":{\"device_browser\":\"Chrome\",\"device_os\":\"Mac OS\",\"device_os_version\":\"10.15.7\",\"device_type\":\"desktop\",\"language\":\"en-US\",\"locale\":\"en-US\",\"session_id\":\"a118fd75-cc07-46ec-a815-d8cbfb03817a\",\"sdk_version\":\"web@0.8.0\",\"timezone_daylight_saving\":false,\"timezone_name\":\"UTC\",\"timezone_seconds\":0,\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36\",\"app_name\":\"eb-ui\",\"environment\":\"production\",\"is_bot\":false,\"has_webdriver\":true,\"eb_bsp_sdk_version\":\"0.20.0\",\"landing_url\":\"https://www.eventbrite.com/d/saudi-arabia/events/\",\"landing_path\":\"/d/saudi-arabia/events/\",\"landing_page_info\":{},\"persistent\":{},\"edge_is_bot\"",
+          "response_shape": "json-object:delta,last_event_timestamp",
+          "preview": "{\"delta\":0,\"last_event_timestamp\":\"2026-12-26T16:05:20.911000Z\"}"
+        }
+      ],
+      "network_sample": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://cdntranscend.eventbrite.com/cm/f2747157-cf59-4ef1-8703-018defe51764/translations/en.json",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"purpose.trackingType.Advertising.description\":\"Helps us and others serve ads relevant to you.\",\"purpose.trackingType.Analytics.description\":\"Help us learn how our site is used and how it performs.\",\"purpose.trackingType.Essential.description\":\"No Consent Needed\",\"purpose.trackingType.Functional.description\":\"Personalization, autofilled forms, etc.\",\"purpose.trackingType.SaleOfInfo.description\":\"Targeted Advertising\",\"ui.src.bottomMenu.backButtonText\":\"Go back\",\"ui.src.bottomMenu.backButtonTooltip\":\"Go back\",\"ui.src.bottomMenu.moreChoicesButtonLabel\":\"Click to show more choices\",\"ui.src.bottomMenu.moreChoicesButtonPrimary\":\"More choices\",\"ui.src.bottomMenu.showPolicyButtonAcceptAll\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptAllOrMoreChoices\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptAllRejectAllToggle\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAdvertising\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAll\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAllOrMoreChoices\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonAcceptOrRejectAnalytics\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonCompleteOptions\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonCompleteOptionsInverted\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonCompleteOptionsToggles\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonDoNotSellDisclosure\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonDoNotSellExplainer\":\"See our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonLabel\":\"Visit our privacy policy\",\"ui.src.bottomMenu.showPolicyButtonLanguageOptions\":\"See our privacy policy\",\"ui.src.bottomMe"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://eventbrite.pxf.io/xur/21676",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "missingIdentifyInfo=true&_ir=U49%7C%7C1798301119314%7C80d9e068",
+          "response_shape": "json-object:tps,fpc",
+          "preview": "{\"tps\":[{\"u\":\"https://www.ojrq.net/p/?return=&cid=21676&tpsync=no&auth=\"}],\"fpc\":\"25b0839d-0146-11f2-b4c2-8daf44652cd3\"}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/system/rokt/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:api_key,jurisdiction",
+          "preview": "{\"api_key\":\"us2-56fd0de921078242b73ab7734aa778d2\",\"jurisdiction\":\"ROW\"}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/geo/place_from_request/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:place",
+          "preview": "{\"place\":{\"latitude\":45.8401,\"longitude\":-119.705,\"slug\":\"or--boardman\",\"place_type\":\"locality\",\"place_id\":\"101716093\",\"current_place\":\"Boardman\",\"current_place_parent\":\"OR\",\"country\":\"United States\"}}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/orion/v3/identity/settings",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"local_storage_id\":\"dab8f383-8cd9-401b-82ef-673cafe42f53\",\"stable_id\":\"c8741838-ffca-4b1b-8e01-dde2376d20ca\",\"is_logged_in\":false,\"hostname\":\"www.eventbrite.com\",\"eb_domain_tld\":\".com\",\"eb_domain\":\"eventbrite\",\"residual_sort_bucket\":9783,\"bsp_id\":\"eventbrite_web\"}",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"settings\":{\"orion_setup_enabled\":false,\"enable_promote_step_in_event_creation_flow\":true,\"checkout_improvements_segment\":\"control\",\"enable_increase_impressions_on_related_events\":true,\"enable_default_campaign_goal_experiment\":false,\"checkout_performance_improvements_enabled\":false,\"enable_order_confirmation_mobile_improvements\":true,\"enable_promote_event_share_modal_cta\":true,\"enable_promote_entrypoint_out_of_dropdown\":false,\"checkout_trustpilot_popup_enabled\":false,\"enable_sentiment_survey\":true,\"test_organization_segmentation\":\"Control\",\"enable_in_product_announcements\":true,\"available_plans_organizer_subscription\":[{\"plan_price_ids\":[\"price_1PqTQq2jnhhJ9Oi8pLW63RHB\",\"price_1PqTQq2jnhhJ9Oi8xW8YvZ6v\",\"price_1PqTQq2jnhhJ9Oi8HCgCiqIr\",\"price_1PqTQq2jnhhJ9Oi8Ea5uG4UL\",\"price_1PqTQp2jnhhJ9Oi8PR3ErF1E\",\"price_1PqTQq2jnhhJ9Oi864hsNdvu\",\"price_1PqTQp2jnhhJ9Oi8wnjLkH62\",\"price_1PqTQp2jnhhJ9Oi85i2Qb4lP\",\"price_1PqTQp2jnhhJ9Oi8bKP3CXJv\",\"price_1PqTQp2jnhhJ9Oi82pQv7ieQ\",\"price_1PqTQp2jnhhJ9Oi89OjjPwtD\",\"price_1PqTQp2jnhhJ9Oi8BlcGuVQQ\",\"price_1PpdPu2jnhhJ9Oi8rLizKQGS\",\"price_1PpdSN2jnhhJ9Oi80ewTbbf3\",\"price_1PpdRP2jnhhJ9Oi8s0pOyrIv\",\"price_1PpdQl2jnhhJ9Oi8LM8J7ImJ\",\"price_1PpdSi2jnhhJ9Oi8OV5hWukp\",\"price_1PpdRx2jnhhJ9Oi8mUiVv5Wn\",\"price_1PpdTI2jnhhJ9Oi8NR6pDP0H\",\"price_1PpdVy2jnhhJ9Oi8vXbXzbo7\",\"price_1PpdUn2jnhhJ9Oi8TgbCn8xj\",\"price_1PpdUQ2jnhhJ9Oi8Z5WQeHAB\",\"price_1PpdTd2jnhhJ9Oi8TIBDN04b\",\"price_1PpdVA2jnhhJ9Oi8OlLto3Mg\"]},{\"plan_price_ids\":[\"price_1PqTRB2jnhhJ9Oi8LOikkJb6\",\"price_1PqTRB2jnhhJ9Oi8YDOGnA4U\",\"price_1PqTRB2jnhhJ9Oi8aSk0YULk\",\"price_1PqTRB2jnhhJ9Oi8IDu4fmK9\",\"price_1PqTRB2jnhhJ9Oi8bNIIm3lS\",\"price_1PqTRB2jnhhJ9Oi8G2dZZIYT\",\"price_1PqTRB2jnhhJ9Oi8xkiPM8bW\",\"price_1PqTRB2jnhhJ9Oi8eTKm56Gv\",\"price_1PqTRB2jnhhJ9Oi84kqiIqdd\",\"price_1PqTRB2jnhhJ9Oi8XHwhCc8M\",\"price_1Pq"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://cta-service-cms2.hubspot.com/web-interactives/public/v1/embed/combinedConfigs?portalId=8020908&currentUrl=https%3A%2F%2Fwww.eventbrite.com%2Fd%2Fsaudi-arabia%2Fevents%2F",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:sortedAudienceConfigs,requestedConfigs,gates",
+          "preview": "{\"sortedAudienceConfigs\":[],\"requestedConfigs\":[],\"gates\":[]}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://ct.pinterest.com/user/?event=pagevisit&ed=%7B%22np%22%3A%22gtm%22%2C%22gtm_version%22%3A%22legacy%22%7D&tid=2613548787240&cb=1798301119800&dep=5%2CEVENT_TAGS_ABSENT",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:aemEnabled,aemFnLnEnabled,aemPhEnabled,aemGeEnabled,aemDbEnabled,aemLocEnabled,aemExternalIdEnabled,aemProductMetadataEnabled",
+          "preview": "{\"aemEnabled\":true,\"aemFnLnEnabled\":true,\"aemPhEnabled\":true,\"aemGeEnabled\":true,\"aemDbEnabled\":true,\"aemLocEnabled\":true,\"aemExternalIdEnabled\":true,\"aemProductMetadataEnabled\":true,\"aemCookieScrapingEnabled\":true,\"ctEpikIframeEnabled\":true,\"chromeNewUserAgentEnabled\":true,\"isEu\":false,\"isUtilizingAdvertiser1pEnabled\":true,\"aemStorageEnabled\":true,\"isRestrictedRegion\":false,\"gaClientIdEnabled\":false,\"mdFrequency\":0.0,\"piaaEndPoint\":\"\",\"noCodeCapiDomains\":[]}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://ct.pinterest.com/user/?tid=2613548787240&pd=%7B%22np%22%3A%22gtm%22%2C%22gtm_version%22%3A%22legacy%22%7D&cb=1798301119798&dep=2%2CPAGE_LOAD",
+          "content_type": "application/json",
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-object:aemEnabled,aemFnLnEnabled,aemPhEnabled,aemGeEnabled,aemDbEnabled,aemLocEnabled,aemExternalIdEnabled,aemProductMetadataEnabled",
+          "preview": "{\"aemEnabled\":true,\"aemFnLnEnabled\":true,\"aemPhEnabled\":true,\"aemGeEnabled\":true,\"aemDbEnabled\":true,\"aemLocEnabled\":true,\"aemExternalIdEnabled\":true,\"aemProductMetadataEnabled\":true,\"aemCookieScrapingEnabled\":true,\"ctEpikIframeEnabled\":true,\"chromeNewUserAgentEnabled\":true,\"isEu\":false,\"isUtilizingAdvertiser1pEnabled\":true,\"aemStorageEnabled\":true,\"isRestrictedRegion\":false,\"gaClientIdEnabled\":false,\"mdFrequency\":0.0,\"piaaEndPoint\":\"\",\"noCodeCapiDomains\":[]}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://sl-11a463aaedf44600a99367660fd6fa70.ecs.us-east-1.on.aws/events?cee=no",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"event_name\":\"PageView\",\"event_id\":\"ob3_plugin-set_12eaa3e5796325a8a582305d04f312e82b6e71b4e9b2774a8c8601537671216e\",\"fb.pixel_id\":\"860573327346891\",\"fb.website_variable_advanced_matching\":{\"em\":[{\"v\":\"42ab12525f1dd4133e36301f0f825f11424ddf46276adc620a280f4151ccbf43\",\"s\":1},{\"v\":\"8130d077b11e28abfeecdb214de7d4672e8a43fa5521976401d379d79d5409e1\",\"s\":1},{\"v\":\"6aba5dc68349c0c73f9bb3e2d98d292b8b9477e7f22ecf4b0d8d2d447536be9e\",\"s\":1}],\"ph\":[{\"v\":\"14274110e916910482faf724a633bcffd1ea386a1bbfd49b10ffbc63689203e4\",\"s\":1}]},\"website_context\":{\"location\":\"https://www.eventbrite.com/d/saudi-arabia/events/\",\"referrer\":\"\",\"isInIFrame\":false},\"fb.fbp\":\"fb.1.1798301119858.444046639515664004\",\"event_meta_info\":{\"cs_est\":true}}",
+          "response_shape": "empty",
+          "preview": ""
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/promoted/events",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"slots\":2,\"interface\":\"city_browse\",\"sub_interface\":\"online_events\",\"page\":1,\"search\":{\"dates\":[\"current_future\"],\"place\":{\"is_online\":true,\"place_id\":null},\"organizers_i_follow\":false,\"client_timezone\":\"UTC\"},\"app\":\"web\",\"personalized_options\":{\"recent_searches\":[],\"recent_views\":[]}}",
+          "response_shape": "json-array:0",
+          "preview": "[]"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://apps.rokt-api.com/identity/v1/identify",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"client_sdk\":{\"platform\":\"web\",\"sdk_vendor\":\"mparticle\",\"sdk_version\":\"3.46.0\"},\"context\":null,\"environment\":\"production\",\"request_id\":\"6ac86931-851b-4f7c-e32d-de6a501e42df\",\"request_timestamp_ms\":1798301120041,\"previous_mpid\":null,\"known_identities\":{\"device_application_stamp\":\"812b5325-d2bc-42d0-aea2-124d6a18d618\"}}",
+          "response_shape": "json-object:context,matched_identities,is_ephemeral,mpid,is_logged_in",
+          "preview": "{\"context\":null,\"matched_identities\":{\"device_application_stamp\":\"812b5325-d2bc-42d0-aea2-124d6a18d618\"},\"is_ephemeral\":true,\"mpid\":\"1897698281784255165\",\"is_logged_in\":false}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://0af0bdf40465.edge.sdk.awswaf.com/0af0bdf40465/e3e3fa888aeb/mp_verify?region=us-west-2",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "------WebKitFormBoundarydA8csdCW3P4nrabV Content-Disposition: form-data; name=\"solution_metadata\" {\"challenge\":{\"input\":\"3cc47c0d-bb4e-4ac6-87a3-93bf0b78e6f6:FAoAfKtpqTJIAQAA:mO/ekQBGgPmQkH//SgW6c3VAZKpwAKEi92VrCqOC9L/ThF5TLudNV3RsX37JMRF6vKLk2pgxj7oMu1rdhwuMdX+V/ThEYGhU8iG1ZzjLew4fz7C9JcKL2uMx7rYL507zOjuyJpHJBVOZacvx+wLAqV+NLWtziMFVjoI3LkdKPhZ6z2adaglg0bTHPVNkRRatSOXw76Y8eA8l6mg9c+8w3Z5zLJFYJFmEZxYgv7ug2j+kptA3KjUX3mMJbtiGur3UybkjdrCeqEPu+qBKg80hF7j34CSpTqjRBno01jSWLr2zoLC8CAj43PKRevb66geMuy0253mdrJODUa6rRI5VOvLhz8IEA9MzGKvHZNXxPpEwyMkgbPHzR8IirLCahlXGlU4dR/DI80WBjsa4Fv7veyeis9/xbOm0jyV5h2MtaZqIKBfRX/8ow9tjR1CJd9oZ2OufJAnTfoqyNAh7hUhHVxNTpEWrVS5iOaxW7gbN889tuWdO6A8kLEyIon1ZBu1XL8mg+fZZG5j21IVnxb3a9B5/coQqIaFLZGAzXnTp5wTqxLc8fBdPXQ==\",\"hmac\":\"\",\"region\":\"us-west-2\"},\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"vdR3L/cFXCqylavN::05d2c630ce7ea38d0da3438650bf1f5fe451d91abb6575672461b6b4773c6551eb4580a16f3c687ee02043373aae4d8d8e8f4e04a5fea6efa8dbcd26a0ee91b8fd9439ffff78eb9c561e67c9fdff65d5edf8baf420a9135b8e95a584e0496be6a0d79c7fcb5b5d2a4366171553eb9890d3ac334e2531b76ead393c268a43fc3b2d159ed4c4e2a21bcd69d7a58f09d0103ae0129d6c193f03749b681cbcf5127f4a300b8514647c8005cd583b7ba88e72dda87d8",
+          "response_shape": "json-object:token,inputs",
+          "preview": "{\"token\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAZrRpuelnAgAA:lddsRo/VgMZM6nB0oXfahCJY/lHJ0vkRzfTQ25pkeyUMEvxGmEmqTIVDk6maFC7gY7vT9KCDmzG4twkaI0vnb34IzmqLQ9KZuehRnueZrnNRfU7SvgOHlOV8p5oDHnMOD7VJuVdF92G2aM9n/8Gh4mc8bqlQ8Bu3W62A4kkaAC4vZWadYcsmlcJHPKqnFD8+Al59WEAixZqiL/BllavON9SztQXcsomu2UybDsQ7RtOa2GgcxGeCo69UUBiPmEEqy9df+y2W4Qj0/ORyZ5aPYVokUDT2+8AxAKZ5kp0zI9Q7xGG0+RGoBZyEdVIa0nNOHkODjwCJcYu6z37y+DZp+KTHXs6peg+teWhZBo6IcFHOp/Xp4wOykpjZwmMR+xcpAXQ=\",\"inputs\":null}"
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "https://js.zi-scripts.com/unified/v1/master/getSubscriptions",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "",
+          "response_shape": "json-object:err,subscriptions,_zitok,_vtok,evi,productUrls,fcForms,domainId",
+          "preview": "{\"err\":false,\"subscriptions\":{\"ws\":{\"websiteId\":\"68b22ad41e0310fd11290cab\"}},\"_zitok\":\"3afe1ae996713bf4b4f01798301120\",\"_vtok\":\"My40Mi4xNTcuMTMy\",\"evi\":false,\"productUrls\":{\"sch\":\"https://schedule.zoominfo.com/zischedule.js\",\"fc\":\"https://ws-assets.zoominfo.com/formcomplete.js\",\"ws\":\"https://ws.zoominfo.com/pixel/\"},\"fcForms\":[],\"domainId\":\"2bdf7b65-722e-4f15-bb9d-64db441e95d9\",\"sessionId\":\"b008f62d617b9e3066d637427fcd89663c6514128b85ba9af797c0b24cd07366\",\"eventId\":\"553f96d5-20eb-4237-ae67-37296b2bf639\"}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://0af0bdf40465.edge.sdk.awswaf.com/0af0bdf40465/e3e3fa888aeb/telemetry",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"existing_token\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAZrRpuelnAgAA:lddsRo/VgMZM6nB0oXfahCJY/lHJ0vkRzfTQ25pkeyUMEvxGmEmqTIVDk6maFC7gY7vT9KCDmzG4twkaI0vnb34IzmqLQ9KZuehRnueZrnNRfU7SvgOHlOV8p5oDHnMOD7VJuVdF92G2aM9n/8Gh4mc8bqlQ8Bu3W62A4kkaAC4vZWadYcsmlcJHPKqnFD8+Al59WEAixZqiL/BllavON9SztQXcsomu2UybDsQ7RtOa2GgcxGeCo69UUBiPmEEqy9df+y2W4Qj0/ORyZ5aPYVokUDT2+8AxAKZ5kp0zI9Q7xGG0+RGoBZyEdVIa0nNOHkODjwCJcYu6z37y+DZp+KTHXs6peg+teWhZBo6IcFHOp/Xp4wOykpjZwmMR+xcpAXQ=\",\"awswaf_session_storage\":\"null\",\"client\":\"Browser\",\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"CgW8Qk0vMerVWG6C::8f4a502e96d3fae033b8d1b1209189537b28e5d1b62101e35a440aa2d50a3bf4159e944846cd00c5d0d464ebe266cf8d9b2684442718cef560f68c5141d1fec832e60b3883dfd0cffac34a82370e06708f7d83f25d3d419a511a9d3b61e9889bed46f3d6df99eb5ca28b9ba1be7d66e9c3cb3728ebdf951c33c5ebdbb2b2c7fe9715d7b4ba21a86b8b5d445372893bc8b32de47c956394b94b20d6c90b6de63cb9b27b7879e5510fe29832f98c459cd69984bec418484c721013a2f02cca7c48675119a95e19406e707d1f9e8d19b850bf613ee435f7bc5902be441ef80b4e221e942d3edcc91123d98ace8362fb3d81531c378ee91aa768473842b14ea985e590bc06b194\"}}],\"checksum\":\"774E4A49\",\"metrics\":[{\"name\":\"12\",\"value\":0.09999999997671694,\"unit\":\"2\"},{\"name\":\"",
+          "response_shape": "json-object:token,next_interval,awswaf_session_storage",
+          "preview": "{\"token\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAc81qMct4AgAA:qtUeIURB+dV1+BSsqg47LdFEHsWfSeZsi/p/L1w8gvx+KMbuN2RahW5zm/WvMavckvalt5iqNq7EZkM77XC/RuDQ3GYTX31SdUv9R7ADaP9X/wrgeLwZNmQryzwMkJE0ofuJ5AiBVDVdwVLCm7C7PCcuXIH4WAcq+Ng33MVJsyfM2ez+05/y+B86wmSYBROWZc+L9gh8mke85ljJVh4p57Gw9XL7XX47GzVbCHFIdsB3h4Jjs6WEF8sbGmUtLTwFDZsFQIScdqUFSaNxFmwbYHfdb0eQO8AW6HfcbPjoCrzPoNIFkL9T6ZNVBeNCV9pOi43iPN5vktUBCJmK0rflb9en/Lk5Og91Oq6AWQp+NEflAWnr4d7gutgNOQ+/mSYtaI82ZeShgMFvMmkCH02pGEY7qO3ZZ2kzg3HYsNWJhyKTeBli8JDWu4E=\",\"next_interval\":100,\"awswaf_session_storage\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAc81qMcx4AgAA:PXqFdT32e1p/wgVRaHBz5hP5GvV1AX5+S1gH5Mw7TaAYa48tm67hbw8WOLNCixlRVpumHxDowzcwP9ry/aBfqGdowdzGC1JaI6EGcs4YMVFywQDN9gmg9uxKNm9uQJoDvHzXQB44Z1SftmiU5iO0MwJODXSj8DVTwLzFhkM4WEXa6TF6IcyfDZtSEfx2Lzyo9SXIXfQ+rnKh1pYHdExHcCHWnFe9asL+Y8rT4kvPv1/53jzjBzpaaLNdeyGEDKLV9xvRotEp3Ra5/qEsWE2t9DHPxKBXaU5qgEJ5p1Bht9XVMihvdJA679bqsT047J75sAKTNzgvSlTa5AxdPdTw5Bvq7PJ30V+svrNCldyWEJ7aS4U6lyQ5lCaFkYx9ybbFoBV2cVuDbfDK762svipCluIMpGaE0d1jnjrLlYMbY55cJ0D8dHtBKUiMoJUiTHG6fz7YpMtkQNSn7nF28zyk/GozjZlfj9Ri70awURgdS8KBQJeNMIT474U=\"}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/destination/city-browse/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"place_id\":\"85632253\",\"online_events_only\":false,\"buckets_to_exclude\":[\"user_saved_events\",\"based_on_user_saved_events\",\"personalized_events\",\"from_attended_event\",\"discounted_events\",\"city_collections\",\"neighbourhood_events\",\"followed_profiles\",\"nightlife_events\",\"best_of_city_events\",\"popular_events\",\"online_events\",\"this_weekend\",\"trending_topic_events\",\"category_search\"],\"post_retrieval_sort\":\"residual_demand\",\"expand.destination_event\":[\"event_sales_status\",\"image\",\"primary_venue\",\"saves\",\"series\",\"ticket_availability\",\"primary_organizer\"]}",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"buckets\":[{\"events\":[{\"id\":\"2004311034258\",\"eid\":\"2004311034258\",\"eventbrite_event_id\":\"2004311034258\",\"name\":\"12th Middle East Banking AI & Analytics Summit 2027\",\"summary\":\"LEADING SUMMIT & AWARDS FOR LEADERS IN BANKING\",\"full_description\":null,\"start_time\":\"08:30\",\"end_time\":\"16:30\",\"start_date\":\"2027-01-20\",\"end_date\":\"2027-01-20\",\"published\":\"2026-11-03T17:04:22Z\",\"hide_start_date\":false,\"hide_end_date\":false,\"language\":\"en-us\",\"timezone\":\"Asia/Riyadh\",\"url\":\"https://www.eventbrite.com/e/12th-middle-east-banking-ai-analytics-summit-2027-tickets-2004311034258\",\"parent_url\":null,\"tickets_url\":\"https://www.eventbrite.com/checkout-external?eid=2004311034258\",\"tickets_by\":\"Eventbrite\",\"is_cancelled\":null,\"is_online_event\":false,\"is_protected_event\":false,\"primary_venue_id\":\"300097584\",\"primary_organizer_id\":\"75385015923\",\"series_id\":null,\"tags\":[{\"display_name\":\"Finance\",\"prefix\":\"EventbriteSubCategory\",\"tag\":\"EventbriteSubCategory/1002\"},{\"display_name\":\"Business & Professional\",\"prefix\":\"EventbriteCategory\",\"tag\":\"EventbriteCategory/101\",\"localized\":{\"display_name\":\"Business & Professional\"}},{\"display_name\":\"Conference\",\"prefix\":\"EventbriteFormat\",\"tag\":\"EventbriteFormat/1\"},{\"_type\":\"tag\",\"display_name\":\"analyticsinsights\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/analyticsinsights\"},{\"_type\":\"tag\",\"display_name\":\"aianalyticsme\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/aianalyticsme\"},{\"_type\":\"tag\",\"display_name\":\"middleeastbankingai\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/middleeastbankingai\"},{\"_type\":\"tag\",\"display_name\":\"bankingai2027\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/bankingai2027\"},{\"_type\":\"tag\",\"display_name\":\"mebankingsummit\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/mebankingsummit\"}],\"image_id\":\"1197185508\",\"checkout_flow\":\"widge"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/api/v3/destination/city-browse/",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"place_id\":\"85632253\",\"online_events_only\":false,\"buckets_to_exclude\":[\"user_saved_events\",\"based_on_user_saved_events\",\"personalized_events\",\"from_attended_event\",\"discounted_events\",\"city_collections\",\"neighbourhood_events\",\"followed_profiles\",\"nightlife_events\",\"best_of_city_events\",\"popular_events\",\"online_events\",\"this_weekend\",\"trending_topic_events\",\"category_search\"],\"post_retrieval_sort\":\"residual_demand\",\"expand.destination_event\":[\"event_sales_status\",\"image\",\"primary_venue\",\"saves\",\"series\",\"ticket_availability\",\"primary_organizer\"]}",
+          "response_shape": "json-like-invalid",
+          "preview": "{\"buckets\":[{\"events\":[{\"id\":\"2004311034258\",\"eid\":\"2004311034258\",\"eventbrite_event_id\":\"2004311034258\",\"name\":\"12th Middle East Banking AI & Analytics Summit 2027\",\"summary\":\"LEADING SUMMIT & AWARDS FOR LEADERS IN BANKING\",\"full_description\":null,\"start_time\":\"08:30\",\"end_time\":\"16:30\",\"start_date\":\"2027-01-20\",\"end_date\":\"2027-01-20\",\"published\":\"2026-11-03T17:04:22Z\",\"hide_start_date\":false,\"hide_end_date\":false,\"language\":\"en-us\",\"timezone\":\"Asia/Riyadh\",\"url\":\"https://www.eventbrite.com/e/12th-middle-east-banking-ai-analytics-summit-2027-tickets-2004311034258\",\"parent_url\":null,\"tickets_url\":\"https://www.eventbrite.com/checkout-external?eid=2004311034258\",\"tickets_by\":\"Eventbrite\",\"is_cancelled\":null,\"is_online_event\":false,\"is_protected_event\":false,\"primary_venue_id\":\"300097584\",\"primary_organizer_id\":\"75385015923\",\"series_id\":null,\"tags\":[{\"display_name\":\"Finance\",\"prefix\":\"EventbriteSubCategory\",\"tag\":\"EventbriteSubCategory/1002\"},{\"display_name\":\"Business & Professional\",\"prefix\":\"EventbriteCategory\",\"tag\":\"EventbriteCategory/101\",\"localized\":{\"display_name\":\"Business & Professional\"}},{\"display_name\":\"Conference\",\"prefix\":\"EventbriteFormat\",\"tag\":\"EventbriteFormat/1\"},{\"_type\":\"tag\",\"display_name\":\"analyticsinsights\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/analyticsinsights\"},{\"_type\":\"tag\",\"display_name\":\"aianalyticsme\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/aianalyticsme\"},{\"_type\":\"tag\",\"display_name\":\"middleeastbankingai\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/middleeastbankingai\"},{\"_type\":\"tag\",\"display_name\":\"bankingai2027\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/bankingai2027\"},{\"_type\":\"tag\",\"display_name\":\"mebankingsummit\",\"prefix\":\"OrganizerTag\",\"tag\":\"OrganizerTag/mebankingsummit\"}],\"image_id\":\"1197185508\",\"checkout_flow\":\"widge"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/switchyard/6ee10b4f-f000-4d2e-be3d-9ff3475354e2",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"events\":[{\"event_id\":\"663d5d06-6c63-47d2-ba83-a3b0f64cd8e6\",\"event_name\":\"ping_web\",\"payload\":{\"ping_type\":\"tab_created\"},\"identifiers\":{\"local_storage_id\":\"87944744-10ed-4229-a15e-fa7720dfea35\",\"session_storage_id\":\"3dde7617-7b12-419b-a574-f69c54516c45\",\"cookie_storage_id\":\"ca47fdad-4f3b-4425-bd4e-1e0617d775bb\",\"public_eb_user_id\":null,\"public_eb_organization_id\":null,\"eb_organization_created_at\":null,\"stable_id\":\"c8741838-ffca-4b1b-8e01-dde2376d20ca\",\"heap_user_id\":\"6729405134328281\"},\"context\":{\"device_browser\":\"Chrome\",\"device_os\":\"Mac OS\",\"device_os_version\":\"10.15.7\",\"device_type\":\"desktop\",\"language\":\"en-US\",\"locale\":\"en-US\",\"session_id\":\"a118fd75-cc07-46ec-a815-d8cbfb03817a\",\"sdk_version\":\"web@0.8.0\",\"timezone_daylight_saving\":false,\"timezone_name\":\"UTC\",\"timezone_seconds\":0,\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36\",\"app_name\":\"eb-ui\",\"environment\":\"production\",\"is_bot\":false,\"has_webdriver\":true,\"eb_bsp_sdk_version\":\"0.20.0\",\"landing_url\":\"https://www.eventbrite.com/d/saudi-arabia/events/\",\"landing_path\":\"/d/saudi-arabia/events/\",\"landing_page_info\":{},\"persistent\":{},\"edge_is_bot\"",
+          "response_shape": "json-object:delta,last_event_timestamp",
+          "preview": "{\"delta\":0,\"last_event_timestamp\":\"2026-12-26T16:05:20.911000Z\"}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://0af0bdf40465.edge.sdk.awswaf.com/0af0bdf40465/e3e3fa888aeb/telemetry",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"existing_token\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAc81qMct4AgAA:qtUeIURB+dV1+BSsqg47LdFEHsWfSeZsi/p/L1w8gvx+KMbuN2RahW5zm/WvMavckvalt5iqNq7EZkM77XC/RuDQ3GYTX31SdUv9R7ADaP9X/wrgeLwZNmQryzwMkJE0ofuJ5AiBVDVdwVLCm7C7PCcuXIH4WAcq+Ng33MVJsyfM2ez+05/y+B86wmSYBROWZc+L9gh8mke85ljJVh4p57Gw9XL7XX47GzVbCHFIdsB3h4Jjs6WEF8sbGmUtLTwFDZsFQIScdqUFSaNxFmwbYHfdb0eQO8AW6HfcbPjoCrzPoNIFkL9T6ZNVBeNCV9pOi43iPN5vktUBCJmK0rflb9en/Lk5Og91Oq6AWQp+NEflAWnr4d7gutgNOQ+/mSYtaI82ZeShgMFvMmkCH02pGEY7qO3ZZ2kzg3HYsNWJhyKTeBli8JDWu4E=\",\"awswaf_session_storage\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAc81qMcx4AgAA:PXqFdT32e1p/wgVRaHBz5hP5GvV1AX5+S1gH5Mw7TaAYa48tm67hbw8WOLNCixlRVpumHxDowzcwP9ry/aBfqGdowdzGC1JaI6EGcs4YMVFywQDN9gmg9uxKNm9uQJoDvHzXQB44Z1SftmiU5iO0MwJODXSj8DVTwLzFhkM4WEXa6TF6IcyfDZtSEfx2Lzyo9SXIXfQ+rnKh1pYHdExHcCHWnFe9asL+Y8rT4kvPv1/53jzjBzpaaLNdeyGEDKLV9xvRotEp3Ra5/qEsWE2t9DHPxKBXaU5qgEJ5p1Bht9XVMihvdJA679bqsT047J75sAKTNzgvSlTa5AxdPdTw5Bvq7PJ30V+svrNCldyWEJ7aS4U6lyQ5lCaFkYx9ybbFoBV2cVuDbfDK762svipCluIMpGaE0d1jnjrLlYMbY55cJ0D8dHtBKUiMoJUiTHG6fz7YpMtkQNSn7nF28zyk/GozjZlfj9Ri70awURgdS8KBQJeNMIT474U=\",\"client\":\"Browser\",\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"6cqAoDXyl83ka2EO::2a733f7a2eb25d9f",
+          "response_shape": "json-object:token,next_interval,awswaf_session_storage",
+          "preview": "{\"token\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAqEZp229oAgAA:hWwnfF+595l8DAaZLvZlht8V3dTRhzcU5eX6G6L+GC0fmYKcALmUrG59QXK/9lH5J8DA+hoXtVvBoB5xDEXIjYxPNKlDaoWyXLdFG8bAgRTjt6AR0gJtTXFugsOnTIJZE+KrDToER5cAbMELzYTrWdcMAT1UFZZqO7+Vzsqzm2W2MPmCZy+OA4IsLSYlRKlCQowKNX0IkGcqIZ+lVdFSTbGYkXkpnCLVTUWQyvi5cL5V0IznEdY+2K2NEhbQcYKGwvYyd4kdKrrbsONDLWC9ErZSIYS/mWyOezig3IU0tPpGIGNy4tKNin+hYAdRmq2vIh+whGYHZSmxv2XTlQ9LZCi1T7rM8Tzf2lV4rDxsndSLypGyPF4ZteSFAkzWNm3I1rxKOJB4D/QPTzUk0xBmaKyCIlorY3VkT2D3UyOQg9bKheXziX0gkG4=\",\"next_interval\":200,\"awswaf_session_storage\":\"f7a63c70-12c0-409e-bad3-1ea2d28312ec:FAoAqEZp23BoAgAA:kfEiSPQ79df5u6ywgcDWKW31nFfRl1Q+cB43bz2n7Ql0Rn9ZLeAC+RsXSnYgigAIYa9F6fkviL4N0da9rEYi0OwvowEa5Jj9ZzmR5nnyDUMXG5QfoH8/6wwRReCHO1GEbhoECtXPK+7PWKqRw/jGYHJExtNR0aIdQJRbwAqr6jGO+jbZyKnSKxfUsseCl3mrVyP0YeW7dbHm+RVpO8lg5oTmPzFYC/GiR25J4G1Q1BRoveAXGPANyVnl50zvxdFLV7HusZ5E9fB4XEkbj/ngUnvXli60ue9eYpmrVn88rLf/73yJ5Sd9KTGwMA9XPq9gBa4n6HvE5uy5V9Stvcf7yVQY1w8wenDCg1yVMMsHUUXozT7G26RuaAXwWviBTAl53aWDDu/SBgPHlOWfSJW45be83GqZ8/OrY+72hmnzlkRTO6RvlFgnFrNlpGn7ahA2QRRb4mj4lr5U+1jY1z43CR4DU9UmtUanoGcFg6VeARlGlCf4r2ktwd5DfD/5CfHpUjyo82RSkmpamxgQ0Dn0v6Lanwd7nXovmw2fTDD3yCxdSHzJCheajXcKr3wG3suUZ30yk/JLmHShvp8=\"}"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "https://www.eventbrite.com/switchyard/6ee10b4f-f000-4d2e-be3d-9ff3475354e2",
+          "content_type": "application/json",
+          "resource_type": "fetch",
+          "request_post_data": "{\"events\":[{\"event_id\":\"73a98a9f-8a8a-4e3f-aeae-856b79ad6e7f\",\"event_name\":\"discovery_list_rendered\",\"payload\":{\"search_id\":\"a5077330-23a4-4ba3-ba8d-1ab5f02ba3b3\",\"surface\":\"city_browse\",\"slate_source\":\"client\"},\"identifiers\":{\"local_storage_id\":\"87944744-10ed-4229-a15e-fa7720dfea35\",\"session_storage_id\":\"3dde7617-7b12-419b-a574-f69c54516c45\",\"cookie_storage_id\":\"ca47fdad-4f3b-4425-bd4e-1e0617d775bb\",\"public_eb_user_id\":null,\"public_eb_organization_id\":null,\"eb_organization_created_at\":null,\"stable_id\":\"c8741838-ffca-4b1b-8e01-dde2376d20ca\",\"heap_user_id\":\"6729405134328281\"},\"context\":{\"device_browser\":\"Chrome\",\"device_os\":\"Mac OS\",\"device_os_version\":\"10.15.7\",\"device_type\":\"desktop\",\"language\":\"en-US\",\"locale\":\"en-US\",\"session_id\":\"a118fd75-cc07-46ec-a815-d8cbfb03817a\",\"sdk_version\":\"web@0.8.0\",\"timezone_daylight_saving\":false,\"timezone_name\":\"UTC\",\"timezone_seconds\":0,\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36\",\"app_name\":\"eb-ui\",\"environment\":\"production\",\"is_bot\":false,\"has_webdriver\":true,\"eb_bsp_sdk_version\":\"0.20.0\",\"landing_url\":\"https://www.eventbrite.com/d/saudi-arabia/events/\",\"land",
+          "response_shape": "json-object:delta,last_event_timestamp",
+          "preview": "{\"delta\":0,\"last_event_timestamp\":\"2026-12-26T16:05:21.890000Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "future-skills-catalog",
+      "probed_at": "2026-12-26T16:05:40.841Z",
+      "name": "Future Skills MCIT Catalogue",
+      "priority": 17,
+      "url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
+      "final_url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
+      "status": "ok",
+      "http_status": 200,
+      "navigation_error": "",
+      "duration_ms": 13088,
+      "classification": "rendered-html-candidates",
+      "next_action": "اكتب extractor مرن من DOM بعد الرندر أو حسن selector الحالي.",
+      "title": "التدريب | بوابة مهارات المستقبل",
+      "text_bytes": 10774,
+      "html_bytes": 86492,
+      "html_snapshot": "data/raw/browser-probes/future-skills-catalog-2026-12-26T16-04-22-618Z.html",
+      "screenshot": "data/raw/browser-probes/future-skills-catalog-2026-12-26T16-04-22-618Z.png",
       "signals": {
         "has_next_data": false,
         "has_nuxt": false,
         "has_json_ld": false,
         "has_event_schema": false,
         "date_snippets": [],
-        "event_like_links": []
+        "event_like_links": [
+          {
+            "text": "تجاوز إلى المحتوى الرئيسي",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#main-content"
+          },
+          {
+            "text": "English",
+            "href": "https://futureskills.mcit.gov.sa/en/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All"
+          },
+          {
+            "text": "",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "عن الوزارة",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "مجتمع رقمي",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "مهارات المستقبل",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "الأعمال والاستثمار",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "المركز الإعلامي",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "الفعاليات",
+            "href": "https://www.mcit.gov.sa/ar/events"
+          },
+          {
+            "text": "",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "",
+            "href": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All#"
+          },
+          {
+            "text": "البرنامج المتخصص في العمل الحر",
+            "href": "http://futureskills.mcit.gov.sa/ar/node/20481"
+          },
+          {
+            "text": "معسكرات مهارات المستقبل",
+            "href": "http://futureskills.mcit.gov.sa/ar/node/17349"
+          },
+          {
+            "text": "مستوى متوسط\nIntroduction to APIs and Web Services\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 27-09-2026 إلى 01-10-2026 لمدة 20 س",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13067"
+          },
+          {
+            "text": "مستوى متوسط\n⁠Data Preparation & Cleaning Essentials\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 13-09-2026 إلى 15-09-2026 لمدة 12",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13064"
+          },
+          {
+            "text": "مستوى متوسط\n⁠Cloud Security and Compliance Fundamentals\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 13-09-2026 إلى 15-09-2026 لمد",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13065"
+          },
+          {
+            "text": "مستوى متوسط\n⁠Data Science Foundations\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 13-09-2026 إلى 16-09-2026 لمدة 16 ساعات",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13066"
+          },
+          {
+            "text": "مستوى متوسط\n⁠CCNP\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 06-09-2026 إلى 10-09-2026 لمدة 20 ساعات",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13061"
+          },
+          {
+            "text": "مستوى متوسط\n⁠Data Analysis with Python\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 06-09-2026 إلى 09-09-2026 لمدة 16 ساعات",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13062"
+          },
+          {
+            "text": "مستوى متوسط\n⁠Red Hat Certified System Administrator (RHCSA)\n دورة معرفية\n تفاعلية مباشرة\n تبدأ 06-09-2026 إلى 10-09-2026",
+            "href": "https://futureskills.mcit.gov.sa/ar/group/13063"
+          }
+        ]
       },
       "script_signals": {
         "next_data_scripts": 0,
@@ -558,38 +1135,18 @@
         "json_ld_scripts": 0,
         "large_inline_scripts": 0
       },
-      "network_total": 3,
+      "network_total": 1,
       "network_endpoints": [],
       "network_sample": [
         {
-          "method": "POST",
+          "method": "GET",
           "status": 200,
-          "url": "https://0af0bdf40465.bb81f591.us-east-1.token.awswaf.com/0af0bdf40465/e3e3fa888aeb/63e329aa85c9/mp_verify?region=us-east-1",
+          "url": "https://futureskills.mcit.gov.sa/ar/api2/cities?field_aldwlt_target_id=672",
           "content_type": "application/json",
-          "resource_type": "fetch",
-          "request_post_data": "------WebKitFormBoundaryOdcAFMMom8o2z15i Content-Disposition: form-data; name=\"solution_metadata\" {\"challenge\":{\"input\":\"22c73fa8-250e-45e3-9ccc-29670ace6f16:EQoAlFppr9A9IwAA:NWzjUmQf0yxes0LuXPn90Dny6SaG5EpNvs1vTIYOkRGet9/eKQBfzh7jum3rD0dBE4Q8jlqe/x0mPShA7h+AivUaaGodLOikv2R+YMAKSlvk8bLcqi3vtr8DniwEz+bU/gQAAR5DzklCGDw4AKXXbY69brfw9i33dK0csDupUyt5t438H72jlkkixvD4VklhUPVwjJvS9WtD1qkS/K8Y9Lzt32A8OPKB5K6+tkBXr5AWdj1D+AeLq9BXE2e4hlbdLDknznVl9AK4j5t5zmH/Xj6uS1LFAka3OEEetv60KmaHkcaIZyHuHggCbYoNxDHy/YIb3txmUhgMu15KIF1e/zhnbsB7JOXPjc85PE/9WkP56ErrCT1wt48exWuOdh+YhOZSCZLvkEZOJ8sBvtPWau96uYqTHKHsjMDgKBXc0mtvS2dNXfA8V8uOHscacEmCDhCyplW/PmeeS5LZMZ+V8x9l8p37ZlMNJ7M53XGY6Bagv8BrRtmtKGsgdga8lWAzoyhr7KhmJf780QNapwgKN6KjYndvkRo99y/Q7lCWeLQ0TzyccD58fA==\",\"hmac\":\"\",\"region\":\"us-east-1\"},\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"OC/CSiW3L+jtkvsS::c01d6327bdd8801931af7e08d16584c88c93d5aa9502682bbbc5dc20888ad6e365e5222fa3601124c406a56fcfccfea6f16338a0d8fcb97850e3d46222bade54f89428f8683c5564bef50aac23f286f56c8209b34be17b371a0bfe8df574bd2f0d434a51cd82ab06168121a6724bb9b7280caf2d1e9c4507e9961436f7ff9efb19910d46296885b9b6beee3cebdd35f62b63d27984540f97911c6bc69ad1f3b4f068882420e3b7d6c961277afcdf7369f343675",
-          "response_shape": "json-object:token,inputs",
-          "preview": "{\"token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAny5qJ4AxTAAA:ylu0QmDcfUPIGjxvLk/v1qYJuyA2VzgNpt56CTKTKrSd0NyqtxNZ8g+NBWAPs/V/GHLoyHNZHI1gBpWC/VgmGuh59/pqzEDGxHx1eS1Pf5ZecZszdZJnqk8URqaDkKa80FtS+ttrVY0NkOpaEjDunKL2SI6SlDec+kH8mskF4nwSlJd64N/EWUy/BIjiTo11uGimlO2jyRghUW6obcrFlYfvx+g6MdmeBSXNyqVcukRJZaoNijJFIAc2HHNvLMzzUu6/19YQ0ETLZNF0sVSZBmip2VjXBlNcifDPLjX74l75rwEq3zPHNglJ3l3A8KuSZQg48YSmYSj7yNw5pU/Y6leDLUFRqCGUrylu7vZsBlv+99A=\",\"inputs\":null}"
-        },
-        {
-          "method": "POST",
-          "status": 200,
-          "url": "https://0af0bdf40465.bb81f591.us-east-1.token.awswaf.com/0af0bdf40465/e3e3fa888aeb/63e329aa85c9/telemetry",
-          "content_type": "application/json",
-          "resource_type": "fetch",
-          "request_post_data": "{\"existing_token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAny5qJ4AxTAAA:ylu0QmDcfUPIGjxvLk/v1qYJuyA2VzgNpt56CTKTKrSd0NyqtxNZ8g+NBWAPs/V/GHLoyHNZHI1gBpWC/VgmGuh59/pqzEDGxHx1eS1Pf5ZecZszdZJnqk8URqaDkKa80FtS+ttrVY0NkOpaEjDunKL2SI6SlDec+kH8mskF4nwSlJd64N/EWUy/BIjiTo11uGimlO2jyRghUW6obcrFlYfvx+g6MdmeBSXNyqVcukRJZaoNijJFIAc2HHNvLMzzUu6/19YQ0ETLZNF0sVSZBmip2VjXBlNcifDPLjX74l75rwEq3zPHNglJ3l3A8KuSZQg48YSmYSj7yNw5pU/Y6leDLUFRqCGUrylu7vZsBlv+99A=\",\"awswaf_session_storage\":\"null\",\"client\":\"Browser\",\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"Y8BswMUgdDnm/wqP::c736f6167ad8143407240344c135b63f4908d759a14a5ece4a4d5f77acbfcffd60495635b9bc26cb50e5ec21bbd4b923c8424e6f28e3e7b3dd6ddc82421988811e60b52b92c8d9873d777e8f4529b5d7dd8660c67af19bc9d4b6fb875bbc6106dc534ce44b758ce36d5ffa6094e66c03e2881e665d74244372c898cab7ac044afa0a21c84cf8c61557f3f79cae86544ef81d7ed6e4d37c8685972a99d6c212bc3953be9db02e127470401b1b88decbc95fb38d653ec9a7d6417674cdb146c96db06289df06d1a585ca8e336d569cbcd71b8aa52db8bd0dcfd9f880f237ca4c8437c36ed66751242beb185718bceaf75b0cadfee0eef27469927a0ebeaba1094a3362b72c8b\"}}],\"checksum\":\"48ED798B\",\"metrics\":[{\"name\":\"12\",\"value\":0.10000000009313226,\"unit\":\"2\"},{\"name\":\"200\",\"value\":0,\"unit",
-          "response_shape": "json-object:token,next_interval,awswaf_session_storage",
-          "preview": "{\"token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTGuSwAA:PQTu0PNCj8TUvavmDtq7AmaN2NMC0S3AlZ+4FIqwG2ziQ1Z+3m+acGsuU2vx/U4x6eGMqeRIYrKdnLVmjkZj/R0yoorm0M9N1dxe/jEeGzH/+t616KCvALwv1l6XoR3uJoH6Jxk9hVugnHAmMa3IyH1A8sYf9pTk3j/IY6Azg28C2ufu+1TXqTJoFT3wtuCeiK8KqXgrdqLvIubU09ba9YLoHsBST36KSC+sACxp09M/lRfhP3hfsK710kAylwmJVDy9k14Dfm4DTzAc/C9Ry7XViGsxXtN9PA3UZfXYkJ3oyhGXzOAnurw0f/or17iXX1uczFQ4nWbIj7JnG93gPYQtNHdA4DHTrw395WoBsrs6vVmaSG70zo0wKTm8+ZdMnhmRLpCeDmv8CupLxYms+ROFNH5KGHK6dBo=\",\"next_interval\":100,\"awswaf_session_storage\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTKuSwAA:EEBgsWVziIW2YXTzG0IJzmbzAgA9OR3aczEHI9fVLvCzJQbvL57XXdEypS51BouCdiLoF9oVEcwXH0R9E7ugNIaDYYLIJW2//mObFMuqwF/IYQuRK6RONFlHFIYhc8oz0TKKlVJYdn++rGzgRGoaCtV6L85Tdc1aYzpXUrMR7T5Pnpu95+ShN8vkjRc/WNT5PFeBsb8c8lyZOICpw/wTuDSYgKV5q+gnasvTWC2W4X7gXsI3ePuMB1bYZedYMCIyYi7aU5LHyytEaIaOflk/4Q+cth+3Xes4s/LudUeePI31G0BRCFPn1caJqW8U+tKrL4FMuPPXx0NHSLpna8KNFrgnrPDm8BNtSGQHTGERXvLAfPUGjjjSzuaTlyL/+0YYC8ENV2/KIqFvhNv9ZBYtAQCf7/VD1uqgj8Uv9lJPq5T8+bEFT/9Crn5mNjpuMAXAw4/KVBw+2WMjH5bfBXxqXMQmfleLN/okeX/BWYCfYl4MoTQhzh4WAy8=\"}"
-        },
-        {
-          "method": "POST",
-          "status": 200,
-          "url": "https://0af0bdf40465.bb81f591.us-east-1.token.awswaf.com/0af0bdf40465/e3e3fa888aeb/63e329aa85c9/telemetry",
-          "content_type": "application/json",
-          "resource_type": "fetch",
-          "request_post_data": "{\"existing_token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTGuSwAA:PQTu0PNCj8TUvavmDtq7AmaN2NMC0S3AlZ+4FIqwG2ziQ1Z+3m+acGsuU2vx/U4x6eGMqeRIYrKdnLVmjkZj/R0yoorm0M9N1dxe/jEeGzH/+t616KCvALwv1l6XoR3uJoH6Jxk9hVugnHAmMa3IyH1A8sYf9pTk3j/IY6Azg28C2ufu+1TXqTJoFT3wtuCeiK8KqXgrdqLvIubU09ba9YLoHsBST36KSC+sACxp09M/lRfhP3hfsK710kAylwmJVDy9k14Dfm4DTzAc/C9Ry7XViGsxXtN9PA3UZfXYkJ3oyhGXzOAnurw0f/or17iXX1uczFQ4nWbIj7JnG93gPYQtNHdA4DHTrw395WoBsrs6vVmaSG70zo0wKTm8+ZdMnhmRLpCeDmv8CupLxYms+ROFNH5KGHK6dBo=\",\"awswaf_session_storage\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAgj9prTKuSwAA:EEBgsWVziIW2YXTzG0IJzmbzAgA9OR3aczEHI9fVLvCzJQbvL57XXdEypS51BouCdiLoF9oVEcwXH0R9E7ugNIaDYYLIJW2//mObFMuqwF/IYQuRK6RONFlHFIYhc8oz0TKKlVJYdn++rGzgRGoaCtV6L85Tdc1aYzpXUrMR7T5Pnpu95+ShN8vkjRc/WNT5PFeBsb8c8lyZOICpw/wTuDSYgKV5q+gnasvTWC2W4X7gXsI3ePuMB1bYZedYMCIyYi7aU5LHyytEaIaOflk/4Q+cth+3Xes4s/LudUeePI31G0BRCFPn1caJqW8U+tKrL4FMuPPXx0NHSLpna8KNFrgnrPDm8BNtSGQHTGERXvLAfPUGjjjSzuaTlyL/+0YYC8ENV2/KIqFvhNv9ZBYtAQCf7/VD1uqgj8Uv9lJPq5T8+bEFT/9Crn5mNjpuMAXAw4/KVBw+2WMjH5bfBXxqXMQmfleLN/okeX/BWYCfYl4MoTQhzh4WAy8=\",\"client\":\"Browser\",\"signals\":[{\"name\":\"Zoey\",\"value\":{\"Present\":\"MwFRpnHlR3nXaN+4::e350fe5131ebdadaea8e02eeb212030d4ff7",
-          "response_shape": "json-object:token,next_interval,awswaf_session_storage",
-          "preview": "{\"token\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAlFpprVZBTAAA:7CkApXcCCKZOxyOT1FeXtdTUqokUQ5uv0aT9YfdFSLCCY6CES9IXFPxG8QlwhChwxqGfkD2mYS8yxe0dLbO+r0tb8+sYN64nnh1zBkSHa4/BPfHlg+DnUA6S6AfgkdQxjZ8uD4/DjQSK7nEQ3qLyBxRxFOnUqX9Kk/6cRis3MolX5PYEm9O6Lcrt5bjCd1tQZCVqXXQ2Ark45bSLnqpVwOSn9+G55ZmJKnBz540XQ88nKuADhsVaHLw5+lBZ1KpWd1jDyXcP0sV5g01OOJ/bGTFcHOXrcC3BHsqZ4m3+fq7FlKr+lf20x/IG0FotNpXO1rWSo3pvnBSFToft1b6BF1Y1J4fWKbgjYki+93QMTh5e7/Bc/DidzbhGu0IbAHpqi4lQfl/vcWMIoVAmXSe7ZDeAgmc8KnNMjVI=\",\"next_interval\":200,\"awswaf_session_storage\":\"0cb483ac-4146-4f00-b5e6-fec0d65405e0:EQoAlFpprVdBTAAA:2u6hxrXLYl1jkgc2FFANRLIEqMTULFjNC3+yjeNX7iL0oVmaeuCTDDDoXoaIOjMcB8yOymutRG7Ed+/jk/k0MBR6I5BgrMxrsRumPAzjBGyauqJE+fbTpWd1JKHB1jmZDGDVA6MgYiWq/otDcdX3GNYBzDVwM5VUaEASM/U/7T1GRy8D1qXTA09KEMHhIJpKUe/DrwRnbum7NbXEPLh5gLYOGzY4XLgBl1GEuGKlFeK8EFvlCn6kQdArxTVD+od4Xh9NjqtUJdNI5ZzviBdzIUvw4MedpaNwybrixtcobezrE1OWIZYs0uckQXhbX3cTl7Ewu0Mg6Qug5lzxkkU+P3ROXQ1WLdlKn8OtWyCuoNpf5OiQ92S67Qh6NbOyfBK+5RDEGT+ayABl4VCeOaboSb5zIdtAPlusFRsfaWkms0/Ae3+Esnp/R22i2Wl+UGTpM1bCJIRDgXVDdd2mzPtxwIP5DLF2FqaoNJMeSnoGH+KPAQQhuLq6Z/pr3URu1/WXfL40tvjXcJDk5VdWuq9tcwN+kLx4QqHL38pRnRGEnfl/zaT2rLie5HGgC5qTvTwAmFXnPL00PNtAahg=\"}"
+          "resource_type": "xhr",
+          "request_post_data": "",
+          "response_shape": "json-like-invalid",
+          "preview": "[{\"tid_1\":\"68\",\"name\":\"\\u0627\\u0644\\u0631\\u064a\\u0627\\u0636\"},{\"tid_1\":\"69\",\"name\":\"\\u0627\\u0644\\u062f\\u0645\\u0627\\u0645\"},{\"tid_1\":\"70\",\"name\":\"\\u062c\\u062f\\u0629\"},{\"tid_1\":\"71\",\"name\":\"\\u0623\\u0628\\u0647\\u0627\"},{\"tid_1\":\"171\",\"name\":\"\\u0627\\u0644\\u062c\\u0628\\u064a\\u0644\"},{\"tid_1\":\"172\",\"name\":\"\\u0627\\u0644\\u0628\\u0627\\u062d\\u0629\"},{\"tid_1\":\"176\",\"name\":\"\\u0627\\u0644\\u0637\\u0627\\u0626\\u0641\"},{\"tid_1\":\"177\",\"name\":\"\\u0627\\u0644\\u0638\\u0647\\u0631\\u0627\\u0646\"},{\"tid_1\":\"182\",\"name\":\"\\u0627\\u0644\\u0645\\u0628\\u0631\\u0632\"},{\"tid_1\":\"183\",\"name\":\"\\u0627\\u0644\\u0645\\u062f\\u064a\\u0646\\u0629 \\u0627\\u0644\\u0645\\u0646\\u0648\\u0631\\u0629\"},{\"tid_1\":\"187\",\"name\":\"\\u062a\\u0628\\u0648\\u0643\"},{\"tid_1\":\"191\",\"name\":\"\\u0631\\u0641\\u062d\\u0627\\u0621\"},{\"tid_1\":\"192\",\"name\":\"\\u0633\\u0643\\u0627\\u0643\\u0627\"},{\"tid_1\":\"194\",\"name\":\"\\u0642\\u0644\\u0639\\u0629 \\u0628\\u064a\\u0634\\u0629\"},{\"tid_1\":\"196\",\"name\":\"\\u0646\\u062c\\u0631\\u0627\\u0646\"},{\"tid_1\":\"197\",\"name\":\"\\u062d\\u0627\\u0626\\u0644\"},{\"tid_1\":\"198\",\"name\":\"\\u064a\\u0646\\u0628\\u0639\"},{\"tid_1\":\"5042\",\"name\":\"\\u0627\\u0644\\u0623\\u062d\\u0633\\u0627\\u0621\"},{\"tid_1\":\"7319\",\"name\":\"\\u0639\\u0633\\u064a\\u0631\"},{\"tid_1\":\"10545\",\"name\":\"\\u0645\\u0643\\u0629 \\u0627\\u0644\\u0645\\u0643\\u0631\\u0645\\u0629\"},{\"tid_1\":\"10635\",\"name\":\"\\u0627\\u0644\\u062d\\u0644\\u0629\"},{\"tid_1\":\"10638\",\"name\":\"\\u0627\\u0644\\u062e\\u0631\\u062c\"},{\"tid_1\":\"10641\",\"name\":\"\\u0627\\u0644\\u0633\\u0644\\u064a\\u0644\"},{\"tid_1\":\"10647\",\"name\":\"\\u0627\\u0644\\u0642\\u0631\\u064a\\u0627\\u062a\"},{\"tid_1\":\"10650\",\"name\":\"\\u0627\\u0644\\u0642\\u0637\\u064a\\u0641\"},{\"tid_1\":\"10653\",\"name\":\"\\u0627\\u0644\\u0642\\u0646\\u0641\\u0630\\u0629\"},{\"tid_1\":\"10656\",\"name\":\"\\u0627\\u0644\\u0642\\u0648\\u064a\\u0639\\u064a\\u0629\"},{\"tid_1\":\"10659\",\"name\":\"\\u0627\\u0644\\u0647\\u0641\\u0648\\u0641\"},{\"tid_1\":\"10662\",\"name\":\"\\u062"
         }
       ]
     }

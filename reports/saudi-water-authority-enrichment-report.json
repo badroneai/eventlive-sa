@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T09:34:58.231Z",
+  "generated_at": "2026-12-26T16:16:54.509Z",
   "workflow_attempt": {
-    "run_id": "51760224081",
+    "run_id": "51971032249",
     "attempt": "1",
     "job": "sync-build-deploy",
-    "event": "schedule"
+    "event": "workflow_dispatch"
   },
   "catalog": "data/events_catalog.json",
   "source": "Saudi Water Authority Events",

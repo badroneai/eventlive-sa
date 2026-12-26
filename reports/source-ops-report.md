@@ -1,6 +1,6 @@
 # EventLive Source Ops Report
 
-- generated_at: 2026-12-25T09:41:46.543Z
+- generated_at: 2026-12-26T16:23:39.154Z
 - registry: data/source_registry.json
 - candidates: data/source_candidates.json
 - catalog: data/events_catalog.json
@@ -12,36 +12,37 @@
 
 - Sources in registry: 88
 - Runnable collector lanes: 48
-- Sources due now: 30
-- Sources attempted in latest collection: 30
-- Sources deferred by cadence: 18
+- Sources due now: 28
+- Sources attempted in latest collection: 28
+- Sources deferred by cadence: 20
 - Due-source coverage: 100%
 - Scheduled runnable coverage: 100%
-- Whole-registry attempted this run: 34%
-- Healthy sources: 9
-- Zero-yield sources: 9
+- Whole-registry attempted this run: 32%
+- Healthy sources: 10
+- Zero-yield sources: 8
 - High-priority unattempted sources: 3
 - Candidates: 247
 - Actionable candidates: 21
 - Ready for review: 21
 - Ready for catalog promotion: 0
-- Linked to catalog from candidates: 210
+- Linked to catalog from candidates: 201
 - Stale unpublished candidates: 0
 - Duplicate risk: 3
 - Recommendation: ابدأ بمراجعة التكرارات المحتملة قبل اعتماد أي مرشح جديد.
 
 ## Candidate Funnel
 
-- review_status.approved-for-catalog: 210
+- review_status.approved-for-catalog: 201
 - review_status.ready-for-review: 21
-- review_status.new: 12
-- review_status.evidence-captured: 4
-- publication_gate.catalog-review: 210
-- publication_gate.secondary-verified: 2
+- review_status.new: 18
+- review_status.evidence-captured: 7
+- publication_gate.catalog-review: 201
 - publication_gate.duplicate-review: 6
-- publication_gate.source-evidence: 29
-- discovery_quality.strong-lead: 5
-- discovery_quality.watch-lead: 9
+- publication_gate.source-evidence: 38
+- publication_gate.secondary-verified: 2
+- discovery_quality.weak-lead: 1
+- discovery_quality.strong-lead: 11
+- discovery_quality.watch-lead: 8
 
 ## Focus Queue
 
@@ -50,13 +51,13 @@
 | Riyadh Racing Season | Visit Saudi Calendar | ready-for-review/duplicate-review | راجع التكرار مع الكتالوج قبل أي اعتماد. |
 | Palms Village in Al Ahsa | Visit Saudi Calendar | ready-for-review/duplicate-review | راجع التكرار مع الكتالوج قبل أي اعتماد. |
 | Saudi Cup 2027 | Visit Saudi Calendar | ready-for-review/duplicate-review | راجع التكرار مع الكتالوج قبل أي اعتماد. |
-| الترشح للدبلوم المتوسط في الصحة والسلامة المهنية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية | Umm Al-Qura University Events Center | ready-for-review/secondary-verified | اتخذ قرار اعتماد أو رفض. |
 | BLVD World at Riyadh Season | Visit Saudi Calendar | ready-for-review/duplicate-review | دليل تجميعي؛ ابن مطابقة مصدر رسمي قبل أي نشر آلي. |
 | هبقة | Visit Saudi Summer Calendar PDF | ready-for-review/source-evidence | دليل اكتشاف فقط؛ لا ينشر آلياً حتى يثبت من مصدر رسمي. |
 | سوق الشتاًء السعودي | Visit Saudi Summer Calendar PDF | ready-for-review/source-evidence | دليل اكتشاف فقط؛ لا ينشر آلياً حتى يثبت من مصدر رسمي. |
 | شتاًء الشبيلي ُجراند مول | Visit Saudi Summer Calendar PDF | ready-for-review/source-evidence | دليل اكتشاف فقط؛ لا ينشر آلياً حتى يثبت من مصدر رسمي. |
 | شتوية خليج الدانة | Visit Saudi Summer Calendar PDF | ready-for-review/source-evidence | دليل اكتشاف فقط؛ لا ينشر آلياً حتى يثبت من مصدر رسمي. |
 | تجارب الطعام يف باي فرونت | Visit Saudi Summer Calendar PDF | ready-for-review/source-evidence | دليل اكتشاف فقط؛ لا ينشر آلياً حتى يثبت من مصدر رسمي. |
+| عروض حية يف سولت البحر | Visit Saudi Summer Calendar PDF | ready-for-review/source-evidence | دليل اكتشاف فقط؛ لا ينشر آلياً حتى يثبت من مصدر رسمي. |
 
 ## Discovery Leads
 
@@ -64,14 +65,14 @@
 |---|---|---|---|---:|---|---|
 | Smart Cities Saudi Expo | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | Smart Cities Saudi Expo (Riyadh City Events, 115) |
 | 12th Middle East Banking AI & Analytics Summit 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | 12th Middle East Banking AI & Analytics Summit 2026 (Middle East Banking AI & Analytics Summit Official, 101) |
+| 12th Middle East Banking AI & Analytics Summit 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | 12th Middle East Banking AI & Analytics Summit 2026 (Middle East Banking AI & Analytics Summit Official, 101) |
 | Real Estate Excellence Award 2026 (REA 2026) | Eye of Riyadh Events | Riyadh | watch-lead | 45 | directory-source, saudi-location-signal | Real Estate Future Forum (Eye of Riyadh Official, 80) |
-| World GRC Summit | Eventbrite Saudi Arabia | Riyadh | watch-lead | 50 | saudi-location-signal, event-topic-fit | World Stadiums and Arenas Summit (Riyadh City Events, 65) |
+| Global Infrastructure Expo | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | Global Infrastructure Expo | Saudi Water Authority (Saudi Water Authority Events, 75) |
 | AERO Middle East x Sand & Fun 2027 | Saudicon Events | Saudi Arabia | - | 0 | - | General Aviation Airshow — AERO Middle East x Sand & Fun (Riyadh City Events, 63) |
 | 2027年中东通用航空展暨沙漠欢乐节（AERO Middle East x Sand & Fun 2027） | Saudicon Events | Saudi Arabia | - | 0 | - | General Aviation Airshow — AERO Middle East x Sand & Fun (Riyadh City Events, 63) |
-| Livestock Future Expo & Confrence 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | Saudi Makes Future AI Expo (Saudi Makes Future, 55) |
+| التعليم العالي في ماليزيا | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | - |
+| Saudi International Marine Exhibition (SIMEC) 6th Edition 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | - |
 | 2nd Annual BICSI Saudi Arabia Conference and Exhibition | Eventbrite Saudi Arabia | Riyadh | strong-lead | 70 | saudi-location-signal, specific-venue, event-topic-fit | - |
-| AOR – The Bridge Between Design and Approval | Eventbrite Saudi Arabia | Khobar | watch-lead | 60 | saudi-location-signal, specific-venue, event-topic-fit, non-saudi-eventbrite-domain | - |
-| Family Office Investment - Riyadh, Saudi Arabia | Eventbrite Saudi Arabia | Riyadh | watch-lead | 60 | saudi-location-signal, specific-venue, event-topic-fit, non-saudi-eventbrite-domain | - |
 
 ## Source Health
 
@@ -86,11 +87,11 @@
 | 7 | Experience AlUla Events | healthy | 3 | 7 | استمر بالمراجعة والتكرار قبل النشر. |
 | 8 | MDLBEAST Events | healthy | 2 | 2 | استمر بالمراجعة والتكرار قبل النشر. |
 | 9 | Monsha'at All Events | collection-error | 0 | 0 | fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| 10 | Invest Saudi Events | zero-yield | 0 | 0 | No future date-complete candidates found by the conservative extractor. |
+| 10 | Invest Saudi Events | deferred | 0 | 0 | مؤجل حتى 2026-12-28T09:21:12.258Z وفق الجدولة التكيفية. |
 | 11 | RFECC What's On | zero-yield | 0 | 0 | No future date-complete candidates found by the conservative extractor. |
 | 12 | Eye of Riyadh Events | collection-error | 0 | 1 | Discovery-only source unavailable in this run: HTTP 403 |
 | 13 | 10times Saudi Arabia | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
-| 14 | Eventbrite Saudi Arabia | collection-error | 0 | 12 | Discovery-only source unavailable in this run: HTTP 405 |
+| 14 | Eventbrite Saudi Arabia | healthy | 18 | 18 | استمر بالمراجعة والتكرار قبل النشر. |
 | 15 | Platinumlist Jeddah Calendar | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
 | 16 | Tuwaiq Academy Bootcamps and Programs | collection-error | 0 | 6 | HTTP 403 |
 | 17 | Future Skills MCIT Catalogue | zero-yield | 0 | 0 | No future date-complete candidates found by the conservative extractor. |
@@ -99,7 +100,7 @@
 | 20 | CODE MCIT Programs | deferred | 0 | 0 | مؤجل حتى 2026-12-27T22:57:56.963Z وفق الجدولة التكيفية. |
 | 21 | Misk Hub Programs | zero-yield | 0 | 8 | Recovered via live-browser-recovery official evidence. Primary page failed: HTTP 403. No future date-complete candidates found by the conservative extractor. |
 | 22 | Dhahran Expo Calendar | zero-yield | 0 | 0 | No future date-complete candidates found by the conservative extractor. |
-| 23 | Ithra Events | healthy | 41 | 49 | استمر بالمراجعة والتكرار قبل النشر. |
+| 23 | Ithra Events | healthy | 36 | 41 | استمر بالمراجعة والتكرار قبل النشر. |
 | 24 | Saudi Digital Academy | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
 | 25 | SDAIA Academy Programs | deferred | 0 | 0 | مؤجل حتى 2026-12-27T01:43:07.127Z وفق الجدولة التكيفية. |
 | 26 | Saudi Events App | not-collected | 0 | 0 | افتح مسار شراكة أو تغذية رسمية قبل الأتمتة. |
@@ -127,15 +128,15 @@
 | 48 | Saudi Food and Drug Authority Events | deferred | 0 | 0 | مؤجل حتى 2026-12-27T01:43:07.127Z وفق الجدولة التكيفية. |
 | 49 | Saudi Contractors Authority Events | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
 | 50 | Saudi Winter Events Calendar | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
-| 51 | Riyadh City Events | zero-yield | 0 | 3 | No future date-complete candidates found by the conservative extractor. |
+| 51 | Riyadh City Events | zero-yield | 0 | 2 | No future date-complete candidates found by the conservative extractor. |
 | 52 | Monsha'at Academy Programs | not-collected | 0 | 0 | افتح مسار شراكة أو تغذية رسمية قبل الأتمتة. |
 | 53 | General Entertainment Authority Events | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
-| 54 | SDAIA Calendar and Events | zero-yield | 0 | 1 | No future date-complete candidates found by the conservative extractor. |
+| 54 | SDAIA Calendar and Events | deferred | 0 | 1 | مؤجل حتى 2026-12-28T09:21:12.258Z وفق الجدولة التكيفية. |
 | 55 | Makkah Chamber Events | deferred | 0 | 0 | مؤجل حتى 2026-12-27T22:57:56.963Z وفق الجدولة التكيفية. |
 | 56 | SCEGA ePortal Events | deferred | 0 | 0 | مؤجل حتى 2026-12-27T01:43:07.127Z وفق الجدولة التكيفية. |
 | 57 | Ministry of Commerce Upcoming Events | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
 | 58 | Evento | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
-| 59 | Asharqia Chamber Events | collection-error | 0 | 0 | fetch failed [UND_ERR_CONNECT_TIMEOUT]; page.goto: Timeout 30000ms exceeded. |
+| 59 | Asharqia Chamber Events | zero-yield | 0 | 0 | Recovered via browser-probe official evidence. No future date-complete candidates found by the conservative extractor. |
 | 60 | Qassim Chamber Events | zero-yield | 0 | 0 | No future date-complete candidates found by the conservative extractor. |
 | 61 | Abha Chamber Events | deferred | 0 | 0 | مؤجل حتى 2026-12-27T22:57:56.963Z وفق الجدولة التكيفية. |
 | 62 | Baha Municipality Events | not-collected | 0 | 0 | أضف جامعاً محافظاً أو تحقق من قابلية القراءة العامة. |
@@ -164,4 +165,4 @@
 | 85 | Hayy Jameel What's On | healthy | 6 | 6 | استمر بالمراجعة والتكرار قبل النشر. |
 | 86 | Informa Connect Saudi Event Portfolio | deferred | 0 | 5 | مؤجل حتى 2026-12-27T22:57:56.963Z وفق الجدولة التكيفية. |
 | 87 | King Abdulaziz University Events | deferred | 0 | 0 | مؤجل حتى 2026-12-27T01:43:07.127Z وفق الجدولة التكيفية. |
-| 88 | Saudicon Events | healthy | 3 | 3 | استمر بالمراجعة والتكرار قبل النشر. |
+| 88 | Saudicon Events | healthy | 6 | 6 | استمر بالمراجعة والتكرار قبل النشر. |

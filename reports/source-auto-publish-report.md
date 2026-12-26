@@ -1,30 +1,28 @@
 # EventLive Source Auto Publish Report
 
-- published_at: 2026-12-25T09:29:46.259Z
+- published_at: 2026-12-26T16:12:32.872Z
 - dry_run: false
 - include_partner: true
 - candidates_seen: 247
-- published_new: 1
-- linked_existing: 164
-- blocked_remaining: 82
+- published_new: 0
+- linked_existing: 156
+- blocked_remaining: 91
 - duplicate_review_alerts: 4
 
 ## Blocked summary
 
-- not an attendable event: enrolment-announcement: 1
 - MCCI own detail title is not confirmed for this exact circular: 42
 - linked catalog row event-قصة-بقصة was superseded by dedupe: 1
 - possible duplicate requires review: exact-title-city-source-conflict: 4
-- publication gate source-evidence is not auto-publishable: 16
+- publication gate source-evidence is not auto-publishable: 19
 - quality-legacy-pdf-needs-event-specific-evidence: 3
 - linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe: 1
 - not an attendable event: open-call: 1
-- unknown category requires review: 12
-- possible duplicate already exists: event-cphi-middle-east: 1
+- unknown category requires review: 19
+- not an attendable event: enrolment-announcement: 1
 
 | Candidate | Status | Catalog event | Reason |
 |---|---|---|---|
-| candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806 | published | event-18th-kleija-international-festival | 18th Kleija International Festival |
 | candidate-moc-cultural-subportals-skill-development-initiative-20210714-10f7dc2c | linked-existing | event-skill-development-initiative | already linked to catalog event |
 | candidate-moc-cultural-subportals-sitar-20220921-cda2e068 | linked-existing | event-sitar | already linked to catalog event |
 | candidate-moc-cultural-subportals-the-saudi-music-hub-20250101-10d8a675 | linked-existing | event-the-saudi-music-hub | already linked to catalog event |
@@ -70,9 +68,7 @@
 | candidate-visit-saudi-calendar-food-experience-at-bayfront-20261112-4a3a2538 | linked-existing | event-food-experience-at-bayfront | already linked to catalog event |
 | candidate-visit-saudi-seasons-dana-bay-winter-20261112-dd549636 | linked-existing | event-dana-bay-winter | already linked to catalog event |
 | candidate-visit-saudi-seasons-al-shubaily-grand-mall-winter-20261112-3cd56aae | linked-existing | event-dana-bay-winter | already linked to catalog event |
-| candidate-ithra-events-printing-house-20261112-e56f4f89 | linked-existing | event-printing-house | already linked to catalog event |
 | candidate-visit-saudi-seasons-live-show-at-salt-al-bahar-20261112-f5e55c14 | linked-existing | event-live-show-at-salt-al-bahar | already linked to catalog event |
-| candidate-ithra-events-unbox-your-story-20261114-5085a6f0 | linked-existing | event-unbox-your-story | already linked to catalog event |
 | candidate-ithra-events-wind-energy-20261114-03067c4b | linked-existing | event-wind-energy | already linked to catalog event |
 | candidate-experience-alula-events-hegra-childrens-tour-20261127-1258c39a | linked-existing | event-hegra-childrens-tour | already linked to catalog event |
 | candidate-ithra-events-childrens-museum-20261130-7da7af7c | linked-existing | event-childrens-museum | already linked to catalog event |
@@ -107,19 +103,13 @@
 | candidate-ithra-events-games-hub-20261203-fb83124c | linked-existing | event-games-hub | already linked to catalog event |
 | candidate-ithra-events-the-moral-of-the-story-20261203-bfa3f2a8 | linked-existing | event-the-moral-of-the-story | already linked to catalog event |
 | candidate-ithra-events-paint-like-an-artist-20261204-a67d8ec3 | linked-existing | event-paint-like-an-artist | already linked to catalog event |
-| candidate-ithra-events-stories-from-ithras-library-20261204-4116de16 | linked-existing | event-stories-from-ithras-library | already linked to catalog event |
-| candidate-ithra-events-family-game-within-five-seconds-20261204-fe7ee898 | linked-existing | event-family-game-within-five-seconds | already linked to catalog event |
-| candidate-ithra-events-family-game-20261204-a30cabbd | linked-existing | event-family-game | already linked to catalog event |
-| candidate-ithra-events-toddler-saturday-20261205-739e1f00 | linked-existing | event-toddler-saturday | already linked to catalog event |
 | candidate-ithra-events-workshop-at-the-library-20261205-7db9eb13 | linked-existing | event-workshop-at-the-library | already linked to catalog event |
 | candidate-misk-hub-programs-misk-x-humain-traineeship-program-future-ai-builders-20261206-cb22e8d1 | linked-existing | event-misk-x-humain-traineeship-program-future-ai-builders | already linked to catalog event |
 | candidate-ithra-events-little-explorers-20261210-1cc1993f | linked-existing | event-little-explorers | already linked to catalog event |
 | candidate-saudi-university-events-new-years-celebration-at-la-brasserie-terrace-20261211-660f76cc | linked-existing | event-new-years-celebration-at-la-brasserie-terrace | already linked to catalog event |
 | candidate-hayy-jameel-events-hayy-arts-made-with-your-magic-jeddah-20261205-fb5181fc | linked-existing | event-hayy-arts-made-with-your-magic-jeddah | already linked to catalog event |
-| candidate-ithra-events-1-2-3-lets-rhyme-20261212-527a1e04 | linked-existing | event-1-2-3-lets-rhyme-3 | already linked to catalog event |
 | candidate-ithra-events-chess-hub-20261215-4919439a | linked-existing | event-chess-hub | already linked to catalog event |
 | candidate-experience-alula-events-winter-at-tantora-20261217-fcb864a2 | linked-existing | event-winter-at-tantora | already linked to catalog event |
-| candidate-ithra-events-the-art-of-writing-a-novel-20261217-24b700fc | linked-existing | event-the-art-of-writing-a-novel | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-ُجولة-األطفال-يف-البلدة-القديمة-20261219-4a38d19e | linked-existing | event-ُجولة-األطفال-يف-البلدة-القديمة | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-منتصف-النهار-يف-طنطورة-20261220-4a38d19e | linked-existing | event-منتصف-النهار-يف-طنطورة | already linked to catalog event |
 | candidate-saudi-university-events-winter-camp-register-your-child-today-20261220-6c60046a | linked-existing | event-winter-camp-register-your-child-today | already linked to catalog event |
@@ -130,8 +120,8 @@
 | candidate-ithra-events-champions-challenge-20261222-92484ae4 | linked-existing | event-champions-challenge | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-فروستي-الند-20261223-4a38d19e | linked-existing | event-فروستي-الند | already linked to catalog event |
 | candidate-ithra-events-roaming-kutubiya-20261224-b556aa25 | linked-existing | event-roaming-kutubiya | already linked to catalog event |
-| candidate-ithra-events-aramcorama-exhibit-20261225-854df5c1 | linked-existing | event-aramcorama-exhibit | trusted duplicate linked to existing catalog event |
-| candidate-ithra-events-ithra-art-prize-exhibition-20261225-83c2ab55 | linked-existing | event-ithra-art-prize-exhibition | trusted duplicate linked to existing catalog event |
+| candidate-ithra-events-aramcorama-exhibit-20261225-854df5c1 | linked-existing | event-aramcorama-exhibit | already linked to catalog event |
+| candidate-ithra-events-ithra-art-prize-exhibition-20261225-83c2ab55 | linked-existing | event-ithra-art-prize-exhibition | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-قاعة-عطور-اإلرث-20261226-4a38d19e | linked-existing | event-قاعة-عطور-اإلرث | already linked to catalog event |
 | candidate-visit-saudi-calendar-pdf-six-kings-slam-20261227-4a38d19e | linked-existing | event-six-kings-slam-2 | already linked to catalog event |
 | candidate-ithra-events-ithra-winter-season-2026-20261227-8b51f2a2 | linked-existing | event-ithra-winter-season-2026-2 | already linked to catalog event |
@@ -145,12 +135,12 @@
 | candidate-visit-saudi-calendar-pdf-الديفا-20261231-4a38d19e | linked-existing | event-الديفا | already linked to catalog event |
 | candidate-mdlbeast-events-unstable-20261231-5647df2e | linked-existing | event-unstable | already linked to catalog event |
 | candidate-visit-saudi-calendar-in-act-act-xii-new-years-eve-20261231-2421333f | linked-existing | event-in-act-act-xii-new-years-eve | already linked to catalog event |
-| candidate-mdlbeast-events-beast-house-20261231-83049a2a | linked-existing | event-beast-house | trusted duplicate linked to existing catalog event |
+| candidate-mdlbeast-events-beast-house-20261231-83049a2a | linked-existing | event-beast-house | already linked to catalog event |
 | candidate-ithra-events-childrens-museum-free-monday-20270104-15ad7731 | linked-existing | event-childrens-museum-free-monday | already linked to catalog event |
 | candidate-umm-al-qura-events-إعداد-التقارير-الاحصائية-2-20270105-3074f2a5 | linked-existing | event-إعداد-التقارير-الاحصائية-2 | already linked to catalog event |
 | candidate-umm-al-qura-events-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2-20270105-6bd4d726 | linked-existing | event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2 | already linked to catalog event |
 | candidate-visit-saudi-seasons-20th-al-jouf-international-olive-festival-20270107-b6241465 | linked-existing | event-20th-al-jouf-international-olive-festival | already linked to catalog event |
-| candidate-riyadh-city-events-afc-asian-cup-saudi-arabia-2027-tickets-20270107-7c0e1015 | linked-existing | event-afc-asian-cup-saudi-arabia-2027-tickets | already linked to catalog event |
+| candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806 | linked-existing | event-18th-kleija-international-festival | already linked to catalog event |
 | candidate-saudi-university-events-2027-kaust-community-badminton-singles-tournament-20270108-b2bbae7b | linked-existing | event-2027-kaust-community-badminton-singles-tournament | already linked to catalog event |
 | candidate-experience-alula-events-ultra-gobi-alula-20270113-fe4957f7 | linked-existing | event-ultra-gobi-alula | already linked to catalog event |
 | candidate-experience-alula-events-alula-arts-festival-20270115-3e7c4732 | linked-existing | event-alula-arts-festival | already linked to catalog event |
@@ -189,7 +179,6 @@
 | candidate-riyadh-city-events-saudi-makes-future-ai-expo-20261214-72a6b408 | linked-existing | event-saudi-makes-future-ai-expo | already linked to catalog event |
 | candidate-saudi-space-agency-events-space-debris-conference-2028-20280215-03719f44 | linked-existing | event-space-debris-conference-2028 | already linked to catalog event |
 | candidate-saudi-space-agency-events-space-debris-conference-2028-20280215-c8db3c5b | linked-existing | event-space-debris-conference-2028 | already linked to catalog event |
-| candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20260114-f68bba8b | blocked | - | not an attendable event: enrolment-announcement |
 | candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة-20260801-70d68f2f | blocked | - | MCCI own detail title is not confirmed for this exact circular |
 | candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-جودة-وسلامة-الغذاء-لخارج-مكة-20260802-75445a94 | blocked | - | MCCI own detail title is not confirmed for this exact circular |
 | candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-الآلي-لخارج-20260802-fe10cf73 | blocked | - | MCCI own detail title is not confirmed for this exact circular |
@@ -253,20 +242,30 @@
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-ادارة-الموارد-البشرية-في-الخبر-بالتعاون-مع-معه-20270101-4dde5b0c | blocked | - | MCCI own detail title is not confirmed for this exact circular |
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التكنولوجيا-المالية-في-الرياض-الخير-بالتعاون-م-20270101-33bcbf77 | blocked | - | MCCI own detail title is not confirmed for this exact circular |
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-في-إدارة-المرافق-في-جازان-بالتعاون-مع-أكاديمية-غر-20270101-9b731ba4 | blocked | - | MCCI own detail title is not confirmed for this exact circular |
-| candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270118-0b3055eb | blocked | - | unknown category requires review |
-| candidate-eventbrite-saudi-world-grc-summit-20270119-730d5b10 | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-nextgen2030-2-0-youth-ai-summit-jeddah-2027-registration-ticket-20270102-8149f007 | blocked | - | unknown category requires review |
+| candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20270117-f68bba8b | blocked | - | not an attendable event: enrolment-announcement |
 | candidate-eventbrite-saudi-12th-middle-east-banking-ai-analytics-summit-2027-20270120-518da338 | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-12th-middle-east-banking-ai-analytics-summit-2027-20270120-3504226d | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-jeddah-20270122-edf24d83 | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-riyadh-20270123-8910e0f6 | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-al-khobar-20270125-a581a7e7 | blocked | - | unknown category requires review |
 | candidate-eye-of-riyadh-events-real-estate-excellence-award-2026-rea-2026-20270126-5e55ea49 | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-aor-the-bridge-between-design-and-approval-20270127-ee8359d1 | blocked | - | unknown category requires review |
 | candidate-visit-saudi-calendar-saudi-cup-2027-20270205-1876cb5f | blocked | event-saudi-cup-2027 | possible duplicate requires review: exact-title-city-source-conflict |
-| candidate-eventbrite-saudi-livestock-future-expo-confrence-2027-20270328-556654be | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-saudi-international-marine-exhibition-simec-6th-edition-2027-20270328-47e72c19 | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-family-office-investment-riyadh-saudi-arabia-20270414-12eac73b | blocked | - | unknown category requires review |
-| candidate-eventbrite-saudi-cphi-middle-east-20270426-2af1e58e | blocked | - | possible duplicate already exists: event-cphi-middle-east |
+| candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270601-0b3055eb | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-smart-cities-saudi-expo-20270608-b503e746 | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-global-infrastructure-expo-20270608-1c15341f | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-wmiec-riyadh-2027-where-capital-meets-industry-20270823-f0f2674a | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-pvpc-global-2027-20270914-51299034 | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-refrigeration-expo-20270914-257c0d16 | blocked | - | unknown category requires review |
+| candidate-eventbrite-saudi-saudi-fashiontex-expo-20270927-397d4173 | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-techspo-riyadh-2027-technology-expo-ai-saas-adtech-martech-20270928-189f716c | blocked | - | unknown category requires review |
 | candidate-eventbrite-saudi-digimarcon-mena-saudi-arabia-2027-digital-marketing-conference-20270928-57aec6e3 | blocked | - | unknown category requires review |
+| candidate-saudicon-events-2026-accounting-business-expo-saudi-arabia-2026-20271102-50f99a83 | blocked | - | publication gate source-evidence is not auto-publishable |
+| candidate-saudicon-events-معرض-المحاسبة-والأعمال-السعودية-2026-20271102-ab1f6a93 | blocked | - | publication gate source-evidence is not auto-publishable |
+| candidate-saudicon-events-accounting-business-expo-saudi-arabia-2026-20271102-b071363c | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-في-جازان-بالتعاون-مع-أكاديمية-غر-20271201-5cace3ad | blocked | - | MCCI own detail title is not confirmed for this exact circular |
 | candidate-saudicon-events-معرض-الطيران-العام-2027-20271207-b6986a98 | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-saudicon-events-aero-middle-east-x-sand-fun-2027-20271207-f189fba9 | blocked | - | publication gate source-evidence is not auto-publishable |

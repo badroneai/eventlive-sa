@@ -1,9 +1,9 @@
 # Future Skills Program Enrichment Report
 
-- generated_at: 2026-12-25T09:29:54.812Z
+- generated_at: 2026-12-26T16:12:40.438Z
 - targets: 29
-- enriched: 20
-- failed: 9
+- enriched: 28
+- failed: 1
 
 ## Enriched
 
@@ -12,6 +12,14 @@
 - Security Operations, Threat Detection & Incident Response - عمليات الأمن السيبراني، واكتشاف التهديدات، والاستجابة للحوادث (13040) - outcomes=1, topics=3, requirements=4, metadata=8
 - أساسيات الحوسبة السحابية - Cloud Computing Essentials (13035) - outcomes=6, topics=13, requirements=3, metadata=8
 - Advanced Excel for Data Analysis - دورة اكسيل لتحليل البيانات (13041) - outcomes=1, topics=4, requirements=4, metadata=8
+- CompTIA A+ (13042) - outcomes=1, topics=7, requirements=4, metadata=8
+- Cloud Computing Essentials - أساسيات الحوسبة السحابية (13043) - outcomes=1, topics=4, requirements=4, metadata=8
+- Duplicate of Cloud Computing Essentials - أساسيات الحوسبة السحابية (13044) - outcomes=1, topics=4, requirements=4, metadata=8
+- Cloud Storage and Databases Fundamentals - أساسيات التخزين السحابي وقواعد البيانات (13045) - outcomes=1, topics=7, requirements=4, metadata=8
+- DevOps Fundamentals for Cloud Environments-أساسيات ديفوبس لبيئات السحابة (13046) - outcomes=1, topics=3, requirements=4, metadata=8
+- Cloud Security Operations and Identity Management - عمليات أمان السحابة وإدارة الهوية (13047) - outcomes=1, topics=3, requirements=4, metadata=8
+- Machine Learning - التعلم الالي (13048) - outcomes=1, topics=5, requirements=4, metadata=8
+- GenAI for Data Analysis and Decision Support - الذكاء الاصطناعي التوليدي لتحليل البيانات ودعم اتخاذ القرار (13049) - outcomes=1, topics=2, requirements=4, metadata=8
 - CompTIA Cloud+ (13050) - outcomes=1, topics=19, requirements=4, metadata=8
 - Virtualization & Cloud Infrastructure Basics - الافتراضية والبنية التحتية السحابية (13051) - outcomes=1, topics=3, requirements=4, metadata=8
 - SQL Fundamentals (13052) - outcomes=1, topics=15, requirements=4, metadata=8
@@ -30,12 +38,4 @@
 
 ## Failed
 
-- CompTIA A+ (13042) - The operation was aborted due to timeout
-- Cloud Computing Essentials - أساسيات الحوسبة السحابية (13043) - The operation was aborted due to timeout
-- Duplicate of Cloud Computing Essentials - أساسيات الحوسبة السحابية (13044) - The operation was aborted due to timeout
-- Cloud Storage and Databases Fundamentals - أساسيات التخزين السحابي وقواعد البيانات (13045) - The operation was aborted due to timeout
-- DevOps Fundamentals for Cloud Environments-أساسيات ديفوبس لبيئات السحابة (13046) - The operation was aborted due to timeout
-- Cloud Security Operations and Identity Management - عمليات أمان السحابة وإدارة الهوية (13047) - The operation was aborted due to timeout
-- Machine Learning - التعلم الالي (13048) - The operation was aborted due to timeout
-- GenAI for Data Analysis and Decision Support - الذكاء الاصطناعي التوليدي لتحليل البيانات ودعم اتخاذ القرار (13049) - The operation was aborted due to timeout
 - Linux Administration (13057) - HTTP 404

@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-25T09:29:46.259Z",
+  "published_at": "2026-12-26T16:12:32.872Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
@@ -7,12 +7,12 @@
   "candidates_seen": 247,
   "totals": {
     "candidates_seen": 247,
-    "published": 1,
-    "linked_existing": 164,
-    "blocked": 82,
+    "published": 0,
+    "linked_existing": 156,
+    "blocked": 91,
     "duplicate_review_alerts": 4,
     "category_fallback_alerts": 0,
-    "reconciled": 165,
+    "reconciled": 156,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
@@ -95,13 +95,7 @@
       "start_date_drift_days": 0.583
     }
   ],
-  "published": [
-    {
-      "candidate_id": "candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806",
-      "event_id": "event-18th-kleija-international-festival",
-      "title": "18th Kleija International Festival"
-    }
-  ],
+  "published": [],
   "linked_existing": [
     {
       "candidate_id": "candidate-moc-cultural-subportals-skill-development-initiative-20210714-10f7dc2c",
@@ -374,21 +368,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-printing-house-20261112-e56f4f89",
-      "event_id": "event-printing-house",
-      "title": "Printing House",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-seasons-live-show-at-salt-al-bahar-20261112-f5e55c14",
       "event_id": "event-live-show-at-salt-al-bahar",
       "title": "Live Show at Salt Al Bahar",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-unbox-your-story-20261114-5085a6f0",
-      "event_id": "event-unbox-your-story",
-      "title": "Unbox Your Story",
       "reason": "already linked to catalog event"
     },
     {
@@ -596,30 +578,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-stories-from-ithras-library-20261204-4116de16",
-      "event_id": "event-stories-from-ithras-library",
-      "title": "Stories from Ithra's Library",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-family-game-within-five-seconds-20261204-fe7ee898",
-      "event_id": "event-family-game-within-five-seconds",
-      "title": "Family Game within Five Seconds",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-family-game-20261204-a30cabbd",
-      "event_id": "event-family-game",
-      "title": "Family Game",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-toddler-saturday-20261205-739e1f00",
-      "event_id": "event-toddler-saturday",
-      "title": "Toddler Saturday",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-workshop-at-the-library-20261205-7db9eb13",
       "event_id": "event-workshop-at-the-library",
       "title": "Workshop at the Library",
@@ -650,12 +608,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-1-2-3-lets-rhyme-20261212-527a1e04",
-      "event_id": "event-1-2-3-lets-rhyme-3",
-      "title": "1, 2, 3, Let's Rhyme!",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-chess-hub-20261215-4919439a",
       "event_id": "event-chess-hub",
       "title": "Chess Hub",
@@ -665,12 +617,6 @@
       "candidate_id": "candidate-experience-alula-events-winter-at-tantora-20261217-fcb864a2",
       "event_id": "event-winter-at-tantora",
       "title": "Winter at Tantora",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-the-art-of-writing-a-novel-20261217-24b700fc",
-      "event_id": "event-the-art-of-writing-a-novel",
-      "title": "The Art Of Writing A Novel",
       "reason": "already linked to catalog event"
     },
     {
@@ -737,13 +683,13 @@
       "candidate_id": "candidate-ithra-events-aramcorama-exhibit-20261225-854df5c1",
       "event_id": "event-aramcorama-exhibit",
       "title": "Aramcorama Exhibit",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-ithra-events-ithra-art-prize-exhibition-20261225-83c2ab55",
       "event_id": "event-ithra-art-prize-exhibition",
       "title": "Ithra Art Prize Exhibition",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-قاعة-عطور-اإلرث-20261226-4a38d19e",
@@ -827,7 +773,7 @@
       "candidate_id": "candidate-mdlbeast-events-beast-house-20261231-83049a2a",
       "event_id": "event-beast-house",
       "title": "Beast House",
-      "reason": "trusted duplicate linked to existing catalog event"
+      "reason": "already linked to catalog event"
     },
     {
       "candidate_id": "candidate-ithra-events-childrens-museum-free-monday-20270104-15ad7731",
@@ -854,9 +800,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-riyadh-city-events-afc-asian-cup-saudi-arabia-2027-tickets-20270107-7c0e1015",
-      "event_id": "event-afc-asian-cup-saudi-arabia-2027-tickets",
-      "title": "AFC Asian Cup Saudi Arabia 2027™ Tickets",
+      "candidate_id": "candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806",
+      "event_id": "event-18th-kleija-international-festival",
+      "title": "18th Kleija International Festival",
       "reason": "already linked to catalog event"
     },
     {
@@ -1089,11 +1035,6 @@
     }
   ],
   "blocked": [
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20260114-f68bba8b",
-      "title": "الترشح للدبلوم المتوسط في الصحة والسلامة المهنية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "not an attendable event: enrolment-announcement"
-    },
     {
       "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة-20260801-70d68f2f",
       "title": "نموذج التسجيل والسداد للدبلوم المتوسط في البصريات لخارج مكة",
@@ -1416,18 +1357,33 @@
       "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
-      "candidate_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270118-0b3055eb",
-      "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
+      "candidate_id": "candidate-eventbrite-saudi-nextgen2030-2-0-youth-ai-summit-jeddah-2027-registration-ticket-20270102-8149f007",
+      "title": "NextGen2030 2.0",
       "reason": "unknown category requires review"
     },
     {
-      "candidate_id": "candidate-eventbrite-saudi-world-grc-summit-20270119-730d5b10",
-      "title": "World GRC Summit",
-      "reason": "unknown category requires review"
+      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20270117-f68bba8b",
+      "title": "الترشح للدبلوم المتوسط في الصحة والسلامة المهنية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "reason": "not an attendable event: enrolment-announcement"
     },
     {
       "candidate_id": "candidate-eventbrite-saudi-12th-middle-east-banking-ai-analytics-summit-2027-20270120-518da338",
       "title": "12th Middle East Banking AI & Analytics Summit 2027",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-12th-middle-east-banking-ai-analytics-summit-2027-20270120-3504226d",
+      "title": "12th Middle East Banking AI & Analytics Summit 2027",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-jeddah-20270122-edf24d83",
+      "title": "التعليم العالي في ماليزيا",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-riyadh-20270123-8910e0f6",
+      "title": "التعليم العالي في ماليزيا",
       "reason": "unknown category requires review"
     },
     {
@@ -1453,8 +1409,8 @@
       "possible_event_id": "event-saudi-cup-2027"
     },
     {
-      "candidate_id": "candidate-eventbrite-saudi-livestock-future-expo-confrence-2027-20270328-556654be",
-      "title": "Livestock Future Expo & Confrence 2027",
+      "candidate_id": "candidate-eventbrite-saudi-saudi-international-marine-exhibition-simec-6th-edition-2027-20270328-47e72c19",
+      "title": "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027",
       "reason": "unknown category requires review"
     },
     {
@@ -1463,9 +1419,9 @@
       "reason": "unknown category requires review"
     },
     {
-      "candidate_id": "candidate-eventbrite-saudi-cphi-middle-east-20270426-2af1e58e",
-      "title": "CPHI Middle East",
-      "reason": "possible duplicate already exists: event-cphi-middle-east"
+      "candidate_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270601-0b3055eb",
+      "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
+      "reason": "unknown category requires review"
     },
     {
       "candidate_id": "candidate-eventbrite-saudi-smart-cities-saudi-expo-20270608-b503e746",
@@ -1473,8 +1429,28 @@
       "reason": "unknown category requires review"
     },
     {
+      "candidate_id": "candidate-eventbrite-saudi-global-infrastructure-expo-20270608-1c15341f",
+      "title": "Global Infrastructure Expo",
+      "reason": "unknown category requires review"
+    },
+    {
       "candidate_id": "candidate-eventbrite-saudi-wmiec-riyadh-2027-where-capital-meets-industry-20270823-f0f2674a",
       "title": "WMIEC Riyadh 2027",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-pvpc-global-2027-20270914-51299034",
+      "title": "PVPC Global 2027",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-refrigeration-expo-20270914-257c0d16",
+      "title": "Refrigeration Expo",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-saudi-fashiontex-expo-20270927-397d4173",
+      "title": "Saudi Fashiontex Expo",
       "reason": "unknown category requires review"
     },
     {
@@ -1486,6 +1462,21 @@
       "candidate_id": "candidate-eventbrite-saudi-digimarcon-mena-saudi-arabia-2027-digital-marketing-conference-20270928-57aec6e3",
       "title": "DigiMarCon MENA & Saudi Arabia 2027 - Digital Marketing Conference",
       "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-2026-accounting-business-expo-saudi-arabia-2026-20271102-50f99a83",
+      "title": "2026年沙特阿拉伯会计与商业博览会（Accounting & Business Expo Saudi Arabia 2026）",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-معرض-المحاسبة-والأعمال-السعودية-2026-20271102-ab1f6a93",
+      "title": "معرض المحاسبة والأعمال السعودية 2026",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-accounting-business-expo-saudi-arabia-2026-20271102-b071363c",
+      "title": "Accounting & Business Expo Saudi Arabia 2026",
+      "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
       "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-في-جازان-بالتعاون-مع-أكاديمية-غر-20271201-5cace3ad",

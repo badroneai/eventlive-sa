@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:29:50.931Z",
+  "generated_at": "2026-12-26T16:12:36.931Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -9,9 +9,9 @@
     "min_intersection": 2
   },
   "totals": {
-    "pdf_crop_assignments": 19,
+    "pdf_crop_assignments": 18,
     "verified": 15,
-    "struck": 4,
+    "struck": 3,
     "slots_seen_this_cycle": 29
   },
   "struck": [
@@ -39,13 +39,6 @@
       "file": "visit-saudi-summer-2026-p004-bottom-right.jpg",
       "reason": "slot-vacated",
       "detail": "no dated card currently occupies page 4 bottom-right of https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1"
-    },
-    {
-      "id": "event-العمدة",
-      "title": "العمدة",
-      "file": "visit-saudi-summer-2026-p008-bottom-left.jpg",
-      "reason": "slot-vacated",
-      "detail": "no dated card currently occupies page 8 bottom-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     }
   ],
   "verified": [

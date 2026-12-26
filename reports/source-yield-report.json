@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T09:09:10.622Z",
+  "generated_at": "2026-12-26T15:55:32.032Z",
   "sources_attempted": 48,
-  "productive_sources": 13,
-  "zero_yield_sources": 35,
+  "productive_sources": 14,
+  "zero_yield_sources": 34,
   "sources": [
     {
       "id": "visit-saudi-calendar",
@@ -10,7 +10,7 @@
       "url": "https://www.visitsaudi.com/ar/saudi-calendar",
       "collector_url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-2026-12-25T09-09-10-622Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-2026-12-26T15-55-32-032Z.json",
       "signals": {
         "bytes": 79192,
         "json_rows": 23,
@@ -24,7 +24,7 @@
       "capped_future_complete": 23,
       "active_limit": 200,
       "truncated_future_complete": 0,
-      "last_written": 22,
+      "last_written": 23,
       "drop_reasons": {
         "future-complete": 23
       },
@@ -105,14 +105,14 @@
       "url": "https://www.experiencealula.com/en/whats-on/events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/experience-alula-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/experience-alula-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 638353,
+        "bytes": 645886,
         "json_rows": 0,
-        "links": 343,
+        "links": 346,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 24
+        "date_like_tokens": 26
       },
       "extracted_raw": 4,
       "future_complete": 3,
@@ -150,7 +150,7 @@
       "url": "https://mdlbeast.com/events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/mdlbeast-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/mdlbeast-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 381988,
         "json_rows": 0,
@@ -160,16 +160,24 @@
         "date_like_tokens": 86
       },
       "extracted_raw": 39,
-      "future_complete": 2,
-      "capped_future_complete": 2,
+      "future_complete": 1,
+      "capped_future_complete": 1,
       "active_limit": 200,
       "truncated_future_complete": 0,
       "last_written": 2,
       "drop_reasons": {
-        "future-complete": 2,
-        "past-date": 37
+        "past-date": 38,
+        "future-complete": 1
       },
       "dropped_samples": [
+        {
+          "title": "Beast House",
+          "reason": "past-date",
+          "raw_date_text": "2026-12-24T18:00:00+00:00 - 2026-12-25T00:00:00+00:00",
+          "converted_date": "2026-12-24T21:00:00+03:00 - 2026-12-25T03:00:00+03:00",
+          "city": "Riyadh",
+          "url": "https://mdlbeast.com/events/beast-house"
+        },
         {
           "title": "MDLBEAST Radio MixTape",
           "reason": "past-date",
@@ -201,19 +209,10 @@
           "converted_date": "2025-12-04T00:00:00+03:00 - 2025-12-06T00:00:00+03:00",
           "city": "Riyadh",
           "url": "https://mdlbeast.com/events/xp-music-futures-25"
-        },
-        {
-          "title": "Azimuth 2025",
-          "reason": "past-date",
-          "raw_date_text": "2025-09-24T21:00:00+00:00 - 2025-09-25T21:00:00+00:00",
-          "converted_date": "2025-09-25T00:00:00+03:00 - 2025-09-26T00:00:00+03:00",
-          "city": "AlUla",
-          "url": "https://mdlbeast.com/events/azimuth-2025"
         }
       ],
       "sample_titles": [
-        "Unstable",
-        "Beast House"
+        "Unstable"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,
@@ -255,7 +254,7 @@
       "url": "https://www.investsaudi.sa/events",
       "collector_url": "https://investsaudi.sa/backend/wp-json/v3/events?time_frame=all",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/invest-saudi-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/invest-saudi-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 6078,
         "json_rows": 8,
@@ -327,9 +326,9 @@
       "url": "https://rfecc.sa/whats-on/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/rfecc-whats-on-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/rfecc-whats-on-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 150228,
+        "bytes": 150288,
         "json_rows": 0,
         "links": 81,
         "json_ld_blocks": 3,
@@ -427,29 +426,37 @@
       "name": "Eventbrite Saudi Arabia",
       "url": "https://www.eventbrite.com/d/saudi-arabia/events/",
       "collector_url": "",
-      "status": "error",
-      "snapshot_path": "",
+      "status": "ok",
+      "snapshot_path": "data/raw/source-yield-snapshots/eventbrite-saudi-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 0,
+        "bytes": 701671,
         "json_rows": 0,
-        "links": 0,
-        "json_ld_blocks": 0,
+        "links": 212,
+        "json_ld_blocks": 1,
         "next_data_blocks": 0,
-        "date_like_tokens": 0
+        "date_like_tokens": 204
       },
-      "extracted_raw": 0,
-      "future_complete": 0,
-      "capped_future_complete": 0,
-      "active_limit": 0,
+      "extracted_raw": 18,
+      "future_complete": 18,
+      "capped_future_complete": 18,
+      "active_limit": 40,
       "truncated_future_complete": 0,
       "last_written": 0,
-      "drop_reasons": {},
+      "drop_reasons": {
+        "future-complete": 18
+      },
       "dropped_samples": [],
-      "sample_titles": [],
-      "zero_yield_reason": "collector-error: HTTP 405",
+      "sample_titles": [
+        "12th Middle East Banking AI & Analytics Summit 2027",
+        "التعليم العالي في ماليزيا | MALAYSIAN HIGHER EDUCATION INFO DAY: JEDDAH",
+        "AOR – The Bridge Between Design and Approval",
+        "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027",
+        "Family Office Investment  - Riyadh, Saudi Arabia"
+      ],
+      "zero_yield_reason": "",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": "HTTP 405"
+      "note": ""
     },
     {
       "id": "tuwaiq-academy-bootcamps",
@@ -486,7 +493,7 @@
       "url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/future-skills-catalog-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/future-skills-catalog-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 168919,
         "json_rows": 0,
@@ -558,7 +565,7 @@
       "url": "https://www.visitsaudi.com/en/seasons",
       "collector_url": "https://www.visitsaudi.com/bin/api/v3/events?locale=en",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-seasons-2026-12-25T09-09-10-622Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-seasons-2026-12-26T15-55-32-032Z.json",
       "signals": {
         "bytes": 79192,
         "json_rows": 23,
@@ -572,7 +579,7 @@
       "capped_future_complete": 15,
       "active_limit": 200,
       "truncated_future_complete": 0,
-      "last_written": 14,
+      "last_written": 15,
       "drop_reasons": {
         "future-complete": 15
       },
@@ -594,10 +601,10 @@
       "name": "CODE MCIT Programs",
       "url": "https://code.mcit.gov.sa/en/our-programs",
       "collector_url": "",
-      "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/code-mcit-programs-2026-12-25T09-09-10-622Z.html",
+      "status": "error",
+      "snapshot_path": "",
       "signals": {
-        "bytes": 42936,
+        "bytes": 0,
         "json_rows": 0,
         "links": 0,
         "json_ld_blocks": 0,
@@ -607,16 +614,16 @@
       "extracted_raw": 0,
       "future_complete": 0,
       "capped_future_complete": 0,
-      "active_limit": 200,
+      "active_limit": 0,
       "truncated_future_complete": 0,
       "last_written": 0,
       "drop_reasons": {},
       "dropped_samples": [],
       "sample_titles": [],
-      "zero_yield_reason": "no rows detected by extractor",
+      "zero_yield_reason": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": ""
+      "note": "fetch failed [ETIMEDOUT, ENETUNREACH]"
     },
     {
       "id": "misk-hub-programs",
@@ -653,7 +660,7 @@
       "url": "https://dhahranexpo.com.sa",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/dhahran-expo-calendar-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/dhahran-expo-calendar-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 475596,
         "json_rows": 0,
@@ -725,9 +732,9 @@
       "url": "https://www.ithra.com/en/programme/2026",
       "collector_url": "https://zjvutjo7vx-dsn.algolia.net/1/indexes/programs/query",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/ithra-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/ithra-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 4265352,
+        "bytes": 4265378,
         "json_rows": 0,
         "links": 4,
         "json_ld_blocks": 0,
@@ -735,14 +742,14 @@
         "date_like_tokens": 2881
       },
       "extracted_raw": 251,
-      "future_complete": 41,
-      "capped_future_complete": 41,
+      "future_complete": 36,
+      "capped_future_complete": 36,
       "active_limit": 200,
       "truncated_future_complete": 0,
-      "last_written": 39,
+      "last_written": 41,
       "drop_reasons": {
-        "past-date": 210,
-        "future-complete": 41
+        "past-date": 215,
+        "future-complete": 36
       },
       "dropped_samples": [
         {
@@ -787,11 +794,11 @@
         }
       ],
       "sample_titles": [
+        "Tinkering Stations",
         "Aramcorama Exhibit",
         "Children's Museum",
         "In Praise of the Artisan",
-        "Ithra Art Prize Exhibition",
-        "Tafasahu: Make Room"
+        "Ithra Art Prize Exhibition"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 2,
@@ -815,7 +822,7 @@
       "url": "https://sdaia.gov.sa/en/Sectors/academy/bootcamps/Pages/default.aspx",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-academy-programs-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-academy-programs-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 43353,
         "json_rows": 0,
@@ -873,7 +880,7 @@
       "url": "https://www.jcci.org.sa/en/المعارض-والفعاليات",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/jcci-events-center-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/jcci-events-center-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 1425775,
         "json_rows": 0,
@@ -1014,7 +1021,7 @@
       "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "collector_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-pdf-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/visit-saudi-calendar-pdf-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 503812,
         "json_rows": 0,
@@ -1169,10 +1176,10 @@
       "drop_reasons": {},
       "dropped_samples": [],
       "sample_titles": [],
-      "zero_yield_reason": "collector-error: HTTP 403",
+      "zero_yield_reason": "collector-error: HTTP 403; live browser recovery deferred by recent failed probe cooldown",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": "HTTP 403"
+      "note": "HTTP 403; live browser recovery deferred by recent failed probe cooldown"
     },
     {
       "id": "saudi-university-events",
@@ -1180,7 +1187,7 @@
       "url": "https://www.kaust.edu.sa/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/saudi-university-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/saudi-university-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 89730,
         "json_rows": 0,
@@ -1217,14 +1224,14 @@
       "url": "https://www.sfda.gov.sa/",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/sfda-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/sfda-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 109006,
+        "bytes": 72299,
         "json_rows": 0,
-        "links": 131,
+        "links": 83,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 39
+        "date_like_tokens": 13
       },
       "extracted_raw": 0,
       "future_complete": 0,
@@ -1246,7 +1253,7 @@
       "url": "https://riyadh.sa/en/events/all",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/riyadh-city-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/riyadh-city-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 83686,
         "json_rows": 0,
@@ -1275,7 +1282,7 @@
       "url": "https://sdaia.gov.sa/en/MediaCenter/Events/Pages/default.aspx",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-calendar-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/sdaia-calendar-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 45501,
         "json_rows": 0,
@@ -1304,7 +1311,7 @@
       "url": "https://makkahcci.org.sa/events",
       "collector_url": "https://makkahcci.org.sa/event/page/2?category=all&country=all&date=old&type=all",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/makkah-chamber-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/makkah-chamber-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 68639,
         "json_rows": 0,
@@ -1376,7 +1383,7 @@
       "url": "https://eportal.scega.gov.sa/home",
       "collector_url": "https://eportal.scega.gov.sa/api/events/GetWithPaging?pageNumber=1&pageSize=500",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/scega-exhibitions-conferences-2026-12-25T09-09-10-622Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/scega-exhibitions-conferences-2026-12-26T15-55-32-032Z.json",
       "signals": {
         "bytes": 141,
         "json_rows": 0,
@@ -1423,10 +1430,10 @@
       "drop_reasons": {},
       "dropped_samples": [],
       "sample_titles": [],
-      "zero_yield_reason": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]",
+      "zero_yield_reason": "collector-error: HTTP 404",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": "fetch failed [UND_ERR_CONNECT_TIMEOUT]"
+      "note": "HTTP 404"
     },
     {
       "id": "qassim-chamber-events",
@@ -1434,7 +1441,7 @@
       "url": "https://qcc.org.sa/events-list",
       "collector_url": "https://tc.qcc.org.sa/",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/qassim-chamber-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/qassim-chamber-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 11247,
         "json_rows": 0,
@@ -1490,9 +1497,9 @@
       "url": "https://abhacci.org.sa/Events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/abha-chamber-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/abha-chamber-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 65563,
+        "bytes": 65608,
         "json_rows": 0,
         "links": 57,
         "json_ld_blocks": 0,
@@ -1519,7 +1526,7 @@
       "url": "https://ncci.org.sa/category/events/",
       "collector_url": "https://ncci.org.sa/wp-json/wp/v2/posts?categories=23&per_page=24&_embed=1",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/northern-borders-chamber-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/northern-borders-chamber-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 111243,
         "json_rows": 9,
@@ -1583,7 +1590,7 @@
       "url": "https://www.tabukchamber.sa/",
       "collector_url": "https://www.tabukchamber.sa/activities",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/tabuk-chamber-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/tabuk-chamber-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 35173,
         "json_rows": 0,
@@ -1631,7 +1638,7 @@
       "url": "https://jazancci.org.sa/",
       "collector_url": "https://jazancci.org.sa/api/events/calendar/7/2026",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/jazan-chamber-events-2026-12-25T09-09-10-622Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/jazan-chamber-events-2026-12-26T15-55-32-032Z.json",
       "signals": {
         "bytes": 19647,
         "json_rows": 10,
@@ -1732,9 +1739,9 @@
       "url": "https://uqu.edu.sa/App/Events",
       "collector_url": "",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/umm-al-qura-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/umm-al-qura-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 512089,
+        "bytes": 512090,
         "json_rows": 0,
         "links": 117,
         "json_ld_blocks": 0,
@@ -1811,9 +1818,9 @@
       "url": "https://www.qu.edu.sa/events/",
       "collector_url": "https://www.qu.edu.sa/events/",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/qassim-university-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/qassim-university-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 577222,
+        "bytes": 577258,
         "json_rows": 0,
         "links": 138,
         "json_ld_blocks": 1,
@@ -1843,40 +1850,29 @@
       "name": "Jouf University Summer Programs",
       "url": "https://ju.edu.sa/ar",
       "collector_url": "https://ju.edu.sa/ar",
-      "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/jouf-university-programs-2026-12-25T09-09-10-622Z.html",
+      "status": "error",
+      "snapshot_path": "",
       "signals": {
-        "bytes": 872337,
+        "bytes": 0,
         "json_rows": 0,
-        "links": 526,
+        "links": 0,
         "json_ld_blocks": 0,
         "next_data_blocks": 0,
-        "date_like_tokens": 361
+        "date_like_tokens": 0
       },
-      "extracted_raw": 1,
+      "extracted_raw": 0,
       "future_complete": 0,
       "capped_future_complete": 0,
-      "active_limit": 200,
+      "active_limit": 0,
       "truncated_future_complete": 0,
       "last_written": 0,
-      "drop_reasons": {
-        "past-date": 1
-      },
-      "dropped_samples": [
-        {
-          "title": "البرنامج الصيفي بجامعة الجوف 2026",
-          "reason": "past-date",
-          "raw_date_text": "2026-07-08 - نهاية أغسطس 2026",
-          "converted_date": "2026-07-08T00:00:00+03:00 - 2026-08-31T23:59:00+03:00",
-          "city": "Sakaka",
-          "url": "https://ju.edu.sa/ar/university%E2%80%99s-2026-summer-program"
-        }
-      ],
+      "drop_reasons": {},
+      "dropped_samples": [],
       "sample_titles": [],
-      "zero_yield_reason": "past-date:1",
+      "zero_yield_reason": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": ""
+      "note": "fetch failed [ETIMEDOUT, ENETUNREACH]"
     },
     {
       "id": "madinah-chamber-events",
@@ -1884,7 +1880,7 @@
       "url": "https://www.mcci.org.sa/Event/events",
       "collector_url": "https://services.mi.org.sa/api/events?PageNumber=1&PageSize=100",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/madinah-chamber-events-2026-12-25T09-09-10-622Z.json",
+      "snapshot_path": "data/raw/source-yield-snapshots/madinah-chamber-events-2026-12-26T15-55-32-032Z.json",
       "signals": {
         "bytes": 39002,
         "json_rows": 12,
@@ -1898,7 +1894,7 @@
       "capped_future_complete": 1,
       "active_limit": 80,
       "truncated_future_complete": 0,
-      "last_written": 0,
+      "last_written": 1,
       "drop_reasons": {
         "future-complete": 1
       },
@@ -1935,10 +1931,10 @@
       "drop_reasons": {},
       "dropped_samples": [],
       "sample_titles": [],
-      "zero_yield_reason": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]",
+      "zero_yield_reason": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; live browser recovery deferred by recent failed probe cooldown",
       "attempts_documented": 0,
       "attempt_notes": [],
-      "note": "fetch failed [UND_ERR_CONNECT_TIMEOUT]"
+      "note": "fetch failed [UND_ERR_CONNECT_TIMEOUT]; live browser recovery deferred by recent failed probe cooldown"
     },
     {
       "id": "hayy-jameel-events",
@@ -1946,7 +1942,7 @@
       "url": "https://hayyjameel.org/whats-on/",
       "collector_url": "https://hayyjameel.org/whats-on-sitemap.xml",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/hayy-jameel-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/hayy-jameel-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 179978,
         "json_rows": 0,
@@ -1983,7 +1979,7 @@
       "url": "https://informaconnect.com/",
       "collector_url": "https://informaconnect.com/sitemap-sites.xml",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/informa-connect-saudi-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/informa-connect-saudi-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 287067,
         "json_rows": 0,
@@ -2038,7 +2034,7 @@
       "url": "https://kau.edu.sa/en/events",
       "collector_url": "https://kau.edu.sa/en/events",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/kau-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/kau-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
         "bytes": 206085,
         "json_rows": 0,
@@ -2067,9 +2063,9 @@
       "url": "https://saudicon.app/",
       "collector_url": "https://saudicon.app/sitemap-events.xml",
       "status": "ok",
-      "snapshot_path": "data/raw/source-yield-snapshots/saudicon-events-2026-12-25T09-09-10-622Z.html",
+      "snapshot_path": "data/raw/source-yield-snapshots/saudicon-events-2026-12-26T15-55-32-032Z.html",
       "signals": {
-        "bytes": 617227,
+        "bytes": 630919,
         "json_rows": 0,
         "links": 0,
         "json_ld_blocks": 0,
@@ -2077,14 +2073,14 @@
         "date_like_tokens": 0
       },
       "extracted_raw": 9,
-      "future_complete": 3,
-      "capped_future_complete": 3,
+      "future_complete": 6,
+      "capped_future_complete": 6,
       "active_limit": 40,
       "truncated_future_complete": 0,
-      "last_written": 4,
+      "last_written": 3,
       "drop_reasons": {
-        "past-date": 6,
-        "future-complete": 3
+        "past-date": 3,
+        "future-complete": 6
       },
       "dropped_samples": [
         {
@@ -2096,14 +2092,6 @@
           "url": "https://saudicon.app/ar/events/stadiums-and-sports-innovation-summit"
         },
         {
-          "title": "2026年第四届体育场馆与体育创新峰会（4th Stadiums and Sports Innovation Summit）",
-          "reason": "past-date",
-          "raw_date_text": "2026-05-18 - 2026-05-19",
-          "converted_date": "2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00",
-          "city": "Riyadh",
-          "url": "https://saudicon.app/zh/events/stadiums-and-sports-innovation-summit"
-        },
-        {
           "title": "4th Stadiums and Sports Innovation Summit",
           "reason": "past-date",
           "raw_date_text": "2026-05-18 - 2026-05-19",
@@ -2112,26 +2100,20 @@
           "url": "https://saudicon.app/en/events/stadiums-and-sports-innovation-summit"
         },
         {
-          "title": "2026年沙特阿拉伯会计与商业博览会（Accounting & Business Expo Saudi Arabia 2026）",
+          "title": "2026年第四届体育场馆与体育创新峰会（4th Stadiums and Sports Innovation Summit）",
           "reason": "past-date",
-          "raw_date_text": "2026-11-09 - 2026-11-10",
-          "converted_date": "2026-11-09T09:00:00+03:00 - 2026-11-10T18:00:00+03:00",
+          "raw_date_text": "2026-05-18 - 2026-05-19",
+          "converted_date": "2026-05-18T09:00:00+03:00 - 2026-05-19T18:00:00+03:00",
           "city": "Riyadh",
-          "url": "https://saudicon.app/zh/events/accounting-business-expo-saudi-arabia"
-        },
-        {
-          "title": "معرض المحاسبة والأعمال السعودية 2026",
-          "reason": "past-date",
-          "raw_date_text": "2026-11-09 - 2026-11-10",
-          "converted_date": "2026-11-09T09:00:00+03:00 - 2026-11-10T18:00:00+03:00",
-          "city": "Riyadh",
-          "url": "https://saudicon.app/ar/events/accounting-business-expo-saudi-arabia"
+          "url": "https://saudicon.app/zh/events/stadiums-and-sports-innovation-summit"
         }
       ],
       "sample_titles": [
+        "معرض المحاسبة والأعمال السعودية 2026",
+        "Accounting & Business Expo Saudi Arabia 2026",
+        "2026年沙特阿拉伯会计与商业博览会（Accounting & Business Expo Saudi Arabia 2026）",
         "معرض الطيران العام 2027",
-        "AERO Middle East x Sand & Fun 2027",
-        "2027年中东通用航空展暨沙漠欢乐节（AERO Middle East x Sand & Fun 2027）"
+        "AERO Middle East x Sand & Fun 2027"
       ],
       "zero_yield_reason": "",
       "attempts_documented": 0,

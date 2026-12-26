@@ -1,8 +1,8 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-25T09:46:47.900Z",
+  "generated_at": "2026-12-26T16:28:06.502Z",
   "pages_scanned": 2313,
-  "pages_with_arabic": 1906,
+  "pages_with_arabic": 1907,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
@@ -151,5 +151,5 @@
     }
   ],
   "recurring_total": 27,
-  "content_prose_lines": 9709
+  "content_prose_lines": 9714
 }

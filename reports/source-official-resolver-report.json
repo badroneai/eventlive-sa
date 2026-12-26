@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T09:36:33.071Z",
+  "generated_at": "2026-12-26T16:18:49.581Z",
   "source_ops_report": "reports/source-ops-report.json",
   "source_registry": "data/source_registry.json",
   "totals": {
     "leads_seen": 10,
-    "tasks": 6,
+    "tasks": 7,
     "high_priority": 2
   },
   "tasks": [
@@ -102,15 +102,201 @@
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
     },
     {
-      "lead_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270118-0b3055eb",
-      "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
+      "lead_id": "candidate-eventbrite-saudi-12th-middle-east-banking-ai-analytics-summit-2027-20270120-3504226d",
+      "title": "12th Middle East Banking AI & Analytics Summit 2027",
       "city": "Riyadh",
-      "starts_at": "2027-01-18T08:00:00+03:00",
+      "starts_at": "2027-01-20T08:30:00+03:00",
       "source_label": "Eventbrite Saudi Arabia",
       "discovery_quality": "strong-lead",
       "discovery_score": 70,
       "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
       "resolver_priority": 119,
+      "target_sources": [
+        {
+          "id": "informa-connect-saudi-events",
+          "name": "Informa Connect Saudi Event Portfolio",
+          "url": "https://informaconnect.com/",
+          "domain": "informaconnect.com",
+          "trust_level": "official",
+          "source_type": "conference-organizer",
+          "score": 86
+        },
+        {
+          "id": "ricec-events",
+          "name": "Riyadh International Convention and Exhibition Center",
+          "url": "https://www.ricec.com/",
+          "domain": "ricec.com",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 86
+        },
+        {
+          "id": "sdaia-calendar-events",
+          "name": "SDAIA Calendar and Events",
+          "url": "https://sdaia.gov.sa/en/MediaCenter/Events/Pages/default.aspx",
+          "domain": "sdaia.gov.sa",
+          "trust_level": "official",
+          "source_type": "government-calendar",
+          "score": 86
+        },
+        {
+          "id": "dhahran-expo-calendar",
+          "name": "Dhahran Expo Calendar",
+          "url": "https://dhahranexpo.com.sa",
+          "domain": "dhahranexpo.com.sa",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 78
+        },
+        {
+          "id": "madinah-chamber-events",
+          "name": "Madinah Chamber Events",
+          "url": "https://www.mcci.org.sa/Event/events",
+          "domain": "mcci.org.sa",
+          "trust_level": "official",
+          "source_type": "venue-calendar",
+          "score": 78
+        }
+      ],
+      "searches": [
+        {
+          "query": "site:informaconnect.com \"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:ricec.com \"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aricec.com%20%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:sdaia.gov.sa \"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Asdaia.gov.sa%20%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:dhahranexpo.com.sa \"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:mcci.org.sa \"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Amcci.org.sa%20%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "\"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\" official",
+          "url": "https://www.google.com/search?q=%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22%20official"
+        },
+        {
+          "query": "\"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\" organizer",
+          "url": "https://www.google.com/search?q=%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22%20organizer"
+        },
+        {
+          "query": "\"12th Middle East Banking AI & Analytics Summit 2027\" \"Riyadh\" tickets",
+          "url": "https://www.google.com/search?q=%2212th%20Middle%20East%20Banking%20AI%20%26%20Analytics%20Summit%202027%22%20%22Riyadh%22%20tickets"
+        }
+      ],
+      "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
+    },
+    {
+      "lead_id": "candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-riyadh-20270123-8910e0f6",
+      "title": "التعليم العالي في ماليزيا",
+      "city": "Riyadh",
+      "starts_at": "2027-01-23T18:00:00+03:00",
+      "source_label": "Eventbrite Saudi Arabia",
+      "discovery_quality": "strong-lead",
+      "discovery_score": 70,
+      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
+      "resolver_priority": 109,
+      "target_sources": [
+        {
+          "id": "code-mcit-programs",
+          "name": "CODE MCIT Programs",
+          "url": "https://code.mcit.gov.sa/en/our-programs",
+          "domain": "code.mcit.gov.sa",
+          "trust_level": "official",
+          "source_type": "government-calendar",
+          "score": 28
+        },
+        {
+          "id": "cst-events-news",
+          "name": "CST Events and News",
+          "url": "https://www.cst.gov.sa/en",
+          "domain": "cst.gov.sa",
+          "trust_level": "official",
+          "source_type": "government-calendar",
+          "score": 28
+        },
+        {
+          "id": "diriyah-season",
+          "name": "Diriyah Season",
+          "url": "https://diriyahseason.sa/en",
+          "domain": "diriyahseason.sa",
+          "trust_level": "official",
+          "source_type": "organizer-calendar",
+          "score": 28
+        },
+        {
+          "id": "enjoy-saudi-events",
+          "name": "Enjoy Saudi Events",
+          "url": "https://enjoy.sa/ar/",
+          "domain": "enjoy.sa",
+          "trust_level": "official",
+          "source_type": "government-calendar",
+          "score": 28
+        },
+        {
+          "id": "fii10-official-program",
+          "name": "FII 10th Edition Official Program",
+          "url": "https://fii-institute.org/conference/fii-10th-edition/",
+          "domain": "fii-institute.org",
+          "trust_level": "official",
+          "source_type": "conference-organizer",
+          "score": 28
+        }
+      ],
+      "searches": [
+        {
+          "query": "site:code.mcit.gov.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Acode.mcit.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:cst.gov.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Acst.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:diriyahseason.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Adiriyahseason.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:enjoy.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aenjoy.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:fii-institute.org \"التعليم العالي في ماليزيا\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Afii-institute.org%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
+        },
+        {
+          "query": "\"التعليم العالي في ماليزيا\" \"Riyadh\" official",
+          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20official"
+        },
+        {
+          "query": "\"التعليم العالي في ماليزيا\" \"Riyadh\" organizer",
+          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20organizer"
+        },
+        {
+          "query": "\"التعليم العالي في ماليزيا\" \"Riyadh\" tickets",
+          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20tickets"
+        }
+      ],
+      "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
+    },
+    {
+      "lead_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270601-0b3055eb",
+      "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
+      "city": "Riyadh",
+      "starts_at": "2027-06-01T08:00:00+03:00",
+      "source_label": "Eventbrite Saudi Arabia",
+      "discovery_quality": "strong-lead",
+      "discovery_score": 70,
+      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
+      "resolver_priority": 107,
       "target_sources": [
         {
           "id": "rfecc-whats-on",
@@ -195,10 +381,10 @@
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
     },
     {
-      "lead_id": "candidate-eventbrite-saudi-livestock-future-expo-confrence-2027-20270328-556654be",
-      "title": "Livestock Future Expo & Confrence 2027",
+      "lead_id": "candidate-eventbrite-saudi-global-infrastructure-expo-20270608-1c15341f",
+      "title": "Global Infrastructure Expo",
       "city": "Riyadh",
-      "starts_at": "2027-03-28T15:00:00+03:00",
+      "starts_at": "2027-06-08T16:00:00+03:00",
       "source_label": "Eventbrite Saudi Arabia",
       "discovery_quality": "strong-lead",
       "discovery_score": 70,
@@ -253,36 +439,36 @@
       ],
       "searches": [
         {
-          "query": "site:rfecc.sa \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Arfecc.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+          "query": "site:rfecc.sa \"Global Infrastructure Expo\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Arfecc.sa%20%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22"
         },
         {
-          "query": "site:ricec.com \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aricec.com%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+          "query": "site:ricec.com \"Global Infrastructure Expo\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aricec.com%20%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22"
         },
         {
-          "query": "site:dhahranexpo.com.sa \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+          "query": "site:dhahranexpo.com.sa \"Global Infrastructure Expo\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22"
         },
         {
-          "query": "site:informaconnect.com \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+          "query": "site:informaconnect.com \"Global Infrastructure Expo\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22"
         },
         {
-          "query": "site:swa.gov.sa \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+          "query": "site:swa.gov.sa \"Global Infrastructure Expo\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22"
         },
         {
-          "query": "\"Livestock Future Expo & Confrence 2027\" \"Riyadh\" official",
-          "url": "https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20official"
+          "query": "\"Global Infrastructure Expo\" \"Riyadh\" official",
+          "url": "https://www.google.com/search?q=%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22%20official"
         },
         {
-          "query": "\"Livestock Future Expo & Confrence 2027\" \"Riyadh\" organizer",
-          "url": "https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20organizer"
+          "query": "\"Global Infrastructure Expo\" \"Riyadh\" organizer",
+          "url": "https://www.google.com/search?q=%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22%20organizer"
         },
         {
-          "query": "\"Livestock Future Expo & Confrence 2027\" \"Riyadh\" tickets",
-          "url": "https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20tickets"
+          "query": "\"Global Infrastructure Expo\" \"Riyadh\" tickets",
+          "url": "https://www.google.com/search?q=%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22%20tickets"
         }
       ],
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
@@ -381,109 +567,43 @@
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
     },
     {
-      "lead_id": "candidate-eventbrite-saudi-aor-the-bridge-between-design-and-approval-20270127-ee8359d1",
-      "title": "AOR – The Bridge Between Design and Approval",
-      "city": "Khobar",
-      "starts_at": "2027-01-27T19:00:00+03:00",
-      "source_label": "Eventbrite Saudi Arabia",
-      "discovery_quality": "watch-lead",
-      "discovery_score": 60,
-      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit, non-saudi-eventbrite-domain",
-      "resolver_priority": 84,
-      "target_sources": [
-        {
-          "id": "abha-chamber-events",
-          "name": "Abha Chamber Events",
-          "url": "https://abhacci.org.sa/Events",
-          "domain": "abhacci.org.sa",
-          "trust_level": "official",
-          "source_type": "venue-calendar",
-          "score": 40
-        },
-        {
-          "id": "baha-chamber-events",
-          "name": "Baha Chamber Events",
-          "url": "https://bcci.org.sa/",
-          "domain": "bcci.org.sa",
-          "trust_level": "official",
-          "source_type": "venue-calendar",
-          "score": 40
-        },
-        {
-          "id": "future-skills-catalog",
-          "name": "Future Skills MCIT Catalogue",
-          "url": "https://futureskills.mcit.gov.sa/ar/catalogue/all?label=&field_main_tracks_target_id_verf=565&field_sub_tracks_target_id=All&field_training_course_level_target_id=All&field_related_skills_target_id=All&field_course_type_value=All&field_training_delivery_value=All&field_training_city_target_id=All&field_job_market_target_id=All",
-          "domain": "futureskills.mcit.gov.sa",
-          "trust_level": "official",
-          "source_type": "government-calendar",
-          "score": 40
-        },
-        {
-          "id": "hail-chamber-events",
-          "name": "Hail Chamber Events",
-          "url": "https://www.hc.org.sa/",
-          "domain": "hc.org.sa",
-          "trust_level": "official",
-          "source_type": "venue-calendar",
-          "score": 40
-        },
-        {
-          "id": "informa-connect-saudi-events",
-          "name": "Informa Connect Saudi Event Portfolio",
-          "url": "https://informaconnect.com/",
-          "domain": "informaconnect.com",
-          "trust_level": "official",
-          "source_type": "conference-organizer",
-          "score": 40
-        }
-      ],
-      "searches": [
-        {
-          "query": "site:abhacci.org.sa \"AOR – The Bridge Between Design and Approval\" \"Khobar\"",
-          "url": "https://www.google.com/search?q=site%3Aabhacci.org.sa%20%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22"
-        },
-        {
-          "query": "site:bcci.org.sa \"AOR – The Bridge Between Design and Approval\" \"Khobar\"",
-          "url": "https://www.google.com/search?q=site%3Abcci.org.sa%20%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22"
-        },
-        {
-          "query": "site:futureskills.mcit.gov.sa \"AOR – The Bridge Between Design and Approval\" \"Khobar\"",
-          "url": "https://www.google.com/search?q=site%3Afutureskills.mcit.gov.sa%20%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22"
-        },
-        {
-          "query": "site:hc.org.sa \"AOR – The Bridge Between Design and Approval\" \"Khobar\"",
-          "url": "https://www.google.com/search?q=site%3Ahc.org.sa%20%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22"
-        },
-        {
-          "query": "site:informaconnect.com \"AOR – The Bridge Between Design and Approval\" \"Khobar\"",
-          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22"
-        },
-        {
-          "query": "\"AOR – The Bridge Between Design and Approval\" \"Khobar\" official",
-          "url": "https://www.google.com/search?q=%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22%20official"
-        },
-        {
-          "query": "\"AOR – The Bridge Between Design and Approval\" \"Khobar\" organizer",
-          "url": "https://www.google.com/search?q=%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22%20organizer"
-        },
-        {
-          "query": "\"AOR – The Bridge Between Design and Approval\" \"Khobar\" tickets",
-          "url": "https://www.google.com/search?q=%22AOR%20%E2%80%93%20The%20Bridge%20Between%20Design%20and%20Approval%22%20%22Khobar%22%20tickets"
-        }
-      ],
-      "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
-    },
-    {
-      "lead_id": "candidate-eventbrite-saudi-family-office-investment-riyadh-saudi-arabia-20270414-12eac73b",
-      "title": "Family Office Investment - Riyadh, Saudi Arabia",
+      "lead_id": "candidate-eventbrite-saudi-saudi-international-marine-exhibition-simec-6th-edition-2027-20270328-47e72c19",
+      "title": "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027",
       "city": "Riyadh",
-      "starts_at": "2027-04-14T09:00:00+03:00",
+      "starts_at": "2027-03-28T15:00:00+03:00",
       "source_label": "Eventbrite Saudi Arabia",
-      "discovery_quality": "watch-lead",
-      "discovery_score": 60,
-      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit, non-saudi-eventbrite-domain",
-      "resolver_priority": 72,
+      "discovery_quality": "strong-lead",
+      "discovery_score": 70,
+      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
+      "resolver_priority": 97,
       "target_sources": [
+        {
+          "id": "rfecc-whats-on",
+          "name": "RFECC What's On",
+          "url": "https://rfecc.sa/whats-on/",
+          "domain": "rfecc.sa",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 76
+        },
+        {
+          "id": "ricec-events",
+          "name": "Riyadh International Convention and Exhibition Center",
+          "url": "https://www.ricec.com/",
+          "domain": "ricec.com",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 76
+        },
+        {
+          "id": "dhahran-expo-calendar",
+          "name": "Dhahran Expo Calendar",
+          "url": "https://dhahranexpo.com.sa",
+          "domain": "dhahranexpo.com.sa",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 68
+        },
         {
           "id": "informa-connect-saudi-events",
           "name": "Informa Connect Saudi Event Portfolio",
@@ -491,40 +611,13 @@
           "domain": "informaconnect.com",
           "trust_level": "official",
           "source_type": "conference-organizer",
-          "score": 74
-        },
-        {
-          "id": "invest-saudi-events",
-          "name": "Invest Saudi Events",
-          "url": "https://www.investsaudi.sa/events",
-          "domain": "investsaudi.sa",
-          "trust_level": "official",
-          "source_type": "government-calendar",
           "score": 66
         },
         {
-          "id": "jouf-chamber-events",
-          "name": "Jouf Chamber Events",
-          "url": "https://ajcci.org.sa/event/",
-          "domain": "ajcci.org.sa",
-          "trust_level": "official",
-          "source_type": "venue-calendar",
-          "score": 66
-        },
-        {
-          "id": "madinah-chamber-events",
-          "name": "Madinah Chamber Events",
-          "url": "https://www.mcci.org.sa/Event/events",
-          "domain": "mcci.org.sa",
-          "trust_level": "official",
-          "source_type": "venue-calendar",
-          "score": 66
-        },
-        {
-          "id": "monshaat-events",
-          "name": "Monsha'at All Events",
-          "url": "https://www.monshaat.gov.sa/en/events-list",
-          "domain": "monshaat.gov.sa",
+          "id": "saudi-water-authority-events",
+          "name": "Saudi Water Authority Events",
+          "url": "https://www.swa.gov.sa/en/events",
+          "domain": "swa.gov.sa",
           "trust_level": "official",
           "source_type": "government-calendar",
           "score": 66
@@ -532,36 +625,36 @@
       ],
       "searches": [
         {
-          "query": "site:informaconnect.com \"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22"
+          "query": "site:rfecc.sa \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Arfecc.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
         },
         {
-          "query": "site:investsaudi.sa \"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Ainvestsaudi.sa%20%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22"
+          "query": "site:ricec.com \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aricec.com%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
         },
         {
-          "query": "site:ajcci.org.sa \"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aajcci.org.sa%20%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22"
+          "query": "site:dhahranexpo.com.sa \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
         },
         {
-          "query": "site:mcci.org.sa \"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Amcci.org.sa%20%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22"
+          "query": "site:informaconnect.com \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
         },
         {
-          "query": "site:monshaat.gov.sa \"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Amonshaat.gov.sa%20%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22"
+          "query": "site:swa.gov.sa \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
         },
         {
-          "query": "\"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\" official",
-          "url": "https://www.google.com/search?q=%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22%20official"
+          "query": "\"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\" official",
+          "url": "https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20official"
         },
         {
-          "query": "\"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\" organizer",
-          "url": "https://www.google.com/search?q=%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22%20organizer"
+          "query": "\"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\" organizer",
+          "url": "https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20organizer"
         },
         {
-          "query": "\"Family Office Investment - Riyadh, Saudi Arabia\" \"Riyadh\" tickets",
-          "url": "https://www.google.com/search?q=%22Family%20Office%20Investment%20-%20Riyadh%2C%20Saudi%20Arabia%22%20%22Riyadh%22%20tickets"
+          "query": "\"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\" tickets",
+          "url": "https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20tickets"
         }
       ],
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."

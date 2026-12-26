@@ -1,21 +1,21 @@
 {
   "schema": "eventlive.source-collection-checkpoint.v1",
-  "checkpointed_at": "2026-12-25T09:29:40.321Z",
-  "collected_at": "2026-12-25T09:21:12.258Z",
+  "checkpointed_at": "2026-12-26T16:12:28.718Z",
+  "collected_at": "2026-12-26T16:05:40.999Z",
   "source_registry": "data/source_registry.json",
   "source_candidates": "data/source_candidates.json",
   "source_ended_events": "data/source_ended_events.json",
   "sources_seen": 88,
   "sources_runnable": 48,
-  "sources_due": 30,
-  "sources_attempted": 30,
-  "sources_deferred": 18,
-  "sources_completed": 30,
-  "candidates_discovered_so_far": 99,
+  "sources_due": 28,
+  "sources_attempted": 28,
+  "sources_deferred": 20,
+  "sources_completed": 28,
+  "candidates_discovered_so_far": 115,
   "ended_events_discovered_so_far": 0,
   "ended_collection_enabled": false,
   "time_scope": "current-and-upcoming-only",
-  "past_rows_skipped_so_far": 331,
+  "past_rows_skipped_so_far": 325,
   "ended_min_year": 2022,
   "baseline_key": "source_url + title + start_date",
   "normalization_rule": "candidateMergeKey from the source collector; compare apples-to-apples across periodic runs",
@@ -24,7 +24,7 @@
       "id": "visit-saudi-calendar",
       "status": "ok",
       "extracted": 23,
-      "snapshot_path": "data/raw/source-snapshots/visit-saudi-calendar-2026-12-25T09-21-12-258Z.json",
+      "snapshot_path": "data/raw/source-snapshots/visit-saudi-calendar-2026-12-26T16-05-40-999Z.json",
       "note": "",
       "fetch_mode": "direct",
       "source_existing_active": 15,
@@ -35,7 +35,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 1544
+      "duration_ms": 1551
     },
     {
       "id": "moc-cultural-calendar",
@@ -52,7 +52,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 42637
+      "duration_ms": 42645
     },
     {
       "id": "mos-events",
@@ -69,13 +69,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 940
+      "duration_ms": 1126
     },
     {
       "id": "experience-alula-events",
       "status": "ok",
       "extracted": 3,
-      "snapshot_path": "data/raw/source-snapshots/experience-alula-events-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/experience-alula-events-2026-12-26T16-05-40-999Z.html",
       "note": "",
       "fetch_mode": "direct",
       "source_existing_active": 7,
@@ -86,20 +86,20 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 1,
-      "duration_ms": 1397
+      "duration_ms": 1218
     },
     {
       "id": "mdlbeast-events",
       "status": "ok",
       "extracted": 2,
-      "snapshot_path": "data/raw/source-snapshots/mdlbeast-events-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/mdlbeast-events-2026-12-26T16-05-40-999Z.html",
       "note": "",
       "fetch_mode": "direct",
-      "source_existing_active": 1,
-      "new_candidates": 1,
-      "refreshed_candidates": 1,
+      "source_existing_active": 2,
+      "new_candidates": 0,
+      "refreshed_candidates": 2,
       "missing_from_latest_run": 0,
-      "approved_linked_preserved": 1,
+      "approved_linked_preserved": 2,
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 37,
@@ -120,30 +120,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 42271
-    },
-    {
-      "id": "invest-saudi-events",
-      "status": "ok",
-      "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/invest-saudi-events-2026-12-25T09-21-12-258Z.html",
-      "note": "No future date-complete candidates found by the conservative extractor.",
-      "fetch_mode": "direct",
-      "source_existing_active": 0,
-      "new_candidates": 0,
-      "refreshed_candidates": 0,
-      "missing_from_latest_run": 0,
-      "approved_linked_preserved": 0,
-      "ended_extracted": 0,
-      "ended_new": 0,
-      "past_rows_skipped": 8,
-      "duration_ms": 911
+      "duration_ms": 42315
     },
     {
       "id": "rfecc-whats-on",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/rfecc-whats-on-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/rfecc-whats-on-2026-12-26T16-05-40-999Z.html",
       "note": "No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "direct",
       "source_existing_active": 0,
@@ -154,7 +137,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 20,
-      "duration_ms": 13968
+      "duration_ms": 18742
     },
     {
       "id": "eye-of-riyadh-events",
@@ -171,24 +154,24 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 91
+      "duration_ms": 37
     },
     {
       "id": "eventbrite-saudi",
-      "status": "skipped",
-      "extracted": 0,
-      "snapshot_path": "",
-      "note": "Discovery-only source unavailable in this run: HTTP 405",
-      "fetch_mode": "",
-      "source_existing_active": 0,
-      "new_candidates": 0,
-      "refreshed_candidates": 0,
-      "missing_from_latest_run": 0,
+      "status": "ok",
+      "extracted": 18,
+      "snapshot_path": "data/raw/source-snapshots/eventbrite-saudi-2026-12-26T16-05-40-999Z.html",
+      "note": "",
+      "fetch_mode": "direct",
+      "source_existing_active": 12,
+      "new_candidates": 10,
+      "refreshed_candidates": 8,
+      "missing_from_latest_run": 4,
       "approved_linked_preserved": 0,
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 160
+      "duration_ms": 2069
     },
     {
       "id": "tuwaiq-academy-bootcamps",
@@ -205,13 +188,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 99
+      "duration_ms": 34
     },
     {
       "id": "future-skills-catalog",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/future-skills-catalog-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/future-skills-catalog-2026-12-26T16-05-40-999Z.html",
       "note": "No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "direct",
       "source_existing_active": 0,
@@ -222,30 +205,30 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 12,
-      "duration_ms": 22973
+      "duration_ms": 21478
     },
     {
       "id": "visit-saudi-seasons",
       "status": "ok",
       "extracted": 15,
-      "snapshot_path": "data/raw/source-snapshots/visit-saudi-seasons-2026-12-25T09-21-12-258Z.json",
+      "snapshot_path": "data/raw/source-snapshots/visit-saudi-seasons-2026-12-26T16-05-40-999Z.json",
       "note": "",
       "fetch_mode": "direct",
-      "source_existing_active": 10,
-      "new_candidates": 5,
-      "refreshed_candidates": 10,
+      "source_existing_active": 11,
+      "new_candidates": 4,
+      "refreshed_candidates": 11,
       "missing_from_latest_run": 0,
-      "approved_linked_preserved": 10,
+      "approved_linked_preserved": 11,
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 101
+      "duration_ms": 90
     },
     {
       "id": "misk-hub-programs",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/misk-hub-programs-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/misk-hub-programs-2026-12-26T16-05-40-999Z.html",
       "note": "Recovered via live-browser-recovery official evidence. Primary page failed: HTTP 403. No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "live-browser-recovery",
       "source_existing_active": 8,
@@ -256,13 +239,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 5922
+      "duration_ms": 6057
     },
     {
       "id": "dhahran-expo-calendar",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/dhahran-expo-calendar-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/dhahran-expo-calendar-2026-12-26T16-05-40-999Z.html",
       "note": "No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "direct",
       "source_existing_active": 0,
@@ -278,19 +261,19 @@
     {
       "id": "ithra-events",
       "status": "ok",
-      "extracted": 41,
-      "snapshot_path": "data/raw/source-snapshots/ithra-events-2026-12-25T09-21-12-258Z.json",
+      "extracted": 36,
+      "snapshot_path": "data/raw/source-snapshots/ithra-events-2026-12-26T16-05-40-999Z.json",
       "note": "",
       "fetch_mode": "direct",
-      "source_existing_active": 47,
-      "new_candidates": 34,
+      "source_existing_active": 41,
+      "new_candidates": 29,
       "refreshed_candidates": 7,
       "missing_from_latest_run": 0,
-      "approved_linked_preserved": 47,
+      "approved_linked_preserved": 41,
       "ended_extracted": 0,
       "ended_new": 0,
-      "past_rows_skipped": 210,
-      "duration_ms": 1002
+      "past_rows_skipped": 215,
+      "duration_ms": 1304
     },
     {
       "id": "saudi-pro-league-fixtures",
@@ -307,7 +290,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 20377
+      "duration_ms": 427
     },
     {
       "id": "saudi-space-agency-events",
@@ -324,7 +307,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 1470
+      "duration_ms": 2457
     },
     {
       "id": "moc-cultural-subportals",
@@ -341,7 +324,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 42220
+      "duration_ms": 42460
     },
     {
       "id": "saudi-water-authority-events",
@@ -358,49 +341,32 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 722
+      "duration_ms": 734
     },
     {
       "id": "riyadh-city-events",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/riyadh-city-events-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/riyadh-city-events-2026-12-26T16-05-40-999Z.html",
       "note": "No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "direct",
       "source_existing_active": 3,
       "new_candidates": 0,
       "refreshed_candidates": 0,
-      "missing_from_latest_run": 0,
-      "approved_linked_preserved": 3,
+      "missing_from_latest_run": 1,
+      "approved_linked_preserved": 2,
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 10451
-    },
-    {
-      "id": "sdaia-calendar-events",
-      "status": "ok",
-      "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/sdaia-calendar-events-2026-12-25T09-21-12-258Z.html",
-      "note": "No future date-complete candidates found by the conservative extractor.",
-      "fetch_mode": "direct",
-      "source_existing_active": 1,
-      "new_candidates": 0,
-      "refreshed_candidates": 0,
-      "missing_from_latest_run": 0,
-      "approved_linked_preserved": 1,
-      "ended_extracted": 0,
-      "ended_new": 0,
-      "past_rows_skipped": 0,
-      "duration_ms": 38914
+      "duration_ms": 11021
     },
     {
       "id": "asharqia-chamber-events",
-      "status": "error",
+      "status": "ok",
       "extracted": 0,
-      "snapshot_path": "",
-      "note": "fetch failed [UND_ERR_CONNECT_TIMEOUT]; page.goto: Timeout 30000ms exceeded.",
-      "fetch_mode": "",
+      "snapshot_path": "data/raw/source-snapshots/asharqia-chamber-events-2026-12-26T16-05-40-999Z.html",
+      "note": "Recovered via browser-probe official evidence. No future date-complete candidates found by the conservative extractor.",
+      "fetch_mode": "browser-probe",
       "source_existing_active": 0,
       "new_candidates": 0,
       "refreshed_candidates": 0,
@@ -409,13 +375,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 51451
+      "duration_ms": 18343
     },
     {
       "id": "qassim-chamber-events",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/qassim-chamber-events-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/qassim-chamber-events-2026-12-26T16-05-40-999Z.html",
       "note": "No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "direct",
       "source_existing_active": 0,
@@ -426,13 +392,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 3,
-      "duration_ms": 372
+      "duration_ms": 447
     },
     {
       "id": "jazan-chamber-events",
       "status": "ok",
       "extracted": 0,
-      "snapshot_path": "data/raw/source-snapshots/jazan-chamber-events-2026-12-25T09-21-12-258Z.json",
+      "snapshot_path": "data/raw/source-snapshots/jazan-chamber-events-2026-12-26T16-05-40-999Z.json",
       "note": "No future date-complete candidates found by the conservative extractor.",
       "fetch_mode": "direct",
       "source_existing_active": 0,
@@ -443,30 +409,30 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 10,
-      "duration_ms": 2260
+      "duration_ms": 3165
     },
     {
       "id": "umm-al-qura-events",
       "status": "ok",
       "extracted": 5,
-      "snapshot_path": "data/raw/source-snapshots/umm-al-qura-events-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/umm-al-qura-events-2026-12-26T16-05-40-999Z.html",
       "note": "",
       "fetch_mode": "direct",
       "source_existing_active": 48,
-      "new_candidates": 0,
-      "refreshed_candidates": 5,
-      "missing_from_latest_run": 0,
+      "new_candidates": 1,
+      "refreshed_candidates": 4,
+      "missing_from_latest_run": 1,
       "approved_linked_preserved": 47,
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 5,
-      "duration_ms": 6930
+      "duration_ms": 9222
     },
     {
       "id": "madinah-chamber-events",
       "status": "ok",
       "extracted": 1,
-      "snapshot_path": "data/raw/source-snapshots/madinah-chamber-events-2026-12-25T09-21-12-258Z.json",
+      "snapshot_path": "data/raw/source-snapshots/madinah-chamber-events-2026-12-26T16-05-40-999Z.json",
       "note": "",
       "fetch_mode": "direct",
       "source_existing_active": 0,
@@ -477,7 +443,7 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 531
+      "duration_ms": 457
     },
     {
       "id": "madinah-architecture-festival",
@@ -494,13 +460,13 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 21325
+      "duration_ms": 20864
     },
     {
       "id": "hayy-jameel-events",
       "status": "ok",
       "extracted": 6,
-      "snapshot_path": "data/raw/source-snapshots/hayy-jameel-events-2026-12-25T09-21-12-258Z.html",
+      "snapshot_path": "data/raw/source-snapshots/hayy-jameel-events-2026-12-26T16-05-40-999Z.html",
       "note": "",
       "fetch_mode": "direct",
       "source_existing_active": 6,
@@ -511,27 +477,37 @@
       "ended_extracted": 0,
       "ended_new": 0,
       "past_rows_skipped": 0,
-      "duration_ms": 173696
+      "duration_ms": 154426
     },
     {
       "id": "saudicon-events",
       "status": "ok",
-      "extracted": 3,
-      "snapshot_path": "data/raw/source-snapshots/saudicon-events-2026-12-25T09-21-12-258Z.html",
+      "extracted": 6,
+      "snapshot_path": "data/raw/source-snapshots/saudicon-events-2026-12-26T16-05-40-999Z.html",
       "note": "",
       "fetch_mode": "direct",
-      "source_existing_active": 4,
+      "source_existing_active": 3,
       "new_candidates": 3,
-      "refreshed_candidates": 0,
-      "missing_from_latest_run": 4,
+      "refreshed_candidates": 3,
+      "missing_from_latest_run": 0,
       "approved_linked_preserved": 0,
       "ended_extracted": 0,
       "ended_new": 0,
-      "past_rows_skipped": 6,
-      "duration_ms": 2677
+      "past_rows_skipped": 3,
+      "duration_ms": 4386
     }
   ],
   "deferred_sources": [
+    {
+      "id": "invest-saudi-events",
+      "status": "zero-yield",
+      "last_attempted_at": "2026-12-25T09:21:12.258Z",
+      "error_streak": 0,
+      "zero_yield_streak": 12,
+      "reason": "zero-yield-cooldown",
+      "interval_hours": 72,
+      "next_due_at": "2026-12-28T09:21:12.258Z"
+    },
     {
       "id": "code-mcit-programs",
       "status": "zero-yield",
@@ -611,6 +587,16 @@
       "reason": "zero-yield-cooldown",
       "interval_hours": 72,
       "next_due_at": "2026-12-27T01:43:07.127Z"
+    },
+    {
+      "id": "sdaia-calendar-events",
+      "status": "zero-yield",
+      "last_attempted_at": "2026-12-25T09:21:12.258Z",
+      "error_streak": 0,
+      "zero_yield_streak": 12,
+      "reason": "zero-yield-cooldown",
+      "interval_hours": 72,
+      "next_due_at": "2026-12-28T09:21:12.258Z"
     },
     {
       "id": "makkah-chamber-events",
@@ -713,6 +699,6 @@
       "next_due_at": "2026-12-27T01:43:07.127Z"
     }
   ],
-  "existing_candidates_seen": 248,
+  "existing_candidates_seen": 247,
   "existing_ended_events_seen": 762
 }
