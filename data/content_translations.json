@@ -105106,14 +105106,6 @@
       "method": "llm-agent",
       "translated_at": "2026-12-26T15:13:56.285Z"
     },
-    "2b47c540dc5593fa41117c29f906168977a049be": {
-      "source": "عرض الموعد المعلن من المنظم مع بيان ما لم يتأكد.",
-      "source_lang": "ar",
-      "target_lang": "en",
-      "text": "Show the date announced by the organizer and say what is not confirmed yet.",
-      "method": "llm-agent",
-      "translated_at": "2026-12-26T15:13:56.285Z"
-    },
     "71e7481bb5d22b03330730a29f07f29c981e0e36": {
       "source": "لا تعتمد جدول المباريات أو التذاكر السابق.",
       "source_lang": "ar",
@@ -105129,6 +105121,14 @@
       "text": "23 December 2027–21 January 2028 (announced by the AFC; awaiting FIFA approval)",
       "method": "llm-agent",
       "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "171bcacf63e6ff112ac40607067ddd04948eddc9": {
+      "source": "خطّطوا لحضوركم على المواعيد الجديدة، لا على جدول يناير وفبراير 2027.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Plan your visit on the new dates, not on the January–February 2027 schedule.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:35:35.167Z"
     }
   }
 }

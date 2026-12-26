@@ -87,6 +87,7 @@ let checkedTotal = 0;
 let endedTotal = 0;
 const archivedArabicTitles = [];
 const unjudged = [];
+const lost = [];
 for (const locale of LOCALES) {
   assert.equal(fs.existsSync(locale.dir), true, `${locale.dir} must exist; run npm run build first`);
   let ended = 0;
@@ -95,9 +96,13 @@ for (const locale of LOCALES) {
     if (!name.endsWith('.html')) continue;
     const html = fs.readFileSync(path.join(locale.dir, name), 'utf8');
     const schema = pageEventSchema(html);
-    if (!schema) continue;
-    const precision = html.match(/data-time-precision="([^"]*)"/)?.[1];
     const source = sourceByFile.get(name.normalize('NFC'));
+    if (!schema) {
+      // A redirect or a non-event page has none. A page of a catalog event must.
+      if (source) lost.push(`${locale.label}/${name}`);
+      continue;
+    }
+    const precision = html.match(/data-time-precision="([^"]*)"/)?.[1];
     const isPast = pageIsPast(schema, precision, source, now);
     if (isPast === null) { unjudged.push(`${locale.label}/${name}`); continue; }
     checked += 1;
@@ -114,6 +119,8 @@ for (const locale of LOCALES) {
   checkedTotal += checked;
   endedTotal += ended;
 }
+
+assert.deepEqual(lost, [], 'a catalog event page lost its Event data, so nothing says whether it is over');
 
 // The archive marker has to carry the edition, or "ended" tells a searcher
 // nothing about which year's event they are looking at.
