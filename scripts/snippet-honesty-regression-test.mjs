@@ -41,6 +41,34 @@ function schemaRuntimeIsPast(startDate, endDate, precision, at) {
     time_precision: precision
   }, at).status.key === 'ended';
 }
+// The dates of the page's own Event, never of a session inside it. When the
+// event has no published end of its own, the first "endDate" in the page belongs
+// to one of its sessions: on 2026-12-26 the last finished session of a
+// programme that is still open was read as the end of the programme, and the site did
+// not publish that day.
+export function pageEventSchema(html) {
+  for (const [, text] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    const item = JSON.parse(text);
+    if (item['@type'] === 'Event') return item;
+  }
+  return null;
+}
+const twoLevels = (own) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'Event', startDate: '2026-07-27', ...own, subEvent: [{ '@type': 'Event', startDate: '2026-12-25T16:30:00+03:00', endDate: '2026-12-25T22:00:00+03:00' }] })}</script>`;
+assert.equal(pageEventSchema(twoLevels({})).endDate, undefined, 'a session end must not stand in for an unpublished event end');
+assert.equal(pageEventSchema(twoLevels({ endDate: '2026-12-31' })).endDate, '2026-12-31', 'the event keeps its own published end');
+// Over or not: by the page's own published end; where it publishes none, by the
+// catalog event behind the page, never by the page's own eventStatus (a page
+// that calls an open event finished says so consistently everywhere). null = no
+// evidence on either side: counted out loud below, not passed in silence.
+export function pageIsPast(schema, precision, source, at) {
+  if (schema?.endDate) return schemaRuntimeIsPast(schema.startDate, schema.endDate, precision, at);
+  return source?.ends_at ? getEventRuntime(source, at).status.key === 'ended' : null;
+}
+const openUntil31 = { starts_at: '2026-07-27T09:00:00+03:00', ends_at: '2026-12-31T21:00:00+03:00', time_precision: 'unknown' };
+const on26 = Date.parse('2026-12-26T12:00:00+03:00');
+assert.equal(pageIsPast(pageEventSchema(twoLevels({ eventStatus: 'https://schema.org/EventCompleted' })), 'unknown', openUntil31, on26), false, 'a page that calls an open event finished is not its own witness');
+assert.equal(pageIsPast(pageEventSchema(twoLevels({ eventStatus: 'https://schema.org/EventScheduled' })), 'unknown', openUntil31, Date.parse('2027-01-02T00:00:00+03:00')), true, 'nor is a page that calls a finished event open');
+assert.equal(pageIsPast(pageEventSchema(twoLevels({})), 'unknown', undefined, on26), null, 'no evidence is not a verdict');
 const mixedStart = '2024-10-01T21:00:00+03:00';
 const mixedEnd = '2024-10-01';
 assert.equal(schemaRuntimeIsPast(mixedStart, mixedEnd, 'exact-start-estimated-end', Date.parse('2024-10-01T23:59:59.999+03:00')), false);
@@ -58,6 +86,8 @@ const LOCALES = [
 let checkedTotal = 0;
 let endedTotal = 0;
 const archivedArabicTitles = [];
+const unjudged = [];
+const lost = [];
 for (const locale of LOCALES) {
   assert.equal(fs.existsSync(locale.dir), true, `${locale.dir} must exist; run npm run build first`);
   let ended = 0;
@@ -65,13 +95,18 @@ for (const locale of LOCALES) {
   for (const name of fs.readdirSync(locale.dir)) {
     if (!name.endsWith('.html')) continue;
     const html = fs.readFileSync(path.join(locale.dir, name), 'utf8');
-    const endDate = html.match(/"endDate":\s*"([^"]+)"/)?.[1];
-    if (!endDate) continue;
-    checked += 1;
-    const startDate = html.match(/"startDate":\s*"([^"]+)"/)?.[1];
+    const schema = pageEventSchema(html);
+    const source = sourceByFile.get(name.normalize('NFC'));
+    if (!schema) {
+      // A redirect or a non-event page has none. A page of a catalog event must.
+      if (source) lost.push(`${locale.label}/${name}`);
+      continue;
+    }
     const precision = html.match(/data-time-precision="([^"]*)"/)?.[1];
-    const isPast = schemaRuntimeIsPast(startDate, endDate, precision, now);
-    const { authoredTitle } = assertEventSeoStatus(html, isPast, locale.label, `${locale.label}/${name}`, sourceByFile.get(name.normalize('NFC')));
+    const isPast = pageIsPast(schema, precision, source, now);
+    if (isPast === null) { unjudged.push(`${locale.label}/${name}`); continue; }
+    checked += 1;
+    const { authoredTitle } = assertEventSeoStatus(html, isPast, locale.label, `${locale.label}/${name}`, source);
     // The TITLE specifically, not merely the description. The title is what a
     // searcher reads first, and an out-of-date title is the exact condition
     // Google names when it discards an author's title and writes its own.
@@ -85,6 +120,8 @@ for (const locale of LOCALES) {
   endedTotal += ended;
 }
 
+assert.deepEqual(lost, [], 'a catalog event page lost its Event data, so nothing says whether it is over');
+
 // The archive marker has to carry the edition, or "ended" tells a searcher
 // nothing about which year's event they are looking at.
 const arSample = archivedArabicTitles;
@@ -95,4 +132,4 @@ assert.ok(
   `only ${withMonth.length}/${arSample.length} archived titles name the edition month and year`
 );
 
-console.log(`SNIPPET_HONESTY_OK pages=${checkedTotal} archived=${endedTotal} silent=0 mislabelled=0`);
+console.log(`SNIPPET_HONESTY_OK pages=${checkedTotal} archived=${endedTotal} silent=0 mislabelled=0 unjudged=${unjudged.length}${unjudged.length ? ` (${unjudged.slice(0, 5).join(', ')})` : ''}`);

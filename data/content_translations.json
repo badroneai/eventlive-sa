@@ -105025,6 +105025,110 @@
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
       "method": "identity-pass",
       "translated_at": "2026-12-25T09:43:26.899Z"
+    },
+    "bea5048d4629530667c68464413465009c48cf6d": {
+      "source": "AFC Asian Cup Saudi Arabia 2027™",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "كأس آسيا لكرة القدم السعودية 2027™",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "5f922e7269349c4a63bcc51ef5839ae6c98534e9": {
+      "source": "Asian Football Confederation (AFC) and Local Organising Committee",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الاتحاد الآسيوي لكرة القدم واللجنة المحلية المنظمة",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "9055db5f9506af7c3a83497cb38a108a6bd4fbdb": {
+      "source": "Riyadh, Jeddah and Al Khobar (match venues pending)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الرياض وجدة والخبر (ملاعب المباريات لم تُعلن بعد)",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "429df8b9a4617a5dfb545d92ba0f2a06f677a5c6": {
+      "source": "Asian Football Confederation (AFC)",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الاتحاد الآسيوي لكرة القدم",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "af3c83b7d54999b012d99d5b1e154ee50afc5242": {
+      "source": "The AFC has announced that the tournament is rescheduled to 23 December 2027–21 January 2028. The new dates will be submitted to FIFA for approval. Riyadh, Jeddah and Al Khobar are host cities; match fixtures, kickoff times and updated ticket arrangements must be checked with the organizer. The former January–February 2027 schedule is superseded.",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "أعلن الاتحاد الآسيوي لكرة القدم تأجيل البطولة إلى الفترة من 23 ديسمبر 2027 حتى 21 يناير 2028، وسيرفع المواعيد الجديدة إلى الاتحاد الدولي لاعتمادها. المدن المضيفة الرياض وجدة والخبر. راجع المنظم لمعرفة جدول المباريات ومواعيدها وترتيبات التذاكر المحدّثة، فالجدول السابق (يناير وفبراير 2027) لم يعد قائمًا.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "bdf8faa109a59357a4d659e6d63edd1dede9bea5": {
+      "source": "أعلن الاتحاد الآسيوي تأجيل البطولة إلى 23 ديسمبر 2027–21 يناير 2028؛ المواعيد الجديدة تُرفع للفيفا للاعتماد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The AFC has moved the tournament to 23 December 2027–21 January 2028; the new dates go to FIFA for approval.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "8925ecb1b6f1bc1f2f10fa66649972d496f0af4a": {
+      "source": "المدن المضيفة: الرياض وجدة والخبر.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Host cities: Riyadh, Jeddah and Al Khobar.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "7963e867af17e9dd1c1821e9488888ec54954645": {
+      "source": "لم تؤكد مواعيد المباريات أو ترتيبات التذاكر الجديدة.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Match times and new ticket arrangements are not confirmed yet.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "62525abff4ac64366b080e91cc1c3c74e9361525": {
+      "source": "الرياض وجدة والخبر مدن مضيفة؛ مواعيد وملاعب المباريات الجديدة لم تتأكد.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Riyadh, Jeddah and Al Khobar are the host cities; new match dates and stadiums are not confirmed yet.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "02f4adff8827e006898f6aacbcfeb9f9ee5fa2f8": {
+      "source": "راجع الاتحاد الآسيوي لترتيبات التذاكر والجدول المحدّث.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Check with the AFC for updated tickets and fixtures.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "71e7481bb5d22b03330730a29f07f29c981e0e36": {
+      "source": "لا تعتمد جدول المباريات أو التذاكر السابق.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Do not rely on the earlier fixtures or tickets.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "0a10925ba92d60a3618a2355a23cd300e0acb46b": {
+      "source": "23 ديسمبر 2027–21 يناير 2028 (أعلنها الاتحاد الآسيوي؛ بانتظار اعتماد الفيفا)",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "23 December 2027–21 January 2028 (announced by the AFC; awaiting FIFA approval)",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:13:56.285Z"
+    },
+    "171bcacf63e6ff112ac40607067ddd04948eddc9": {
+      "source": "خطّطوا لحضوركم على المواعيد الجديدة، لا على جدول يناير وفبراير 2027.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Plan your visit on the new dates, not on the January–February 2027 schedule.",
+      "method": "llm-agent",
+      "translated_at": "2026-12-26T15:35:35.167Z"
     }
   }
 }
