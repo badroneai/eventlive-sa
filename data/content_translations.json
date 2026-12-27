@@ -105129,6 +105129,54 @@
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
       "method": "identity-pass",
       "translated_at": "2026-12-26T16:25:08.145Z"
+    },
+    "a193ef26ec0b325f5d244682abd177d844352c5f": {
+      "source": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "18th Kleija International Festival",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-27T06:30:00.000Z"
+    },
+    "f9dd80206e4bbe13007ba8e1fe4e44d9706817cf": {
+      "source": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. ساعات الزيارة بحسب روح السعودية، يوميًا من 4:00 إلى 10:00 مساءً.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "The 18th Kleija International Festival is held at King Khalid Cultural Center in Buraydah from 7 to 21 January 2027, organized by Qassim Chamber. Visiting hours are daily from 4:00 pm to 10:00 pm, according to Visit Saudi.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-27T06:30:00.000Z"
+    },
+    "fb0fe609f31914b83cb733d99f36d6d6c5a06417": {
+      "source": "الموقع: مركز الملك خالد الحضاري، بريدة",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Venue: King Khalid Cultural Center, Buraydah",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-27T06:30:00.000Z"
+    },
+    "0d096ef1c45541679cc3c2a969f41fc3b12a25d5": {
+      "source": "المنظم: غرفة القصيم",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Organizer: Qassim Chamber",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-27T06:30:00.000Z"
+    },
+    "3becbc2948608a7bd863515eed61c35232d345bc": {
+      "source": "7–21 يناير 2027؛ بحسب روح السعودية، يوميًا من 4:00 إلى 10:00 مساءً.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "7–21 January 2027; daily from 4:00 pm to 10:00 pm, according to Visit Saudi.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-27T06:30:00.000Z"
+    },
+    "5b82ebac770b54cb3ca3c2adf1d76524ab10797f": {
+      "source": "بحسب روح السعودية، يوميًا من 4:00 إلى 10:00 مساءً.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Daily from 4:00 pm to 10:00 pm, according to Visit Saudi.",
+      "method": "primary-source-factual-review",
+      "translated_at": "2026-12-27T06:30:00.000Z"
     }
   }
 }

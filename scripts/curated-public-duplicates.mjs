@@ -157,6 +157,44 @@ export const CURATED_PUBLIC_DUPLICATE_PAIRS = [
       "approval_status": "published"
     }
   }
+  ,
+  // The 18th Kleija festival: the organizer's reviewed record, and the Visit
+  // Saudi listing of the same edition. `linkCollector` also makes the daily
+  // collector link that listing to the organizer's record.
+  {
+    "kind": "confirmed-same-event-authoritative-primary",
+    "linkCollector": true,
+    "note": "Reviewed same-event identity (2026-12-27): 18th Kleija festival; listing retained, its public address leads to the organizer's record.",
+    "alias": {
+      "id": "event-18th-kleija-international-festival",
+      "title": "18th Kleija International Festival",
+      "organizer": "Saudi Tourism Authority",
+      "city": "Qassim",
+      "venue": "Qassim",
+      "starts_at": "2027-01-07T16:00:00+03:00",
+      "ends_at": "2027-01-21T22:00:00+03:00",
+      "time_precision": "unknown",
+      "source_label": "Visit Saudi Seasons",
+      "source_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "approval_status": "published"
+    },
+    "primary": {
+      "id": "event-kleija-festival-18",
+      "title": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
+      "organizer": "غرفة القصيم",
+      "city": "Buraydah",
+      "venue": "مركز الملك خالد الحضاري",
+      "starts_at": "2027-01-07T00:00:00+03:00",
+      "ends_at": "2027-01-21T23:59:59+03:00",
+      "time_precision": "date-only",
+      "date_precision": "explicit-range",
+      "source_label": "Kleija Festival (Qassim Chamber)",
+      "source_url": "https://klija.qcc.org.sa/ar/launching",
+      "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "approval_status": "published"
+    }
+  }
 ];
 
 function uniqueById(rows) {
@@ -172,6 +210,41 @@ function matchesRecord(row, guard) {
   return Boolean(row) && Object.entries(guard).every(([key, value]) => row[key] === value);
 }
 
+function hasOwnAgenda(row) {
+  return Boolean(row?.live_schedule_ready || Number(row?.sessions_count || 0) > 0
+    || Number(row?.extracted_sessions_count || 0) > 0 || row?.sessions?.length);
+}
+
+// The one guard of a reviewed pair, used by the public build and the collector:
+// which reviewed facts a record no longer states. A new agenda counts too.
+function changedFacts(row, guard, fields = Object.keys(guard)) {
+  const changed = fields.filter((field) => row?.[field] !== guard[field]);
+  if (hasOwnAgenda(row)) changed.push('agenda');
+  return changed;
+}
+
+// What a collected candidate states about its event.
+const CANDIDATE_FIELDS = ['title', 'organizer', 'city', 'venue', 'starts_at', 'ends_at', 'source_url', 'evidence_url'];
+
+// The collector's side of a `linkCollector` pair, found by the listing's page
+// address. `changed` is empty when the candidate and both records still say what
+// was reviewed; anything else must be held, not linked and not written.
+export function reviewedCollectorPair(candidate, catalogEvents = [], samePage = (a, b) => a === b) {
+  const pair = CURATED_PUBLIC_DUPLICATE_PAIRS.find((item) => item.linkCollector
+    && samePage(candidate.source_url, item.alias.source_url));
+  if (!pair) return null;
+  const listing = catalogEvents.find((event) => event.id === pair.alias.id);
+  const primary = catalogEvents.find((event) => event.id === pair.primary.id);
+  if (!listing || !primary) return null;
+  const changed = [
+    ...changedFacts(candidate, pair.alias, CANDIDATE_FIELDS),
+    ...changedFacts(listing, pair.alias).map((field) => `listing.${field}`),
+    // A primary with its own agenda is the better record, not a conflict.
+    ...changedFacts(primary, pair.primary).filter((field) => field !== 'agenda').map((field) => `primary.${field}`)
+  ];
+  return { primary, changed };
+}
+
 export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEvents = []) {
   const publicById = uniqueById(publicEvents);
   const rawById = uniqueById(rawCatalogEvents);
@@ -184,7 +257,7 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
     const primary = publicById.get(pair.primary.id);
     const rawAlias = rawById.get(pair.alias.id);
     const rawPrimary = rawById.get(pair.primary.id);
-    if (!alias || !primary || !matchesRecord(rawAlias, pair.alias) || !matchesRecord(rawPrimary, pair.primary)) continue;
+    if (!alias || !primary || changedFacts(rawAlias, pair.alias).length || !matchesRecord(rawPrimary, pair.primary)) continue;
     // A newly detailed agenda is stronger evidence than this reviewed snapshot.
     // Leave both visible for a new review rather than silently dropping it.
     const hasNewAgenda = (alias.sessions || []).some((session) => !(
@@ -192,7 +265,7 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
       && session.inferred === true
       && session.source === 'event-start-end'
     ));
-    if (rawAlias.live_schedule_ready || Number(rawAlias.sessions_count || 0) > 0 || rawAlias.sessions?.length || hasNewAgenda) continue;
+    if (hasNewAgenda) continue;
     const rescheduled = pair.kind === 'confirmed-reschedule';
     const authoritativePrimary = pair.kind === 'confirmed-same-event-authoritative-primary';
     if (authoritativePrimary) {
@@ -240,11 +313,11 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
       collapsed_onto: primary.id,
       source_group: 'catalog',
       evidence_urls: [rawAlias.evidence_url, rawPrimary.evidence_url],
-      note: rescheduled
+      note: pair.note || (rescheduled
         ? 'Organizer-confirmed reschedule (2026-12-09); historical source retained, legacy public artifacts use the new date-only schedule.'
         : authoritativePrimary
           ? 'Reviewed same-event AlUla programme identity (2026-12-09); PDF discovery retained, legacy public artifacts use the authoritative primary schedule and venue.'
-          : 'Reviewed same-event identity; both source records retained; primary schedule and precision unchanged.'
+          : 'Reviewed same-event identity; both source records retained; primary schedule and precision unchanged.')
     });
   }
   const events = publicEvents.filter((event) => !excludedIds.has(event.id));
