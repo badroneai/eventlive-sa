@@ -157,7 +157,54 @@ export const CURATED_PUBLIC_DUPLICATE_PAIRS = [
       "approval_status": "published"
     }
   }
+  ,
+  // The 18th Kleija festival: the organizer's reviewed record, and the Visit
+  // Saudi listing of the same edition. `linkCollector` also makes the daily
+  // collector link that listing to the organizer's record.
+  {
+    "kind": "confirmed-same-event-authoritative-primary",
+    "linkCollector": true,
+    "note": "Reviewed same-event identity (2026-12-27): 18th Kleija festival; listing retained, its public address leads to the organizer's record.",
+    "alias": {
+      "id": "event-18th-kleija-international-festival",
+      "title": "18th Kleija International Festival",
+      "organizer": "Saudi Tourism Authority",
+      "city": "Qassim",
+      "venue": "Qassim",
+      "starts_at": "2027-01-07T16:00:00+03:00",
+      "ends_at": "2027-01-21T22:00:00+03:00",
+      "time_precision": "unknown",
+      "source_label": "Visit Saudi Seasons",
+      "source_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "approval_status": "published"
+    },
+    "primary": {
+      "id": "event-kleija-festival-18",
+      "title": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
+      "organizer": "غرفة القصيم",
+      "city": "Buraydah",
+      "venue": "مركز الملك خالد الحضاري",
+      "starts_at": "2027-01-07T00:00:00+03:00",
+      "ends_at": "2027-01-21T23:59:59+03:00",
+      "time_precision": "date-only",
+      "date_precision": "explicit-range",
+      "source_label": "Kleija Festival (Qassim Chamber)",
+      "source_url": "https://klija.qcc.org.sa/ar/launching",
+      "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "approval_status": "published"
+    }
+  }
 ];
+
+// The primary a collector match should link to instead, or null. Only for the
+// same start day: a later edition on a reused address is not this event.
+export function reviewedCollectorPrimary(matched, candidate, catalogEvents = []) {
+  const day = (row) => String(row?.starts_at || row?.event_start || '').slice(0, 10);
+  const pair = CURATED_PUBLIC_DUPLICATE_PAIRS.find((item) => item.linkCollector && item.alias.id === matched?.id);
+  if (!pair || day(candidate) !== day(pair.primary)) return null;
+  return catalogEvents.find((event) => event.id === pair.primary.id && day(event) === day(pair.primary)) || null;
+}
 
 function uniqueById(rows) {
   const index = new Map();
@@ -240,11 +287,11 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
       collapsed_onto: primary.id,
       source_group: 'catalog',
       evidence_urls: [rawAlias.evidence_url, rawPrimary.evidence_url],
-      note: rescheduled
+      note: pair.note || (rescheduled
         ? 'Organizer-confirmed reschedule (2026-12-09); historical source retained, legacy public artifacts use the new date-only schedule.'
         : authoritativePrimary
           ? 'Reviewed same-event AlUla programme identity (2026-12-09); PDF discovery retained, legacy public artifacts use the authoritative primary schedule and venue.'
-          : 'Reviewed same-event identity; both source records retained; primary schedule and precision unchanged.'
+          : 'Reviewed same-event identity; both source records retained; primary schedule and precision unchanged.')
     });
   }
   const events = publicEvents.filter((event) => !excludedIds.has(event.id));

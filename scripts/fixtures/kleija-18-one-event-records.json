@@ -1,0 +1,103 @@
+{
+  "events": [
+    {
+      "id": "event-kleija-festival-18",
+      "slug": "kleija-festival-18",
+      "title": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
+      "organizer": "غرفة القصيم",
+      "city": "Buraydah",
+      "venue": "مركز الملك خالد الحضاري",
+      "category": "community-occasions",
+      "summary": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. لم تُنشر ساعات الزيارة بعد.",
+      "starts_at": "2027-01-07T00:00:00+03:00",
+      "ends_at": "2027-01-21T23:59:59+03:00",
+      "time_precision": "date-only",
+      "date_precision": "explicit-range",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2026-12-22",
+      "source_label": "Kleija Festival (Qassim Chamber)",
+      "source_url": "https://klija.qcc.org.sa/ar/launching",
+      "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": false,
+      "sessions_count": 0,
+      "description": "يُقام مهرجان الكليجا الدولي في نسخته الثامنة عشرة في مركز الملك خالد الحضاري ببريدة من 7 إلى 21 يناير 2027، وتنظمه غرفة القصيم. لم تُنشر ساعات الزيارة بعد.",
+      "audiences": [
+        "families",
+        "general"
+      ]
+    },
+    {
+      "id": "event-18th-kleija-international-festival",
+      "slug": "18th-kleija-international-festival",
+      "title": "18th Kleija International Festival",
+      "organizer": "Saudi Tourism Authority",
+      "city": "Qassim",
+      "venue": "Qassim",
+      "category": "family-entertainment",
+      "summary": "Discover a taste of Qassim's heritage at the Kleija International Festival, back for its 18th edition at the King Khalid Cultural Center in Buraidah. Take a journey through flavors and recipes passed down through generations. Wander between the booths of productive families (home-based family businesses) to taste kleija (a traditional date-filled pastry) and learn what it means to the region's culture. You'll also find a variety of other traditional dishes that reflect the authenticity of local cuisine. Your visit comes full circle as you explore the families' products and take some home, in a wintery atmosphere that pairs the joy of shopping with the authentic flavors Qassim is known for.",
+      "starts_at": "2027-01-07T16:00:00+03:00",
+      "ends_at": "2027-01-21T22:00:00+03:00",
+      "time_precision": "unknown",
+      "approval_status": "published",
+      "published_by": "EventLive Auto Publisher",
+      "source_label": "Visit Saudi Seasons",
+      "source_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": false,
+      "sessions_count": 0,
+      "description": "Discover a taste of Qassim's heritage at the Kleija International Festival, back for its 18th edition at the King Khalid Cultural Center in Buraidah. Take a journey through flavors and recipes passed down through generations. Wander between the booths of productive families (home-based family businesses) to taste kleija (a traditional date-filled pastry) and learn what it means to the region's culture. You'll also find a variety of other traditional dishes that reflect the authenticity of local cuisine.",
+      "audiences": [
+        "families",
+        "creatives"
+      ]
+    }
+  ],
+  "candidate": {
+    "id": "candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806",
+    "title": "18th Kleija International Festival",
+    "organizer": "Saudi Tourism Authority",
+    "city": "Qassim",
+    "venue": "Qassim",
+    "category": "Entertainment / Friends",
+    "summary": "Discover a taste of Qassim's heritage at the Kleija International Festival, back for its 18th edition at the King Khalid Cultural Center in Buraidah. Take a journey through flavors and recipes passed down through generations. Wander between the booths of productive families (home-based family businesses) to taste kleija (a traditional date-filled pastry) and learn what it means to the region's culture. You'll also find a variety of other traditional dishes that reflect the authenticity of local cuisine. Your visit comes full circle as you explore the families' products and take some home, in a wintery atmosphere that pairs the joy of shopping with the authentic flavors Qassim is known for.",
+    "starts_at": "2027-01-07T16:00:00+03:00",
+    "ends_at": "2027-01-21T22:00:00+03:00",
+    "source_type": "government-calendar",
+    "source_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+    "source_label": "Visit Saudi Seasons",
+    "source_owner": "Saudi Tourism Authority",
+    "evidence_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+    "raw_snapshot_path": "data/raw/source-snapshots/visit-saudi-seasons-2026-12-25T09-21-12-258Z.json",
+    "discovered_at": "2026-12-25T09:21:12.258Z",
+    "discovery_method": "official-calendar",
+    "confidence": "official",
+    "review_status": "approved-for-catalog",
+    "publication_gate": "catalog-review",
+    "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/18th-kleija-international-festival.jpg",
+    "image_alt": "18th Kleija International Festival",
+    "image_source_url": "https://www.visitsaudi.com/en/qassim/events/18th-kleija-international-festival",
+    "richness_score": 4,
+    "extracted_sessions_count": 0,
+    "reviewer_notes": "تم جمعه آلياً من Visit Saudi Calendar. Visit Saudi event/calendar URL, API payload capture timestamp, and linked event/detail URL where available. نشر آلياً وفق سياسة المصادر الموثوقة في 2026-12-25T09:29:46.259Z.",
+    "tags": [
+      "seasons",
+      "tourism",
+      "culture",
+      "entertainment",
+      "destinations",
+      "Entertainment / Friends",
+      "Entertainment",
+      "Friends",
+      "Families"
+    ],
+    "audiences": [
+      "families",
+      "creatives"
+    ],
+    "reviewed_at": "2026-12-25T09:29:46.259Z",
+    "reviewed_by": "EventLive Auto Publisher",
+    "matched_catalog_event_id": "event-18th-kleija-international-festival"
+  }
+}

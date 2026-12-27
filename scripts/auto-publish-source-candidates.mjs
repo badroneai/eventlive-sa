@@ -17,6 +17,7 @@ import { madinahChamberIdentityHold } from './madinah-chamber-identity.mjs';
 import { nonEventReason } from './non-event-record.mjs';
 import { catalogQualityRegistry, legacyPdfPublicHoldReason } from './public-catalog-quality.mjs';
 import { ensureDir, exists, readJson, rel, root, writeJson } from './program-lifecycle-utils.mjs';
+import { reviewedCollectorPrimary } from './curated-public-duplicates.mjs';
 
 const candidatesPath = process.env.EVENTLIVE_SOURCE_CANDIDATES_FILE
   ? path.join(root, process.env.EVENTLIVE_SOURCE_CANDIDATES_FILE)
@@ -952,15 +953,36 @@ function main() {
       || catalogBySourceIdentity.get(candidateSourceIdentityKey(candidate));
     const canReceiveDuplicateAlert = candidate.review_status !== 'rejected'
       && candidate.publication_gate !== 'blocked';
+    const titleOrSourceMatch = exactMatch || looseMatch || bilingualAliasMatch || actionIdentityMatch || actionSemanticMatch || sourceIdentityMatch || windowMatch || sourceDateMatch || documentTitleMatch;
+    // A reviewed pair links the listing to the primary record, whose own
+    // title, dates and source must then stay as reviewed.
+    const reviewedPrimary = reviewedCollectorPrimary(titleOrSourceMatch, candidate, catalogEvents);
     const exactSourceConflict = canReceiveDuplicateAlert
       ? findExactSourceConflict(candidate, fuzzyDuplicateIndex, {
-        ignoreEventIds: [decisiveIdentityMatch?.id]
+        ignoreEventIds: [decisiveIdentityMatch?.id, reviewedPrimary?.id]
       })
       : null;
     if (exactSourceConflict) {
       return duplicateReviewResult(candidate, exactSourceConflict, duplicateReviewAlerts, blocked);
     }
-    const existingMatch = exactMatch || looseMatch || bilingualAliasMatch || actionIdentityMatch || actionSemanticMatch || sourceIdentityMatch || windowMatch || sourceDateMatch || documentTitleMatch;
+    const existingMatch = reviewedPrimary || titleOrSourceMatch;
+    if (reviewedPrimary && trustedAlreadyPublished(candidate)) {
+      // Link only: the reviewed record is not refreshed from the listing.
+      linkedExisting.push({
+        candidate_id: candidate.id,
+        event_id: reviewedPrimary.id,
+        title: candidate.title,
+        reason: 'reviewed same-event listing linked to the primary record'
+      });
+      return {
+        ...candidate,
+        review_status: 'approved-for-catalog',
+        publication_gate: 'catalog-review',
+        reviewed_at: candidate.reviewed_at || publishedAt,
+        reviewed_by: candidate.reviewed_by || 'EventLive Auto Publisher',
+        matched_catalog_event_id: reviewedPrimary.id
+      };
+    }
     if (existingMatch) {
       if (trustedAlreadyPublished(candidate)) {
         const alreadyLinked = candidate.review_status === 'approved-for-catalog'
