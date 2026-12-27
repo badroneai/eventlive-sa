@@ -17,6 +17,15 @@
     }
   ],
   "identities": [
+    {
+      "id": "event-alula-tour",
+      "expectedSource": "https://www.experiencealula.com/en/whats-on/events/alula-tour",
+      "confirmedSource": "https://www.experiencealula.com/en/whats-on",
+      "alternateSource": "https://www.domestiquecycling.com/en/news/alula-tour-cancellation-raises-questions-over-2027-races-in-the-gulf/",
+      "action": "hold",
+      "city": "AlUla",
+      "rationale": "Reviewed 2026-12-27: the event-specific official destination page now redirects to the general calendar and no longer establishes attendance dates. ASO is reported to have stated the race is not registered for 2027; an older indexed UCI calendar still lists 25–29 January. Keep this identity under review, not cancelled as a confirmed fact; do not offer attendance or calendar dates until a current event-specific official source resolves the conflict."
+    },
     {"id":"event-عىل-خطى-ابن-بطوطة","expectedSource":"https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta","confirmedSource":"https://www.experiencealula.com/en/whats-on/in-the-footsteps-of-ibn-battuta","action":"hold","city":"AlUla","rationale":"Reviewed 2026-12-21: location corrected from the legacy PDF row, but the public page stays held (noindex, both locales) until a separate promotion review."},
     {
       "id": "event-ورشة-عمل-مكافحة-جريمة-الرشوة-الأجنبية",
