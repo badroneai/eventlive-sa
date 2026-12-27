@@ -242,7 +242,7 @@ export function reviewedCollectorPair(candidate, catalogEvents = [], samePage = 
     // A primary with its own agenda is the better record, not a conflict.
     ...changedFacts(primary, pair.primary).filter((field) => field !== 'agenda').map((field) => `primary.${field}`)
   ];
-  return { primary, changed };
+  return { listing, primary, changed };
 }
 
 export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEvents = []) {
