@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { reviewedCollectorPair } from './curated-public-duplicates.mjs';
 
 const root = process.cwd();
 const dataDir = path.join(root, 'data');
@@ -344,8 +345,11 @@ function validateSourceCandidates(candidates, candidatesSchema, catalogEvents = 
     }
 
     const matched = catalogByKey.get(candidateMatchKey(candidate));
+    // A reviewed pair is handled too: the listing's candidate is linked to the organizer's record, not to the listing itself.
+    const reviewed = matched ? reviewedCollectorPair(candidate, catalogEvents) : null;
     const duplicateAlreadyHandled = candidate.publication_gate === 'duplicate-review'
-      || candidate.matched_catalog_event_id === matched?.id;
+      || candidate.matched_catalog_event_id === matched?.id
+      || Boolean(reviewed && !reviewed.changed.length && candidate.matched_catalog_event_id === reviewed.primary.id);
     if (matched && !duplicateAlreadyHandled) {
       warnings.push(`${prefix}: possible duplicate of catalog event '${matched.id}'`);
     }

@@ -114,5 +114,26 @@ for (const [name, change, expected] of table) {
   console.log(`  ${name.padEnd(28)} ${expected}`);
 }
 
+// The daily check reads what the collector wrote: the linked listing is no open duplicate, a link that is wrong or facts that moved still are.
+function duplicateWarnings(change) {
+  write(files.catalog, { events: structuredClone(fixture.events) });
+  write(files.candidates, { candidates: [{ ...fixture.candidate, matched_catalog_event_id: primaryId, ...change }] });
+  const run = spawnSync(process.execPath, ['scripts/validate-data.mjs'], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      EVENTLIVE_SOURCE_CANDIDATES_FILE: files.candidates,
+      EVENTLIVE_EVENTS_CATALOG_FILE: files.catalog,
+      EVENTLIVE_VALIDATION_REPORT_FILE: path.join(workdir, 'validation.md')
+    }
+  });
+  assert.match(run.stdout, /# EventLive Validation Report/, run.stderr);
+  return (run.stdout.match(/possible duplicate of catalog event/g) || []).length;
+}
+assert.equal(duplicateWarnings({}), 0, 'linked to the organizer: handled');
+assert.equal(duplicateWarnings({ matched_catalog_event_id: undefined }), 1, 'no link: still reported');
+assert.equal(duplicateWarnings({ matched_catalog_event_id: 'event-other' }), 1, 'a wrong link: still reported');
+assert.equal(duplicateWarnings({ ends_at: '2027-01-20T22:00:00+03:00' }), 1, 'the end moved: still reported');
+
 fs.rmSync(workdir, { recursive: true, force: true });
 console.log(`KLEIJA_ONE_EVENT_OK passes=2 cases=${table.length} other_edition_joined=0`);
