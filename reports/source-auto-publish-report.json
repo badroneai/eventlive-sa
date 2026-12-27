@@ -1,18 +1,18 @@
 {
-  "published_at": "2026-12-26T16:12:32.872Z",
+  "published_at": "2026-12-27T13:11:40.294Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 247,
+  "candidates_seen": 251,
   "totals": {
-    "candidates_seen": 247,
-    "published": 0,
-    "linked_existing": 156,
-    "blocked": 91,
+    "candidates_seen": 251,
+    "published": 6,
+    "linked_existing": 155,
+    "blocked": 90,
     "duplicate_review_alerts": 4,
     "category_fallback_alerts": 0,
-    "reconciled": 156,
+    "reconciled": 161,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
@@ -95,7 +95,38 @@
       "start_date_drift_days": 0.583
     }
   ],
-  "published": [],
+  "published": [
+    {
+      "candidate_id": "candidate-umm-al-qura-events-لقاء-النشر-في-المجلات-العلمية-المصُنفة-20261227-e401ce78",
+      "event_id": "event-لقاء-النشر-في-المجلات-العلمية-المصُنفة",
+      "title": "لقاء (النشر في المجلات العلمية المصُنفة)"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-food-carts-20261231-e761f065",
+      "event_id": "event-food-carts",
+      "title": "Food Carts"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-live-food-stations-20261231-b6568748",
+      "event_id": "event-live-food-stations",
+      "title": "Live Food Stations"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-pasta-workshop-20261231-59730c22",
+      "event_id": "event-pasta-workshop",
+      "title": "Pasta Workshop"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-dumplings-workshop-20261231-28a02476",
+      "event_id": "event-dumplings-workshop",
+      "title": "Dumplings Workshop"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-youth-book-club-english-20270111-8e880937",
+      "event_id": "event-youth-book-club-english",
+      "title": "Youth Book Club (English)"
+    }
+  ],
   "linked_existing": [
     {
       "candidate_id": "candidate-moc-cultural-subportals-skill-development-initiative-20210714-10f7dc2c",
@@ -578,12 +609,6 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-workshop-at-the-library-20261205-7db9eb13",
-      "event_id": "event-workshop-at-the-library",
-      "title": "Workshop at the Library",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-misk-hub-programs-misk-x-humain-traineeship-program-future-ai-builders-20261206-cb22e8d1",
       "event_id": "event-misk-x-humain-traineeship-program-future-ai-builders",
       "title": "Misk x HUMAIN Traineeship Program (Future AI Builders)",
@@ -801,9 +826,9 @@
     },
     {
       "candidate_id": "candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806",
-      "event_id": "event-18th-kleija-international-festival",
+      "event_id": "event-kleija-festival-18",
       "title": "18th Kleija International Festival",
-      "reason": "already linked to catalog event"
+      "reason": "reviewed same-event listing linked to the primary record"
     },
     {
       "candidate_id": "candidate-saudi-university-events-2027-kaust-community-badminton-singles-tournament-20270108-b2bbae7b",
@@ -1182,11 +1207,6 @@
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-هبقة-20261104-4a38d19e",
       "title": "هبقة",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-سوق-الشتاًء-السعودي-20261105-4a38d19e",
-      "title": "سوق الشتاًء السعودي",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {

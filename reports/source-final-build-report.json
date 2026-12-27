@@ -1,23 +1,22 @@
 {
   "schema": "eventlive.source-final-build.v1",
-  "generated_at": "2026-12-26T16:23:38.741Z",
+  "generated_at": "2026-12-27T13:23:12.590Z",
   "image_cache_report": "reports/event-image-cache-report.json",
   "decision": "rebuilt",
-  "duration_ms": 64558,
+  "duration_ms": 90023,
   "exit_code": 0,
   "cache_totals": {
-    "targets": 984,
-    "cached_total": 1029,
-    "fetched": 127,
+    "targets": 989,
+    "cached_total": 1034,
+    "fetched": 132,
     "reused": 849,
     "failed": 8,
-    "skipped_recent_failures": 0,
+    "skipped_recent_failures": 8,
     "deferred": 0,
     "remembered_failures": 40
   },
   "reasons": [
-    "fetched:127",
-    "missing-removed:127",
-    "new-failures:8"
+    "fetched:132",
+    "missing-removed:127"
   ]
 }

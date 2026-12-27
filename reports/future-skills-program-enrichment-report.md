@@ -1,6 +1,6 @@
 # Future Skills Program Enrichment Report
 
-- generated_at: 2026-12-26T16:12:40.438Z
+- generated_at: 2026-12-27T13:11:49.849Z
 - targets: 29
 - enriched: 28
 - failed: 1

@@ -1,22 +1,22 @@
 # EventLive Event Image Cache Report
 
-- generated_at: 2026-12-26T16:20:13.188Z
+- generated_at: 2026-12-27T13:19:00.830Z
 - events_file: dist/events.json
 - manifest: data/event_image_cache_manifest.json
 - image_dir: dist/assets/event-images
-- targets: 984
-- cached_total: 1029
-- fetched: 127
+- targets: 989
+- cached_total: 1034
+- fetched: 132
 - reused: 849
 - rejected_removed: 0
 - missing_removed: 127
 - failed: 8
-- skipped_recent_failures: 0
+- skipped_recent_failures: 8
 - remembered_failures: 40
 - deferred_by_limit: 0 (limit 500 downloads per run)
 - unpublished_ledgered: 0
 - requires_rebuild: true
-- rebuild_reasons: fetched:127, missing-removed:127, new-failures:8
+- rebuild_reasons: fetched:132, missing-removed:127
 - concurrency: 8
 
 ## Failed

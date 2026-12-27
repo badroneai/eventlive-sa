@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T16:26:19.651Z",
+  "generated_at": "2026-12-27T13:26:17.377Z",
   "entries": {
     "1f91543d6769d9abda47f221ba86f9f9ebf27443": {
       "source": "Skill Development Initiative",
@@ -105090,46 +105090,6 @@
       "method": "llm-agent",
       "translated_at": "2026-12-26T15:35:35.167Z"
     },
-    "d209192811f2b0a28312eca262ab521462000581": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-26T16:25:06.263Z"
-    },
-    "b353732d9851862efda16437acfe18d8578203d6": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-26T16:25:06.309Z"
-    },
-    "1b6d9690d2be78a1c903fec548b6ed7644461978": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-26T16:25:07.427Z"
-    },
-    "cc825fe9fe7170e2e383c07724a58fca93e80874": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-26T16:25:07.843Z"
-    },
-    "1b13eb4f1b2c6566bee357d3e6976a3a2fc0a037": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-26T16:25:08.145Z"
-    },
     "a193ef26ec0b325f5d244682abd177d844352c5f": {
       "source": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
       "source_lang": "ar",
@@ -105177,6 +105137,46 @@
       "text": "Daily from 4:00 pm to 10:00 pm, according to Visit Saudi.",
       "method": "primary-source-factual-review",
       "translated_at": "2026-12-27T06:30:00.000Z"
+    },
+    "d209192811f2b0a28312eca262ab521462000581": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
+      "method": "identity-pass",
+      "translated_at": "2026-12-27T13:24:41.704Z"
+    },
+    "b353732d9851862efda16437acfe18d8578203d6": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
+      "method": "identity-pass",
+      "translated_at": "2026-12-27T13:24:41.760Z"
+    },
+    "1b6d9690d2be78a1c903fec548b6ed7644461978": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
+      "method": "identity-pass",
+      "translated_at": "2026-12-27T13:24:43.275Z"
+    },
+    "cc825fe9fe7170e2e383c07724a58fca93e80874": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
+      "method": "identity-pass",
+      "translated_at": "2026-12-27T13:24:43.835Z"
+    },
+    "1b13eb4f1b2c6566bee357d3e6976a3a2fc0a037": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
+      "method": "identity-pass",
+      "translated_at": "2026-12-27T13:24:44.241Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 # EventLive Visit Saudi Image Identity Report
 
-- generated_at: 2026-12-26T16:12:36.931Z
+- generated_at: 2026-12-27T13:11:46.447Z
 - pdf_crop_assignments: 18
 - verified: 15
 - struck: 3

@@ -1,7 +1,7 @@
 # EventLive Conditional Final Build
 
-- generated_at: 2026-12-26T16:23:38.741Z
+- generated_at: 2026-12-27T13:23:12.590Z
 - decision: rebuilt
-- duration_ms: 64558
+- duration_ms: 90023
 - exit_code: 0
-- reasons: fetched:127, missing-removed:127, new-failures:8
+- reasons: fetched:132, missing-removed:127

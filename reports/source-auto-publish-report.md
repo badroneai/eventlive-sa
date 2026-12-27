@@ -1,12 +1,12 @@
 # EventLive Source Auto Publish Report
 
-- published_at: 2026-12-26T16:12:32.872Z
+- published_at: 2026-12-27T13:11:40.294Z
 - dry_run: false
 - include_partner: true
-- candidates_seen: 247
-- published_new: 0
-- linked_existing: 156
-- blocked_remaining: 91
+- candidates_seen: 251
+- published_new: 6
+- linked_existing: 155
+- blocked_remaining: 90
 - duplicate_review_alerts: 4
 
 ## Blocked summary
@@ -14,7 +14,7 @@
 - MCCI own detail title is not confirmed for this exact circular: 42
 - linked catalog row event-قصة-بقصة was superseded by dedupe: 1
 - possible duplicate requires review: exact-title-city-source-conflict: 4
-- publication gate source-evidence is not auto-publishable: 19
+- publication gate source-evidence is not auto-publishable: 18
 - quality-legacy-pdf-needs-event-specific-evidence: 3
 - linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe: 1
 - not an attendable event: open-call: 1
@@ -23,6 +23,12 @@
 
 | Candidate | Status | Catalog event | Reason |
 |---|---|---|---|
+| candidate-umm-al-qura-events-لقاء-النشر-في-المجلات-العلمية-المصُنفة-20261227-e401ce78 | published | event-لقاء-النشر-في-المجلات-العلمية-المصُنفة | لقاء (النشر في المجلات العلمية المصُنفة) |
+| candidate-ithra-events-food-carts-20261231-e761f065 | published | event-food-carts | Food Carts |
+| candidate-ithra-events-live-food-stations-20261231-b6568748 | published | event-live-food-stations | Live Food Stations |
+| candidate-ithra-events-pasta-workshop-20261231-59730c22 | published | event-pasta-workshop | Pasta Workshop |
+| candidate-ithra-events-dumplings-workshop-20261231-28a02476 | published | event-dumplings-workshop | Dumplings Workshop |
+| candidate-ithra-events-youth-book-club-english-20270111-8e880937 | published | event-youth-book-club-english | Youth Book Club (English) |
 | candidate-moc-cultural-subportals-skill-development-initiative-20210714-10f7dc2c | linked-existing | event-skill-development-initiative | already linked to catalog event |
 | candidate-moc-cultural-subportals-sitar-20220921-cda2e068 | linked-existing | event-sitar | already linked to catalog event |
 | candidate-moc-cultural-subportals-the-saudi-music-hub-20250101-10d8a675 | linked-existing | event-the-saudi-music-hub | already linked to catalog event |
@@ -103,7 +109,6 @@
 | candidate-ithra-events-games-hub-20261203-fb83124c | linked-existing | event-games-hub | already linked to catalog event |
 | candidate-ithra-events-the-moral-of-the-story-20261203-bfa3f2a8 | linked-existing | event-the-moral-of-the-story | already linked to catalog event |
 | candidate-ithra-events-paint-like-an-artist-20261204-a67d8ec3 | linked-existing | event-paint-like-an-artist | already linked to catalog event |
-| candidate-ithra-events-workshop-at-the-library-20261205-7db9eb13 | linked-existing | event-workshop-at-the-library | already linked to catalog event |
 | candidate-misk-hub-programs-misk-x-humain-traineeship-program-future-ai-builders-20261206-cb22e8d1 | linked-existing | event-misk-x-humain-traineeship-program-future-ai-builders | already linked to catalog event |
 | candidate-ithra-events-little-explorers-20261210-1cc1993f | linked-existing | event-little-explorers | already linked to catalog event |
 | candidate-saudi-university-events-new-years-celebration-at-la-brasserie-terrace-20261211-660f76cc | linked-existing | event-new-years-celebration-at-la-brasserie-terrace | already linked to catalog event |
@@ -140,7 +145,7 @@
 | candidate-umm-al-qura-events-إعداد-التقارير-الاحصائية-2-20270105-3074f2a5 | linked-existing | event-إعداد-التقارير-الاحصائية-2 | already linked to catalog event |
 | candidate-umm-al-qura-events-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2-20270105-6bd4d726 | linked-existing | event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي-2 | already linked to catalog event |
 | candidate-visit-saudi-seasons-20th-al-jouf-international-olive-festival-20270107-b6241465 | linked-existing | event-20th-al-jouf-international-olive-festival | already linked to catalog event |
-| candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806 | linked-existing | event-18th-kleija-international-festival | already linked to catalog event |
+| candidate-visit-saudi-seasons-18th-kleija-international-festival-20270107-c64c8806 | linked-existing | event-kleija-festival-18 | reviewed same-event listing linked to the primary record |
 | candidate-saudi-university-events-2027-kaust-community-badminton-singles-tournament-20270108-b2bbae7b | linked-existing | event-2027-kaust-community-badminton-singles-tournament | already linked to catalog event |
 | candidate-experience-alula-events-ultra-gobi-alula-20270113-fe4957f7 | linked-existing | event-ultra-gobi-alula | already linked to catalog event |
 | candidate-experience-alula-events-alula-arts-festival-20270115-3e7c4732 | linked-existing | event-alula-arts-festival | already linked to catalog event |
@@ -208,7 +213,6 @@
 | candidate-visit-saudi-calendar-riyadh-racing-season-20261016-7ddb5364 | blocked | event-riyadh-racing-season | possible duplicate requires review: exact-title-city-source-conflict |
 | candidate-visit-saudi-calendar-blvd-world-at-riyadh-season-20261030-23c3c3a5 | blocked | event-blvd-world-at-riyadh-season | possible duplicate requires review: exact-title-city-source-conflict |
 | candidate-visit-saudi-calendar-pdf-هبقة-20261104-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
-| candidate-visit-saudi-calendar-pdf-سوق-الشتاًء-السعودي-20261105-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-visit-saudi-calendar-palms-village-in-al-ahsa-20261111-4f5a1576 | blocked | event-palms-village-in-al-ahsa | possible duplicate requires review: exact-title-city-source-conflict |
 | candidate-visit-saudi-calendar-pdf-شتاًء-الشبيلي-ُجراند-مول-20261112-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |
 | candidate-visit-saudi-calendar-pdf-شتوية-خليج-الدانة-20261112-4a38d19e | blocked | - | publication gate source-evidence is not auto-publishable |

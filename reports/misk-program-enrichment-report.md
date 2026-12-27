@@ -1,6 +1,6 @@
 # Misk Program Enrichment Report
 
-- generated_at: 2026-12-26T16:15:35.530Z
+- generated_at: 2026-12-27T13:13:30.995Z
 - targets: 18
 - enriched: 0
 - failed: 18

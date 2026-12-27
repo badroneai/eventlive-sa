@@ -1,51 +1,56 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-26T16:28:06.502Z",
-  "pages_scanned": 2313,
-  "pages_with_arabic": 1907,
+  "generated_at": "2026-12-27T13:28:43.297Z",
+  "pages_scanned": 2319,
+  "pages_with_arabic": 1914,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
   "recurring_surface_debt": [
     {
       "text": "Organizer: مركز الملك عبدالعزيز الثقافي العالمي / إثراء",
-      "pages": 257,
+      "pages": 262,
       "example": "events/event-1-2-3-a-little-space-for-me-2.html"
     },
     {
       "text": "Organizer: جامعة أم القرى",
-      "pages": 234,
+      "pages": 235,
       "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html"
     },
     {
       "text": "/assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg",
-      "pages": 226,
+      "pages": 227,
       "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html",
       "script": true
     },
     {
+      "text": "لقاء (النشر في المجلات العلمية المصُنفة)",
+      "pages": 191,
+      "example": "categories/education-training.html"
+    },
+    {
       "text": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)",
-      "pages": 186,
+      "pages": 187,
       "example": "cities/makkah.html"
     },
     {
       "text": "إعداد التقارير الاحصائية (2)",
-      "pages": 185,
+      "pages": 186,
       "example": "cities/makkah.html"
     },
     {
       "text": "حراك يعود من جديد .. بداية جديدة وأثر مستدام",
-      "pages": 184,
+      "pages": 185,
       "example": "categories/education-training.html"
     },
     {
       "text": "التهيئة لاستقبال رمضان",
-      "pages": 184,
+      "pages": 185,
       "example": "cities/makkah.html"
     },
     {
       "text": "Venue: جامعة أم القرى",
-      "pages": 167,
+      "pages": 168,
       "example": "events/event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع.html"
     },
     {
@@ -54,13 +59,13 @@
       "example": "audiences.html"
     },
     {
-      "text": "معسكر الذكاء الاصطناعي في تطوير تطبيقات الويب باستخدام Python و Django",
+      "text": "معسكر طويق السيبراني",
       "pages": 108,
       "example": "categories/technology-innovation.html"
     },
     {
-      "text": "معسكر طويق السيبراني",
-      "pages": 108,
+      "text": "معسكر الذكاء الاصطناعي في تطوير تطبيقات الويب باستخدام Python و Django",
+      "pages": 107,
       "example": "categories/technology-innovation.html"
     },
     {
@@ -75,13 +80,8 @@
     },
     {
       "text": "Organizer: الهيئة السعودية للسياحة",
-      "pages": 62,
-      "example": "events/event-18th-kleija-international-festival.html"
-    },
-    {
-      "text": "مهرجان الكليجا الدولي، النسخة الثامنة عشرة",
-      "pages": 50,
-      "example": "categories/community-occasions.html"
+      "pages": 61,
+      "example": "events/event-20th-al-jouf-international-olive-festival.html"
     },
     {
       "text": "دكة نخل",
@@ -151,5 +151,5 @@
     }
   ],
   "recurring_total": 27,
-  "content_prose_lines": 9714
+  "content_prose_lines": 9711
 }
