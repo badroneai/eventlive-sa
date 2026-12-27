@@ -17,7 +17,7 @@ import { madinahChamberIdentityHold } from './madinah-chamber-identity.mjs';
 import { nonEventReason } from './non-event-record.mjs';
 import { catalogQualityRegistry, legacyPdfPublicHoldReason } from './public-catalog-quality.mjs';
 import { ensureDir, exists, readJson, rel, root, writeJson } from './program-lifecycle-utils.mjs';
-import { reviewedCollectorPrimary } from './curated-public-duplicates.mjs';
+import { reviewedCollectorPair } from './curated-public-duplicates.mjs';
 
 const candidatesPath = process.env.EVENTLIVE_SOURCE_CANDIDATES_FILE
   ? path.join(root, process.env.EVENTLIVE_SOURCE_CANDIDATES_FILE)
@@ -953,10 +953,22 @@ function main() {
       || catalogBySourceIdentity.get(candidateSourceIdentityKey(candidate));
     const canReceiveDuplicateAlert = candidate.review_status !== 'rejected'
       && candidate.publication_gate !== 'blocked';
-    const titleOrSourceMatch = exactMatch || looseMatch || bilingualAliasMatch || actionIdentityMatch || actionSemanticMatch || sourceIdentityMatch || windowMatch || sourceDateMatch || documentTitleMatch;
-    // A reviewed pair links the listing to the primary record, whose own
-    // title, dates and source must then stay as reviewed.
-    const reviewedPrimary = reviewedCollectorPrimary(titleOrSourceMatch, candidate, catalogEvents);
+    // A reviewed pair links the listing to the primary record, which stays as
+    // reviewed. A listing that now says something else waits for review.
+    const reviewedPair = reviewedCollectorPair(candidate, catalogEvents,
+      (a, b) => normalizeSourceUrl(a) === normalizeSourceUrl(b));
+    if (reviewedPair?.changed.length && canReceiveDuplicateAlert) {
+      return duplicateReviewResult(candidate, {
+        kind: 'reviewed-pair-changed',
+        event: reviewedPair.primary,
+        conflict_fields: reviewedPair.changed,
+        title_key: normalizeMatchValue(candidate.title),
+        venue_key: normalizeMatchValue(candidate.venue),
+        date_gap_days: Math.abs(new Date(candidate.starts_at) - new Date(reviewedPair.primary.starts_at)) / 86400000,
+        start_date_drift_days: Math.abs(new Date(candidate.starts_at) - new Date(reviewedPair.primary.starts_at)) / 86400000
+      }, duplicateReviewAlerts, blocked);
+    }
+    const reviewedPrimary = reviewedPair && !reviewedPair.changed.length ? reviewedPair.primary : null;
     const exactSourceConflict = canReceiveDuplicateAlert
       ? findExactSourceConflict(candidate, fuzzyDuplicateIndex, {
         ignoreEventIds: [decisiveIdentityMatch?.id, reviewedPrimary?.id]
@@ -965,7 +977,7 @@ function main() {
     if (exactSourceConflict) {
       return duplicateReviewResult(candidate, exactSourceConflict, duplicateReviewAlerts, blocked);
     }
-    const existingMatch = reviewedPrimary || titleOrSourceMatch;
+    const existingMatch = reviewedPrimary || exactMatch || looseMatch || bilingualAliasMatch || actionIdentityMatch || actionSemanticMatch || sourceIdentityMatch || windowMatch || sourceDateMatch || documentTitleMatch;
     if (reviewedPrimary && trustedAlreadyPublished(candidate)) {
       // Link only: the reviewed record is not refreshed from the listing.
       linkedExisting.push({

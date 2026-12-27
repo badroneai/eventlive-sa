@@ -75,23 +75,44 @@ for (const candidate of [fixture.candidate, { ...unreviewed, review_status: 'rea
   }
 }
 
-// Another edition is another event, even if Visit Saudi reused the page address.
-for (const url of ['https://www.visitsaudi.com/en/qassim/events/19th-kleija-international-festival', fixture.candidate.source_url]) {
-  setup({
-    ...unreviewed,
-    review_status: 'ready-for-review',
-    id: 'candidate-visit-saudi-seasons-19th-kleija-international-festival-20280106',
-    title: '19th Kleija International Festival',
-    starts_at: '2028-01-06T16:00:00+03:00',
-    ends_at: '2028-01-20T22:00:00+03:00',
-    source_url: url,
-    evidence_url: url,
-    image_source_url: url
-  });
-  const result = collect();
-  assert.notEqual(result.candidate.matched_catalog_event_id, primaryId, `the 19th edition is not joined (${url})`);
-  assert.deepEqual(pick(result.events, primaryId), pick(fixture.events, primaryId));
+// The class: whatever the listing no longer says as reviewed is held, never
+// linked, written or published. Unchanged links; another edition does not join.
+const otherPage = 'https://www.visitsaudi.com/en/qassim/events/19th-kleija-international-festival';
+const edition19 = {
+  id: 'candidate-visit-saudi-seasons-19th-kleija-international-festival-20280106',
+  title: '19th Kleija International Festival',
+  starts_at: '2028-01-06T16:00:00+03:00',
+  ends_at: '2028-01-20T22:00:00+03:00'
+};
+const table = [
+  // case, candidate change, expected outcome
+  ['unchanged', {}, 'linked'],
+  ['end moved to 20 January', { ends_at: '2027-01-20T22:00:00+03:00' }, 'held'],
+  ['start moved', { starts_at: '2027-01-08T16:00:00+03:00' }, 'held'],
+  ['daily hours changed', { starts_at: '2027-01-07T17:00:00+03:00' }, 'held'],
+  ['place changed', { venue: 'Another hall' }, 'held'],
+  ['title changed', { title: 'Kleija Festival closing night' }, 'held'],
+  ['agenda added', { sessions: [{ id: 's1', title: 'Opening', starts_at: '2027-01-07T17:00:00+03:00', ends_at: '2027-01-07T18:00:00+03:00' }] }, 'held'],
+  ['agenda counted', { extracted_sessions_count: 3 }, 'held'],
+  ['19th on the reused address', { ...edition19 }, 'held'],
+  ['19th on its own address', { ...edition19, source_url: otherPage, evidence_url: otherPage, image_source_url: otherPage }, 'new event']
+];
+for (const [name, change, expected] of table) {
+  setup({ ...fixture.candidate, ...change });
+  for (const pass of [1, 2]) {
+    const result = collect();
+    const matched = result.candidate.matched_catalog_event_id;
+    const outcome = matched === primaryId ? 'linked'
+      : result.candidate.publication_gate === 'duplicate-review' && !matched ? 'held'
+        : matched && !fixture.events.some((event) => event.id === matched) ? 'new event' : `matched ${matched}`;
+    const at = `${name}, pass ${pass}`;
+    assert.equal(outcome, expected, at);
+    assert.equal(result.events.length, fixture.events.length + (expected === 'new event' ? 1 : 0), `${at}: rows`);
+    for (const id of [primaryId, listingId]) assert.deepEqual(pick(result.events, id), pick(fixture.events, id), `${at}: ${id} not written`);
+    if (expected === 'held') assert.equal(result.report.totals.duplicate_review_alerts, 1, `${at}: listed for review`);
+  }
+  console.log(`  ${name.padEnd(28)} ${expected}`);
 }
 
 fs.rmSync(workdir, { recursive: true, force: true });
-console.log('KLEIJA_ONE_EVENT_OK passes=2 new_rows=0 other_edition_joined=0');
+console.log(`KLEIJA_ONE_EVENT_OK passes=2 cases=${table.length} other_edition_joined=0`);

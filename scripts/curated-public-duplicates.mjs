@@ -197,15 +197,6 @@ export const CURATED_PUBLIC_DUPLICATE_PAIRS = [
   }
 ];
 
-// The primary a collector match should link to instead, or null. Only for the
-// same start day: a later edition on a reused address is not this event.
-export function reviewedCollectorPrimary(matched, candidate, catalogEvents = []) {
-  const day = (row) => String(row?.starts_at || row?.event_start || '').slice(0, 10);
-  const pair = CURATED_PUBLIC_DUPLICATE_PAIRS.find((item) => item.linkCollector && item.alias.id === matched?.id);
-  if (!pair || day(candidate) !== day(pair.primary)) return null;
-  return catalogEvents.find((event) => event.id === pair.primary.id && day(event) === day(pair.primary)) || null;
-}
-
 function uniqueById(rows) {
   const index = new Map();
   for (const row of rows) {
@@ -217,6 +208,41 @@ function uniqueById(rows) {
 
 function matchesRecord(row, guard) {
   return Boolean(row) && Object.entries(guard).every(([key, value]) => row[key] === value);
+}
+
+function hasOwnAgenda(row) {
+  return Boolean(row?.live_schedule_ready || Number(row?.sessions_count || 0) > 0
+    || Number(row?.extracted_sessions_count || 0) > 0 || row?.sessions?.length);
+}
+
+// The one guard of a reviewed pair, used by the public build and the collector:
+// which reviewed facts a record no longer states. A new agenda counts too.
+function changedFacts(row, guard, fields = Object.keys(guard)) {
+  const changed = fields.filter((field) => row?.[field] !== guard[field]);
+  if (hasOwnAgenda(row)) changed.push('agenda');
+  return changed;
+}
+
+// What a collected candidate states about its event.
+const CANDIDATE_FIELDS = ['title', 'organizer', 'city', 'venue', 'starts_at', 'ends_at', 'source_url', 'evidence_url'];
+
+// The collector's side of a `linkCollector` pair, found by the listing's page
+// address. `changed` is empty when the candidate and both records still say what
+// was reviewed; anything else must be held, not linked and not written.
+export function reviewedCollectorPair(candidate, catalogEvents = [], samePage = (a, b) => a === b) {
+  const pair = CURATED_PUBLIC_DUPLICATE_PAIRS.find((item) => item.linkCollector
+    && samePage(candidate.source_url, item.alias.source_url));
+  if (!pair) return null;
+  const listing = catalogEvents.find((event) => event.id === pair.alias.id);
+  const primary = catalogEvents.find((event) => event.id === pair.primary.id);
+  if (!listing || !primary) return null;
+  const changed = [
+    ...changedFacts(candidate, pair.alias, CANDIDATE_FIELDS),
+    ...changedFacts(listing, pair.alias).map((field) => `listing.${field}`),
+    // A primary with its own agenda is the better record, not a conflict.
+    ...changedFacts(primary, pair.primary).filter((field) => field !== 'agenda').map((field) => `primary.${field}`)
+  ];
+  return { primary, changed };
 }
 
 export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEvents = []) {
@@ -231,7 +257,7 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
     const primary = publicById.get(pair.primary.id);
     const rawAlias = rawById.get(pair.alias.id);
     const rawPrimary = rawById.get(pair.primary.id);
-    if (!alias || !primary || !matchesRecord(rawAlias, pair.alias) || !matchesRecord(rawPrimary, pair.primary)) continue;
+    if (!alias || !primary || changedFacts(rawAlias, pair.alias).length || !matchesRecord(rawPrimary, pair.primary)) continue;
     // A newly detailed agenda is stronger evidence than this reviewed snapshot.
     // Leave both visible for a new review rather than silently dropping it.
     const hasNewAgenda = (alias.sessions || []).some((session) => !(
@@ -239,7 +265,7 @@ export function collapseCuratedPublicDuplicates(publicEvents = [], rawCatalogEve
       && session.inferred === true
       && session.source === 'event-start-end'
     ));
-    if (rawAlias.live_schedule_ready || Number(rawAlias.sessions_count || 0) > 0 || rawAlias.sessions?.length || hasNewAgenda) continue;
+    if (hasNewAgenda) continue;
     const rescheduled = pair.kind === 'confirmed-reschedule';
     const authoritativePrimary = pair.kind === 'confirmed-same-event-authoritative-primary';
     if (authoritativePrimary) {
