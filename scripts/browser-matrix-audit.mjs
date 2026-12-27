@@ -88,7 +88,7 @@ try {
           const page = await context.newPage();
           const consoleErrors = [];
           page.on('console', (message) => {
-            if (message.type() === 'error') consoleErrors.push(message.text());
+            if (message.type() === 'error') consoleErrors.push(`${message.text()} (${message.location()?.url || 'no address'})`);
           });
           const response = await page.goto(`${baseUrl}${pagePath}`, { waitUntil: 'networkidle' });
           const metrics = await page.evaluate(() => {
@@ -110,7 +110,7 @@ try {
           if (overflowPx > 2) violations.push(`horizontal overflow ${overflowPx}px`);
           if (!metrics.h1Visible) violations.push('h1 not visible');
           if (metrics.bodyHeight < 300) violations.push('page body too short');
-          if (consoleErrors.length > 0) violations.push(`${consoleErrors.length} console errors`);
+          if (consoleErrors.length > 0) violations.push(`${consoleErrors.length} console errors: ${consoleErrors[0].replace(/\s+/g, ' ').slice(0, 200)}`);
           if (metrics.domContentLoadedMs > domContentLoadedBudgetMs) violations.push(`DOMContentLoaded ${metrics.domContentLoadedMs}ms`);
 
           if (violations.length) {
