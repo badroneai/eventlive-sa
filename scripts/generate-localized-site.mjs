@@ -381,7 +381,7 @@ const runtimeLiteralMap = {
   ' نتيجة مطابقة، من أصل ': ' matching results from ',
   ' فعالية في الكتالوج': ' catalog events',
   'عرض المزيد (': 'Show more (',
-  '<div class="empty">لا توجد فعاليات مطابقة الآن.<br /><br /><a href="./event.html">فتح الجدول التجريبي الحي</a></div>': '<div class="empty">No matching events right now.<br /><br /><a href="./event.html">Open the live schedule demo</a></div>',
+  '<div class="empty">لا توجد فعاليات مطابقة الآن.<br /><br /><a href="./event.html">شاهد مثالًا</a></div>': '<div class="empty">No matching events right now.<br /><br /><a href="./event.html">See an example</a></div>',
   '">فتح الجدول الحي</a>': '">Open live schedule</a>',
   '">تفاصيل الفعالية</a>': '">Event details</a>',
   '">التفاصيل</a>': '">Details</a>',
