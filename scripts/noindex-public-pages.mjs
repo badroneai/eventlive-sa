@@ -19,5 +19,7 @@
 //      dist/en/<page>, otherwise the localiser's own cleanup deletes the English
 //      copy and a published URL dies (AGENTS.md law 10).
 export const NOINDEX_PUBLIC_PAGES = new Set([
-  'screen.html'
+  'screen.html',
+  // The invented sample programme ("see an example"): reachable, never an event in search.
+  'event.html'
 ]);
