@@ -20,14 +20,24 @@ assert.equal(fs.existsSync(path.join(distDir, 'events', 'demo-event.ics')), fals
 
 // The one place the sample may be shown is a page that says so: banded, noindex, out of the sitemap.
 const demo = JSON.parse(fs.readFileSync(path.join(root, 'data', 'demo_program.json'), 'utf8'));
-const demoMarkers = [demo.program.program_title, ...(demo.sessions || []).map((row) => row.id), ...(demo.live_updates || []).map((row) => row.title)];
+// A record is known by all of its own words together. One common phrase, such as an update title a real
+// organizer may also write, is not proof that the sample leaked, and must not stop publishing.
+const demoRecords = [
+  [demo.program.program_title],
+  ...(demo.sessions || []).map((row) => [row.id, row.title || row.session_title]),
+  ...(demo.live_updates || []).map((row) => [row.title, row.message])
+].map((words) => words.filter(Boolean));
+const carriesSample = (text) => demoRecords.some((words) => words.every((word) => text.includes(word)));
+assert.ok(demoRecords.every((words) => words.length), 'every sample record needs words to be known by');
+assert.equal(carriesSample(demo.live_updates.map((row) => row.title).join(' ')), false, 'sample update titles alone must not count as the sample');
+assert.equal(demo.live_updates.every((row) => carriesSample(`${row.title} ${row.message}`)), true, 'a whole sample update must count as the sample');
 const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 const shown = [];
 for (const entry of fs.readdirSync(distDir, { recursive: true })) {
   const relative = String(entry).replace(/\\/g, '/');
   if (!/\.(?:html|json|ics|xml|txt|md)$/.test(relative) || relative.startsWith('assets/')) continue;
   const text = fs.readFileSync(path.join(distDir, relative), 'utf8');
-  if (!demoMarkers.some((marker) => text.includes(marker))) continue;
+  if (!carriesSample(text)) continue;
   assert.ok(relative.endsWith('.html'), `${relative}: sample records must not enter a public feed`);
   assert.match(text, /<div class="sample-band"[^>]*>[\s\S]*?This is not a real event\./, `${relative}: sample shown without the band`);
   assert.match(text, /<meta name="robots" content="noindex[,"]/, `${relative}: sample page is indexable`);
