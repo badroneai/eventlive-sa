@@ -2759,11 +2759,10 @@ function stickyCtaVisibilityScript(event) {
 // archive linking to another archive helps nobody.
 function relatedEventsHtml(event, allEvents, relative) {
   const now = Date.now();
-  const isOpen = (row) => {
-    if (row.status === 'ended') return false;
-    const end = dateValue(row.ends_at || row.starts_at)?.getTime();
-    return !Number.isFinite(end) || end >= now;
-  };
+  // Use the same Riyadh-aware clock as the event detail. A draft/unknown
+  // time is not evidence that an event is still open; don't recommend it.
+  const isOpen = (row) => row.status !== 'ended' &&
+    ['upcoming', 'ongoing', 'live'].includes(getEventRuntime(row, now).status.key);
   const key = (row) => String(row.file_slug || row.id || '');
   const self = key(event);
   const sameTitle = (row) => normalizeArabicSearch(row.title) === normalizeArabicSearch(event.title);

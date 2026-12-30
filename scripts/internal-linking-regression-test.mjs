@@ -15,6 +15,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getEventRuntime } from './event-kind-utils.mjs';
 
 const root = process.cwd();
 const dir = path.join(root, 'dist', 'events');
@@ -30,6 +31,20 @@ const inbound = new Map();
 const currentEvents = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8')).events || [];
 const currentBySlug = new Map(currentEvents.map((event) => [event.file_slug, event]));
 const referenceMs = Date.now();
+// Independently exercise the underlying clock with fixed Riyadh boundary cases.
+// Do not turn expired or unparseable recommendations into advisory warnings.
+const clockFixture = { starts_at: '2026-12-30T09:00:00+03:00', ends_at: '2026-12-30T18:00:00+03:00' };
+const fixedNow = Date.parse('2026-12-30T23:30:00+03:00');
+assert.equal(getEventRuntime({ ...clockFixture, time_precision: 'exact' }, fixedNow).status.key, 'ended');
+assert.equal(getEventRuntime({ ...clockFixture, time_precision: 'date-only' }, fixedNow).status.key, 'ongoing');
+assert.equal(getEventRuntime({ ...clockFixture, time_precision: 'date-only' }, Date.parse('2026-12-31T00:01:00+03:00')).status.key, 'ended');
+assert.equal(getEventRuntime({ ...clockFixture, time_precision: 'date-only' }, Date.parse('2026-12-30T23:59:59+03:00')).status.key, 'ongoing');
+assert.equal(getEventRuntime({ ...clockFixture, time_precision: 'date-only' }, Date.parse('2026-12-31T00:00:00+03:00')).status.key, 'ended');
+assert.equal(getEventRuntime({ ...clockFixture, ends_at: 'not-a-date' }, fixedNow).status.key, 'draft');
+function isCurrentRecommendation(event) {
+  return Boolean(event && event.approval_status === 'published' && event.status !== 'ended'
+    && ['upcoming', 'ongoing', 'live'].includes(getEventRuntime(event, referenceMs).status.key));
+}
 const ledger = JSON.parse(fs.readFileSync(path.join(root, 'data', 'published_url_ledger.json'), 'utf8')).events;
 const heldReport = JSON.parse(fs.readFileSync(path.join(root, 'reports', 'public-held-event-routes.json'), 'utf8')).held;
 const reportedHolds = new Map(heldReport.map(row => [row.slug.normalize('NFC'), row]));
@@ -51,7 +66,7 @@ function hasSomethingToOffer(event) {
   if (!event) return true;
   return currentEvents.some((row) => row.file_slug !== event.file_slug && row.approval_status === 'published' && (
     row.title === event.title || (
-      row.status !== 'ended' && !(Date.parse(row.ends_at || row.starts_at) < referenceMs)
+      isCurrentRecommendation(row)
       && (row.city === event.city || row.category === event.category))));
 }
 const seenStatusOnly = new Set();
@@ -86,7 +101,7 @@ for (const name of pages) {
   const currentList = block.split('<h3>')[0];
   for (const match of currentList.matchAll(/href="\.\.\/events\/([^"#]+)\.html"/g)) {
     const event = currentBySlug.get(match[1]);
-    assert.ok(event && event.status !== 'ended' && Date.parse(event.ends_at || event.starts_at) >= referenceMs,
+    assert.ok(isCurrentRecommendation(event),
       `${name}: related current recommendation ${match[1]} must not be expired`);
   }
   const links = [...block.matchAll(/href="\.\.\/events\/([^"]+)\.html"/g)].map((match) => match[1]);
