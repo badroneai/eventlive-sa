@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadBuildRecordExclusions } from './published-output-persistence.mjs';
 import { liveCorpusAdvisory } from './live-corpus-advisory.mjs';
+import { selectVisitSaudiTargets, hasCompleteVisitSaudiOutline } from './visit-saudi-target-selection.mjs';
 
 const { liveCheck, summary: liveSummary } = liveCorpusAdvisory('VISIT_SAUDI');
 
@@ -16,13 +17,33 @@ assert.equal(fs.existsSync(distEventsPath), true, 'dist/events.json must exist; 
 
 const catalogEvents = JSON.parse(fs.readFileSync(catalogPath, 'utf8')).events || [];
 const distEvents = JSON.parse(fs.readFileSync(distEventsPath, 'utf8')).events || [];
+// A new late catalog row must receive priority without widening the request cap.
+const completeFixture = () => ({ provider: 'Visit Saudi Calendar', official_description: 'fixture', features: ['a', 'b', 'c', 'd'] });
+const selectionFixture = Array.from({ length: 62 }, (_, i) => ({
+  id: `fixture-${i}`, source_label: 'Visit Saudi Calendar',
+  program_outline: i === 61 ? undefined : completeFixture(),
+  highlights: ['a', 'b', 'c'], live_schedule_ready: false
+}));
+selectionFixture[60].program_outline.official_description = '';
+const selectedFixture = selectVisitSaudiTargets(selectionFixture, 50);
+assert.equal(selectedFixture.length, 50);
+assert.deepEqual(selectedFixture.slice(0, 2).map(row => row.id), ['fixture-60', 'fixture-61']);
+assert.equal(selectVisitSaudiTargets([{ source_label: 'Other' }], 50).length, 0);
+const excessFixture = selectionFixture.map(row => ({ ...row, program_outline: { provider: 'Visit Saudi Calendar' } }));
+const boundedFixture = selectVisitSaudiTargets(excessFixture, 50);
+assert.equal(boundedFixture.length, 50);
+assert.equal(new Set(boundedFixture.map(row => row.id)).size, 50);
+assert.equal(excessFixture.filter(row => !hasCompleteVisitSaudiOutline(row)).length, 62);
+assert.equal(excessFixture.filter(row => !boundedFixture.includes(row) && !hasCompleteVisitSaudiOutline(row)).length, 12);
 const visitSaudiCatalog = catalogEvents.filter((event) => event.source_label === 'Visit Saudi Calendar');
 const enrichedCatalog = visitSaudiCatalog.filter((event) => event.program_outline?.provider === 'Visit Saudi Calendar');
 
 // Third-party volume (AGENTS.md gate law 2, 2026-12-21 sync replay): how many rows a source publishes is advisory.
 // The per-row checks below still block for every row that exists.
 liveCheck('Visit Saudi publishes at least eight calendar rows', () => assert.ok(visitSaudiCatalog.length >= 8, 'catalog must include multiple Visit Saudi Calendar rows'));
-assert.equal(enrichedCatalog.length, visitSaudiCatalog.length, 'Visit Saudi enrichment must cover every catalog row');
+const missingOutlines = visitSaudiCatalog.filter(event => !hasCompleteVisitSaudiOutline(event));
+assert.equal(missingOutlines.length, 0,
+  `Visit Saudi enrichment must cover every catalog row: missing ${missingOutlines.map(event => event.id).join(', ')}`);
 
 for (const event of enrichedCatalog) {
   assert.ok(event.program_outline.official_description, `${event.id} must include official description`);

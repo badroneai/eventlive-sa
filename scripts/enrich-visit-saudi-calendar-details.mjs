@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { assignEventCategory, categoryLabels, normalizeEventCategoryMetadata } from './category-taxonomy.mjs';
 import { stripSourceAttribution, withSourceAttribution } from './source-attribution-utils.mjs';
+import { selectVisitSaudiTargets } from './visit-saudi-target-selection.mjs';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'data', 'events_catalog.json');
@@ -242,7 +243,7 @@ const events = Array.isArray(catalog.events) ? catalog.events : [];
 const visitCandidates = candidates.filter((candidate) => candidate.source_label === 'Visit Saudi Calendar');
 const candidatesByEventId = new Map(visitCandidates.map((candidate) => [candidate.matched_catalog_event_id, candidate]));
 const candidatesByKey = new Map(visitCandidates.map((candidate) => [`${cleanText(candidate.title).toLowerCase()}|${candidate.starts_at || ''}`, candidate]));
-const targets = events.filter((event) => event.source_label === 'Visit Saudi Calendar').slice(0, limit);
+const targets = selectVisitSaudiTargets(events, limit);
 
 const enriched = [];
 const failed = [];
