@@ -2758,12 +2758,10 @@ function stickyCtaVisibilityScript(event) {
 // city, then same category. Only events that have not finished are offered — an
 // archive linking to another archive helps nobody.
 function relatedEventsHtml(event, allEvents, relative) {
-  const now = Date.now();
-  const isOpen = (row) => {
-    if (row.status === 'ended') return false;
-    const end = dateValue(row.ends_at || row.starts_at)?.getTime();
-    return !Number.isFinite(end) || end >= now;
-  };
+  // The build's one clock and the page's own rule: a published end counts to the minute, a defaulted hour is only a date,
+  // a later session extends the end, and an unreadable time is no evidence that an event is still open.
+  const isOpen = (row) => row.status !== 'ended'
+    && ['upcoming', 'ongoing', 'live'].includes(getEventRuntime({ ...row, ends_at: effectiveEventEndIso(row) }, buildNowMs).status.key);
   const key = (row) => String(row.file_slug || row.id || '');
   const self = key(event);
   const sameTitle = (row) => normalizeArabicSearch(row.title) === normalizeArabicSearch(event.title);

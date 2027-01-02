@@ -188034,6 +188034,93 @@
         }
       },
       "time_precision": "unknown"
+    },
+    {
+      "id": "event-iso-21500-governance-workshop-2027",
+      "slug": "iso-21500-governance-workshop-2027",
+      "title": "حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500",
+      "organizer": "Strategy Mission",
+      "city": "Online",
+      "venue": "Online",
+      "venue_address": "Online",
+      "category": "education-training",
+      "summary": "ورشة عمل مجانية عن بعد عبر Zoom تقدمها Strategy Mission عن حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500، وهي الجزء الثاني من سلسلتها. الأربعاء 6 يناير 2027 من 14:00 إلى 15:30 بتوقيت الرياض. التسجيل المسبق مطلوب.",
+      "description": "ورشة عمل مجانية عن بعد عبر Zoom تقدمها Strategy Mission عن حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500، وهي الجزء الثاني من سلسلتها. الأربعاء 6 يناير 2027 من 14:00 إلى 15:30 بتوقيت الرياض. التسجيل المسبق مطلوب.",
+      "attendance_mode": "online",
+      "language": "ar",
+      "starts_at": "2027-01-06T14:00:00+03:00",
+      "ends_at": "2027-01-06T15:30:00+03:00",
+      "updated_at": "2027-01-02T18:30:00.000Z",
+      "approval_status": "published",
+      "published_by": "EventLive reviewed intake 2027-01-02",
+      "source_label": "Strategy Mission",
+      "source_url": "https://www.strategymission.org/workshop-attendance-form/",
+      "evidence_url": "https://www.strategymission.org/workshop-attendance-form/",
+      "registration_url": "https://www.strategymission.org/workshop-attendance-form/",
+      "source_confidence": "approved-source",
+      "live_schedule_ready": true,
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "raw_category": "education training",
+      "sessions_count": 1,
+      "tracks_count": 0,
+      "rooms_count": 1,
+      "live_updates_count": 0,
+      "sessions": [
+        {
+          "id": "event-iso-21500-governance-workshop-2027-2027-01-06",
+          "title": "حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500",
+          "starts_at": "2027-01-06T14:00:00+03:00",
+          "ends_at": "2027-01-06T15:30:00+03:00",
+          "session_type": "official-program-session",
+          "room": "Zoom",
+          "source_url": "https://www.strategymission.org/workshop-attendance-form/"
+        }
+      ],
+      "price_label": "free",
+      "rich_summary": "ورشة عمل مجانية عن بعد عبر Zoom تقدمها Strategy Mission عن حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500، وهي الجزء الثاني من سلسلتها. الأربعاء 6 يناير 2027 من 14:00 إلى 15:30 بتوقيت الرياض. التسجيل المسبق مطلوب.",
+      "highlights": [
+        "التاريخ: 6 يناير 2027 في 14:00 إلى 6 يناير 2027 في 15:30",
+        "الحضور: عن بعد",
+        "التسجيل المسبق مطلوب، والحضور مجاني."
+      ],
+      "tags": [
+        "project management",
+        "governance",
+        "workshops"
+      ],
+      "audiences": [
+        "professionals"
+      ],
+      "program_outline": {
+        "provider": "Strategy Mission",
+        "source_method": "primary-source-review",
+        "source_url": "https://www.strategymission.org/workshop-attendance-form/",
+        "collected_at": "2027-01-02T18:30:00.000Z",
+        "official_description": "ورشة عمل مجانية عن بعد عبر Zoom تقدمها Strategy Mission عن حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500، وهي الجزء الثاني من سلسلتها. الأربعاء 6 يناير 2027 من 14:00 إلى 15:30 بتوقيت الرياض. التسجيل المسبق مطلوب.",
+        "duration_text": "الأربعاء 6 يناير 2027، من 14:00 إلى 15:30 بتوقيت الرياض.",
+        "registration_deadline": "",
+        "goals": [
+          "ربط الفعالية برابط مصدرها ليتحقق الزائر بنفسه."
+        ],
+        "features": [
+          "التاريخ: 6 يناير 2027 في 14:00 إلى 6 يناير 2027 في 15:30",
+          "الحضور: عن بعد",
+          "التسجيل المسبق مطلوب، والحضور مجاني."
+        ],
+        "requirements": [
+          "راجع المصدر الرسمي وأي تحديث قبل الحضور."
+        ],
+        "faqs": {
+          "source_scope": "Organizer page read on 2 January 2027.",
+          "provider": "Strategy Mission",
+          "city": "Online",
+          "venue": "Online",
+          "category": "education training",
+          "live_schedule_status": "Official published day and hours."
+        }
+      },
+      "url": "https://www.strategymission.org/workshop-attendance-form/"
     }
   ]
 }

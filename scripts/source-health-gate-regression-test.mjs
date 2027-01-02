@@ -8,6 +8,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eventlive-source-health-ga
 const fixturePath = path.join(tmpDir, 'source-health.json');
 const growthPath = path.join(tmpDir, 'source-growth.json');
 const holdsPath = path.join(tmpDir, 'source-candidate-holds.json');
+const runStatePath = path.join(tmpDir, 'source-run-state.json');
 const gateScript = path.resolve('scripts/source-health-gate.mjs');
 
 function writeFixture(overrides = {}) {
@@ -41,6 +42,7 @@ function runGate(extraEnv = {}) {
       EVENTLIVE_SOURCE_HEALTH_FILE: fixturePath,
       EVENTLIVE_SOURCE_GROWTH_REPORT_JSON: growthPath,
       EVENTLIVE_SOURCE_HOLDS_JSON: holdsPath,
+      EVENTLIVE_SOURCE_RUN_STATE_FILE: runStatePath,
       EVENTLIVE_MIN_ACTIVE_COLLECTORS: '20',
       EVENTLIVE_MIN_SOURCE_COLLECTION_COVERAGE_PCT: '35',
       EVENTLIVE_MIN_PRODUCTIVE_SOURCES: '8',
@@ -108,6 +110,32 @@ assert.match(runGate({
   EVENTLIVE_CRITICAL_SOURCE_ERROR_STREAK: '2',
   EVENTLIVE_CRITICAL_SOURCE_PRIORITY_MAX: '10'
 }), /SOURCE_HEALTH_OK/);
+
+// Publishing outage 2026-12-28 → 2027-01-02: this limit stopped six of the seven red runs (first 52270367314, last
+// 53277151654). Nine sources dead for 4 to 91 runs filled most of the 12, so a few ordinary failures more froze the
+// site, and a frozen run persists nothing, so the next one met the same wall. Count NEW failures (AGENTS.md law 8).
+const limit12 = { EVENTLIVE_MAX_SOURCE_COLLECTOR_ERRORS: '12' };
+const writeStreaks = (chronic, fresh, freshStreak = 2) => fs.writeFileSync(runStatePath, JSON.stringify({
+  sources: Array.from({ length: chronic + fresh }, (_, index) => ({ id: `source-${index + 1}`, error_streak: index < chronic ? 4 : freshStreak }))
+}), 'utf8');
+writeFixture({ totals: { collector_errors: 15 } });
+writeStreaks(9, 6);
+assert.match(runGate(limit12), /SOURCE_HEALTH_OK .*collector_errors=15 chronic_collector_errors=9 /);
+writeStreaks(3, 12);
+assert.match(runGate(limit12), /SOURCE_HEALTH_OK/, 'twelve new failures are still within the limit');
+// A wave of new failures is our runner or our code, and still blocks, whatever was already dead.
+writeStreaks(2, 13);
+assert.throws(() => runGate(limit12), /new_collector_errors=13 max=12 chronic=2 sources=source-3, .*source-15/);
+// Dead sources never excuse an empty harvest: the floors on productive sources and candidates stay.
+writeFixture({ totals: { collector_errors: 15, productive: 3 } });
+writeStreaks(15, 0);
+assert.throws(() => runGate(limit12), /productive_sources=3/);
+// Without a readable run state nothing is known to be chronic, so every failure counts.
+writeFixture({ totals: { collector_errors: 15 } });
+fs.writeFileSync(runStatePath, '{', 'utf8');
+assert.throws(() => runGate(limit12), /new_collector_errors=15 max=12 chronic=0/);
+fs.rmSync(runStatePath);
+assert.throws(() => runGate(limit12), /new_collector_errors=15 max=12 chronic=0/);
 
 writeFixture({ totals: { candidates_written: 10 } });
 assert.throws(() => runGate(), /SOURCE_HEALTH_FAIL/);
