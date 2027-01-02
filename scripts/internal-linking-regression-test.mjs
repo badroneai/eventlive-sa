@@ -15,6 +15,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getEventRuntime } from './event-kind-utils.mjs';
 
 const root = process.cwd();
 const dir = path.join(root, 'dist', 'events');
@@ -27,9 +28,30 @@ const withoutSection = [];
 const emptySections = [];
 const genericAnchors = [];
 const inbound = new Map();
-const currentEvents = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8')).events || [];
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8'));
+const currentEvents = catalog.events || [];
 const currentBySlug = new Map(currentEvents.map((event) => [event.file_slug, event]));
-const referenceMs = Date.now();
+// The pages were written at the build's one clock, so judge them at that instant. Run 52720988337 (2026-12-30) built at
+// 09:59, an event ended at 10:00, this check ran at 10:01 and froze the site over a page that was right when written.
+const referenceMs = Date.parse(catalog.generated_at);
+assert.ok(Number.isFinite(referenceMs), 'dist/events.json must say when it was built');
+// An end counts to the minute only when the source published it; otherwise the last Riyadh day counts in full. A later
+// session extends the end. An unreadable time is no evidence that an event is still open.
+function isCurrent(event, now = referenceMs) {
+  const ends = [event?.ends_at || event?.starts_at, ...(event?.sessions || []).map((session) => session.ends_at || session.starts_at)];
+  const last = ends.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
+  return Boolean(event) && event.status !== 'ended'
+    && ['upcoming', 'ongoing', 'live'].includes(getEventRuntime({ ...event, ends_at: last }, now).status.key);
+}
+const day = { starts_at: '2026-12-30T10:00:00+03:00', ends_at: '2026-12-30T13:00:00+03:00', time_precision: 'exact' };
+const at = (clock) => Date.parse(`2026-12-${clock}+03:00`);
+assert.equal(isCurrent(day, at('30T12:59:00')), true);
+assert.equal(isCurrent(day, at('30T13:01:00')), false, 'a published end is the end');
+assert.equal(isCurrent({ ...day, time_precision: 'unknown' }, at('30T13:01:00')), true, 'a defaulted hour is only a date');
+assert.equal(isCurrent({ ...day, time_precision: 'unknown' }, at('31T00:00:00')), false, 'and the day ends at midnight in Riyadh');
+assert.equal(isCurrent({ ...day, sessions: [{ ends_at: '2026-12-30T20:00:00+03:00' }] }, at('30T13:01:00')), true, 'a later session extends the end');
+assert.equal(isCurrent({ ...day, status: 'ended' }, at('30T11:00:00')), false);
+assert.equal(isCurrent({ ...day, ends_at: 'not-a-date' }, at('30T11:00:00')), false);
 const ledger = JSON.parse(fs.readFileSync(path.join(root, 'data', 'published_url_ledger.json'), 'utf8')).events;
 const heldReport = JSON.parse(fs.readFileSync(path.join(root, 'reports', 'public-held-event-routes.json'), 'utf8')).held;
 const reportedHolds = new Map(heldReport.map(row => [row.slug.normalize('NFC'), row]));
@@ -51,7 +73,7 @@ function hasSomethingToOffer(event) {
   if (!event) return true;
   return currentEvents.some((row) => row.file_slug !== event.file_slug && row.approval_status === 'published' && (
     row.title === event.title || (
-      row.status !== 'ended' && !(Date.parse(row.ends_at || row.starts_at) < referenceMs)
+      isCurrent(row)
       && (row.city === event.city || row.category === event.category))));
 }
 const seenStatusOnly = new Set();
@@ -86,7 +108,7 @@ for (const name of pages) {
   const currentList = block.split('<h3>')[0];
   for (const match of currentList.matchAll(/href="\.\.\/events\/([^"#]+)\.html"/g)) {
     const event = currentBySlug.get(match[1]);
-    assert.ok(event && event.status !== 'ended' && Date.parse(event.ends_at || event.starts_at) >= referenceMs,
+    assert.ok(isCurrent(event),
       `${name}: related current recommendation ${match[1]} must not be expired`);
   }
   const links = [...block.matchAll(/href="\.\.\/events\/([^"]+)\.html"/g)].map((match) => match[1]);
