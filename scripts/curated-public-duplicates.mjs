@@ -195,6 +195,40 @@ export const CURATED_PUBLIC_DUPLICATE_PAIRS = [
       "approval_status": "published"
     }
   }
+  ,
+  // «بيت البخور» (Experience AlUla) and the Visit Saudi listing «The House of Incense»: the same Old Town programme over the
+  // same window and hours. Both pages took one English title and stopped the daily run on 2027-01-02 (53346262976).
+  {
+    "note": "Reviewed same-event identity (2027-01-02); listing retained, its public address leads to the programme page with the published days.",
+    "alias": {
+      "id": "event-the-house-of-incense",
+      "title": "The House of Incense",
+      "organizer": "Saudi Tourism Authority",
+      "city": "AlUla",
+      "venue": "AlUla",
+      "starts_at": "2026-11-26T18:30:00+03:00",
+      "ends_at": "2027-01-30T22:30:00+03:00",
+      "time_precision": "unknown",
+      "source_label": "Visit Saudi Calendar",
+      "source_url": "https://www.visitsaudi.com/en/alula/events/the-house-of-incense",
+      "evidence_url": "https://www.visitsaudi.com/en/alula/events/the-house-of-incense",
+      "approval_status": "published"
+    },
+    "primary": {
+      "id": "event-house-of-incense-2026",
+      "title": "بيت البخور",
+      "city": "AlUla",
+      "venue": "البلدة القديمة، مسار أبو الحسن",
+      "starts_at": "2026-11-26T18:30:00+03:00",
+      "ends_at": "2027-01-30T22:30:00+03:00",
+      "time_precision": "official-session-times",
+      "date_precision": "explicit-range",
+      "source_label": "Experience AlUla",
+      "source_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense",
+      "evidence_url": "https://www.experiencealula.com/ar/whats-on/the-house-of-incense",
+      "approval_status": "published"
+    }
+  }
 ];
 
 function uniqueById(rows) {
