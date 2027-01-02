@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { CHRONIC_ERROR_STREAK } from './source-cadence-utils.mjs';
 
 const healthPath = process.env.EVENTLIVE_SOURCE_HEALTH_FILE || 'dist/source-health.json';
 const minActiveCollectors = Number(process.env.EVENTLIVE_MIN_ACTIVE_COLLECTORS ?? 20);
@@ -13,6 +14,7 @@ const minCandidatesWritten = Number(process.env.EVENTLIVE_MIN_SOURCE_CANDIDATES_
 const maxProbeBlockedRatio = Number(process.env.EVENTLIVE_MAX_PROBE_BLOCKED_RATIO ?? 0.25);
 const holdsPath = process.env.EVENTLIVE_SOURCE_HOLDS_JSON || 'reports/source-candidate-holds.json';
 const maxHeldDays = Number(process.env.EVENTLIVE_MAX_HELD_DAYS ?? 3);
+const runStatePath = process.env.EVENTLIVE_SOURCE_RUN_STATE_FILE || 'data/source_run_state.json';
 const growthPath = process.env.EVENTLIVE_SOURCE_GROWTH_REPORT_JSON || 'reports/source-growth-report.json';
 
 function fail(message) {
@@ -51,6 +53,21 @@ const collectorErrors = Number(totals.collector_errors || 0);
 const candidatesWritten = Number(totals.candidates_written || 0);
 const probeBlocked = Number(totals.probe_blocked || 0);
 const probeBlockedRatio = sources.length ? probeBlocked / sources.length : 0;
+// The limit is for a WAVE of new failures: our runner or our code broke. A source dead for CHRONIC_ERROR_STREAK runs or
+// more says nothing about this run; the sync reports it in its own GitHub issue (report-chronic-source-issue.mjs).
+// Without this the limit filled up with dead sources and froze the site from 2026-12-28 to 2027-01-02.
+// The health file carries no streak for an attempted source, so read the run state. If it cannot be read, all count as new.
+let runStateSources = [];
+try {
+  runStateSources = JSON.parse(fs.readFileSync(runStatePath, 'utf8')).sources || [];
+} catch (error) {
+  console.warn(`SOURCE_HEALTH_RUN_STATE_UNREADABLE every collector error counts as new: ${error.message}`);
+}
+const chronicIds = new Set(runStateSources
+  .filter((source) => Number(source.error_streak || 0) >= CHRONIC_ERROR_STREAK)
+  .map((source) => source.id));
+const chronicCollectorErrors = sources.filter((source) => source.status === 'collector-error' && chronicIds.has(source.id)).length;
+const newCollectorErrors = collectorErrors - chronicCollectorErrors;
 const criticalCollectorErrors = sources.filter((source) => (
   source.status === 'collector-error'
   && Number(source.priority || Number.MAX_SAFE_INTEGER) <= criticalPriorityMax
@@ -69,12 +86,12 @@ if (coveragePct < minCollectionCoveragePct) {
 if (productive * 2 < minProductiveSources || productive + productiveDeferred < minProductiveSources) {
   fail(`productive_sources=${productive} productive_deferred=${productiveDeferred} min=${minProductiveSources}`);
 }
-if (collectorErrors > maxCollectorErrors) {
+if (newCollectorErrors > maxCollectorErrors) {
   const errors = sources
-    .filter((source) => source.status === 'collector-error')
+    .filter((source) => source.status === 'collector-error' && !chronicIds.has(source.id))
     .map((source) => source.id)
     .join(', ');
-  fail(`collector_errors=${collectorErrors} max=${maxCollectorErrors} sources=${errors}`);
+  fail(`new_collector_errors=${newCollectorErrors} max=${maxCollectorErrors} chronic=${chronicCollectorErrors} sources=${errors}`);
 }
 if (persistentCriticalCollectorErrors.length > maxCriticalCollectorErrors) {
   fail(`persistent_critical_collector_errors=${persistentCriticalCollectorErrors.length} max=${maxCriticalCollectorErrors} priority_lte=${criticalPriorityMax} streak_gte=${criticalErrorStreak} sources=${persistentCriticalCollectorErrors.map((source) => source.id).join(', ')}`);
@@ -157,6 +174,7 @@ console.log([
   `productive=${productive}`,
   `productive_deferred=${productiveDeferred}`,
   `collector_errors=${collectorErrors}`,
+  `chronic_collector_errors=${chronicCollectorErrors}`,
   `critical_collector_errors=${criticalCollectorErrors.length}`,
   `persistent_critical_errors=${persistentCriticalCollectorErrors.length}`,
   `candidates=${candidatesWritten}`,

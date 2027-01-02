@@ -1,5 +1,8 @@
 const HOUR_MS = 60 * 60 * 1000;
 
+// A source that failed this many runs in a row is dead, not unlucky (AGENTS.md law 8).
+export const CHRONIC_ERROR_STREAK = 3;
+
 function validTimestamp(value) {
   const timestamp = new Date(value || 0).getTime();
   return Number.isFinite(timestamp) && timestamp > 0 ? timestamp : 0;

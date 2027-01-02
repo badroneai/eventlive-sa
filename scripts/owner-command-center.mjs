@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { exists, readJson, root, writeJson } from './program-lifecycle-utils.mjs';
 import { representativeEventPath } from './audit-page-utils.mjs';
+import { CHRONIC_ERROR_STREAK } from './source-cadence-utils.mjs';
 import { ANALYTICS, TRACKED_EVENTS, analyticsDashboardStatus } from './analytics-config.mjs';
 
 const reportsDir = path.join(root, 'reports');
@@ -261,7 +262,6 @@ function buildHarvestStatus(state) {
   // failed 17 runs in a row (moc-cultural-calendar, mos-events,
   // moc-cultural-subportals, qassim-chamber-events). A verdict that reads the
   // same for "unlucky minute" and "dead for four days" tells the owner nothing.
-  const CHRONIC_ERROR_STREAK = 3;
   const runStateSources = state.runStateSources || [];
   const runStateById = new Map(runStateSources.map((source) => [source.id, source]));
 
