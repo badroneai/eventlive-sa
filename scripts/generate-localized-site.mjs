@@ -18,7 +18,7 @@ import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
 import { renderCityPlacesJsonLd, renderCityPlacesSection } from './city-places-render.mjs';
 import { PLACE_CATEGORIES } from './place-category-taxonomy.mjs';
 import { CITY_NAME_REGISTRY } from './city-name-registry.mjs';
-import { loadContentTranslations, normalizeContentText } from './content-translation-cache.mjs';
+import { detectContentLang, loadContentTranslations, normalizeContentText } from './content-translation-cache.mjs';
 import { decodeHtmlEntities } from './html-entities.mjs';
 import { OWNER_ONLY_PAGES } from './owner-only-pages.mjs';
 import { NOINDEX_PUBLIC_PAGES } from './noindex-public-pages.mjs';
@@ -970,7 +970,9 @@ function englishEventFaq(event) {
     {
       question: 'Is a live schedule available?',
       answer: event.live_schedule_ready
-        ? 'Yes. This page shows a live schedule or sessions you can follow in real time.'
+        ? (Number(event.official_sessions_count) === 1
+          ? 'This is a single session. Its published time is shown on this page.'
+          : 'Yes. This page shows a live schedule or sessions you can follow in real time.')
         : 'This page shows the main attendance window. A detailed agenda is added when the official source provides one.'
     }
   ];
@@ -1040,13 +1042,14 @@ function applyEnglishContentOverrides($, relativePath, guideDiscovery) {
 
   const event = eventByPath.get(relativePath);
   if (event) {
-    const translationNote = $('[data-mt-note]').first();
-    if (translationNote.length) {
-      if (event.title_original || !event.content_translated) {
-        translationNote.remove();
-      } else {
-        translationNote.text('Machine translation: this page’s content is translated automatically from the source language and may contain errors — the original text is available via the official source link.');
-      }
+    // `content_translated` means the Arabic page is the translated one. Otherwise the source wrote in Arabic, and the
+    // English page is the translation when the dictionary holds that text in English.
+    const fromArabic = !event.content_translated && [event.description, event.summary, event.title]
+      .some((value) => value && detectContentLang(value) === 'ar' && exact[normalizeContentText(value)]);
+    $('[data-mt-note]').remove();
+    if (fromArabic) {
+      $('[data-section="source"] .readiness > p').last()
+        .after('<p class="muted" data-mt-note>Machine translation: this page’s content is translated automatically from the source language and may contain errors — the original text is available via the official source link.</p>');
     }
     const summary = englishEventSummary(event);
     $('.hero .lead').first().text(summary);
@@ -1862,6 +1865,9 @@ function prepareEnglish(arabicHtml, relativePath) {
 // URL, an identifier or a class name, so a plain string replacement is safe.
 function translateSourceAttributionLabels(html = '') {
   return html
+    // A date-only Arabic format carries direction marks and no Arabic letter, so the text pass never sees it; left in a
+    // left-to-right page they reorder «01/09/2026» into «012026/09/».
+    .replace(/([\d٠-٩]{1,2})[\u061c\u200e\u200f]*\/[\u061c\u200e\u200f]*([\d٠-٩]{1,2})[\u061c\u200e\u200f]*\/[\u061c\u200e\u200f]*([\d٠-٩]{4})/g, '$1/$2/$3')
     .replace(/رابط المصدر الرسمي:/g, 'Official source link:')
     .replace(/المصدر الرسمي:/g, 'Official source:')
     // Structured program highlights use the shorter platform-owned label.

@@ -318,3 +318,5 @@ html[data-scene=home] body :where(*){font-family:var(--sc-font)}
 html[data-scene=home] main .card:not(.sc-card) h3 a{color:var(--sc-ink)!important}
 html[data-scene=home] main .card:not(.sc-card){background:var(--sc-paper);color:var(--sc-ink);border-color:var(--sc-line)}
 html[data-scene=home] main .card:not(.sc-card) .card-body :is(.card-meta,.card-when,time,.trust,.btn-sm){color:var(--sc-sub)!important;background:none}
+
+html[data-scene=home] .sc-card .cover img[src*="-poster."]{object-fit:contain!important;background:#fff}

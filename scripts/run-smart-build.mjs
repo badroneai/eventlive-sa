@@ -33,6 +33,7 @@ const templateInputs = [
   'scripts/incremental-build-utils.mjs',
   'scripts/generate-site.mjs',
   'scripts/event-prose-source.mjs',
+  'scripts/related-events.mjs',
   'scripts/tantora-source-correction.mjs',
   'scripts/event-canonical-aliases.mjs',
   'scripts/home-shelf-quality.mjs',

@@ -16,6 +16,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getEventRuntime } from './event-kind-utils.mjs';
+import { isJobOrTraineeshipAdvert } from './related-events.mjs';
 
 const root = process.cwd();
 const dir = path.join(root, 'dist', 'events');
@@ -72,9 +73,28 @@ function verifiedStatusOnly(slug, html, report, history, publicBySlug) {
 function hasSomethingToOffer(event) {
   if (!event) return true;
   return currentEvents.some((row) => row.file_slug !== event.file_slug && row.approval_status === 'published' && (
-    row.title === event.title || (
+    !isJobOrTraineeshipAdvert(row) && (row.title === event.title || (
       isCurrent(row)
-      && (row.city === event.city || row.category === event.category))));
+      && (row.city === event.city || row.category === event.category)))));
+}
+// What is offered: no job or traineeship advert; what has not started comes first; a running event never shows a bare past date.
+assert.equal(isJobOrTraineeshipAdvert({ title: 'Associate Fraud investigator' }), true);
+assert.equal(isJobOrTraineeshipAdvert({ title: 'برنامج مسك × ميسر التدريبي', title_original: 'Misk x Moyasar Traineeship Program' }), true);
+assert.equal(isJobOrTraineeshipAdvert({ title: 'معرض التوظيف' }), false, 'a career fair is an event');
+const offered = { adverts: [], order: [], undated: [] };
+function judgeOffered(name, html) {
+  // The «other editions» list under its own heading is history on purpose, so only the first list is judged.
+  const list = (/<section\b[^>]*data-section="related"[\s\S]*?<\/section>/.exec(html)?.[0] || '').split('<h3>')[0];
+  let running = false;
+  for (const [, slug, item] of list.matchAll(/<li><a href="\.\.\/events\/([^"]+)\.html">([\s\S]*?)<\/a><\/li>/g)) {
+    const row = currentBySlug.get(slug);
+    if (!row) continue;
+    if (isJobOrTraineeshipAdvert(row)) offered.adverts.push(`${name}: ${slug}`);
+    if (Date.parse(row.starts_at) <= referenceMs) {
+      running = true;
+      if (!/مستمرة حتى|بدأت في/.test(item)) offered.undated.push(`${name}: ${slug}`);
+    } else if (running) offered.order.push(`${name}: ${slug}`);
+  }
 }
 const seenStatusOnly = new Set();
 let ordinaryPages = 0;
@@ -82,6 +102,7 @@ let ordinaryPages = 0;
 for (const name of pages) {
   const html = fs.readFileSync(path.join(dir, name), 'utf8');
   const slug = path.basename(name, '.html').normalize('NFC');
+  judgeOffered(name, html);
   if (reportedHolds.has(slug) || /<meta name="eventlive-page-type" content="quality-hold">/i.test(html)) {
     assert.ok(verifiedStatusOnly(slug, html, reportedHolds.get(slug), ledger[slug], currentBySlug),
       `${name}: only an evidenced historical HOLD page may replace the related block with a browse link`);
@@ -137,4 +158,8 @@ const missing = [...inbound.keys()].filter((slug) => !fs.existsSync(path.join(di
 assert.deepEqual(missing.slice(0, 10), [], `${missing.length} related-event links point at pages that do not exist`);
 
 const totalLinks = [...inbound.values()].reduce((sum, n) => sum + n, 0);
+for (const [kind, rows] of Object.entries(offered)) {
+  assert.deepEqual(rows.slice(0, 10), [], `related events: ${rows.length} offending link(s) (${kind})`);
+}
+
 console.log(`INTERNAL_LINKING_OK pages=${ordinaryPages} status_only=${seenStatusOnly.size} links=${totalLinks} targets=${inbound.size}`);

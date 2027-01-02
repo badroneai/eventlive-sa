@@ -212,3 +212,6 @@ html[data-scene="detail"] .event-detail {
   .scd-ready .event-detail .footer {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 @media print {.scd-bar,.scd-save {display:none}}
+
+/* A poster is shown whole: its text is the content. */
+.scd-ready .event-detail .event-hero-media .cover[src*="-poster."] {aspect-ratio:1;max-height:none;object-fit:contain;background:#fff}

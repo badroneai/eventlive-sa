@@ -33,7 +33,8 @@ import { CITY_NAME_REGISTRY, cityNameBySlug } from './city-name-registry.mjs';
 import { cityPlacesBySlug, loadCityPlacesFile } from './city-places-data.mjs';
 import { renderCityPlacesJsonLd, renderCityPlacesSection } from './city-places-render.mjs';
 import { LEGACY_CATEGORY_REDIRECTS, LEGACY_REDIRECT_PAGES, LEGACY_TOP_LEVEL_REDIRECTS } from './legacy-redirect-pages.mjs';
-import { createContentTranslator, normalizeContentText } from './content-translation-cache.mjs';
+import { createContentTranslator, normalizeContentText, proseWasTranslated } from './content-translation-cache.mjs';
+import { isJobOrTraineeshipAdvert } from './related-events.mjs';
 import { ARABIC_DAYS_LABEL_JS, DURATION_LABEL_RUNTIME_JS } from './duration-label.mjs';
 import { eventDateRangeLabel, isMultiDayEvent } from './event-date-range.mjs';
 import { canonicalEventSlug, EVENT_ALIAS_PAGES } from './event-canonical-aliases.mjs';
@@ -1501,7 +1502,7 @@ function buildEvents() {
     // Translation can shorten a previously sufficient summary. Enforce the
     // same metadata-backed writer contract on the text that will be rendered.
     event.summary = enrichEventSummary(event.summary, event);
-    event.content_translated = proseSummary.translationApplied;
+    event.content_translated = proseWasTranslated(event);
     event.content_machine_translated = proseSummary.machineApplied;
     if (event.status !== 'ended') {
       contentProseStats.events += 1;
@@ -2587,7 +2588,9 @@ function eventFaqItems(event) {
   const city = event.city_label || cityLabel(event.city);
   const source = event.source_label || event.organizer || 'المصدر الرسمي';
   const liveSchedule = event.live_schedule_ready
-    ? 'نعم، تعرض الصفحة جدولًا حيًا أو جلسات قابلة للمتابعة حسب الوقت.'
+    ? (Number(event.official_sessions_count) === 1
+      ? 'هذه فعالية من جلسة واحدة، وموعدها المنشور ظاهر في هذه الصفحة.'
+      : 'نعم، تعرض الصفحة جدولًا حيًا أو جلسات قابلة للمتابعة حسب الوقت.')
     : 'تعرض الصفحة نافذة الحضور الأساسية، ويضاف الجدول التفصيلي عند توفره من المصدر.';
   return [
     {
@@ -2765,7 +2768,8 @@ function relatedEventsHtml(event, allEvents, relative) {
   const key = (row) => String(row.file_slug || row.id || '');
   const self = key(event);
   const sameTitle = (row) => normalizeArabicSearch(row.title) === normalizeArabicSearch(event.title);
-  const pool = allEvents.filter((row) => key(row) !== self && isOpen(row) && row.approval_status === 'published');
+  const pool = allEvents.filter((row) => key(row) !== self && isOpen(row) && row.approval_status === 'published' && !isJobOrTraineeshipAdvert(row));
+  const hasStarted = (row) => (dateValue(row.starts_at)?.getTime() ?? Infinity) <= buildNowMs;
   const tiers = [
     pool.filter(sameTitle),
     pool.filter((row) => !sameTitle(row) && row.city === event.city && row.category === event.category),
@@ -2774,7 +2778,8 @@ function relatedEventsHtml(event, allEvents, relative) {
   ];
   const picked = [];
   const seen = new Set();
-  for (const tier of tiers) {
+  // What has not started yet is offered first; a running event only fills the places left.
+  for (const tier of [false, true].flatMap((started) => tiers.map((rows) => rows.filter((row) => hasStarted(row) === started)))) {
     const sorted = [...tier].sort((a, b) => (dateValue(a.starts_at)?.getTime() ?? Infinity) - (dateValue(b.starts_at)?.getTime() ?? Infinity));
     for (const row of sorted) {
       if (picked.length >= 6) break;
@@ -2790,7 +2795,7 @@ function relatedEventsHtml(event, allEvents, relative) {
   // wants — "معرض الحرف والاعمال اليدوية 2026" is a real winning query — and the
   // link is useful in both directions.
   const editions = allEvents
-    .filter((row) => key(row) !== self && row.approval_status === 'published' && sameTitle(row))
+    .filter((row) => key(row) !== self && row.approval_status === 'published' && sameTitle(row) && !isJobOrTraineeshipAdvert(row))
     .sort((a, b) => (dateValue(b.starts_at)?.getTime() ?? 0) - (dateValue(a.starts_at)?.getTime() ?? 0))
     .slice(0, 4);
   const editionsHtml = editions.length
@@ -2803,15 +2808,21 @@ function relatedEventsHtml(event, allEvents, relative) {
   // breadcrumbs still lead to the catalogue.
   if (!picked.length && !editions.length) return '';
   const items = picked.map((row) => {
-    const when = formatEventDate(row, row.starts_at);
+    // A running event says until when it runs (or when it began, if no end was published), never a bare past date.
+    const running = hasStarted(row);
+    const until = running && !eventEndIsUnknown(row);
+    const label = running ? `<span class="muted">${until ? 'مستمرة حتى' : 'بدأت في'} </span>` : '';
+    const when = until
+      ? new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(new Date(effectiveEventEnd(row)))
+      : formatEventDate(row, row.starts_at);
     const where = cityLabel(row.city);
     // City and date sit in their own text nodes: generate-localized-site.mjs
     // translates by exact node match, so a composite "— الرياض · <date>" node
     // would ship an Arabic city name on the English page.
-    return `<li><a href="${escapeHtml(`${relative}events/${row.file_slug}.html`)}"><b dir="auto">${escapeHtml(row.title)}</b><span class="muted"> — </span><span class="muted">${escapeHtml(where)}</span>${when ? `<span class="muted"> · </span><span class="muted">${escapeHtml(when)}</span>` : ''}</a></li>`;
+    return `<li><a href="${escapeHtml(`${relative}events/${row.file_slug}.html`)}"><b dir="auto">${escapeHtml(row.title)}</b><span class="muted"> — </span><span class="muted">${escapeHtml(where)}</span>${when ? `<span class="muted"> · </span>${label}<span class="muted">${escapeHtml(when)}</span>` : ''}</a></li>`;
   }).join('');
   return `
-  <section class="section" data-section="related"><div class="wrap"><article class="readiness" aria-label="فعاليات ذات صلة"><span>قادمة الآن</span><h2>فعاليات ذات صلة</h2><p>فعاليات قادمة قريبة من هذه في المدينة أو التصنيف.</p>${items ? `<ul class="related-events">${items}</ul>` : ''}${editionsHtml}<div class="meta"><a class="cta" href="${escapeHtml(`${relative}events.html`)}">تصفح كل الفعاليات</a></div></article></div></section>`;
+  <section class="section" data-section="related"><div class="wrap"><article class="readiness" aria-label="فعاليات ذات صلة"><span>قادمة ومستمرة</span><h2>فعاليات ذات صلة</h2><p>فعاليات قادمة أو مستمرة قريبة من هذه في المدينة أو التصنيف.</p>${items ? `<ul class="related-events">${items}</ul>` : ''}${editionsHtml}<div class="meta"><a class="cta" href="${escapeHtml(`${relative}events.html`)}">تصفح كل الفعاليات</a></div></article></div></section>`;
 }
 
 // "ديسمبر ٢٠٢٥" — the edition an archived page is about, so a searcher can tell at

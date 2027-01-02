@@ -89,6 +89,33 @@ assert.deepEqual(
   `these English pages ship the Arabic source-attribution label (${attributionLeaks.length} total):\n  ${attributionLeaks.slice(0, 20).join('\n  ')}`
 );
 
+// A date with direction marks and no Arabic letter slips past the translation pass, and a left-to-right page then reorders
+// it («012026/09/»). Measured on 1,809 English pages on 2027-01-02.
+const markedDates = htmlFiles(enDir)
+  .filter((file) => /[\d٠-٩][\u061c\u200e\u200f]+\//u.test(fs.readFileSync(file, 'utf8')))
+  .map((file) => path.relative(enDir, file));
+assert.deepEqual(
+  markedDates.slice(0, 10),
+  [],
+  `these English pages carry Arabic direction marks inside a date (${markedDates.length} total)`
+);
+// A page whose source wrote in Arabic is the translated one in English, so it keeps the note there.
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8')).events;
+const workshop = catalog.find((event) => event.id === 'event-iso-21500-governance-workshop-2027');
+if (workshop) {
+  const page = (dir) => fs.readFileSync(path.join(root, 'dist', dir, 'events', `${workshop.file_slug}.html`), 'utf8');
+  assert.match(page('en'), /data-mt-note/, 'the translated English page says so');
+  assert.doesNotMatch(page('.'), /data-mt-note/, 'the Arabic page of an Arabic source is not a translation');
+}
+
+const noted = (dir) => {
+  const events = path.join(root, 'dist', dir, 'events');
+  return new Set(fs.readdirSync(events).filter((name) => name.endsWith('.html') && fs.readFileSync(path.join(events, name), 'utf8').includes('data-mt-note')));
+};
+const arabicNoted = noted('.');
+const bothNoted = [...noted('en')].filter((name) => arabicNoted.has(name));
+assert.deepEqual(bothNoted.slice(0, 10), [], `${bothNoted.length} event(s) call both languages a translation of each other`);
+
 assert.ok(leadsChecked > 40, `expected the English facet pages to carry leads, checked only ${leadsChecked}`);
 assert.deepEqual(
   arabicLeads.slice(0, 20),

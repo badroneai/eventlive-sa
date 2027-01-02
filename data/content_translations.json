@@ -105257,6 +105257,70 @@
       "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/andrea-bocelli-at-hegra-candlelit-classics.jpg",
       "method": "identity-pass",
       "translated_at": "2027-01-02T20:02:02.815Z"
+    },
+    "2f5a67ec875f871c636c8ecfcf3e77fd9d6dddd9": {
+      "source": "إدارة المحافظ (ISO 21504): اختيار المشاريع وترتيب أولوياتها.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Portfolio management (ISO 21504): choosing and prioritising projects.",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "f7207007f3a4e78c2d1df56a932d37ebca1d33d3": {
+      "source": "إدارة البرامج (ISO 21503): ربط المشاريع ببعضها ومتابعة منافعها.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Programme management (ISO 21503): linking projects and tracking their benefits.",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "e454a89ad6e80e2f074818b322dd0233dd438dc7": {
+      "source": "الحوكمة وصلاحيات القرار (ISO 21505).",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Governance and decision rights (ISO 21505).",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "b57cb898e58eb7c488e10f1b2d3058425603bbc6": {
+      "source": "القيمة المكتسبة وقياس الأداء (ISO 21508 وISO 21512).",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Earned value and performance measurement (ISO 21508 and ISO 21512).",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "b5459d909a58821cfb4ff1d3cca90418bcff70c3": {
+      "source": "التمويل والتأمين وحماية الاستثمار.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Finance, insurance and protecting the investment.",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "371dd4c1678da2a55a3de075e3afccb6b3847f45": {
+      "source": "أدوات الذكاء الاصطناعي وحوكمة استخدامها (ISO/IEC 42001).",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "AI tools and governing their use (ISO/IEC 42001).",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "14412a71c21be375dd6b326638c42aa9b7420448": {
+      "source": "ورشة عمل مجانية عن بعد عبر Zoom تقدمها Strategy Mission عن حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500، وهي الجزء الثاني، استكمالًا لورشة سابقة عن ISO 21500 وISO 21502. الفئات المستهدفة: مديرو المشاريع والبرامج والمحافظ، ومكاتب PMO وEPMO، وفرق الاستراتيجية والأداء، والمالية والمخاطر والتأمين والعقود، والتحول الرقمي. الأربعاء 6 يناير 2027 من 14:00 إلى 15:30 بتوقيت الرياض. التسجيل المسبق مطلوب.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "A free online workshop on Zoom by Strategy Mission on the governance and leadership of projects, programmes and portfolios under the ISO 21500 family. It is Part 2, following an earlier workshop on ISO 21500 and ISO 21502. For project, programme and portfolio managers, PMO and EPMO offices, strategy and performance teams, finance, risk, insurance and contracts, and digital transformation. Wednesday 6 January 2027, 14:00 to 15:30 Riyadh time. Registration in advance is required.",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
+    },
+    "7f7905aabb90bdbd58dffc5878c5219110937289": {
+      "source": "ملصق ورشة «حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500»: الأربعاء 6 يناير 2027 من 2:00 إلى 3:30 مساءً بتوقيت السعودية.",
+      "source_lang": "ar",
+      "target_lang": "en",
+      "text": "Arabic poster of the ISO 21500 project, programme and portfolio governance workshop: Wednesday 6 January 2027, 2:00 to 3:30 pm Saudi time.",
+      "method": "llm-agent",
+      "translated_at": "2027-01-02T20:00:00.000Z"
     }
   }
 }

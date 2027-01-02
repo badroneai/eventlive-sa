@@ -17,10 +17,27 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { proseWasTranslated } from './content-translation-cache.mjs';
 
 const root = process.cwd();
 const now = Date.now();
 const dirs = [path.join(root, 'dist', 'events'), path.join(root, 'dist', 'en', 'events')];
+
+// 3. Call itself a translation when it is the source's own text. On 2027-01-02 an Arabic-source workshop carried the
+//    note because the price code «free» had been translated.
+const own = { summary: 'ورشة عمل مجانية', summary_original: 'ورشة عمل مجانية', price_label: 'مجانا', price_label_original: 'free' };
+assert.equal(proseWasTranslated(own), false);
+assert.equal(proseWasTranslated({ highlights: ['التسجيل'], highlights_original: ['registration-open'],
+  program_outline: { features: ['المنظم: جامعة أم القرى'], features_original: ['المنظم: Umm Al-Qura University'] } }), false);
+assert.equal(proseWasTranslated({ summary: 'ورشة عمل مجانية', summary_original: 'A free workshop' }), true);
+assert.equal(proseWasTranslated({ program_outline: { goals: ['هدف'], goals_original: ['A goal'] } }), true);
+const untranslatedWithNote = JSON.parse(fs.readFileSync(path.join(root, 'dist', 'events.json'), 'utf8')).events
+  .filter((event) => {
+    const file = path.join(root, 'dist', 'events', `${event.file_slug}.html`);
+    return !proseWasTranslated(event) && fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('data-mt-note');
+  })
+  .map((event) => event.file_slug);
+assert.deepEqual(untranslatedWithNote.slice(0, 10), [], `${untranslatedWithNote.length} Arabic page(s) call their own source text a machine translation`);
 
 let scanned = 0;
 const contradictions = [];

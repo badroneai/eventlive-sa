@@ -125,3 +125,5 @@ html[data-scene=page] :is(.arrival-item,.update-item,.checklist li,.live-row,.st
 html[data-scene=page] :is(.arrival-item,.update-item,.live-row) :is(.value,strong,h2,p,div,span){color:var(--sc-ink)!important}
 html[data-scene=page] :is(.arrival-item,.update-item,.live-row) :is(.label,.tiny-note,small){color:var(--sc-sub)!important}
 html[data-scene=page] .step>span:first-child{background-color:var(--sc-ink)!important;color:var(--sc-paper)!important}
+
+html[data-scene=page] .cover[src*="-poster."]{object-fit:contain!important;background:#fff}

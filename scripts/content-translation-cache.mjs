@@ -239,6 +239,18 @@ const DISPLAY_PLACE_FIELDS = new Set(['venue', 'venue_address', 'room']);
 const PROPER_NAME_FIELDS = new Set([...DISPLAY_PLACE_FIELDS, 'organizer']);
 const CURATED_PLACE_CACHE_METHODS = new Set(['llm-agent', 'primary-source-factual-review', 'primary-source-name-review', 'official-venue-registry', 'official-organizer-registry']);
 
+// Did the reader's prose come out different from the source's? Names, places, the price code and a value that passed
+// through unchanged do not make a page a translation.
+export function proseWasTranslated(event = {}) {
+  const differs = (holder, field) => holder?.[`${field}_original`] !== undefined
+    && prose(holder[field]) !== prose(holder[`${field}_original`]);
+  // «highlights» is not printed on the page, and a «venue/organizer:» line is a name put back, not a translation.
+  const prose = (value) => [value].flat().map(normalizeContentText).filter((line) => !/^(?:الموقع|المنظم|Venue|Organizer):/u.test(line)).join('\n');
+  return ['title', 'summary', 'rich_summary', 'description'].some((field) => differs(event, field))
+    || ['official_description', ...CONTENT_PROSE_FIELDS.outline_lists].some((field) => differs(event.program_outline, field))
+    || (event.sessions || []).some((session) => differs(session, 'title'));
+}
+
 export function createContentTranslator() {
   const cache = loadContentTranslations();
   const pendingByKey = new Map();

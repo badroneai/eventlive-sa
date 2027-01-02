@@ -80,9 +80,12 @@ page are outside this package.
 ## Events submitted by an organizer
 
 A submission is a lead, not evidence. The day, hour, place and price are published only as the organizer's own public page
-states them. The sender's name, address, number and poster stay out of this repository.
+states them. The sender's name, address and number stay out of this repository; a poster goes in only when the sender asks for it in writing.
 
 - `event-iso-21500-governance-workshop-2027`, received and applied 2027-01-02. The organizer's page
   (https://www.strategymission.org/workshop-attendance-form/) confirms Wednesday 6 January 2027, 14:00–15:30 Saudi time,
   online on Zoom, free, registration required. The submission gave the city «Riyadh»; the page names no place, so the event
   is online only. The page has an Arabic title only: the English name is the one the organizer wrote in the submission.
+  Later the same day: the poster the organizer attached, asking for it to be published, is the event's picture
+  (`dist/assets/event-images/iso-21500-governance-workshop-2027-poster.jpg`), and the themes and audience are summarised in
+  our own words from the same public page.
