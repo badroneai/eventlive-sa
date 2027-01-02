@@ -1,34 +1,9 @@
 {
-  "checked_at": "2026-12-27T13:17:03.349Z",
-  "targets": 3,
-  "evidence_found": 1,
+  "checked_at": "2027-01-02T19:54:43.170Z",
+  "targets": 0,
+  "evidence_found": 0,
   "changed": 0,
-  "no_evidence": 2,
+  "no_evidence": 0,
   "failed": 0,
-  "results": [
-    {
-      "id": "event-beast-house",
-      "host": "nofomo.com",
-      "url": "https://nofomo.com/collections/beast-house",
-      "status": "no-evidence",
-      "reason": "no-explicit-public-price"
-    },
-    {
-      "id": "event-unstable",
-      "host": "nofomo.com",
-      "url": "https://nofomo.com/collections/unstable",
-      "status": "no-evidence",
-      "reason": "no-explicit-public-price"
-    },
-    {
-      "id": "event-in-act-act-xii-new-years-eve",
-      "host": "nofomo.com",
-      "url": "https://nofomo.com/events/in-act-act-xii-new-years-eve",
-      "status": "evidence",
-      "price_label": "400 SAR",
-      "price": 400,
-      "price_currency": "SAR",
-      "method": "nofomo-visible-ticket-price"
-    }
-  ]
+  "results": []
 }

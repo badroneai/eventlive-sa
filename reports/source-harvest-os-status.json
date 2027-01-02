@@ -1,22 +1,22 @@
 {
   "schema": "eventlive.harvest-os-status.v1",
-  "generated_at": "2026-12-27T13:32:51.075Z",
+  "generated_at": "2027-01-02T20:08:38.996Z",
   "status": "NEEDS_WORK",
   "operating_rule": "Probe before new sources; sample before full harvest; Raw collection is not publication; discovery-only never auto-publishes.",
   "totals": {
     "sources": 88,
-    "candidates": 251,
-    "matched_candidates": 206,
+    "candidates": 185,
+    "matched_candidates": 135,
     "auto_publish_sources": 15,
     "candidate_only_sources": 12,
     "partnership_required_sources": 5,
     "blocked_or_closed_sources": 0,
     "manual_review_sources": 56,
-    "collection_attempted": 19,
-    "productive_sources": 8,
-    "collector_errors": 10,
+    "collection_attempted": 47,
+    "productive_sources": 11,
+    "collector_errors": 14,
     "chronic_collector_errors": 9,
-    "transient_collector_errors": 1
+    "transient_collector_errors": 5
   },
   "policies": {
     "partnership_required": 5,
@@ -25,98 +25,126 @@
     "manual_review": 56
   },
   "candidates_by_gate": {
-    "catalog-review": 206,
+    "catalog-review": 134,
     "duplicate-review": 6,
-    "source-evidence": 37,
+    "source-evidence": 43,
     "secondary-verified": 2
   },
   "funnel": {
-    "discovered_this_run": 96,
-    "candidate_queue": 251,
-    "evaluated_for_publish": 251,
-    "linked_existing": 155,
-    "published_new": 6,
-    "blocked": 90,
+    "discovered_this_run": 130,
+    "candidate_queue": 185,
+    "evaluated_for_publish": 185,
+    "linked_existing": 106,
+    "published_new": 18,
+    "blocked": 61,
     "secondary_promoted": 0,
-    "secondary_still_blocked": 51
+    "secondary_still_blocked": 78
   },
   "blocked_reasons": {
-    "MCCI own detail title is not confirmed for this exact circular": 42,
-    "linked catalog row event-قصة-بقصة was superseded by dedupe": 1,
-    "possible duplicate requires review: exact-title-city-source-conflict": 4,
-    "publication gate source-evidence is not auto-publishable": 18,
-    "quality-legacy-pdf-needs-event-specific-evidence": 3,
+    "possible duplicate requires review: exact-title-city-source-conflict": 6,
+    "publication gate source-evidence is not auto-publishable": 21,
     "linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe": 1,
-    "not an attendable event: open-call": 1,
-    "unknown category requires review": 19,
-    "not an attendable event: enrolment-announcement": 1
+    "possible duplicate already exists: event-riyadh-farmers-market-2026": 1,
+    "quality-legacy-pdf-needs-event-specific-evidence": 1,
+    "MCCI own detail title is not confirmed for this exact circular": 8,
+    "not an attendable event: open-call": 2,
+    "not an attendable event: enrolment-announcement": 1,
+    "unknown category requires review": 20
   },
   "collector_error_sources": [
     {
       "id": "mos-events",
-      "note": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]; live browser recovery deferred by recent failed probe cooldown",
-      "error_streak": 90,
+      "note": "collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]",
+      "error_streak": 91,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "saudi-pro-league-fixtures",
       "note": "collector-error: fetch failed [EAI_AGAIN]",
-      "error_streak": 70,
+      "error_streak": 71,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "tuwaiq-academy-bootcamps",
       "note": "collector-error: HTTP 403",
-      "error_streak": 67,
+      "error_streak": 68,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "moc-cultural-calendar",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 22,
+      "error_streak": 23,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "moc-cultural-subportals",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 22,
+      "error_streak": 23,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "monshaat-events",
       "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT]",
-      "error_streak": 21,
+      "error_streak": 22,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "saudi-space-agency-events",
       "note": "collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE]",
-      "error_streak": 13,
+      "error_streak": 14,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "saudi-water-authority-events",
-      "note": "collector-error: HTTP 403; live browser recovery deferred by recent failed probe cooldown",
-      "error_streak": 3,
+      "note": "collector-error: HTTP 403",
+      "error_streak": 4,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "madinah-architecture-festival",
-      "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; live browser recovery deferred by recent failed probe cooldown",
-      "error_streak": 3,
+      "note": "collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]",
+      "error_streak": 4,
       "kind": "chronic",
-      "attempted_this_run": false
+      "attempted_this_run": true
     },
     {
       "id": "sdaia-academy-programs",
+      "note": "fetch failed [ETIMEDOUT, ENETUNREACH]; live browser recovery deferred by recent failed probe cooldown",
+      "error_streak": 2,
+      "kind": "transient",
+      "attempted_this_run": true
+    },
+    {
+      "id": "future-skills-catalog",
+      "note": "fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded.",
+      "error_streak": 1,
+      "kind": "transient",
+      "attempted_this_run": true
+    },
+    {
+      "id": "code-mcit-programs",
+      "note": "fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded.",
+      "error_streak": 1,
+      "kind": "transient",
+      "attempted_this_run": true
+    },
+    {
+      "id": "misk-hub-events",
+      "note": "HTTP 403; live browser recovery deferred by recent failed probe cooldown",
+      "error_streak": 1,
+      "kind": "transient",
+      "attempted_this_run": true
+    },
+    {
+      "id": "sdaia-calendar-events",
       "note": "fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded.",
       "error_streak": 1,
       "kind": "transient",

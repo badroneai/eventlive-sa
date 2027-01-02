@@ -1,16 +1,136 @@
 {
-  "generated_at": "2026-12-27T13:13:33.624Z",
+  "generated_at": "2027-01-02T19:52:26.850Z",
   "catalog": "data/events_catalog.json",
   "source": "Visit Saudi Calendar",
   "totals": {
     "targets": 50,
-    "candidates": 15,
+    "candidates": 19,
     "enriched": 50,
     "fetched": 49,
-    "images": 50,
+    "images": 48,
     "fetch_failures": 1
   },
   "enriched": [
+    {
+      "id": "event-the-house-of-incense",
+      "title": "The House of Incense",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/the-house-of-incense.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-levels-dj-nights",
+      "title": "LEVELS DJ Nights",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/levels-dj-nights.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-in-the-footsteps-of-ibn-battuta",
+      "title": "In the Footsteps of Ibn Battuta",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/in-the-footsteps-of-ibn-battuta.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-al-ahsa-factory-dates-festival",
+      "title": "Al Ahsa Factory Dates Festival",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/al-ahsa-factory-dates-festival.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-rashed-al-majed-concert",
+      "title": "Rashed Al Majed Concert",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/rashid-al-majid-concert-alula.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-kadim-al-saher-concert",
+      "title": "Kadim Al Saher Concert",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/kadim-al-sahir-concert-alula.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-andrea-bocelli-candlelit-concert-in-alula",
+      "title": "Andrea Bocelli Candlelit Concert in AlUla",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/andrea-bocelli-at-hegra-candlelit-classics.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-eid-al-adha",
+      "title": "Eid Al-Adha",
+      "source_method": "official-page-html",
+      "image_url": "",
+      "fetched": true,
+      "features": 6
+    },
+    {
+      "id": "event-founding-day",
+      "title": "Founding Day",
+      "source_method": "official-page-html",
+      "image_url": "https://scth.scene7.com/is/image/scth/founding-day-hero-banner?wid=1920&hei=1080&fit=constrain&fmt=webp",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-eid-al-fitr",
+      "title": "Eid Al-Fitr",
+      "source_method": "official-page-html",
+      "image_url": "",
+      "fetched": true,
+      "features": 6
+    },
+    {
+      "id": "event-saudi-falcon-cup",
+      "title": "Saudi Falcon Cup",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-the-innovation-driven-water-sustainability-conference",
+      "title": "The Innovation Driven Water Sustainability Conference",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/the-global-water-sustainability-conference.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-ai-exhibition",
+      "title": "AI Exhibition",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/images/ornament-h-m1-24-8290.original.png",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-candlelight-queen-vs-abba",
+      "title": "Candlelight: Queen vs. ABBA",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/candlelight-the-best-of-fairuz.jpg",
+      "fetched": true,
+      "features": 7
+    },
+    {
+      "id": "event-candlelight-the-best-of-fairuz",
+      "title": "Candlelight: The Best of Fairuz",
+      "source_method": "official-page-html",
+      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/candlelight-the-best-of-fairuz.jpg",
+      "fetched": true,
+      "features": 7
+    },
     {
       "id": "event-arabic-language-exhibition-28",
       "title": "Arabic Language Exhibition 28",
@@ -288,126 +408,6 @@
       "title": "Faia Younan in Jeddah",
       "source_method": "official-page-html",
       "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/faia-younan-in-jeddah.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-khaled-jwad-live-in-jeddah",
-      "title": "Khaled Jwad Live in Jeddah",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/khaled-jwad-live-in-jeddah.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-tony-abou-jaoude-live-in-riyadh",
-      "title": "Tony Abou Jaoude Live in Riyadh",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/tony-abou-jaoude-live-in-riyadh.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-tony-abou-jaoude-live-in-jeddah",
-      "title": "Tony Abou Jaoude Live in Jeddah",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/tony-abou-jaoude-live-in-riyadh.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-katheeb-trip-to-al-asfar-lake",
-      "title": "Katheeb Trip to Al-Asfar Lake",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-al-milwah-falcon-race",
-      "title": "Al Milwah Falcon Race",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/almelwah-racing.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-alaa-el-sheikh-live-in-riyadh",
-      "title": "Alaa El Sheikh Live in Riyadh",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/alaa-el-sheikh-live-in-jeddah.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-stand-up-comedy-shows-this-weekend-from-exit-thmanyah",
-      "title": "Stand Up Comedy Shows This Weekend from Exit Thmanyah",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/stand-up-comedy-from-thmanyah.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-alaa-el-sheikh-live-in-jeddah",
-      "title": "Alaa El Sheikh Live in Jeddah",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/alaa-el-sheikh-live-in-jeddah.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-kaif-farm",
-      "title": "Kaif Farm",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/kaif-farm.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-uci-urban-cycling-world-championships",
-      "title": "UCI URBAN CYCLING WORLD CHAMPIONSHIPS",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/uci-urban-cycling-world-championships.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-wagef-nemr-live-comedy-show-in-jeddah",
-      "title": "Wagef! Nemr Live Comedy Show in Jeddah",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/wagef-nemr-live-comedy-show-in-jeddah.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-food-experience-at-bayfront",
-      "title": "Food Experience at Bayfront",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-comedy-show-by-mario-yazbeck-in-riyadh",
-      "title": "Comedy Show by Mario Yazbeck in Riyadh",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/comedy-show-by-mario-yazbeck-in-riyadh.jpg",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-al-ahsa-esports-tournament",
-      "title": "Al Ahsa Esports Tournament",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/al-ahsa-esports.png",
-      "fetched": true,
-      "features": 7
-    },
-    {
-      "id": "event-wagef-momos-live-in-jeddah",
-      "title": "Wagef! Momos Live in Jeddah",
-      "source_method": "official-page-html",
-      "image_url": "https://www.visitsaudi.com/content/dam/wvs/calendar/wagef-momos-live-in-jeddah.jpg",
       "fetched": true,
       "features": 7
     }

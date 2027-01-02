@@ -1,15 +1,30 @@
 # Visit Saudi Calendar Enrichment Report
 
-- generated_at: 2026-12-27T13:13:33.624Z
+- generated_at: 2027-01-02T19:52:26.850Z
 - targets: 50
-- candidates: 15
+- candidates: 19
 - enriched: 50
 - fetched: 49
-- images: 50
+- images: 48
 - fetch_failures: 1
 
 ## Enriched
 
+- The House of Incense - official-page-html - image=yes - features=7
+- LEVELS DJ Nights - official-page-html - image=yes - features=7
+- In the Footsteps of Ibn Battuta - official-page-html - image=yes - features=7
+- Al Ahsa Factory Dates Festival - official-page-html - image=yes - features=7
+- Rashed Al Majed Concert - official-page-html - image=yes - features=7
+- Kadim Al Saher Concert - official-page-html - image=yes - features=7
+- Andrea Bocelli Candlelit Concert in AlUla - official-page-html - image=yes - features=7
+- Eid Al-Adha - official-page-html - image=no - features=6
+- Founding Day - official-page-html - image=yes - features=7
+- Eid Al-Fitr - official-page-html - image=no - features=6
+- Saudi Falcon Cup - official-page-html - image=yes - features=7
+- The Innovation Driven Water Sustainability Conference - official-page-html - image=yes - features=7
+- AI Exhibition - official-page-html - image=yes - features=7
+- Candlelight: Queen vs. ABBA - official-page-html - image=yes - features=7
+- Candlelight: The Best of Fairuz - official-page-html - image=yes - features=7
 - Arabic Language Exhibition 28 - official-page-html - image=yes - features=7
 - Arabic Language Exhibition for kids - approved-catalog-row - image=yes - features=6
 - Sunken Treasures - official-page-html - image=yes - features=7
@@ -45,21 +60,6 @@
 - Saudi National Day - official-page-html - image=yes - features=7
 - Takwat Shaker - official-page-html - image=yes - features=7
 - Faia Younan in Jeddah - official-page-html - image=yes - features=7
-- Khaled Jwad Live in Jeddah - official-page-html - image=yes - features=7
-- Tony Abou Jaoude Live in Riyadh - official-page-html - image=yes - features=7
-- Tony Abou Jaoude Live in Jeddah - official-page-html - image=yes - features=7
-- Katheeb Trip to Al-Asfar Lake - official-page-html - image=yes - features=7
-- Al Milwah Falcon Race - official-page-html - image=yes - features=7
-- Alaa El Sheikh Live in Riyadh - official-page-html - image=yes - features=7
-- Stand Up Comedy Shows This Weekend from Exit Thmanyah - official-page-html - image=yes - features=7
-- Alaa El Sheikh Live in Jeddah - official-page-html - image=yes - features=7
-- Kaif Farm - official-page-html - image=yes - features=7
-- UCI URBAN CYCLING WORLD CHAMPIONSHIPS - official-page-html - image=yes - features=7
-- Wagef! Nemr Live Comedy Show in Jeddah - official-page-html - image=yes - features=7
-- Food Experience at Bayfront - official-page-html - image=yes - features=7
-- Comedy Show by Mario Yazbeck in Riyadh - official-page-html - image=yes - features=7
-- Al Ahsa Esports Tournament - official-page-html - image=yes - features=7
-- Wagef! Momos Live in Jeddah - official-page-html - image=yes - features=7
 
 ## Fetch Failures
 

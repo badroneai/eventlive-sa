@@ -1,110 +1,110 @@
 # EventLive Official Event Backlog Enrichment
-- Generated at: 2026-12-27T13:15:57.131Z
+- Generated at: 2027-01-02T19:54:09.655Z
 - Targets: 100
 - Enriched: 100
-- Fetched: 74
-- Images: 97
-- Fetch failures: 26
+- Fetched: 80
+- Images: 96
+- Fetch failures: 20
 
 | Source | Event | Method | Image | Fetch |
 |---|---|---:|---:|---:|
-| Ithra Events | Dumplings Workshop | official-public-algolia-index | yes | yes |
-| Ithra Events | Food Carts | official-public-algolia-index | yes | yes |
-| Ithra Events | Live Food Stations | official-public-algolia-index | yes | yes |
-| Ithra Events | Pasta Workshop | official-public-algolia-index | yes | yes |
-| Ithra Events | Youth Book Club (English) | official-public-algolia-index | yes | yes |
-| Umm Al-Qura University Events Center | لقاء (النشر في المجلات العلمية المصُنفة) | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | األخطبوطية كيدز | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الترشح للدبلوم المشارك إدارة الحشود (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الترشح للدبلوم المشارك إدارة المشاريع (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المتوسط (عن بعد) في أمن المعلومات مع الشركاء | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المتوسط (عن بعد) في التسويق التطبيقي مع الشركاء | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المتوسط (عن بعد) في اللغة الإنجليزية المهنية مع الشركاء | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (حضوري) في الإدارة الفندقية لخارج مكة | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (حضوري) في الخدمة الاجتماعية في رعاية الأيتام لخارج مكة | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (حضوري) في مساعد في التربية الخاصة وإدارة السلوك لخارج مكة | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة الحشود لخارج مكة | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة اللوجستيات وسلاسل الإمداد لخارج مكة | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة المشاريع مع الشركاء | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (عن بعد) في الإرشاد السياحي لخارج مكة | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التسجيل والسداد لدبلوم المشارك (عن بعد) في الابتكار في ريادة الأعمال مع الشركاء | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التشكيل الحر | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التعريف بتقييم الأداء ومنظومة تقييم الأداء للمقيمين | official-page-meta | yes | yes |
-| Jazan Chamber Events | التعريف بخدمات مراكز ناجز العدلية | official-page-meta | yes | yes |
-| Jazan Chamber Events | التعريف بلائحة نشاط النقل التعليمي | official-page-meta | yes | yes |
-| Qassim Chamber Events | التقنيات المستقبلية | approved-source-row | no | HTTP 404 |
-| Umm Al-Qura University Events Center | الجامعات وصناعة المستقبل | official-page-meta | yes | yes |
-| Qassim Chamber Events | الحوكمة والمخاطر والامتثال | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | الخطة C مع رضوان الريمي ليلة كوميدية طربية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الدليل التنظيمي ووثيقة حقوق وواجبات عضو هيئة التدريس | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | الدوري السعودي للرياضات الالكترونية القتالية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الطالب الفعّال في بيئة البلاك بورد الترا – الفترة الصباحيه | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الطالب الفعّال في بيئة البلاك بورد الترا – الفترة المسائية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الفصول الافتراضية عبر Blackboard Ultra – الفترة الصباحية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الفصول الافتراضية عبر Blackboard Ultra – الفترة المسائية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الكروشيه | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | اللقاء التعريفي بخدمات عمادة شؤون الطلاب | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | اللقاء الدوري لطلبة التدريب التعاوني | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | المحتوى التفاعلي والتقييم الإلكتروني في Blackboard Ultra – الفترة الصباحية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | المحتوى التفاعلي والتقييم الإلكتروني في Blackboard Ultra – الفترة المسائية | official-page-meta | yes | yes |
-| Qassim Chamber Events | المهارات الأساسية للمبيعات | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | الميداليات المطرزة | official-page-meta | yes | yes |
-| Qassim University Events | انطلاق المعسكر التدريبي الثالث من برنامج حاضنة ابتكار 5 في جامعة القصيم | approved-source-row | yes | HTTP 999 |
-| Umm Al-Qura University Events Center | تفعيل بيئة تعلم إلكترونية تفاعلية– بنمط غير متزامن في نسخته العشرون | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | حفل صابر الرباعي يف فوكالي الرياض | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | فعالية بعنوان معسكر صنّاع المشهد | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | لقاء (الجودة بعين الطالب: وعي، مشاركة وأثر) | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | لقاء بعنوان رواد العلم والأدب في الحضارة الإسلامية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | لقاء بعنوان على خُطى أنبياء الله | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | ورشة عمل بعنوان مسابقة الباج الذهبي | official-page-meta | yes | yes |
-| Discover Aseer Events | "Blackberry Farm " | approved-source-row | yes | HTTP 404 |
-| Riyadh City Events | Cityscape Global | approved-source-row | yes | fetch failed |
-| Visit Saudi Seasons | Combat Arena | official-page-meta | yes | yes |
-| Discover Aseer Events | Cowboy Town | approved-source-row | yes | HTTP 404 |
-| Hayy Jameel What's On | Hayy Makers | Introduction to Pottery Course with Pharah Al-Ghalib | official-page-meta | yes | yes |
-| dmg events Official | HVAC R Saudi Arabia | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | IN ACT - ACT IX | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | IN ACT - ACT X | official-page-meta | yes | yes |
-| Visit Saudi Summer Calendar PDF | IN ACT ANNIVERSARY - ACT XI | official-page-meta | yes | yes |
-| Hayy Jameel What's On | Jameel Library | July Community Programmes | official-page-meta | yes | yes |
-| Hayy Jameel What's On | Jameel Library | November Community Programmes | official-page-meta | yes | yes |
-| Hayy Jameel What's On | Jameel Library | Summer Reading Challenge | official-page-meta | yes | yes |
-| Eye of Riyadh Official | Real Estate Future Forum | official-page-meta | yes | yes |
-| Eye of Riyadh Official | Real Estate Supply Chain Forum | official-page-meta | yes | yes |
-| Riyadh City Events | Saudi Entertainment and Amusement Expo | approved-source-row | yes | fetch failed |
-| Visit Saudi Seasons | Saudi Falcons Club Auction | official-page-meta | yes | yes |
-| dmg events Official | Saudi FM & Clean | approved-source-row | yes | HTTP 404 |
-| Riyadh City Events | Saudi Food Manufacturing show | approved-source-row | yes | fetch failed |
-| Riyadh City Events | Saudi Light and Sound (SLS) Expo | approved-source-row | yes | fetch failed |
-| Riyadh City Events | Saudi WoodShow | approved-source-row | yes | fetch failed |
-| Saudi Universities and Technical Colleges | Semi-Finals: Join the Celebration at the FIFA Fan Zone | official-page-meta | no | yes |
-| Discover Aseer Events | Sha'af Event | approved-source-row | yes | HTTP 404 |
-| Riyadh City Events | Sikkat Al-Atimah (Street Food) Fan Zone – FIFA World Cup 2026 | approved-source-row | yes | fetch failed |
-| Ministry of Culture Commission Calendars | SITAR | approved-source-row | yes | fetch failed |
-| Ministry of Culture Commission Calendars | Skill Development Initiative | approved-source-row | yes | fetch failed |
-| Riyadh City Events | Smart Cities Saudi Expo | approved-source-row | yes | fetch failed |
-| Riyadh City Events | Solitaire Fan Zone – FIFA World Cup 2026 | approved-source-row | yes | fetch failed |
-| Riyadh City Events | Solo Art Exhibition Series | approved-source-row | yes | fetch failed |
-| Riyadh City Events | Summer Camp at the National Museum: Summer Wonders | approved-source-row | yes | fetch failed |
-| King Abdulaziz University Events | Summer Career Guidance Courses | official-page-meta | yes | yes |
-| Experience AlUla Events | Summer Fruits Season in AlUla | official-page-meta | yes | yes |
-| Riyadh City Events | Summer Splash Running event | approved-source-row | yes | fetch failed |
-| Visit Saudi Summer Calendar PDF | Taste of the World | official-page-meta | yes | yes |
-| King Abdulaziz University Events | The 2nd International Conference of Sustainability and Quality of Life | official-page-meta | yes | yes |
-| Ministry of Culture Commission Calendars | The Architecture and Design Café | approved-source-row | yes | fetch failed |
-| Visit Saudi Summer Calendar PDF | The Comeback | official-page-meta | yes | yes |
-| Ministry of Culture Commission Calendars | The Continuing Professional Development Initiative | approved-source-row | yes | fetch failed |
-| Visit Saudi Seasons | The Groves | official-page-meta | yes | yes |
-| Ministry of Culture Commission Calendars | The Guidelines for Culture and Arts in the Public Realm | approved-source-row | yes | fetch failed |
-| Saudi Universities and Technical Colleges | The KAUST Imaging and Characterization Core Lab presents: AI for Microscopy Workshop | official-page-meta | no | yes |
-| Riyadh City Events | The Saudi Food Show | approved-source-row | yes | fetch failed |
-| Ministry of Culture Commission Calendars | The Saudi Music Hub | approved-source-row | yes | fetch failed |
-| Experience AlUla Events | Ultra Gobi AlUla | official-page-meta | yes | yes |
-| Ministry of Culture Commission Calendars | Urban transformation Initiative | approved-source-row | yes | fetch failed |
-| Visit Saudi Seasons | Wagef! Nemr Live Comedy Show in Riyadh | official-page-meta | yes | yes |
-| Invest Saudi Events | Web Summit Lisbon 2026 | official-page-meta | yes | yes |
-| King Abdulaziz University Events | Wheel of Life Development Program 2026 | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | إعداد التقارير الاحصائية | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي | official-page-meta | yes | yes |
-| Umm Al-Qura University Events Center | التعريف بمنظومة تقييم الأداء للمقيمين | official-page-meta | yes | yes |
-| Qassim University Events | الذكاء الاصطناعي الرشيد في البحث العلمي باستخدام LeapSpace – جزء 2 | approved-source-row | yes | HTTP 999 |
+| Ithra Events | Art from Nature | official-public-algolia-index | yes | yes |
+| Hayy Jameel What's On | Azka Farmers Market: Honey Edition | official-page-meta | yes | yes |
+| Ithra Events | Colors from Nature | official-public-algolia-index | yes | yes |
+| Hayy Jameel What's On | Hayy Sounds | Drumming Circle Weekly Sessions | official-page-meta | yes | yes |
+| Hayy Jameel What's On | Hayy Sounds I Hayy Acapella | official-page-meta | yes | yes |
+| Hayy Jameel What's On | Jameel Library | January Community Programmes | official-page-meta | yes | yes |
+| Ithra Events | Mud Kitchen | official-public-algolia-index | yes | yes |
+| Ithra Events | Natural Resources | official-public-algolia-index | yes | yes |
+| Ithra Events | Paper Making | official-public-algolia-index | yes | yes |
+| Ithra Events | Roving Performances | official-public-algolia-index | yes | yes |
+| Ithra Events | Soups Workshop | official-public-algolia-index | yes | yes |
+| Ithra Events | Taco Workshop | official-public-algolia-index | yes | yes |
+| Umm Al-Qura University Events Center | الذكاء العاطفي في الحياة الجامعية | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | اوبن مايك للمواهب | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | باتل كارت في أبها | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | برنامج بعنوان «أثر» البحثي! | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | برنامج محلل Power BI | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | بسطة القابل | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | بطولة ELITE CHAMPIONS | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | بلاتو | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | بي إف إل مينا 11 - نصف النهائي في الرياض | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | تجربة شاطئ قالو | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | تجرييبية | approved-source-row | yes | HTTP 404 |
+| Umm Al-Qura University Events Center | تحليل الاداء وتحديد نقاط القوة واولويات التحسين | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | تفعيل بيئة تعلم إلكترونية تفاعلية– بنمط غير متزامن | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | تكوة شاكر | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | جلسة طق | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | جولة البقي بين جبال الباحة | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | جولة بقي السريعة الباحة | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | حراك يعود من جديد .. بداية جديدة وأثر مستدام | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | حفل عايض في فوكالي الرياض | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | حفل ماريلين نعمان الموسيقي | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | حفلة أحام | official-page-meta | no | yes |
+| Umm Al-Qura University Events Center | حملة توعوية تفاعلية بعنوان من سيربح المعلومة الكشفية؟ | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | خالد جواد ايف في جدة | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | خريج الكيمياء في سوق العمل | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دبلوم إدارة المرافق | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دبلوم الإدارة المكتبية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دبلوم التحول الرقمي | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دبلوم المتوسط في التكنولوجيا المالية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دبلوم متوسط في أمن المعلومات | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دبلوم متوسط في إدارة الموارد البشرية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دورة تدريبية بعنوان (السلامة في المعامل والمختبرات) | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دورة تدريبية بعنوان (السيرة الذاتية والتسويق الشخصي) | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دورة تدريبية بعنوان (المرونة النفسية في التعامل مع التحديات) | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دورة تدريبية بعنوان (الوعي الأمني الرقمي للطالب الجامعي) | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | دورة تدريبية بعنوان (فن إدارة الوقت) | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | ليلة ستاند أب كوميدي في جدة | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | لقاء بعنوان الفكرة وحدها لا تكفي | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | لقاء توعوي بعنوان التعقيم وسلامة الأدوات الصحية | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | ليالي المباريات في ذا هب | official-page-meta | no | yes |
+| Umm Al-Qura University Events Center | معسكر المهارات النفسية (فك الشفرة: فهم الصوت الداخلي وإدارة الحوار الذاتي) | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | مهرجان أبها للتسوق | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | مهرجان المأكولات الشعبية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | نشاط بعنوان نعود بشغف وطموح | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | نشاط رياضي بعنوان تدريبات كرة السلة | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | ورشة عمل بعنوان أساسيات الجري | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | ورشة عمل بعنوان من سؤال إلى اكتشاف ابدأ رحلتك البحثية | official-page-meta | yes | yes |
+| Informa Connect Saudi Event Portfolio | Education Investment Saudi | official-page-meta | yes | yes |
+| Riyadh City Events | Esports Nations Cup | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Foodex Saudi | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Future Investment Initiative | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Future Projects Forum | approved-source-row | yes | fetch failed |
+| Riyadh City Events | General Aviation Airshow — AERO Middle East x Sand & Fun | approved-source-row | yes | fetch failed |
+| SDAIA Calendar and Events | Global AI Summit | approved-source-row | no | fetch failed |
+| Riyadh City Events | Global CSR Forum | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Global Forum on the Ethics of AI (GFEAI) | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Global Health Exhibition | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Global Logistics Forum | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Global Space Connectivity and Sustainability Events | approved-source-row | yes | fetch failed |
+| Hayy Jameel What's On | Hayy Explorers | As Told by the Land: Constructed Worlds | official-page-meta | yes | yes |
+| Hayy Jameel What's On | Hayy Sounds | Listening Session: Rotations of Bismillah with Atiyyah Khan and Huda Tayob | official-page-meta | yes | yes |
+| Hayy Jameel What's On | Hayy Sounds | Listening Stations, Part of the Exhibition ‘Red Wind, Coral Worlds’ | official-page-meta | yes | yes |
+| Riyadh City Events | Human Capability Initiative Conference | approved-source-row | yes | fetch failed |
+| Riyadh City Events | ICEGOV – International Conference on Electronic Governance | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Industrial Transformation Saudi Arabia | approved-source-row | yes | fetch failed |
+| Experience AlUla Events | Winter at Tantora | official-page-meta | yes | yes |
+| Riyadh City Events | World Cup 2026 Fan Zone at Kimpton KAFD | approved-source-row | yes | fetch failed |
+| Riyadh City Events | Wrth Summer Art & Craft Program | approved-source-row | yes | fetch failed |
+| Umm Al-Qura University Events Center | آلية تسجيل متطلبات الجامعة (الاختيارية والاجبارية) | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | آلية تقييم المرافق والتجهيزات أثناء زيارة المراجعة الداخلية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | آلية تقييم وثائق الجودة السنوية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | أساسيات الأمن السيبراني في البيئة الجامعية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | أساسيات الذكاء الاصطناعي من Azure | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | أسبوع العطور | official-page-meta | yes | yes |
+| Monsha'at All Events | أسبوع العقار والمقاولات 12- 16 يوليو 2026م | approved-source-row | no | fetch failed |
+| Visit Saudi Summer Calendar PDF | أكمل الفراغ التالي | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | أمسية كوبليه في الخبر | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | أوركسترا Game of Thrones | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | أوركسترا Harry Potter | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | إدارة المشاريع الأكاديمية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | استراتيجيات التعامل مع قلق الاختبارات | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | الأسبوع الصيني | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | البرنامج الرياضي الصيفي لأبناء منسوبي جامعة أم القرى | approved-source-row | yes | HTTP 404 |
+| Jouf University Summer Programs | البرنامج الصيفي بجامعة الجوف 2026 | approved-source-row | yes | fetch failed |
+| Umm Al-Qura University Events Center | التصيد والاحتيال والاستجابة للحوادث السيبرانية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | التطوع وخدمة المجتمع | official-page-meta | yes | yes |
+| Visit Saudi Summer Calendar PDF | الحفلات الغنائية | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | الخطة الاستراتيجية للجامعة ودور عضو هيئة التدريس في تحقيقها | official-page-meta | yes | yes |
+| Umm Al-Qura University Events Center | الشهادة الدولية للحاسب والإنترنت IC3 | official-page-meta | yes | yes |

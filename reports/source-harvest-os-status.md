@@ -1,61 +1,65 @@
 # EventLive Harvest OS Status
 
-- Generated at: 2026-12-27T13:32:51.075Z
+- Generated at: 2027-01-02T20:08:38.996Z
 - Status: NEEDS_WORK
 - Operating rule: Probe before new sources; sample before full harvest; Raw collection is not publication; discovery-only never auto-publishes.
 
 ## Totals
 
 - Sources: 88
-- Candidates: 251
-- Matched candidates: 206
+- Candidates: 185
+- Matched candidates: 135
 - Auto-publish sources: 15
 - Candidate-only sources: 12
 - Partnership-required sources: 5
-- Productive sources / attempted: 8/19
-- Collector errors: 10 (chronic 9, transient 1)
+- Productive sources / attempted: 11/47
+- Collector errors: 14 (chronic 9, transient 5)
 
 ## Publication Funnel
 
 | Stage | Count |
 | --- | --- |
-| discovered_this_run | 96 |
-| candidate_queue | 251 |
-| evaluated_for_publish | 251 |
-| linked_existing | 155 |
-| published_new | 6 |
-| blocked | 90 |
+| discovered_this_run | 130 |
+| candidate_queue | 185 |
+| evaluated_for_publish | 185 |
+| linked_existing | 106 |
+| published_new | 18 |
+| blocked | 61 |
 | secondary_promoted | 0 |
-| secondary_still_blocked | 51 |
+| secondary_still_blocked | 78 |
 
 ## Blocked Reasons
 
 | Reason | Count |
 | --- | --- |
-| MCCI own detail title is not confirmed for this exact circular | 42 |
-| unknown category requires review | 19 |
-| publication gate source-evidence is not auto-publishable | 18 |
-| possible duplicate requires review: exact-title-city-source-conflict | 4 |
-| quality-legacy-pdf-needs-event-specific-evidence | 3 |
-| linked catalog row event-قصة-بقصة was superseded by dedupe | 1 |
+| publication gate source-evidence is not auto-publishable | 21 |
+| unknown category requires review | 20 |
+| MCCI own detail title is not confirmed for this exact circular | 8 |
+| possible duplicate requires review: exact-title-city-source-conflict | 6 |
+| not an attendable event: open-call | 2 |
 | linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe | 1 |
-| not an attendable event: open-call | 1 |
+| possible duplicate already exists: event-riyadh-farmers-market-2026 | 1 |
+| quality-legacy-pdf-needs-event-specific-evidence | 1 |
 | not an attendable event: enrolment-announcement | 1 |
 
 ## Collector Errors
 
 | Source | Kind | Failed runs in a row | Attempted this run | Reason |
 | --- | --- | --- | --- | --- |
-| mos-events | chronic | 90 | no | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH]; live browser recovery deferred by recent failed probe cooldown |
-| saudi-pro-league-fixtures | chronic | 70 | no | collector-error: fetch failed [EAI_AGAIN] |
-| tuwaiq-academy-bootcamps | chronic | 67 | no | collector-error: HTTP 403 |
-| moc-cultural-calendar | chronic | 22 | no | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| moc-cultural-subportals | chronic | 22 | no | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| monshaat-events | chronic | 21 | no | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
-| saudi-space-agency-events | chronic | 13 | no | collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
-| saudi-water-authority-events | chronic | 3 | no | collector-error: HTTP 403; live browser recovery deferred by recent failed probe cooldown |
-| madinah-architecture-festival | chronic | 3 | no | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; live browser recovery deferred by recent failed probe cooldown |
-| sdaia-academy-programs | transient | 1 | yes | fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded. |
+| mos-events | chronic | 91 | yes | collector-error: fetch failed [ETIMEDOUT, ENETUNREACH] |
+| saudi-pro-league-fixtures | chronic | 71 | yes | collector-error: fetch failed [EAI_AGAIN] |
+| tuwaiq-academy-bootcamps | chronic | 68 | yes | collector-error: HTTP 403 |
+| moc-cultural-calendar | chronic | 23 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| moc-cultural-subportals | chronic | 23 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| monshaat-events | chronic | 22 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT]; fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| saudi-space-agency-events | chronic | 14 | yes | collector-error: fetch failed [UNABLE_TO_VERIFY_LEAF_SIGNATURE] |
+| saudi-water-authority-events | chronic | 4 | yes | collector-error: HTTP 403 |
+| madinah-architecture-festival | chronic | 4 | yes | collector-error: fetch failed [UND_ERR_CONNECT_TIMEOUT] |
+| sdaia-academy-programs | transient | 2 | yes | fetch failed [ETIMEDOUT, ENETUNREACH]; live browser recovery deferred by recent failed probe cooldown |
+| future-skills-catalog | transient | 1 | yes | fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded. |
+| code-mcit-programs | transient | 1 | yes | fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded. |
+| misk-hub-events | transient | 1 | yes | HTTP 403; live browser recovery deferred by recent failed probe cooldown |
+| sdaia-calendar-events | transient | 1 | yes | fetch failed [ETIMEDOUT, ENETUNREACH]; page.goto: Timeout 30000ms exceeded. |
 
 | Source | Policy | Trust | Gate |
 | --- | --- | --- | --- |

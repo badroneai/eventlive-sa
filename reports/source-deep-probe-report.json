@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T15:54:21.042Z",
+  "generated_at": "2027-01-02T19:28:03.562Z",
   "registry": "data/source_registry.json",
   "source_ingestion_plan": "reports/source-ingestion-plan.json",
   "probe_limit": 28,
   "timeout_ms": 12000,
   "totals": {
     "probed": 21,
-    "extractor_ready": 9,
-    "blocked": 11,
+    "extractor_ready": 10,
+    "blocked": 10,
     "partnership": 0,
     "watch": 1
   },
@@ -26,7 +26,7 @@
         "status": 200,
         "final_url": "https://money2020middleeast.com/",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 64393,
+        "bytes": 65011,
         "title": "The Global Fintech Conference | Money 20/20 Middle East 14-16 September 2027",
         "blocked_reason": "",
         "structured_scripts": 1,
@@ -60,14 +60,14 @@
         "status": 200,
         "final_url": "https://ncci.org.sa/events",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 193026,
+        "bytes": 182378,
         "title": "غرفة الحدود الشمالية",
         "blocked_reason": "",
         "structured_scripts": 0,
         "structured_events": 0,
         "google_calendar_links": 0,
-        "event_detail_links": 11,
-        "json_or_api_hints": 9,
+        "event_detail_links": 9,
+        "json_or_api_hints": 7,
         "date_snippets": [
           "dated-events\">",
           "date and equipment.\\\"},\\\"order\\\":2},{\\\"id\\\":\\\"text-5cd9c81c8258\\\",\\\"text\\\":{\\\"source",
@@ -94,7 +94,7 @@
         "status": 200,
         "final_url": "https://www.neom.com/en-us/newsroom/events",
         "content_type": "text/html;charset=utf-8",
-        "bytes": 182166,
+        "bytes": 182169,
         "title": "Events",
         "blocked_reason": "",
         "structured_scripts": 1,
@@ -149,6 +149,40 @@
       "recommendation": "probe-hidden-api-or-html-table"
     },
     {
+      "id": "visit-saudi-calendar-pdf",
+      "name": "Visit Saudi Summer Calendar PDF",
+      "priority": 34,
+      "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "trust_level": "official",
+      "fetch_method": "pdf-calendar",
+      "candidate_gate": "duplicate-review",
+      "intake_policy": "official-feed-preferred",
+      "signals": {
+        "http_ok": true,
+        "status": 200,
+        "final_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+        "content_type": "application/pdf",
+        "bytes": 28558209,
+        "title": "",
+        "blocked_reason": "",
+        "structured_scripts": 0,
+        "structured_events": 0,
+        "google_calendar_links": 0,
+        "event_detail_links": 0,
+        "json_or_api_hints": 1,
+        "date_snippets": [
+          "Date=\"2026-12-28T15:29:32+03:00\" xmp:ModifyDate=\"2026-12-28T12:29:32Z\" xmp:Cre",
+          "Date=\"2026-12-28T15:29:32+03:00\" xmp:CreatorTool=\"Adobe Illustrator 31.0 (Macinto",
+          "calendar KV V6",
+          "2026-10-01",
+          "2026-12-28",
+          "calendar/KV/V6/November calendar KV V6_Folder/Links/38864cfb-3cc4-48df-a039-c723b9d99b70"
+        ]
+      },
+      "extraction_score": 48,
+      "recommendation": "probe-hidden-api-or-html-table"
+    },
+    {
       "id": "tabuk-chamber-events",
       "name": "Tabuk Chamber Events",
       "priority": 66,
@@ -162,7 +196,7 @@
         "status": 200,
         "final_url": "https://www.tabukchamber.sa/",
         "content_type": "text/html; charset=UTF-8",
-        "bytes": 112941,
+        "bytes": 112985,
         "title": "الغرفة التجارية بتبوك | TABUK CHAMBER",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -230,7 +264,7 @@
         "status": 200,
         "final_url": "https://www.asda.gov.sa/en",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 225066,
+        "bytes": 224541,
         "title": "Aseer Development Authority | Qimam wa Shiyam Strategy",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -264,7 +298,7 @@
         "status": 200,
         "final_url": "https://diriyahseason.sa/en",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 49585,
+        "bytes": 44976,
         "title": "Diriyah Season – Coming Soon",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -274,7 +308,7 @@
         "json_or_api_hints": 0,
         "date_snippets": [
           "dated with everything new in Diriyah season.\\\"}],[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":",
-          "Date());\\\\n\\\\n // \\u003c-- Put your cross-domain config here --\\u003e\\\\n",
+          "Date());\\\\n gtag('config', 'G-WMJ9RKDG', {\\\\n linker: {\\\\n",
           "date, event, time\\\",\\\"emptyState\\\":\\\"No results match your current search.\\\",\\\"filte",
           "datesTitle\\\":\\\"Dates\\\",\\\"searchLabel\\\":\\\"Search by title\\\",\\\"searchPlaceholder\\\":\\\"Se",
           "date\\\",\\\"to\\\":\\\"To date\\\",\\\"inProgress\\\":\\\"In Progress\\\",\\\"ended\\\":\\\"Ended\\\",\\\"comin",
@@ -298,7 +332,7 @@
         "status": 200,
         "final_url": "https://www.kaust.edu.sa/en/",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 89608,
+        "bytes": 89607,
         "title": "KAUST | A top research university in the Middle East",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -332,7 +366,7 @@
         "status": 200,
         "final_url": "https://ajcci.org.sa/event/",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 12015,
+        "bytes": 11969,
         "title": "One moment, please...",
         "blocked_reason": "",
         "structured_scripts": 0,
@@ -427,33 +461,6 @@
       "recommendation": "blocked-or-protected:fetch failed TypeError: fetch failed"
     },
     {
-      "id": "visit-saudi-calendar-pdf",
-      "name": "Visit Saudi Summer Calendar PDF",
-      "priority": 34,
-      "url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "trust_level": "official",
-      "fetch_method": "pdf-calendar",
-      "candidate_gate": "duplicate-review",
-      "intake_policy": "official-feed-preferred",
-      "signals": {
-        "http_ok": false,
-        "status": 0,
-        "final_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-        "content_type": "",
-        "bytes": 0,
-        "title": "",
-        "blocked_reason": "timeout",
-        "structured_scripts": 0,
-        "structured_events": 0,
-        "google_calendar_links": 0,
-        "event_detail_links": 0,
-        "json_or_api_hints": 0,
-        "date_snippets": []
-      },
-      "extraction_score": -23,
-      "recommendation": "blocked-or-protected:timeout"
-    },
-    {
       "id": "ricec-events",
       "name": "Riyadh International Convention and Exhibition Center",
       "priority": 41,
@@ -479,33 +486,6 @@
       },
       "extraction_score": -23,
       "recommendation": "blocked-or-protected:fetch failed getaddrinfo EAI_AGAIN www.ricec.com TypeError: fetch failed"
-    },
-    {
-      "id": "saudi-contractors-authority-events",
-      "name": "Saudi Contractors Authority Events",
-      "priority": 49,
-      "url": "https://www.sca.gov.sa/",
-      "trust_level": "official",
-      "fetch_method": "html-listing",
-      "candidate_gate": "extraction",
-      "intake_policy": "monitor-public",
-      "signals": {
-        "http_ok": false,
-        "status": 0,
-        "final_url": "https://www.sca.gov.sa/",
-        "content_type": "",
-        "bytes": 0,
-        "title": "",
-        "blocked_reason": "fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed",
-        "structured_scripts": 0,
-        "structured_events": 0,
-        "google_calendar_links": 0,
-        "event_detail_links": 0,
-        "json_or_api_hints": 0,
-        "date_snippets": []
-      },
-      "extraction_score": -23,
-      "recommendation": "blocked-or-protected:fetch failed getaddrinfo ENOTFOUND www.sca.gov.sa TypeError: fetch failed"
     },
     {
       "id": "riyadh-city-events",
@@ -535,18 +515,18 @@
       "recommendation": "blocked-or-protected:fetch failed unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca TypeError: fetch failed"
     },
     {
-      "id": "baha-amanah-events",
-      "name": "Baha Municipality Events",
-      "priority": 62,
-      "url": "https://baha.gov.sa/ar/Events",
+      "id": "middle-east-banking-ai-summit",
+      "name": "Middle East Banking AI & Analytics Summit Official",
+      "priority": 74,
+      "url": "https://mebankingai.com/sa/",
       "trust_level": "official",
       "fetch_method": "html-listing",
-      "candidate_gate": "extraction",
+      "candidate_gate": "human-review",
       "intake_policy": "official-feed-preferred",
       "signals": {
         "http_ok": false,
         "status": 0,
-        "final_url": "https://baha.gov.sa/ar/Events",
+        "final_url": "https://mebankingai.com/sa/",
         "content_type": "",
         "bytes": 0,
         "title": "",
@@ -560,6 +540,35 @@
       },
       "extraction_score": -23,
       "recommendation": "blocked-or-protected:fetch failed TypeError: fetch failed"
+    },
+    {
+      "id": "middle-east-enterprise-ai-summit",
+      "name": "Middle East Enterprise AI & Analytics Summit Official",
+      "priority": 75,
+      "url": "https://meenterpriseai.com/sa/",
+      "trust_level": "official",
+      "fetch_method": "html-listing",
+      "candidate_gate": "human-review",
+      "intake_policy": "official-feed-preferred",
+      "signals": {
+        "http_ok": true,
+        "status": 200,
+        "final_url": "https://meenterpriseai.com/sa/",
+        "content_type": "text/html",
+        "bytes": 1996,
+        "title": "Middle East Enterprise",
+        "blocked_reason": "bot-protection",
+        "structured_scripts": 0,
+        "structured_events": 0,
+        "google_calendar_links": 0,
+        "event_detail_links": 0,
+        "json_or_api_hints": 1,
+        "date_snippets": [
+          "Date(); (function(){ var s1=document.createElement(\"script\"),s0=document.getElements"
+        ]
+      },
+      "extraction_score": -23,
+      "recommendation": "blocked-or-protected:bot-protection"
     },
     {
       "id": "saudi-digital-academy",
@@ -652,7 +661,7 @@
     {
       "id": "northern-borders-chamber-events",
       "recommendation": "build-html-detail-extractor",
-      "reason": "score=78, gcal=0, structured=0, links=11"
+      "reason": "score=78, gcal=0, structured=0, links=9"
     },
     {
       "id": "neom-newsroom-events",
@@ -663,6 +672,11 @@
       "id": "historic-jeddah-albalad",
       "recommendation": "probe-hidden-api-or-html-table",
       "reason": "score=58, gcal=0, structured=0, links=2"
+    },
+    {
+      "id": "visit-saudi-calendar-pdf",
+      "recommendation": "probe-hidden-api-or-html-table",
+      "reason": "score=48, gcal=0, structured=0, links=0"
     },
     {
       "id": "tabuk-chamber-events",
@@ -678,11 +692,6 @@
       "id": "aseer-season-asda",
       "recommendation": "probe-hidden-api-or-html-table",
       "reason": "score=46, gcal=0, structured=0, links=0"
-    },
-    {
-      "id": "diriyah-season",
-      "recommendation": "probe-hidden-api-or-html-table",
-      "reason": "score=36, gcal=0, structured=0, links=0"
     }
   ]
 }

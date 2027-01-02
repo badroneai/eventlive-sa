@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-27T13:19:00.830Z",
+  "generated_at": "2027-01-02T19:56:12.968Z",
   "events_file": "dist/events.json",
   "manifest": "data/event_image_cache_manifest.json",
   "image_dir": "dist/assets/event-images",
   "totals": {
-    "targets": 989,
-    "cached_total": 1034,
-    "fetched": 132,
-    "reused": 849,
+    "targets": 1000,
+    "cached_total": 1046,
+    "fetched": 144,
+    "reused": 848,
     "failed": 8,
-    "skipped_recent_failures": 8,
+    "skipped_recent_failures": 0,
     "deferred": 0,
-    "remembered_failures": 40
+    "remembered_failures": 46
   },
   "fetched": [
     {
@@ -27,24 +27,6 @@
       "events": 1
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/DSC01389-scaled-e1795949139507-aspect-ratio-2397-1350-2-1100x500.jpg",
-      "file": "dist/assets/event-images/ديسمبر-في-مستكشفي-حي-cbdb34bfd6.jpg",
-      "bytes": 117905,
-      "events": 1
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/10-1-1100x500.jpeg",
-      "file": "dist/assets/event-images/سينما-حي-ديسمبر-2026-fcf450dc70.jpg",
-      "bytes": 58008,
-      "events": 1
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/IMG_5591-1100x500.jpg",
-      "file": "dist/assets/event-images/مكتبة-جميل-البرامج-المجتمعية-لشهر-ديسمبر-ea6bb03855.jpg",
-      "bytes": 111143,
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/90995611396089e118f34af24f571efe.png",
       "file": "dist/assets/event-images/موسم-شتاء-إثراء-2026-994ad00a08.png",
       "bytes": 258605,
@@ -54,6 +36,12 @@
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/2d0c03aab9493a323c4393fe102e658e.jpg",
       "file": "dist/assets/event-images/ورشة-الستيك-8b61a7636c.jpg",
       "bytes": 159907,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3547fd6ff7c329ac3c5b9e68f596031c.png",
+      "file": "dist/assets/event-images/natural-resources-167e5e4fc0.png",
+      "bytes": 2204086,
       "events": 1
     },
     {
@@ -69,15 +57,9 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/bc80c69067442aecfc0d4de5d437f20a.png",
-      "file": "dist/assets/event-images/الكتبية-الجوّالة-67a6297a85.png",
-      "bytes": 2505531,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6939d3571dcb9177823db59992fb576f.png",
-      "file": "dist/assets/event-images/عروض-دي-جي-بطابع-الريترو-98bdbcaa61.png",
-      "bytes": 1546206,
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/12/Reem-Library-Photo-Dec-1100x500.jpg",
+      "file": "dist/assets/event-images/jameel-library-january-community-programmes-3da5c44562.jpg",
+      "bytes": 115020,
       "events": 1
     },
     {
@@ -87,9 +69,9 @@
       "events": 1
     },
     {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/half-marathon-2026?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "file": "dist/assets/event-images/alula-half-marathon-71cb763487.webp",
-      "bytes": 116280,
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6939d3571dcb9177823db59992fb576f.png",
+      "file": "dist/assets/event-images/عروض-دي-جي-بطابع-الريترو-98bdbcaa61.png",
+      "bytes": 1546206,
       "events": 1
     },
     {
@@ -99,21 +81,15 @@
       "events": 1
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/DSC04321-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-makers-creative-night-new-year-new-vision-d54cd8872f.jpg",
-      "bytes": 105553,
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/12/Choir-and-Conductor-on-Stage-1100x500.png",
+      "file": "dist/assets/event-images/hayy-sounds-i-hayy-acapella-26c91eafbe.png",
+      "bytes": 945978,
       "events": 1
     },
     {
-      "source_url": "https://tc.qcc.org.sa/storage/274/6b1f8f27bbe16_%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B9-%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85_%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D9%86%D8%B5%D8%A9-x.jpg",
-      "file": "dist/assets/event-images/دورة-طرق-الاعتراض-على-الأحكام-9fc9679938.jpg",
-      "bytes": 719497,
-      "events": 1
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/Installation-views-Made-With-Your-Magic-Beirut-2026.-Courtesy-of-Beirut-Art-Center-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-arts-guided-exhibition-tour-with-the-curator-of-made-with-your-ma-e8df4e0df1.jpg",
-      "bytes": 92686,
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/12/DSC02610-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-sounds-drumming-circle-weekly-sessions-db469bc2e0.jpg",
+      "bytes": 122538,
       "events": 1
     },
     {
@@ -123,15 +99,15 @@
       "events": 1
     },
     {
-      "source_url": "https://jazancci.org.sa/uploads/external-events/94858d09e54fd71760700271d66f6997.jpg",
-      "file": "dist/assets/event-images/استراتيجيات-النمو-عبر-snap-chat-tiktok-والذكاء-الاصطناعي-948cd80c87.jpg",
-      "bytes": 1296398,
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4341b12a8cdac26caf57d659057f0b08.jpg",
       "file": "dist/assets/event-images/live-food-stations-d99943e692.jpg",
       "bytes": 176916,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6d7e73aca1989b871c4202511b974a6a.jpg",
+      "file": "dist/assets/event-images/mud-kitchen-da1fadecc0.jpg",
+      "bytes": 240911,
       "events": 1
     },
     {
@@ -141,15 +117,111 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f2b3320c6b6cc02887df98bda5a6b92d.png",
-      "file": "dist/assets/event-images/dumplings-workshop-f24ad3b2c9.png",
-      "bytes": 2115223,
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f7f9eecae9cf1069d0a6f84e3192773f.png",
+      "file": "dist/assets/event-images/roving-performances-e31a9a3eb1.png",
+      "bytes": 1229833,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/12/DSC04135-1100x500-1-aspect-ratio-918-414.jpg",
+      "file": "dist/assets/event-images/azka-farmers-market-honey-edition-c5aee4c139.jpg",
+      "bytes": 85373,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ccb7aedd32a1e91c3da7bf6487b1eb28.png",
+      "file": "dist/assets/event-images/soups-workshop-b27ef433a9.png",
+      "bytes": 1772208,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/df889dcc225809d9591d6a10107b3c5d.png",
+      "file": "dist/assets/event-images/art-from-nature-7182774a10.png",
+      "bytes": 1862941,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/a83a38679268e056d1a0ee3f0f2bb272.png",
+      "file": "dist/assets/event-images/taco-workshop-b9f91f6656.png",
+      "bytes": 1426928,
+      "events": 1
+    },
+    {
+      "source_url": "https://tc.qcc.org.sa/storage/274/6b1f8f27bbe16_%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B9-%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85_%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D9%86%D8%B5%D8%A9-x.jpg",
+      "file": "dist/assets/event-images/دورة-طرق-الاعتراض-على-الأحكام-9fc9679938.jpg",
+      "bytes": 719497,
+      "events": 1
+    },
+    {
+      "source_url": "https://s7g10.scene7.com/is/image/rcu/half-marathon-2026?$Responsive$&fit=stretch&fmt=webp&wid=1920",
+      "file": "dist/assets/event-images/alula-half-marathon-71cb763487.webp",
+      "bytes": 116280,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/DSC04321-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-makers-creative-night-new-year-new-vision-d54cd8872f.jpg",
+      "bytes": 105553,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/Installation-views-Made-With-Your-Magic-Beirut-2026.-Courtesy-of-Beirut-Art-Center-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-arts-guided-exhibition-tour-with-the-curator-of-made-with-your-ma-e8df4e0df1.jpg",
+      "bytes": 92686,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/DSC01389-scaled-e1795949139507-aspect-ratio-2397-1350-2-1100x500.jpg",
+      "file": "dist/assets/event-images/ديسمبر-في-مستكشفي-حي-cbdb34bfd6.jpg",
+      "bytes": 117905,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/IMG_5591-1100x500.jpg",
+      "file": "dist/assets/event-images/مكتبة-جميل-البرامج-المجتمعية-لشهر-ديسمبر-ea6bb03855.jpg",
+      "bytes": 111143,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/10-1-1100x500.jpeg",
+      "file": "dist/assets/event-images/سينما-حي-ديسمبر-2026-fcf450dc70.jpg",
+      "bytes": 58008,
       "events": 1
     },
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/0bc693757e726f569079d3690bb5939c.jpg",
       "file": "dist/assets/event-images/youth-book-club-english-ccbb1809ad.jpg",
       "bytes": 159126,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/2b9fa14e67490ebbe8d91b2059b73149.jpg",
+      "file": "dist/assets/event-images/paper-making-2bae46eed3.jpg",
+      "bytes": 236820,
+      "events": 1
+    },
+    {
+      "source_url": "https://jazancci.org.sa/uploads/external-events/94858d09e54fd71760700271d66f6997.jpg",
+      "file": "dist/assets/event-images/استراتيجيات-النمو-عبر-snap-chat-tiktok-والذكاء-الاصطناعي-948cd80c87.jpg",
+      "bytes": 1296398,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f2b3320c6b6cc02887df98bda5a6b92d.png",
+      "file": "dist/assets/event-images/dumplings-workshop-f24ad3b2c9.png",
+      "bytes": 2115223,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/bc80c69067442aecfc0d4de5d437f20a.png",
+      "file": "dist/assets/event-images/الكتبية-الجوّالة-67a6297a85.png",
+      "bytes": 2505531,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/7030eb4f0ba3e04c2b89732200dce433.png",
+      "file": "dist/assets/event-images/colors-from-nature-6b2fa4c979.png",
+      "bytes": 1765304,
       "events": 1
     },
     {
@@ -177,15 +249,15 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d83d109bd4a274aec22200807126fd6a.png",
-      "file": "dist/assets/event-images/the-birds-postcard-studio-866d7e236f.png",
-      "bytes": 2180852,
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/87f725f2a72c5e01c3b8aea99b033075.png",
       "file": "dist/assets/event-images/family-game-dots-on-letters-7f7fd7be97.png",
       "bytes": 1577469,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d83d109bd4a274aec22200807126fd6a.png",
+      "file": "dist/assets/event-images/the-birds-postcard-studio-866d7e236f.png",
+      "bytes": 2180852,
       "events": 1
     },
     {
@@ -225,39 +297,21 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/050bb825923d0a53f5c6993b067b4d3e.png",
-      "file": "dist/assets/event-images/turn-your-imagination-into-a-book-cover-26baf17448.png",
-      "bytes": 1887518,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/50d41a356e53f7d0e3a69751a3f6fee5.png",
-      "file": "dist/assets/event-images/indoor-stage-aa29141f54.png",
-      "bytes": 1379516,
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/8ef62e09f37ec2e50d6ebe27fa04fdb4.png",
       "file": "dist/assets/event-images/time-for-reading-8d78d6d14a.png",
       "bytes": 1850885,
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/050bb825923d0a53f5c6993b067b4d3e.png",
+      "file": "dist/assets/event-images/turn-your-imagination-into-a-book-cover-26baf17448.png",
+      "bytes": 1887518,
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3551ca2fe50076d339a05300e39c7243.png",
       "file": "dist/assets/event-images/family-game-as-the-saying-goes-612ab0ad30.png",
       "bytes": 1550901,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/01480c44c15482419a72f48d13646a8a.jpg",
-      "file": "dist/assets/event-images/khobar-season-opening-presented-by-ithra-86f08c4c43.jpg",
-      "bytes": 92295,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/46b902b599be7cd2b79eabdb0e1dd853.png",
-      "file": "dist/assets/event-images/your-book-in-a-minute-e34fa00b2a.png",
-      "bytes": 1441421,
       "events": 1
     },
     {
@@ -270,6 +324,24 @@
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b5ff93e36015f33069dfbe925826a569.png",
       "file": "dist/assets/event-images/sand-sculpturing-2465c37096.png",
       "bytes": 1940350,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/01480c44c15482419a72f48d13646a8a.jpg",
+      "file": "dist/assets/event-images/khobar-season-opening-presented-by-ithra-86f08c4c43.jpg",
+      "bytes": 92295,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/50d41a356e53f7d0e3a69751a3f6fee5.png",
+      "file": "dist/assets/event-images/indoor-stage-aa29141f54.png",
+      "bytes": 1379516,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/46b902b599be7cd2b79eabdb0e1dd853.png",
+      "file": "dist/assets/event-images/your-book-in-a-minute-e34fa00b2a.png",
+      "bytes": 1441421,
       "events": 1
     },
     {
@@ -288,6 +360,18 @@
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/dde7c5ba1e78df8720ebd5f7372324be.png",
       "file": "dist/assets/event-images/١،-٢،-٣،-مساحة-صغيرة-لي-14887568f5.png",
       "bytes": 1435401,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/015602110cbaa42a299fdc5bfcfb7982.png",
+      "file": "dist/assets/event-images/rammed-earth-25d58b77dc.png",
+      "bytes": 2106506,
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ce81a4029b8a05de1307b492fc14ca9b.png",
+      "file": "dist/assets/event-images/knot-to-scale-83cf95657b.png",
+      "bytes": 1765141,
       "events": 1
     },
     {
@@ -315,18 +399,6 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ce81a4029b8a05de1307b492fc14ca9b.png",
-      "file": "dist/assets/event-images/knot-to-scale-83cf95657b.png",
-      "bytes": 1765141,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/015602110cbaa42a299fdc5bfcfb7982.png",
-      "file": "dist/assets/event-images/rammed-earth-25d58b77dc.png",
-      "bytes": 2106506,
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d9cc6a876b429f8f6eb82af2a9fb8a16.png",
       "file": "dist/assets/event-images/the-big-printing-experience-d8904dc80f.png",
       "bytes": 2351216,
@@ -339,27 +411,9 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/9ac46d84e7b4d289badb14f8a2ada299.png",
-      "file": "dist/assets/event-images/roaming-performances-a6313db080.png",
-      "bytes": 1802651,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/747ae99216f83303bdaa650970dbd5e4.png",
-      "file": "dist/assets/event-images/artistic-maze-753f38a450.png",
-      "bytes": 1724096,
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/7b751f99d3bcf961ff6485abe5a462ca.png",
       "file": "dist/assets/event-images/storytime-664cfbcf17.png",
       "bytes": 1712879,
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/af4bf997dc5980848aef7151b54ef2c2.png",
-      "file": "dist/assets/event-images/creativity-space-3c4f19758e.png",
-      "bytes": 1728562,
       "events": 1
     },
     {
@@ -369,15 +423,27 @@
       "events": 1
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/DSC04733-scaled-aspect-ratio-2560-1217-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-markets-azka-farmers-market-pomegranates-edition-53e9cec393.jpg",
-      "bytes": 86472,
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/9ac46d84e7b4d289badb14f8a2ada299.png",
+      "file": "dist/assets/event-images/roaming-performances-a6313db080.png",
+      "bytes": 1802651,
       "events": 1
     },
     {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/Jeddah-Roundabouts_-Circling-the-City-2026.-Image-courtesy-of-Art-Jameel1-1100x500.jpg",
       "file": "dist/assets/event-images/art-jameel-publishing-jeddah-roundabouts-circling-the-city-3a8a4e7b35.jpg",
       "bytes": 33733,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/DSC01377-scaled-aspect-ratio-2560-1501-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-explorers-november-programmes-f2b6ad87be.jpg",
+      "bytes": 81033,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/DSC04733-scaled-aspect-ratio-2560-1217-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-markets-azka-farmers-market-pomegranates-edition-53e9cec393.jpg",
+      "bytes": 86472,
       "events": 1
     },
     {
@@ -393,21 +459,27 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/11b7b33473339ecaae2104185d417c16.png",
-      "file": "dist/assets/event-images/highlights-exhibition-89a1685e6a.png",
-      "bytes": 1860252,
-      "events": 1
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/DSC01377-scaled-aspect-ratio-2560-1501-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-explorers-november-programmes-f2b6ad87be.jpg",
-      "bytes": 81033,
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/747ae99216f83303bdaa650970dbd5e4.png",
+      "file": "dist/assets/event-images/artistic-maze-753f38a450.png",
+      "bytes": 1724096,
       "events": 1
     },
     {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/YoU-Can-See-everything-1100x500.jpg",
       "file": "dist/assets/event-images/hayy-cinema-november-2026-06c26ccc27.jpg",
       "bytes": 46994,
+      "events": 1
+    },
+    {
+      "source_url": "https://events.jazancci.org.sa/uploads/media/ISO_41001__copy_jpg-1783588238480-g5a8isz8p58.jpeg",
+      "file": "dist/assets/event-images/متطلبات-نظام-إدارة-المرافق-iso-41001-للمنشآت-الصغيرة-والمتوسطة-eac1594421.jpg",
+      "bytes": 856799,
+      "events": 1
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/LibraryPhoto-Reem-scaled-aspect-ratio-2560-1422-1100x500.jpg",
+      "file": "dist/assets/event-images/jameel-library-november-community-programmes-74040a769a.jpg",
+      "bytes": 128564,
       "events": 1
     },
     {
@@ -423,21 +495,9 @@
       "events": 1
     },
     {
-      "source_url": "https://events.jazancci.org.sa/uploads/media/ISO_41001__copy_jpg-1783588238480-g5a8isz8p58.jpeg",
-      "file": "dist/assets/event-images/متطلبات-نظام-إدارة-المرافق-iso-41001-للمنشآت-الصغيرة-والمتوسطة-eac1594421.jpg",
-      "bytes": 856799,
-      "events": 1
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/fb641b10-b58a-4b20-97c0-3d4d89fc5cba_4545_11zon.jpeg",
       "file": "dist/assets/event-images/دعوة-لحضور-لقاء-مساهمة-قطاع-التعدين-في-التنمية-المجتمعية-6aba9fcd9a.jpg",
       "bytes": 74911,
-      "events": 1
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/LibraryPhoto-Reem-scaled-aspect-ratio-2560-1422-1100x500.jpg",
-      "file": "dist/assets/event-images/jameel-library-november-community-programmes-74040a769a.jpg",
-      "bytes": 128564,
       "events": 1
     },
     {
@@ -447,15 +507,15 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/0002c70f-1842-4b72-a841-a160af6c3f60_u_11zon.jpeg",
-      "file": "dist/assets/event-images/دعم-وتحفيز-قطاع-المعارض-والمؤتمرات-ومعرفة-التحديات-والصعوبات-التي-يواج-2d4b6336ae.jpg",
-      "bytes": 25746,
-      "events": 1
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/bb8eec92-c0db-4557-a865-05040f896b85_s_11zon.jpeg",
       "file": "dist/assets/event-images/استقبال-سعادة-سفير-الاتحاد-الأوربي-لدى-المملكة-باتريك-سيمونيه-54bcfa44f9.jpg",
       "bytes": 20137,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/0002c70f-1842-4b72-a841-a160af6c3f60_u_11zon.jpeg",
+      "file": "dist/assets/event-images/دعم-وتحفيز-قطاع-المعارض-والمؤتمرات-ومعرفة-التحديات-والصعوبات-التي-يواج-2d4b6336ae.jpg",
+      "bytes": 25746,
       "events": 1
     },
     {
@@ -471,15 +531,21 @@
       "events": 1
     },
     {
+      "source_url": "https://services.mi.org.sa/upload/events/main/1ea0b5e8-3b16-43d5-b2cd-eebe53a7af9a_66.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-44364715be.jpg",
+      "bytes": 76307,
+      "events": 1
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/7901ab38-b69d-4e96-8056-b94e266829f0_11.jpeg",
       "file": "dist/assets/event-images/حفل-اطلاق-الشراكة-الثلاثية-منافع-بين-كل-من-الغرفة-الإسلامية-للتجارة-وا-3bf43f5770.jpg",
       "bytes": 82845,
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/1ea0b5e8-3b16-43d5-b2cd-eebe53a7af9a_66.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-44364715be.jpg",
-      "bytes": 76307,
+      "source_url": "https://services.mi.org.sa/upload/events/main/0050b3ec-2765-4246-95c1-50d823e3b27c_4545.jpg",
+      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-تدريب-المدربين-tot-ae8ed82120.jpg",
+      "bytes": 39959,
       "events": 1
     },
     {
@@ -489,9 +555,9 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/0050b3ec-2765-4246-95c1-50d823e3b27c_4545.jpg",
-      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-تدريب-المدربين-tot-ae8ed82120.jpg",
-      "bytes": 39959,
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/af4bf997dc5980848aef7151b54ef2c2.png",
+      "file": "dist/assets/event-images/creativity-space-3c4f19758e.png",
+      "bytes": 1728562,
       "events": 1
     },
     {
@@ -507,6 +573,12 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/11b7b33473339ecaae2104185d417c16.png",
+      "file": "dist/assets/event-images/highlights-exhibition-89a1685e6a.png",
+      "bytes": 1860252,
+      "events": 1
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/27f5bfa4-56ba-41ac-867f-6875bd696d2c_Fj4WeYQXoAAzBIR.jpg",
       "file": "dist/assets/event-images/لقاء-عرض-مشروع-الخطة-الوطنية-الاستراتيجية-للأوقاف-580e3d3432.jpg",
       "bytes": 45779,
@@ -516,12 +588,6 @@
       "source_url": "https://services.mi.org.sa/upload/events/main/fb0ebebf-54e4-4b26-90dd-3d5626a34bc0_Fj4UNa1X0AkxOsj.jpg",
       "file": "dist/assets/event-images/استقبال-وفد-شركة-مطوفي-حجاج-دول-جنوب-شرق-آسيا-بمقر-غرفة-المدينة-المنور-8bbc6e0d72.jpg",
       "bytes": 171920,
-      "events": 1
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/d20cbc9d-2fb1-402b-9fdf-c24b0758ec5c_FjTzCr0WY.jpg",
-      "file": "dist/assets/event-images/ملتقى-السادس-العربي-الافتراضي-للممارسات-المستدامة-لقطاعات-الأعمال-تحت--e750175bb7.jpg",
-      "bytes": 177764,
       "events": 1
     },
     {
@@ -537,15 +603,15 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/e011c99b-5875-4129-a1ad-96f30abead6c_dfrr.jpg",
-      "file": "dist/assets/event-images/ملتقى-تكامل-السنوي-بمناسبة-اليوم-العالمي-للتطوع-تحت-تنظيم-جمعية-وِفادة-cf05a9cd2b.jpg",
-      "bytes": 123662,
+      "source_url": "https://services.mi.org.sa/upload/events/main/d20cbc9d-2fb1-402b-9fdf-c24b0758ec5c_FjTzCr0WY.jpg",
+      "file": "dist/assets/event-images/ملتقى-السادس-العربي-الافتراضي-للممارسات-المستدامة-لقطاعات-الأعمال-تحت--e750175bb7.jpg",
+      "bytes": 177764,
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/d4c6c3bf-99bc-4703-bcfd-3396a55b2840_FiL3YV6WYAEF3rV1.jpg",
-      "file": "dist/assets/event-images/وسط-أجواء-حماسية-في-مقر-غرفة-المدينة-المنورة-لمتابعة-مجريات-مباراة-صقو-05ff171b55.jpg",
-      "bytes": 35825,
+      "source_url": "https://services.mi.org.sa/upload/events/main/e011c99b-5875-4129-a1ad-96f30abead6c_dfrr.jpg",
+      "file": "dist/assets/event-images/ملتقى-تكامل-السنوي-بمناسبة-اليوم-العالمي-للتطوع-تحت-تنظيم-جمعية-وِفادة-cf05a9cd2b.jpg",
+      "bytes": 123662,
       "events": 1
     },
     {
@@ -555,9 +621,9 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/b3b8953c-3cb4-49f8-9a43-f15fecd73187_111111111111.jpg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-تمكين-وتطوير-مشاغل-الخياطة-8a7341fa72.jpg",
-      "bytes": 45845,
+      "source_url": "https://services.mi.org.sa/upload/events/main/d4c6c3bf-99bc-4703-bcfd-3396a55b2840_FiL3YV6WYAEF3rV1.jpg",
+      "file": "dist/assets/event-images/وسط-أجواء-حماسية-في-مقر-غرفة-المدينة-المنورة-لمتابعة-مجريات-مباراة-صقو-05ff171b55.jpg",
+      "bytes": 35825,
       "events": 1
     },
     {
@@ -567,21 +633,9 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/bbcf3a80-c730-4ded-84b7-47809cdca496_1212.jpeg",
-      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-تقنيات-الإتجاهات-الحديثة-في-إدارة-الموارد-البشرية-c094192ccb.jpg",
-      "bytes": 84520,
-      "events": 1
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/69f1a388-4ef4-4b41-9c68-e295a6aa26e4_1122.jpeg",
-      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-مهارات-الإدارة-المكتبية-المتقدمة-والإدارة-الفعالة-42bba6671b.jpg",
-      "bytes": 92108,
-      "events": 1
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/2a5ae3b9-736e-40f5-882d-0f6e5eb19efd_99999.jpg",
-      "file": "dist/assets/event-images/برامج-وفعاليات-أسبوع-ريادة-الأعمال-العالمي-da42ecb156.jpg",
-      "bytes": 64835,
+      "source_url": "https://services.mi.org.sa/upload/events/main/b3b8953c-3cb4-49f8-9a43-f15fecd73187_111111111111.jpg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-تمكين-وتطوير-مشاغل-الخياطة-8a7341fa72.jpg",
+      "bytes": 45845,
       "events": 1
     },
     {
@@ -591,9 +645,15 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/e37e1fb6-20b9-42d9-bc22-8a4960c8b576_FiL3YV6WYAEF3rV-_1_.jpg",
-      "file": "dist/assets/event-images/كرم-صاحب-السمو-الملكي-الأمير-سعود-بن-خالد-الفيصل-نائب-أمير-منطقة-المدي-ed56d93b07.jpg",
-      "bytes": 52128,
+      "source_url": "https://services.mi.org.sa/upload/events/main/2a5ae3b9-736e-40f5-882d-0f6e5eb19efd_99999.jpg",
+      "file": "dist/assets/event-images/برامج-وفعاليات-أسبوع-ريادة-الأعمال-العالمي-da42ecb156.jpg",
+      "bytes": 64835,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/69f1a388-4ef4-4b41-9c68-e295a6aa26e4_1122.jpeg",
+      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-مهارات-الإدارة-المكتبية-المتقدمة-والإدارة-الفعالة-42bba6671b.jpg",
+      "bytes": 92108,
       "events": 1
     },
     {
@@ -603,9 +663,21 @@
       "events": 1
     },
     {
+      "source_url": "https://services.mi.org.sa/upload/events/main/bbcf3a80-c730-4ded-84b7-47809cdca496_1212.jpeg",
+      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-تقنيات-الإتجاهات-الحديثة-في-إدارة-الموارد-البشرية-c094192ccb.jpg",
+      "bytes": 84520,
+      "events": 1
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/41918bd8-a1b4-4ca6-bd85-67f456eb4a3e_FgurQpJWQAAjcxV.jpg",
       "file": "dist/assets/event-images/يوم-الطفل-العالمي-روح-الحياة-وبسمة-المستقبل-e04e2950be.jpg",
       "bytes": 74062,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/e37e1fb6-20b9-42d9-bc22-8a4960c8b576_FiL3YV6WYAEF3rV-_1_.jpg",
+      "file": "dist/assets/event-images/كرم-صاحب-السمو-الملكي-الأمير-سعود-بن-خالد-الفيصل-نائب-أمير-منطقة-المدي-ed56d93b07.jpg",
+      "bytes": 52128,
       "events": 1
     },
     {
@@ -615,15 +687,15 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/fc1fbe5f-eb38-4c64-9d2e-b5063eda6aaf_WhatsApp%20Image%202022-11-09%20at%202.26.17%20PM.jpeg",
-      "file": "dist/assets/event-images/تكريم-اللجان-القطاعية-المتميزة-بغرفة-المدينة-المنورة-0c4f0ce537.jpg",
-      "bytes": 116815,
-      "events": 1
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/4ce926cd-58ca-4f2e-af6d-d50efa72c338_Fg6BNdkXwAA-zs1.jpg",
       "file": "dist/assets/event-images/ملتقى-التوظيف-نوفمبر-2022-بالتعاون-مع-طاقات-ماكسيموس-وشركة-باسقات-للأع-66582728bb.jpg",
       "bytes": 29956,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/fc1fbe5f-eb38-4c64-9d2e-b5063eda6aaf_WhatsApp%20Image%202022-11-09%20at%202.26.17%20PM.jpeg",
+      "file": "dist/assets/event-images/تكريم-اللجان-القطاعية-المتميزة-بغرفة-المدينة-المنورة-0c4f0ce537.jpg",
+      "bytes": 116815,
       "events": 1
     },
     {
@@ -645,27 +717,27 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/a608d132-1805-4724-9498-c4512a86af79_WhatsApp%20Image%202022-11-09%20at%2012.41.23%20PM.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-الخلافات-و-المخالفات-العمالية-33309b8820.jpg",
-      "bytes": 97368,
-      "events": 1
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/15c11334-6295-4485-ba05-e5cf93c34626_WhatsApp%20Image%202022-11-08%20at%203.27.12%20PM.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-دعم-وتطوير-مصانع-التمور-1f2678ba03.jpg",
-      "bytes": 12247,
-      "events": 1
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/351d5e4d-52a8-496c-b126-3aa1ba661f76_WhatsApp-Image-2022-11-09-at-12.49.21-PM.jpg",
       "file": "dist/assets/event-images/لقاء-تعريفي-عن-برامج-التوطين-والتدريب-dd96332ae2.jpg",
       "bytes": 46215,
       "events": 1
     },
     {
+      "source_url": "https://services.mi.org.sa/upload/events/main/a608d132-1805-4724-9498-c4512a86af79_WhatsApp%20Image%202022-11-09%20at%2012.41.23%20PM.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-الخلافات-و-المخالفات-العمالية-33309b8820.jpg",
+      "bytes": 97368,
+      "events": 1
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/f429ab05-e6d2-4f22-a8ab-f2d1205dd37c_1.jpeg",
       "file": "dist/assets/event-images/اللقاء-الحواري-من-فكرة-إلى-واقع-f139fb83f3.jpg",
       "bytes": 68763,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/15c11334-6295-4485-ba05-e5cf93c34626_WhatsApp%20Image%202022-11-08%20at%203.27.12%20PM.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-دعم-وتطوير-مصانع-التمور-1f2678ba03.jpg",
+      "bytes": 12247,
       "events": 1
     },
     {
@@ -735,12 +807,6 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/3de77d38-2e3f-4340-b8cf-e562a74a01d2_FLOy6S6XwAUNhBv.jpg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-التسهيلات-المقدمة-لأنشطة-قطاع-التطوير-العقاري-073f43557a.jpg",
-      "bytes": 136684,
-      "events": 1
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/f376d878-00c6-4b05-86d9-d8d53901c697_FK_TBWrXIAceY1V.jpg",
       "file": "dist/assets/event-images/ورشة-عمل-بعنوان-اشتراطات-صالونات-التزيين-النسائية-9ea4861833.jpg",
       "bytes": 55277,
@@ -750,6 +816,12 @@
       "source_url": "https://services.mi.org.sa/upload/events/main/d7256f05-5f14-448b-9805-ec7948b3fb84_FK-x8nwXEAIyQGE.jpg",
       "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مبادئ-سلامة-الغذاء-في-المطاعم-6cf4dac383.jpg",
       "bytes": 134283,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/3de77d38-2e3f-4340-b8cf-e562a74a01d2_FLOy6S6XwAUNhBv.jpg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-التسهيلات-المقدمة-لأنشطة-قطاع-التطوير-العقاري-073f43557a.jpg",
+      "bytes": 136684,
       "events": 1
     },
     {
@@ -777,12 +849,6 @@
       "events": 1
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/9454c8a2-1b89-49b9-a128-8d26dd95cd3b_FKCN5sqXEAQSvui.jpg",
-      "file": "dist/assets/event-images/استضافة-اللجنة-العقارية-e3fc0b5749.jpg",
-      "bytes": 35666,
-      "events": 1
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/ec88c7e1-da75-44cf-a700-94915c62439a_FJeze4aXoAA38Z_.jpg",
       "file": "dist/assets/event-images/زيارة-تعريفية-لطلاب-مدارس-العقيق-6b7fee026b.jpg",
       "bytes": 178221,
@@ -792,6 +858,12 @@
       "source_url": "https://services.mi.org.sa/upload/events/main/13d56c39-bfa4-4f83-8bb9-5e8d8a226545_66.jpeg",
       "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-e7014bcd82.jpg",
       "bytes": 76307,
+      "events": 1
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/9454c8a2-1b89-49b9-a128-8d26dd95cd3b_FKCN5sqXEAQSvui.jpg",
+      "file": "dist/assets/event-images/استضافة-اللجنة-العقارية-e3fc0b5749.jpg",
+      "bytes": 35666,
       "events": 1
     },
     {
@@ -829,28 +901,8 @@
       "events": 1
     },
     {
-      "source_url": "https://scth.scene7.com/is/image/scth/arabic-language-exhibition-in-riyadh?wid=1920&hei=1080&fit=constrain&fmt=webp",
-      "file": "dist/assets/event-images/arabic-language-exhibition-28-c5db04ab7b.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://scth.scene7.com/is/image/scth/arabic-language-exhibition-for-kids?wid=1920&hei=1080&fit=constrain&fmt=webp",
-      "file": "dist/assets/event-images/arabic-language-exhibition-for-kids-32b2d59ca2.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://music.moc.gov.sa/-/media/Project/Ministries/Commission/film/Film-acc/About-Accelerator/About-us.png",
-      "file": "dist/assets/event-images/film-business-accelerator-175d809332.png",
-      "events": 1
-    },
-    {
       "source_url": "https://music.moc.gov.sa/-/media/Project/Ministries/Moc/Events/CAIPS/caips-cover-en.svg",
       "file": "dist/assets/event-images/the-guidelines-for-culture-and-arts-in-the-public-realm-19b78aae09.svg",
-      "events": 1
-    },
-    {
-      "source_url": "https://hub.misk.org.sa/media/pqpeputs/local_550x340-1.png",
-      "file": "dist/assets/event-images/misk-local-traineeship-program-493c69ca91.png",
       "events": 1
     },
     {
@@ -859,44 +911,9 @@
       "events": 1
     },
     {
-      "source_url": "https://discoveraseer.com/en/img/asset/YXNzZXRzL2V4cGVyaWVuY2UvZHNjMDA1MC5qcGVn/dsc0050.jpeg?w=1024&fm=webp&s=0fa87cbac7d7dc4698d23673839dee9d",
-      "file": "dist/assets/event-images/حي-المفتحة-e3099f8e91.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b3d6e2a8839c4f5f1fd761ce0128b3f0.jpg",
-      "file": "dist/assets/event-images/on-this-carpet-fd659c9065.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/00a340b39fdc9a81673ac198e27e48ab.jpg",
-      "file": "dist/assets/event-images/storyteller-of-the-day-d9b6d7c21c.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/1bfbc17fa9fc0e794418752ac39ebb8d.jpg",
-      "file": "dist/assets/event-images/your-book-in-a-minute-5cc468c06d.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/34a91e4e84d3e4a79a05114daaabbfcb.jpg",
-      "file": "dist/assets/event-images/tinkering-stations-1fefe4f4f1.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/51465f52b41f834e2e54c5a1bec652c8.jpg",
-      "file": "dist/assets/event-images/دار-الطباعة-f048e29300.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4dc402fa30dd57d68581aa05f1ce5c0f.jpg",
-      "file": "dist/assets/event-images/spot-of-inspiration-0f891a4330.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/df659f937227e0e3b989ee5698288e94.jpg",
-      "file": "dist/assets/event-images/children-s-museum-story-time-0b7f442de4.jpg",
-      "events": 1
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/85d5578f24bf5b2a9e720c84eec26adc.jpg",
+      "file": "dist/assets/event-images/english-children-book-club-7-9-5174b0b666.jpg",
+      "events": 4
     },
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/c106a0c8f6497e29241fc97f368d2be4.jpg",
@@ -904,38 +921,13 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/5d9089ccc5309c4c20ca0c1099df3ab1.jpg",
-      "file": "dist/assets/event-images/chess-hub-3cbbdfff18.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/388c96722ea7802636485fc7640da5a1.jpg",
-      "file": "dist/assets/event-images/energy-in-motion-bba2390362.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/5031b376aa4c8c1488517597db5bca86.jpg",
-      "file": "dist/assets/event-images/family-challenges-e3db77fbac.jpg",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f63629974556fd3642fc133c437a45df.jpg",
+      "file": "dist/assets/event-images/energy-lab-bae21e6134.jpg",
       "events": 1
     },
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d8565b5e78b2d0761347e3169962c3c5.jpg",
       "file": "dist/assets/event-images/games-hub-9ae2a7e0d7.jpg",
-      "events": 2
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/0e6478ba150972b2c8690feb03167d72.jpg",
-      "file": "dist/assets/event-images/the-moral-of-the-story-a19cde13da.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3028e58e79c097efe11df08b7a04a1b6.png",
-      "file": "dist/assets/event-images/grand-art-space-9d738f462b.png",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/fc8166cf5cfe3b9fc68c32ee5f97245a.jpg",
-      "file": "dist/assets/event-images/story-land-836edf7fa9.jpg",
       "events": 2
     },
     {
@@ -946,46 +938,6 @@
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/72323733814ab2d738b5416789d15bd1.jpg",
       "file": "dist/assets/event-images/ithra-art-prize-exhibition-05524875fd.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/520804fd4caae096d74b7963ab6c3119.jpg",
-      "file": "dist/assets/event-images/paint-like-an-artist-4ea915212b.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d9066fa3a95acb81e626150dc55fbeb7.jpg",
-      "file": "dist/assets/event-images/وقت-قصص-الأطفال-450371399c.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/01b5d57ab150c4fcccb439292ba92ac3.jpg",
-      "file": "dist/assets/event-images/toddler-saturday-f5e0116f13.jpg",
-      "events": 2
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/88b13d1d2de978df78f18c8d6c7c1d7b.jpg",
-      "file": "dist/assets/event-images/little-explorers-7671ac0b7f.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6157f51c92a2893ce920bbd5ca35f797.jpg",
-      "file": "dist/assets/event-images/open-art-space-4910232c8c.jpg",
-      "events": 2
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b8807b0b824f884251f87b72940e1785.jpg",
-      "file": "dist/assets/event-images/from-saudi-home-a149f799b3.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/fc67b5bf8e136084db8f05aa03bae956.jpg",
-      "file": "dist/assets/event-images/trolley-show-183c47f2c6.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/c8141ed00a545a6bce736a07578b62aa.png",
-      "file": "dist/assets/event-images/marine-missions-7f0a5d2d05.png",
       "events": 1
     },
     {
@@ -1004,26 +956,6 @@
       "events": 1
     },
     {
-      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/3tk4drdp.icm.webp",
-      "file": "dist/assets/event-images/معسكر-الذكاء-الاصطناعي-في-تطوير-تطبيقات-الويب-باستخدام-python-و-django-5416cb25e9.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/ltndjkdp.s2k.webp",
-      "file": "dist/assets/event-images/معسكر-طويق-السيبراني-3c17200540.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/101hx4o2.kfq.webp",
-      "file": "dist/assets/event-images/معسكر-حلول-الحوسبة-السحابية-aws-google-cloud-2e49aa9c3a.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/lvpclckb.li1.webp",
-      "file": "dist/assets/event-images/معسكر-الذكاء-الاصطناعي-ba607a38a6.webp",
-      "events": 1
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ede25c9dc810397fce8527375c8f75bf.jpg",
       "file": "dist/assets/event-images/aramcorama-exhibit-bc852ac4b4.jpg",
       "events": 2
@@ -1032,36 +964,6 @@
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b9dab29976790617352fa739f30a9172.jpg",
       "file": "dist/assets/event-images/in-praise-of-the-artisan-f673088221.jpg",
       "events": 2
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/33a3554c1e9f5b1bfbcb7e0039de614a.jpg",
-      "file": "dist/assets/event-images/ليلة-تريفيا-ذكرى-الطاقة-07cb84593c.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ff4d1ad51627d3ee15f7db5ead4d7d8e.jpg",
-      "file": "dist/assets/event-images/التخصيب-b680de401e.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3ab50f4dd0110da0a3c6e5a14f08fb8e.jpg",
-      "file": "dist/assets/event-images/wind-energy-bc3565d812.jpg",
-      "events": 1
-    },
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/qissa-bi-qissa?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "file": "dist/assets/event-images/qissa-bi-qissa-swap-a-story-564948c71f.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/abacadd8f4efd6725035d14b969a9359.png",
-      "file": "dist/assets/event-images/المغامرة-حول-المملكة-b6b607165c.png",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ea177199ee8a928c55aaa359740ff51b.jpg",
-      "file": "dist/assets/event-images/treasure-hunt-0ea8b3ad45.jpg",
-      "events": 1
     },
     {
       "source_url": "https://uqu.edu.sa/assets/images/uqu-gate.jpeg",
@@ -1081,16 +983,6 @@
     {
       "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/srikgoed.ha2.webp",
       "file": "dist/assets/event-images/معسكر-تطوير-حلول-الذكاء-الاصطناعي-c5e3253b6d.webp",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/9b5bc052fe8347923f82e94ae6c8ea81.png",
-      "file": "dist/assets/event-images/ithra-winter-season-2026-24e095dcda.png",
-      "events": 1
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/5a2aeab8264bd06324360c2db24a5e3d.png",
-      "file": "dist/assets/event-images/champions-challenge-959c3be322.png",
       "events": 1
     },
     {
@@ -1131,11 +1023,6 @@
     {
       "source_url": "https://static.wixstatic.com/media/269912_4d56b9fb25214707af936f5300eafcf4%7Emv2.png/v1/fit/w_2500,h_1330,al_c/269912_4d56b9fb25214707af936f5300eafcf4%7Emv2.png",
       "file": "dist/assets/event-images/real-estate-future-forum-3303b8d183.png",
-      "events": 1
-    },
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/Team-Jayco-Hero-Desktop-2880x1620?wid=1600&hei=900&fit=constrain&fmt=webp",
-      "file": "dist/assets/event-images/alula-tour-7e38ba68fd.webp",
       "events": 1
     },
     {
@@ -1459,6 +1346,11 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/5a2aeab8264bd06324360c2db24a5e3d.png",
+      "file": "dist/assets/event-images/champions-challenge-959c3be322.png",
+      "events": 1
+    },
+    {
       "source_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-12/testimonials-bg.jpg?itok=msBqG1NP",
       "file": "dist/assets/event-images/saudi-build-118147add6.jpg",
       "events": 1
@@ -1486,6 +1378,11 @@
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/88aa46fd2373012f8545425414c30e70.png",
       "file": "dist/assets/event-images/there-is-magic-in-eloquence-6d3b3b6d57.png",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/9b5bc052fe8347923f82e94ae6c8ea81.png",
+      "file": "dist/assets/event-images/ithra-winter-season-2026-24e095dcda.png",
       "events": 1
     },
     {
@@ -1814,6 +1711,16 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/abacadd8f4efd6725035d14b969a9359.png",
+      "file": "dist/assets/event-images/المغامرة-حول-المملكة-b6b607165c.png",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ea177199ee8a928c55aaa359740ff51b.jpg",
+      "file": "dist/assets/event-images/treasure-hunt-0ea8b3ad45.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-12/cx%201%20G2ANj9uXkAAToVW.jpeg?itok=jDWvR69u",
       "file": "dist/assets/event-images/e3-customer-experience-conference-5102d5e506.jpg",
       "events": 1
@@ -1856,6 +1763,11 @@
     {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/09/Photo-by-Reza-Khota-1100x500.jpg",
       "file": "dist/assets/event-images/هاي-تبدو-جلسة-الاستماع-روتاتب-بيزيلا-مع-أتيياه-خان-و-هودا-تايوب-06153024c7.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://s7g10.scene7.com/is/image/rcu/qissa-bi-qissa?$Responsive$&fit=stretch&fmt=webp&wid=1920",
+      "file": "dist/assets/event-images/qissa-bi-qissa-swap-a-story-564948c71f.webp",
       "events": 1
     },
     {
@@ -1999,6 +1911,11 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3ab50f4dd0110da0a3c6e5a14f08fb8e.jpg",
+      "file": "dist/assets/event-images/wind-energy-bc3565d812.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3cbc28db3f6ea2c884c3568c2c846ce0.png",
       "file": "dist/assets/event-images/doors-all-around-us-arabic-273b0de850.png",
       "events": 2
@@ -2044,8 +1961,18 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ff4d1ad51627d3ee15f7db5ead4d7d8e.jpg",
+      "file": "dist/assets/event-images/التخصيب-b680de401e.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/621cff36bdbfb99011f6e2f7b91edc14.jpg",
       "file": "dist/assets/event-images/the-art-of-looking-at-art-528b3ca03c.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/33a3554c1e9f5b1bfbcb7e0039de614a.jpg",
+      "file": "dist/assets/event-images/ليلة-تريفيا-ذكرى-الطاقة-07cb84593c.jpg",
       "events": 1
     },
     {
@@ -2094,8 +2021,28 @@
       "events": 1
     },
     {
+      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/lvpclckb.li1.webp",
+      "file": "dist/assets/event-images/معسكر-الذكاء-الاصطناعي-ba607a38a6.webp",
+      "events": 1
+    },
+    {
       "source_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2025-12/hospitality%20GzwL_uhXIAE-ADv.jpeg?itok=mEuQUu0G",
       "file": "dist/assets/event-images/hotel-hospitality-expo-91b835ceaf.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/101hx4o2.kfq.webp",
+      "file": "dist/assets/event-images/معسكر-حلول-الحوسبة-السحابية-aws-google-cloud-2e49aa9c3a.webp",
+      "events": 1
+    },
+    {
+      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/ltndjkdp.s2k.webp",
+      "file": "dist/assets/event-images/معسكر-طويق-السيبراني-3c17200540.webp",
+      "events": 1
+    },
+    {
+      "source_url": "https://cdn.tuwaiq.edu.sa/initiatives_admin/images/3tk4drdp.icm.webp",
+      "file": "dist/assets/event-images/معسكر-الذكاء-الاصطناعي-في-تطوير-تطبيقات-الويب-باستخدام-python-و-django-5416cb25e9.webp",
       "events": 1
     },
     {
@@ -2209,8 +2156,18 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/c8141ed00a545a6bce736a07578b62aa.png",
+      "file": "dist/assets/event-images/marine-missions-7f0a5d2d05.png",
+      "events": 1
+    },
+    {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/08/7f40449f04e924e66b21593a67464100-1024x500.jpg",
       "file": "dist/assets/event-images/azka-farmers-market-dates-edition-ef7d5decda.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/fc67b5bf8e136084db8f05aa03bae956.jpg",
+      "file": "dist/assets/event-images/trolley-show-183c47f2c6.jpg",
       "events": 1
     },
     {
@@ -2221,6 +2178,11 @@
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/8d214c6ed8f45408bf725ff016fe5cba.jpg",
       "file": "dist/assets/event-images/podcast-production-from-the-field-to-storytelling-dc8bdf3914.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b8807b0b824f884251f87b72940e1785.jpg",
+      "file": "dist/assets/event-images/from-saudi-home-a149f799b3.jpg",
       "events": 1
     },
     {
@@ -2247,6 +2209,11 @@
       "source_url": "https://static.uqu.edu.sa/assets/images/uqu-gate.jpeg",
       "file": "dist/assets/event-images/دورة-تحضير-البيئات-وتعريف-السلالات-البكتيرية-3157e8ad38.jpg",
       "events": 8
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6157f51c92a2893ce920bbd5ca35f797.jpg",
+      "file": "dist/assets/event-images/open-art-space-4910232c8c.jpg",
+      "events": 2
     },
     {
       "source_url": "https://scth.scene7.com/is/image/scth/leap-event-in-riyadh?wid=1920&hei=1080&fit=constrain&fmt=webp",
@@ -2489,9 +2456,9 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/85d5578f24bf5b2a9e720c84eec26adc.jpg",
-      "file": "dist/assets/event-images/english-children-book-club-7-9-5174b0b666.jpg",
-      "events": 4
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/88b13d1d2de978df78f18c8d6c7c1d7b.jpg",
+      "file": "dist/assets/event-images/little-explorers-7671ac0b7f.jpg",
+      "events": 1
     },
     {
       "source_url": "https://scth.scene7.com/is/image/scth/international-falcon-breeders-auction-in-riyadh?wid=1920&hei=1080&fit=constrain&fmt=webp",
@@ -2514,13 +2481,28 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/01b5d57ab150c4fcccb439292ba92ac3.jpg",
+      "file": "dist/assets/event-images/toddler-saturday-f5e0116f13.jpg",
+      "events": 2
+    },
+    {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/07/DSC01859-1100x500.jpg",
       "file": "dist/assets/event-images/hayy-cinema-international-cat-day-open-call-1c5bd9fc74.jpg",
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d9066fa3a95acb81e626150dc55fbeb7.jpg",
+      "file": "dist/assets/event-images/وقت-قصص-الأطفال-450371399c.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/44c29a424fe8b0284cf1d63032466fa6.jpg",
       "file": "dist/assets/event-images/the-almost-perfect-guide-to-event-management-4d1c29907d.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/520804fd4caae096d74b7963ab6c3119.jpg",
+      "file": "dist/assets/event-images/paint-like-an-artist-4ea915212b.jpg",
       "events": 1
     },
     {
@@ -2574,6 +2556,11 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/fc8166cf5cfe3b9fc68c32ee5f97245a.jpg",
+      "file": "dist/assets/event-images/story-land-836edf7fa9.jpg",
+      "events": 2
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/27476bc77687c51a534d83a6f4c2fed2.jpg",
       "file": "dist/assets/event-images/بتلات-ورفاق-بالعربية-5878a28e89.jpg",
       "events": 1
@@ -2609,13 +2596,28 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3028e58e79c097efe11df08b7a04a1b6.png",
+      "file": "dist/assets/event-images/grand-art-space-9d738f462b.png",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/65968408a9d3f0c694f39a86ea6e3a9c.jpg",
       "file": "dist/assets/event-images/nu-power-30a035f1b7.jpg",
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/0e6478ba150972b2c8690feb03167d72.jpg",
+      "file": "dist/assets/event-images/the-moral-of-the-story-a19cde13da.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3c0e886119ed7d6dc6e96bff14dbcb78.jpg",
       "file": "dist/assets/event-images/trivia-night-earth-quest-tic-tac-know-c5700ded56.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/5031b376aa4c8c1488517597db5bca86.jpg",
+      "file": "dist/assets/event-images/family-challenges-e3db77fbac.jpg",
       "events": 1
     },
     {
@@ -2629,6 +2631,11 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/388c96722ea7802636485fc7640da5a1.jpg",
+      "file": "dist/assets/event-images/energy-in-motion-bba2390362.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/a1d6397472149e5f86f6e4d63682ca94.jpg",
       "file": "dist/assets/event-images/الفن-في-الحياة-اليومية-d36fc1f92e.jpg",
       "events": 1
@@ -2636,6 +2643,11 @@
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/80f522efd4107e277b60a5b14d414771.jpg",
       "file": "dist/assets/event-images/swim-r-mission-3b2e3d2c10.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/5d9089ccc5309c4c20ca0c1099df3ab1.jpg",
+      "file": "dist/assets/event-images/chess-hub-3cbbdfff18.jpg",
       "events": 1
     },
     {
@@ -2659,13 +2671,28 @@
       "events": 1
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f63629974556fd3642fc133c437a45df.jpg",
-      "file": "dist/assets/event-images/energy-lab-bae21e6134.jpg",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/df659f937227e0e3b989ee5698288e94.jpg",
+      "file": "dist/assets/event-images/children-s-museum-story-time-0b7f442de4.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4dc402fa30dd57d68581aa05f1ce5c0f.jpg",
+      "file": "dist/assets/event-images/spot-of-inspiration-0f891a4330.jpg",
       "events": 1
     },
     {
       "source_url": "https://hub.misk.org.sa/media/eoxb5tmh/ec-founder-leadership-excellence_en.png",
       "file": "dist/assets/event-images/entrepreneur-leadership-excellence-program-01356b9cea.png",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/34a91e4e84d3e4a79a05114daaabbfcb.jpg",
+      "file": "dist/assets/event-images/tinkering-stations-1fefe4f4f1.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/51465f52b41f834e2e54c5a1bec652c8.jpg",
+      "file": "dist/assets/event-images/دار-الطباعة-f048e29300.jpg",
       "events": 1
     },
     {
@@ -2864,6 +2891,11 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/1bfbc17fa9fc0e794418752ac39ebb8d.jpg",
+      "file": "dist/assets/event-images/your-book-in-a-minute-5cc468c06d.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d9bf7aded9306f8c7266477951ef3d49.jpg",
       "file": "dist/assets/event-images/kinusaiga-art-a47d48296f.jpg",
       "events": 1
@@ -2969,6 +3001,11 @@
       "events": 1
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/00a340b39fdc9a81673ac198e27e48ab.jpg",
+      "file": "dist/assets/event-images/storyteller-of-the-day-d9b6d7c21c.jpg",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4899ef6ead03a33b6ae9c2359ab2f195.jpg",
       "file": "dist/assets/event-images/unbox-your-story-c6dc19b0cf.jpg",
       "events": 1
@@ -3001,6 +3038,11 @@
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/83206b9ea769d26e304387df26624b55.jpg",
       "file": "dist/assets/event-images/my-neighbor-totoro-3f9c84f638.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b3d6e2a8839c4f5f1fd761ce0128b3f0.jpg",
+      "file": "dist/assets/event-images/on-this-carpet-fd659c9065.jpg",
       "events": 1
     },
     {
@@ -3874,6 +3916,11 @@
       "events": 1
     },
     {
+      "source_url": "https://discoveraseer.com/en/img/asset/YXNzZXRzL2V4cGVyaWVuY2UvZHNjMDA1MC5qcGVn/dsc0050.jpeg?w=1024&fm=webp&s=0fa87cbac7d7dc4698d23673839dee9d",
+      "file": "dist/assets/event-images/حي-المفتحة-e3099f8e91.webp",
+      "events": 1
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/a9b2ca4960f5bc97d8d0cfc4605c1fc7.jpg",
       "file": "dist/assets/event-images/the-participants-journey-of-the-ithra-s-short-play-contest-2026-293d17e460.jpg",
       "events": 1
@@ -3956,6 +4003,11 @@
     {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/04/YOS09511-1100x500.jpg",
       "file": "dist/assets/event-images/سينما-حي-دعوة-مفتوحة-برنامج-in-short-السينمائي-670c039a88.jpg",
+      "events": 1
+    },
+    {
+      "source_url": "https://hub.misk.org.sa/media/pqpeputs/local_550x340-1.png",
+      "file": "dist/assets/event-images/misk-local-traineeship-program-493c69ca91.png",
       "events": 1
     },
     {
@@ -4079,6 +4131,11 @@
       "events": 1
     },
     {
+      "source_url": "https://music.moc.gov.sa/-/media/Project/Ministries/Commission/film/Film-acc/About-Accelerator/About-us.png",
+      "file": "dist/assets/event-images/film-business-accelerator-175d809332.png",
+      "events": 1
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/639039583062326698.png",
       "file": "dist/assets/event-images/مبادرة-تذوق-السعودية-a7a12b7ddc.png",
       "events": 1
@@ -4096,6 +4153,16 @@
     {
       "source_url": "https://services.mi.org.sa/upload/events/main/639033565297950389.png",
       "file": "dist/assets/event-images/لقاء-فرص-استثمارية-نحو-بيئة-مستدامة-aca23af9db.png",
+      "events": 1
+    },
+    {
+      "source_url": "https://scth.scene7.com/is/image/scth/arabic-language-exhibition-in-riyadh?wid=1920&hei=1080&fit=constrain&fmt=webp",
+      "file": "dist/assets/event-images/arabic-language-exhibition-28-c5db04ab7b.webp",
+      "events": 1
+    },
+    {
+      "source_url": "https://scth.scene7.com/is/image/scth/arabic-language-exhibition-for-kids?wid=1920&hei=1080&fit=constrain&fmt=webp",
+      "file": "dist/assets/event-images/arabic-language-exhibition-for-kids-32b2d59ca2.webp",
       "events": 1
     },
     {
@@ -5062,8 +5129,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/10-1-1100x500.jpeg",
-      "file": "dist/assets/event-images/سينما-حي-ديسمبر-2026-fcf450dc70.jpg",
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/09/202609_MWYM_Banner_Final-e1794926491578-1100x500.png",
+      "file": "dist/assets/event-images/حي-الفنون-صُنع-بسحرك-جدة-7bcbff0445.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5072,53 +5139,18 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/10-1-1100x500.jpeg",
+      "file": "dist/assets/event-images/سينما-حي-ديسمبر-2026-fcf450dc70.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/IMG_5591-1100x500.jpg",
       "file": "dist/assets/event-images/مكتبة-جميل-البرامج-المجتمعية-لشهر-ديسمبر-ea6bb03855.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/09/202609_MWYM_Banner_Final-e1794926491578-1100x500.png",
-      "file": "dist/assets/event-images/حي-الفنون-صُنع-بسحرك-جدة-7bcbff0445.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f6c94ab5e652b06e8d960800b41ba15b.jpg",
-      "file": "dist/assets/event-images/children-s-museum-9affc4c26f.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/90995611396089e118f34af24f571efe.png",
       "file": "dist/assets/event-images/موسم-شتاء-إثراء-2026-994ad00a08.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://tc.qcc.org.sa/storage/274/6b1f8f27bbe16_%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B9-%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85_%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D9%86%D8%B5%D8%A9-x.jpg",
-      "file": "dist/assets/event-images/دورة-طرق-الاعتراض-على-الأحكام-9fc9679938.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/half-marathon-2026?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "file": "dist/assets/event-images/alula-half-marathon-71cb763487.webp",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6939d3571dcb9177823db59992fb576f.png",
-      "file": "dist/assets/event-images/عروض-دي-جي-بطابع-الريترو-98bdbcaa61.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/584f3be95a682884c60ef3bf7661f478.png",
-      "file": "dist/assets/event-images/ورشة-صناعة-الرامن-738159d5ab.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/bc80c69067442aecfc0d4de5d437f20a.png",
-      "file": "dist/assets/event-images/الكتبية-الجوّالة-67a6297a85.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f566d92fb66bcf1ba46b51bb7b3cb2e0.png",
-      "file": "dist/assets/event-images/تحضير-برغر-الريترو-e2a6004b64.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5132,8 +5164,33 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/Installation-views-Made-With-Your-Magic-Beirut-2026.-Courtesy-of-Beirut-Art-Center-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-arts-guided-exhibition-tour-with-the-curator-of-made-with-your-ma-e8df4e0df1.jpg",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f6c94ab5e652b06e8d960800b41ba15b.jpg",
+      "file": "dist/assets/event-images/children-s-museum-9affc4c26f.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/bc80c69067442aecfc0d4de5d437f20a.png",
+      "file": "dist/assets/event-images/الكتبية-الجوّالة-67a6297a85.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6939d3571dcb9177823db59992fb576f.png",
+      "file": "dist/assets/event-images/عروض-دي-جي-بطابع-الريترو-98bdbcaa61.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/584f3be95a682884c60ef3bf7661f478.png",
+      "file": "dist/assets/event-images/ورشة-صناعة-الرامن-738159d5ab.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://s7g10.scene7.com/is/image/rcu/half-marathon-2026?$Responsive$&fit=stretch&fmt=webp&wid=1920",
+      "file": "dist/assets/event-images/alula-half-marathon-71cb763487.webp",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f566d92fb66bcf1ba46b51bb7b3cb2e0.png",
+      "file": "dist/assets/event-images/تحضير-برغر-الريترو-e2a6004b64.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5142,8 +5199,43 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://tc.qcc.org.sa/storage/274/6b1f8f27bbe16_%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B9-%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85_%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D9%86%D8%B5%D8%A9-x.jpg",
+      "file": "dist/assets/event-images/دورة-طرق-الاعتراض-على-الأحكام-9fc9679938.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/Installation-views-Made-With-Your-Magic-Beirut-2026.-Courtesy-of-Beirut-Art-Center-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-arts-guided-exhibition-tour-with-the-curator-of-made-with-your-ma-e8df4e0df1.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3502b0a2961e54ff39a27e00b29d5125.jpg",
+      "file": "dist/assets/event-images/food-carts-7e1ac5f6ba.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://jazancci.org.sa/uploads/external-events/94858d09e54fd71760700271d66f6997.jpg",
       "file": "dist/assets/event-images/استراتيجيات-النمو-عبر-snap-chat-tiktok-والذكاء-الاصطناعي-948cd80c87.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4341b12a8cdac26caf57d659057f0b08.jpg",
+      "file": "dist/assets/event-images/live-food-stations-d99943e692.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f67393c684ceb09902313db68a273302.png",
+      "file": "dist/assets/event-images/pasta-workshop-12a835f04d.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f2b3320c6b6cc02887df98bda5a6b92d.png",
+      "file": "dist/assets/event-images/dumplings-workshop-f24ad3b2c9.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/0bc693757e726f569079d3690bb5939c.jpg",
+      "file": "dist/assets/event-images/youth-book-club-english-ccbb1809ad.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5157,13 +5249,13 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/079cc0955b3c2adeb843a350293a055a.png",
-      "file": "dist/assets/event-images/mosaic-mural-3df0310eff.png",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6ebf13d1fff5a19b34361c2f738b8f24.png",
+      "file": "dist/assets/event-images/family-game-audience-challenges-cf2e4fb7fd.png",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/6ebf13d1fff5a19b34361c2f738b8f24.png",
-      "file": "dist/assets/event-images/family-game-audience-challenges-cf2e4fb7fd.png",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/079cc0955b3c2adeb843a350293a055a.png",
+      "file": "dist/assets/event-images/mosaic-mural-3df0310eff.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5197,18 +5289,23 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4db35e95569658423061eefcdca5f3e6.png",
-      "file": "dist/assets/event-images/shadow-storytelling-5e6ce6a867.png",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/b34cd303ae0851c8f3b14cdadcd37b9e.jpg",
       "file": "dist/assets/event-images/sabtiyah-tabaqat-podcast-18f54bb4b1.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3551ca2fe50076d339a05300e39c7243.png",
-      "file": "dist/assets/event-images/family-game-as-the-saying-goes-612ab0ad30.png",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/4db35e95569658423061eefcdca5f3e6.png",
+      "file": "dist/assets/event-images/shadow-storytelling-5e6ce6a867.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/050bb825923d0a53f5c6993b067b4d3e.png",
+      "file": "dist/assets/event-images/turn-your-imagination-into-a-book-cover-26baf17448.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/50d41a356e53f7d0e3a69751a3f6fee5.png",
+      "file": "dist/assets/event-images/indoor-stage-aa29141f54.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5217,8 +5314,18 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/050bb825923d0a53f5c6993b067b4d3e.png",
-      "file": "dist/assets/event-images/turn-your-imagination-into-a-book-cover-26baf17448.png",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/3551ca2fe50076d339a05300e39c7243.png",
+      "file": "dist/assets/event-images/family-game-as-the-saying-goes-612ab0ad30.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/01480c44c15482419a72f48d13646a8a.jpg",
+      "file": "dist/assets/event-images/khobar-season-opening-presented-by-ithra-86f08c4c43.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/46b902b599be7cd2b79eabdb0e1dd853.png",
+      "file": "dist/assets/event-images/your-book-in-a-minute-e34fa00b2a.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5232,18 +5339,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/01480c44c15482419a72f48d13646a8a.jpg",
-      "file": "dist/assets/event-images/khobar-season-opening-presented-by-ithra-86f08c4c43.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/50d41a356e53f7d0e3a69751a3f6fee5.png",
-      "file": "dist/assets/event-images/indoor-stage-aa29141f54.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/46b902b599be7cd2b79eabdb0e1dd853.png",
-      "file": "dist/assets/event-images/your-book-in-a-minute-e34fa00b2a.png",
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/Artboards-01-9-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-makers-makers-matters-2026-553e1efa1a.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5254,21 +5351,6 @@
     {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/dde7c5ba1e78df8720ebd5f7372324be.png",
       "file": "dist/assets/event-images/١،-٢،-٣،-مساحة-صغيرة-لي-14887568f5.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/Artboards-01-9-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-makers-makers-matters-2026-553e1efa1a.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/015602110cbaa42a299fdc5bfcfb7982.png",
-      "file": "dist/assets/event-images/rammed-earth-25d58b77dc.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ce81a4029b8a05de1307b492fc14ca9b.png",
-      "file": "dist/assets/event-images/knot-to-scale-83cf95657b.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5292,6 +5374,16 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/ce81a4029b8a05de1307b492fc14ca9b.png",
+      "file": "dist/assets/event-images/knot-to-scale-83cf95657b.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/015602110cbaa42a299fdc5bfcfb7982.png",
+      "file": "dist/assets/event-images/rammed-earth-25d58b77dc.png",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/d9cc6a876b429f8f6eb82af2a9fb8a16.png",
       "file": "dist/assets/event-images/the-big-printing-experience-d8904dc80f.png",
       "reason": "cached-file-missing"
@@ -5302,13 +5394,23 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/9ac46d84e7b4d289badb14f8a2ada299.png",
+      "file": "dist/assets/event-images/roaming-performances-a6313db080.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/747ae99216f83303bdaa650970dbd5e4.png",
+      "file": "dist/assets/event-images/artistic-maze-753f38a450.png",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/7b751f99d3bcf961ff6485abe5a462ca.png",
       "file": "dist/assets/event-images/storytime-664cfbcf17.png",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/Jeddah-Roundabouts_-Circling-the-City-2026.-Image-courtesy-of-Art-Jameel1-1100x500.jpg",
-      "file": "dist/assets/event-images/art-jameel-publishing-jeddah-roundabouts-circling-the-city-3a8a4e7b35.jpg",
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/af4bf997dc5980848aef7151b54ef2c2.png",
+      "file": "dist/assets/event-images/creativity-space-3c4f19758e.png",
       "reason": "cached-file-missing"
     },
     {
@@ -5322,23 +5424,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/DSC01377-scaled-aspect-ratio-2560-1501-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-explorers-november-programmes-f2b6ad87be.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/YoU-Can-See-everything-1100x500.jpg",
-      "file": "dist/assets/event-images/hayy-cinema-november-2026-06c26ccc27.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/9ac46d84e7b4d289badb14f8a2ada299.png",
-      "file": "dist/assets/event-images/roaming-performances-a6313db080.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/LibraryPhoto-Reem-scaled-aspect-ratio-2560-1422-1100x500.jpg",
-      "file": "dist/assets/event-images/jameel-library-november-community-programmes-74040a769a.jpg",
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/Jeddah-Roundabouts_-Circling-the-City-2026.-Image-courtesy-of-Art-Jameel1-1100x500.jpg",
+      "file": "dist/assets/event-images/art-jameel-publishing-jeddah-roundabouts-circling-the-city-3a8a4e7b35.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5352,6 +5439,21 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/11b7b33473339ecaae2104185d417c16.png",
+      "file": "dist/assets/event-images/highlights-exhibition-89a1685e6a.png",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/DSC01377-scaled-aspect-ratio-2560-1501-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-explorers-november-programmes-f2b6ad87be.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/11/YoU-Can-See-everything-1100x500.jpg",
+      "file": "dist/assets/event-images/hayy-cinema-november-2026-06c26ccc27.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/c04a97f2-8430-4e37-839c-dc8daa01f71a_Foxjb_SWcAIEFBL.jpeg",
       "file": "dist/assets/event-images/قريبا-اللقاء-التعريفي-بـنظام-الشركات-الجديد-09928bdf52.jpg",
       "reason": "cached-file-missing"
@@ -5362,8 +5464,18 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://events.jazancci.org.sa/uploads/media/ISO_41001__copy_jpg-1783588238480-g5a8isz8p58.jpeg",
+      "file": "dist/assets/event-images/متطلبات-نظام-إدارة-المرافق-iso-41001-للمنشآت-الصغيرة-والمتوسطة-eac1594421.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/fb641b10-b58a-4b20-97c0-3d4d89fc5cba_4545_11zon.jpeg",
       "file": "dist/assets/event-images/دعوة-لحضور-لقاء-مساهمة-قطاع-التعدين-في-التنمية-المجتمعية-6aba9fcd9a.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://hayyjameel.org/wp-content/uploads/2026/10/LibraryPhoto-Reem-scaled-aspect-ratio-2560-1422-1100x500.jpg",
+      "file": "dist/assets/event-images/jameel-library-november-community-programmes-74040a769a.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5372,13 +5484,13 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/bb8eec92-c0db-4557-a865-05040f896b85_s_11zon.jpeg",
-      "file": "dist/assets/event-images/استقبال-سعادة-سفير-الاتحاد-الأوربي-لدى-المملكة-باتريك-سيمونيه-54bcfa44f9.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/0002c70f-1842-4b72-a841-a160af6c3f60_u_11zon.jpeg",
+      "file": "dist/assets/event-images/دعم-وتحفيز-قطاع-المعارض-والمؤتمرات-ومعرفة-التحديات-والصعوبات-التي-يواج-2d4b6336ae.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/0002c70f-1842-4b72-a841-a160af6c3f60_u_11zon.jpeg",
-      "file": "dist/assets/event-images/دعم-وتحفيز-قطاع-المعارض-والمؤتمرات-ومعرفة-التحديات-والصعوبات-التي-يواج-2d4b6336ae.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/bb8eec92-c0db-4557-a865-05040f896b85_s_11zon.jpeg",
+      "file": "dist/assets/event-images/استقبال-سعادة-سفير-الاتحاد-الأوربي-لدى-المملكة-باتريك-سيمونيه-54bcfa44f9.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5392,23 +5504,23 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/1ea0b5e8-3b16-43d5-b2cd-eebe53a7af9a_66.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-44364715be.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/7901ab38-b69d-4e96-8056-b94e266829f0_11.jpeg",
       "file": "dist/assets/event-images/حفل-اطلاق-الشراكة-الثلاثية-منافع-بين-كل-من-الغرفة-الإسلامية-للتجارة-وا-3bf43f5770.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/0050b3ec-2765-4246-95c1-50d823e3b27c_4545.jpg",
-      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-تدريب-المدربين-tot-ae8ed82120.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/1ea0b5e8-3b16-43d5-b2cd-eebe53a7af9a_66.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-44364715be.jpg",
       "reason": "cached-file-missing"
     },
     {
       "source_url": "https://services.mi.org.sa/upload/events/main/2e078057-830c-49e5-be25-def1a2c09ef9_1.jpg",
       "file": "dist/assets/event-images/مؤتمر-المدينة-المنورة-السنوي-2022-لأمراض-السكري-والسمنة-غرفة-المدينة-ا-5cb64333d2.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/0050b3ec-2765-4246-95c1-50d823e3b27c_4545.jpg",
+      "file": "dist/assets/event-images/دورة-تدريبية-بعنوان-تدريب-المدربين-tot-ae8ed82120.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5427,18 +5539,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/26292383-e5be-494e-bb16-fc566d2140fc_FjyN8QjWYAEVtWS%20.jpg",
-      "file": "dist/assets/event-images/لقاء-مع-معالي-المهندس-عبدالله-بن-عامر-السواحه-وزير-الاتصالات-وتقنية-ال-cb5c388334.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/fb0ebebf-54e4-4b26-90dd-3d5626a34bc0_Fj4UNa1X0AkxOsj.jpg",
       "file": "dist/assets/event-images/استقبال-وفد-شركة-مطوفي-حجاج-دول-جنوب-شرق-آسيا-بمقر-غرفة-المدينة-المنور-8bbc6e0d72.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://events.jazancci.org.sa/uploads/media/ISO_41001__copy_jpg-1783588238480-g5a8isz8p58.jpeg",
-      "file": "dist/assets/event-images/متطلبات-نظام-إدارة-المرافق-iso-41001-للمنشآت-الصغيرة-والمتوسطة-eac1594421.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5447,13 +5549,13 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/bab7259e-c105-42bf-9b25-1102d585779c_FjSDOPFXwAAtqOK.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-برنامج-الرقابة-على-جودة-إنتاج-مصانع-الخرسانة-الجاهزة-ب-8d823b7473.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/26292383-e5be-494e-bb16-fc566d2140fc_FjyN8QjWYAEVtWS%20.jpg",
+      "file": "dist/assets/event-images/لقاء-مع-معالي-المهندس-عبدالله-بن-عامر-السواحه-وزير-الاتصالات-وتقنية-ال-cb5c388334.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/71f43f38-c47c-4baf-84eb-3104480a1871_FiL3YV6WYAEF3rV%201.jpg",
-      "file": "dist/assets/event-images/لقاء-اليوم-بعنوان-الخدمات-والمنتجات-التمويلية-للمنشآت-الصغيرة-والمتوسط-257e71de57.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/bab7259e-c105-42bf-9b25-1102d585779c_FjSDOPFXwAAtqOK.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-برنامج-الرقابة-على-جودة-إنتاج-مصانع-الخرسانة-الجاهزة-ب-8d823b7473.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5462,18 +5564,23 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/ba9c1d5f-d74f-4d8c-af70-a1d773cc4467_FiL3YV4X0AEK5Bm.jpeg",
-      "file": "dist/assets/event-images/جلسة-حوارية-بعنوان-طريق-الريادة-في-قطاعي-التجزئة-والصناعة-6a32da9178.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/d4c6c3bf-99bc-4703-bcfd-3396a55b2840_FiL3YV6WYAEF3rV1.jpg",
       "file": "dist/assets/event-images/وسط-أجواء-حماسية-في-مقر-غرفة-المدينة-المنورة-لمتابعة-مجريات-مباراة-صقو-05ff171b55.jpg",
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://services.mi.org.sa/upload/events/main/71f43f38-c47c-4baf-84eb-3104480a1871_FiL3YV6WYAEF3rV%201.jpg",
+      "file": "dist/assets/event-images/لقاء-اليوم-بعنوان-الخدمات-والمنتجات-التمويلية-للمنشآت-الصغيرة-والمتوسط-257e71de57.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/b3b8953c-3cb4-49f8-9a43-f15fecd73187_111111111111.jpg",
       "file": "dist/assets/event-images/ورشة-عمل-بعنوان-تمكين-وتطوير-مشاغل-الخياطة-8a7341fa72.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/ba9c1d5f-d74f-4d8c-af70-a1d773cc4467_FiL3YV4X0AEK5Bm.jpeg",
+      "file": "dist/assets/event-images/جلسة-حوارية-بعنوان-طريق-الريادة-في-قطاعي-التجزئة-والصناعة-6a32da9178.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5487,18 +5594,13 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/b704befe-ca3f-4106-b7a5-e9daa3f0420b_FiL3YV6WYAEF3rV.jpg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-الالتزامات-الواجبة-على-جميع-مستفيدي-منصة-سابر-للحصول-ع-faa31abd8f.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/2a5ae3b9-736e-40f5-882d-0f6e5eb19efd_99999.jpg",
       "file": "dist/assets/event-images/برامج-وفعاليات-أسبوع-ريادة-الأعمال-العالمي-da42ecb156.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/29e73355-fe36-419a-ae64-1493dfa05a38_FiL3YV6WYAEF3rV.png",
-      "file": "dist/assets/event-images/معرض-تثقيفي-عن-مرض-السكري-تحت-شعار-معلومات-اكثر-لحياة-افضل-9598710b84.png",
+      "source_url": "https://services.mi.org.sa/upload/events/main/b704befe-ca3f-4106-b7a5-e9daa3f0420b_FiL3YV6WYAEF3rV.jpg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-الالتزامات-الواجبة-على-جميع-مستفيدي-منصة-سابر-للحصول-ع-faa31abd8f.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5507,18 +5609,28 @@
       "reason": "cached-file-missing"
     },
     {
+      "source_url": "https://services.mi.org.sa/upload/events/main/29e73355-fe36-419a-ae64-1493dfa05a38_FiL3YV6WYAEF3rV.png",
+      "file": "dist/assets/event-images/معرض-تثقيفي-عن-مرض-السكري-تحت-شعار-معلومات-اكثر-لحياة-افضل-9598710b84.png",
+      "reason": "cached-file-missing"
+    },
+    {
       "source_url": "https://services.mi.org.sa/upload/events/main/41918bd8-a1b4-4ca6-bd85-67f456eb4a3e_FgurQpJWQAAjcxV.jpg",
       "file": "dist/assets/event-images/يوم-الطفل-العالمي-روح-الحياة-وبسمة-المستقبل-e04e2950be.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/4ce926cd-58ca-4f2e-af6d-d50efa72c338_Fg6BNdkXwAA-zs1.jpg",
-      "file": "dist/assets/event-images/ملتقى-التوظيف-نوفمبر-2022-بالتعاون-مع-طاقات-ماكسيموس-وشركة-باسقات-للأع-66582728bb.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/64b04b8e-ee4b-44ab-a67f-ce04049ac570_Fg6BNdkXwAA-zs1.jpg",
+      "file": "dist/assets/event-images/زيارة-قنصل-جمهورية-فرنسا-1d6f208908.jpg",
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/64b04b8e-ee4b-44ab-a67f-ce04049ac570_Fg6BNdkXwAA-zs1.jpg",
-      "file": "dist/assets/event-images/زيارة-قنصل-جمهورية-فرنسا-1d6f208908.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/fc1fbe5f-eb38-4c64-9d2e-b5063eda6aaf_WhatsApp%20Image%202022-11-09%20at%202.26.17%20PM.jpeg",
+      "file": "dist/assets/event-images/تكريم-اللجان-القطاعية-المتميزة-بغرفة-المدينة-المنورة-0c4f0ce537.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/4ce926cd-58ca-4f2e-af6d-d50efa72c338_Fg6BNdkXwAA-zs1.jpg",
+      "file": "dist/assets/event-images/ملتقى-التوظيف-نوفمبر-2022-بالتعاون-مع-طاقات-ماكسيموس-وشركة-باسقات-للأع-66582728bb.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5537,18 +5649,13 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/fc1fbe5f-eb38-4c64-9d2e-b5063eda6aaf_WhatsApp%20Image%202022-11-09%20at%202.26.17%20PM.jpeg",
-      "file": "dist/assets/event-images/تكريم-اللجان-القطاعية-المتميزة-بغرفة-المدينة-المنورة-0c4f0ce537.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/a608d132-1805-4724-9498-c4512a86af79_WhatsApp%20Image%202022-11-09%20at%2012.41.23%20PM.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-الخلافات-و-المخالفات-العمالية-33309b8820.jpg",
       "reason": "cached-file-missing"
     },
     {
       "source_url": "https://services.mi.org.sa/upload/events/main/15c11334-6295-4485-ba05-e5cf93c34626_WhatsApp%20Image%202022-11-08%20at%203.27.12%20PM.jpeg",
       "file": "dist/assets/event-images/ورشة-عمل-بعنوان-دعم-وتطوير-مصانع-التمور-1f2678ba03.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/a608d132-1805-4724-9498-c4512a86af79_WhatsApp%20Image%202022-11-09%20at%2012.41.23%20PM.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-الخلافات-و-المخالفات-العمالية-33309b8820.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5577,11 +5684,6 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/0b41aebf-b5db-4ba0-89c5-8827fbda37d7_FZLHK9ZWQAAQHvd.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-إجراءات-تأسيس-وتسجيل-الشركات-الناشئة-وإصدار-السجلات-ال-3d2576741b.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/0aeca53c-ddee-4310-8ca7-2cdd610fd04a_FaxbREVXEAAd8aK.jpg",
       "file": "dist/assets/event-images/زيارة-الرئيس-الإقليمي-لشركة-huawei-في-الشرق-الأوسط-وأفريقيا-75fde86067.jpg",
       "reason": "cached-file-missing"
@@ -5592,13 +5694,18 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/7bc253bc-285b-4e52-a10d-480d46b33096_FYwB6KYXEAE3JKm.jpeg",
-      "file": "dist/assets/event-images/لقاء-تعريفي-لأمراض-الكبد-تزامنًا-مع-اليوم-العالمي-لالتهاب-الكبد-الوبائ-0f28f4b0df.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/0b41aebf-b5db-4ba0-89c5-8827fbda37d7_FZLHK9ZWQAAQHvd.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-إجراءات-تأسيس-وتسجيل-الشركات-الناشئة-وإصدار-السجلات-ال-3d2576741b.jpg",
       "reason": "cached-file-missing"
     },
     {
       "source_url": "https://services.mi.org.sa/upload/events/main/46cbd675-b60a-4209-bcba-edd9adf3c1c8_FYwn3YLUsAASlSH.jpg",
       "file": "dist/assets/event-images/اللقاء-الحواري-الإدارة-ببساطة-الملائم-لواقعنا-لنطبقه-47c99ffb83.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/7bc253bc-285b-4e52-a10d-480d46b33096_FYwB6KYXEAE3JKm.jpeg",
+      "file": "dist/assets/event-images/لقاء-تعريفي-لأمراض-الكبد-تزامنًا-مع-اليوم-العالمي-لالتهاب-الكبد-الوبائ-0f28f4b0df.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5627,18 +5734,13 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/ead08c5b-a363-4b21-a81d-0c6a82a891ce_FLFcJ7pXsAUiusL.jpg",
-      "file": "dist/assets/event-images/زيارة-رئيس-مجلس-غرفة-ينبع-2cfb032d3e.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/e6f6d537-e26b-455a-b38e-c1b8ff30d2f2_FK_qz9rXsAEJCXo.jpg",
-      "file": "dist/assets/event-images/لقاء-عرض-استراتيجية-غرفة-المدينة-المنورة-وعكسها-لفرع-وزارة-الخارجية-بم-c9ab63fadd.jpg",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://services.mi.org.sa/upload/events/main/d7256f05-5f14-448b-9805-ec7948b3fb84_FK-x8nwXEAIyQGE.jpg",
       "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مبادئ-سلامة-الغذاء-في-المطاعم-6cf4dac383.jpg",
+      "reason": "cached-file-missing"
+    },
+    {
+      "source_url": "https://services.mi.org.sa/upload/events/main/ead08c5b-a363-4b21-a81d-0c6a82a891ce_FLFcJ7pXsAUiusL.jpg",
+      "file": "dist/assets/event-images/زيارة-رئيس-مجلس-غرفة-ينبع-2cfb032d3e.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5647,8 +5749,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/9454c8a2-1b89-49b9-a128-8d26dd95cd3b_FKCN5sqXEAQSvui.jpg",
-      "file": "dist/assets/event-images/استضافة-اللجنة-العقارية-e3fc0b5749.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/e6f6d537-e26b-455a-b38e-c1b8ff30d2f2_FK_qz9rXsAEJCXo.jpg",
+      "file": "dist/assets/event-images/لقاء-عرض-استراتيجية-غرفة-المدينة-المنورة-وعكسها-لفرع-وزارة-الخارجية-بم-c9ab63fadd.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5657,8 +5759,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://services.mi.org.sa/upload/events/main/13d56c39-bfa4-4f83-8bb9-5e8d8a226545_66.jpeg",
-      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-e7014bcd82.jpg",
+      "source_url": "https://services.mi.org.sa/upload/events/main/9454c8a2-1b89-49b9-a128-8d26dd95cd3b_FKCN5sqXEAQSvui.jpg",
+      "file": "dist/assets/event-images/استضافة-اللجنة-العقارية-e3fc0b5749.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5667,13 +5769,8 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/af4bf997dc5980848aef7151b54ef2c2.png",
-      "file": "dist/assets/event-images/creativity-space-3c4f19758e.png",
-      "reason": "cached-file-missing"
-    },
-    {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/747ae99216f83303bdaa650970dbd5e4.png",
-      "file": "dist/assets/event-images/artistic-maze-753f38a450.png",
+      "source_url": "https://services.mi.org.sa/upload/events/main/13d56c39-bfa4-4f83-8bb9-5e8d8a226545_66.jpeg",
+      "file": "dist/assets/event-images/ورشة-عمل-بعنوان-مناقشة-التحديات-التي-تواجه-قطاع-المقاولات-بمنطقة-المدي-e7014bcd82.jpg",
       "reason": "cached-file-missing"
     },
     {
@@ -5682,151 +5779,75 @@
       "reason": "cached-file-missing"
     },
     {
-      "source_url": "https://www.ithra.com/application/files/cache/thumbnails/11b7b33473339ecaae2104185d417c16.png",
-      "file": "dist/assets/event-images/highlights-exhibition-89a1685e6a.png",
-      "reason": "cached-file-missing"
-    },
-    {
       "source_url": "https://www.ithra.com/application/files/cache/thumbnails/f910537a7b56d9fb65a9eb88903189c7.png",
       "file": "dist/assets/event-images/outdoor-stage-160cc54ecd.png",
       "reason": "cached-file-missing"
     }
   ],
-  "skipped_recent_failures": [
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/fei2:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "events": 1,
-      "reason": "HTTP 403",
-      "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/leonid-meteor-shower-at-jabal-ikmah:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "events": 1,
-      "reason": "HTTP 403",
-      "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/sunset-stillness-meditation-sound-immersion:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "events": 1,
-      "reason": "HTTP 403",
-      "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://s7g10.scene7.com/is/image/rcu/stargazing-at-alula-fort:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
-      "events": 1,
-      "reason": "HTTP 403",
-      "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-07/er%20%2859%29.jpg?itok=a33APdGm",
-      "events": 1,
-      "reason": "not-image text/html; charset=utf-8",
-      "failure_kind": "source-returned-html",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://cdn.rfecc.sa/wp-content/uploads/mec/qr_898ea2449274454e42895b52b18c6f68.png",
-      "events": 1,
-      "reason": "HTTP 403",
-      "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/de4cd100-f1db-432a-8c43-41c56b9d18c2_FjW_9zlXkAAUkst%20.jpg",
-      "events": 1,
-      "reason": "HTTP 404",
-      "failure_kind": "not-found",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://services.mi.org.sa/upload/events/main/e0b8d36a-d62f-4ff5-9e95-a8d49d8dc73c_55.jpeg",
-      "events": 1,
-      "reason": "HTTP 404",
-      "failure_kind": "not-found",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    }
-  ],
+  "skipped_recent_failures": [],
   "failed": [
     {
       "source_url": "https://s7g10.scene7.com/is/image/rcu/fei2:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
       "events": 1,
       "reason": "HTTP 403",
       "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
+      "retry_after": "2027-01-03T19:56:12.968Z"
     },
     {
       "source_url": "https://s7g10.scene7.com/is/image/rcu/leonid-meteor-shower-at-jabal-ikmah:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
       "events": 1,
       "reason": "HTTP 403",
       "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
+      "retry_after": "2027-01-03T19:56:12.968Z"
     },
     {
       "source_url": "https://s7g10.scene7.com/is/image/rcu/sunset-stillness-meditation-sound-immersion:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
       "events": 1,
       "reason": "HTTP 403",
       "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
+      "retry_after": "2027-01-03T19:56:12.968Z"
     },
     {
       "source_url": "https://s7g10.scene7.com/is/image/rcu/stargazing-at-alula-fort:landscape-16x9?$Responsive$&fit=stretch&fmt=webp&wid=1920",
       "events": 1,
       "reason": "HTTP 403",
       "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-07/er%20%2859%29.jpg?itok=a33APdGm",
-      "events": 1,
-      "reason": "not-image text/html; charset=utf-8",
-      "failure_kind": "source-returned-html",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
-    },
-    {
-      "source_url": "https://cdn.rfecc.sa/wp-content/uploads/mec/qr_898ea2449274454e42895b52b18c6f68.png",
-      "events": 1,
-      "reason": "HTTP 403",
-      "failure_kind": "access-denied",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
+      "retry_after": "2027-01-03T19:56:12.968Z"
     },
     {
       "source_url": "https://services.mi.org.sa/upload/events/main/de4cd100-f1db-432a-8c43-41c56b9d18c2_FjW_9zlXkAAUkst%20.jpg",
       "events": 1,
       "reason": "HTTP 404",
       "failure_kind": "not-found",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
+      "retry_after": "2027-01-03T19:56:12.968Z"
+    },
+    {
+      "source_url": "https://cdn.rfecc.sa/wp-content/uploads/mec/qr_898ea2449274454e42895b52b18c6f68.png",
+      "events": 1,
+      "reason": "HTTP 403",
+      "failure_kind": "access-denied",
+      "retry_after": "2027-01-03T19:56:12.968Z"
+    },
+    {
+      "source_url": "https://api.riyadh.sa/sites/default/files/styles/medium/public/2026-07/er%20%2859%29.jpg?itok=a33APdGm",
+      "events": 1,
+      "reason": "not-image text/html; charset=utf-8",
+      "failure_kind": "source-returned-html",
+      "retry_after": "2027-01-03T19:56:12.968Z"
     },
     {
       "source_url": "https://services.mi.org.sa/upload/events/main/e0b8d36a-d62f-4ff5-9e95-a8d49d8dc73c_55.jpeg",
       "events": 1,
       "reason": "HTTP 404",
       "failure_kind": "not-found",
-      "retry_after": "2026-12-27T16:20:13.188Z",
-      "skipped": true
+      "retry_after": "2027-01-03T19:56:12.968Z"
     }
   ],
   "requires_rebuild": true,
   "rebuild_reasons": [
-    "fetched:132",
-    "missing-removed:127"
+    "stale-changed:1",
+    "fetched:144",
+    "missing-removed:132",
+    "new-failures:8"
   ]
 }

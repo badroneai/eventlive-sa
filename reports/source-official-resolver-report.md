@@ -1,9 +1,9 @@
 # EventLive Official Resolver Report
 
-- generated_at: 2026-12-27T13:17:04.906Z
+- generated_at: 2027-01-02T19:54:44.153Z
 - source_ops_report: reports/source-ops-report.json
 - leads_seen: 10
-- resolver_tasks: 7
+- resolver_tasks: 6
 - high_priority: 2
 
 ## Resolver Tasks
@@ -12,11 +12,10 @@
 |---:|---|---|---|---|---|---|
 | 119 | 12th Middle East Banking AI & Analytics Summit 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | informa-connect-saudi-events, ricec-events, sdaia-calendar-events, dhahran-expo-calendar, madinah-chamber-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 119 | 12th Middle East Banking AI & Analytics Summit 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | informa-connect-saudi-events, ricec-events, sdaia-calendar-events, dhahran-expo-calendar, madinah-chamber-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
-| 109 | التعليم العالي في ماليزيا | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | code-mcit-programs, cst-events-news, diriyah-season, enjoy-saudi-events, fii10-official-program | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
-| 107 | 2nd Annual BICSI Saudi Arabia Conference and Exhibition | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
+| 109 | التعليم العالي في ماليزيا | Eventbrite Saudi Arabia | Jeddah | strong-lead/70 | enjoy-saudi-events, gea-entertainment-events, hayy-jameel-events, historic-jeddah-albalad, informa-connect-saudi-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 107 | Global Infrastructure Expo | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
+| 107 | Livestock Future Expo & Confrence 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 | 107 | Smart Cities Saudi Expo | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
-| 97 | Saudi International Marine Exhibition (SIMEC) 6th Edition 2027 | Eventbrite Saudi Arabia | Riyadh | strong-lead/70 | rfecc-whats-on, ricec-events, dhahran-expo-calendar, informa-connect-saudi-events, saudi-water-authority-events | ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر. |
 
 ## Search Pack
 
@@ -44,25 +43,14 @@
 
 ### التعليم العالي في ماليزيا
 
-- [site:code.mcit.gov.sa "التعليم العالي في ماليزيا" "Riyadh"](https://www.google.com/search?q=site%3Acode.mcit.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22)
-- [site:cst.gov.sa "التعليم العالي في ماليزيا" "Riyadh"](https://www.google.com/search?q=site%3Acst.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22)
-- [site:diriyahseason.sa "التعليم العالي في ماليزيا" "Riyadh"](https://www.google.com/search?q=site%3Adiriyahseason.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22)
-- [site:enjoy.sa "التعليم العالي في ماليزيا" "Riyadh"](https://www.google.com/search?q=site%3Aenjoy.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22)
-- [site:fii-institute.org "التعليم العالي في ماليزيا" "Riyadh"](https://www.google.com/search?q=site%3Afii-institute.org%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22)
-- ["التعليم العالي في ماليزيا" "Riyadh" official](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20official)
-- ["التعليم العالي في ماليزيا" "Riyadh" organizer](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20organizer)
-- ["التعليم العالي في ماليزيا" "Riyadh" tickets](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20tickets)
-
-### 2nd Annual BICSI Saudi Arabia Conference and Exhibition
-
-- [site:rfecc.sa "2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh"](https://www.google.com/search?q=site%3Arfecc.sa%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22)
-- [site:ricec.com "2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh"](https://www.google.com/search?q=site%3Aricec.com%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22)
-- [site:dhahranexpo.com.sa "2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh"](https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22)
-- [site:informaconnect.com "2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22)
-- [site:swa.gov.sa "2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh"](https://www.google.com/search?q=site%3Aswa.gov.sa%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22)
-- ["2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh" official](https://www.google.com/search?q=%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22%20official)
-- ["2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh" organizer](https://www.google.com/search?q=%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22%20organizer)
-- ["2nd Annual BICSI Saudi Arabia Conference and Exhibition" "Riyadh" tickets](https://www.google.com/search?q=%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22%20tickets)
+- [site:enjoy.sa "التعليم العالي في ماليزيا" "Jeddah"](https://www.google.com/search?q=site%3Aenjoy.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22)
+- [site:gea.gov.sa "التعليم العالي في ماليزيا" "Jeddah"](https://www.google.com/search?q=site%3Agea.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22)
+- [site:hayyjameel.org "التعليم العالي في ماليزيا" "Jeddah"](https://www.google.com/search?q=site%3Ahayyjameel.org%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22)
+- [site:visitalbalad.com "التعليم العالي في ماليزيا" "Jeddah"](https://www.google.com/search?q=site%3Avisitalbalad.com%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22)
+- [site:informaconnect.com "التعليم العالي في ماليزيا" "Jeddah"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22)
+- ["التعليم العالي في ماليزيا" "Jeddah" official](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22%20official)
+- ["التعليم العالي في ماليزيا" "Jeddah" organizer](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22%20organizer)
+- ["التعليم العالي في ماليزيا" "Jeddah" tickets](https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22%20tickets)
 
 ### Global Infrastructure Expo
 
@@ -75,6 +63,17 @@
 - ["Global Infrastructure Expo" "Riyadh" organizer](https://www.google.com/search?q=%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22%20organizer)
 - ["Global Infrastructure Expo" "Riyadh" tickets](https://www.google.com/search?q=%22Global%20Infrastructure%20Expo%22%20%22Riyadh%22%20tickets)
 
+### Livestock Future Expo & Confrence 2027
+
+- [site:rfecc.sa "Livestock Future Expo & Confrence 2027" "Riyadh"](https://www.google.com/search?q=site%3Arfecc.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22)
+- [site:ricec.com "Livestock Future Expo & Confrence 2027" "Riyadh"](https://www.google.com/search?q=site%3Aricec.com%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22)
+- [site:dhahranexpo.com.sa "Livestock Future Expo & Confrence 2027" "Riyadh"](https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22)
+- [site:informaconnect.com "Livestock Future Expo & Confrence 2027" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22)
+- [site:swa.gov.sa "Livestock Future Expo & Confrence 2027" "Riyadh"](https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22)
+- ["Livestock Future Expo & Confrence 2027" "Riyadh" official](https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20official)
+- ["Livestock Future Expo & Confrence 2027" "Riyadh" organizer](https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20organizer)
+- ["Livestock Future Expo & Confrence 2027" "Riyadh" tickets](https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20tickets)
+
 ### Smart Cities Saudi Expo
 
 - [site:rfecc.sa "Smart Cities Saudi Expo" "Riyadh"](https://www.google.com/search?q=site%3Arfecc.sa%20%22Smart%20Cities%20Saudi%20Expo%22%20%22Riyadh%22)
@@ -85,15 +84,4 @@
 - ["Smart Cities Saudi Expo" "Riyadh" official](https://www.google.com/search?q=%22Smart%20Cities%20Saudi%20Expo%22%20%22Riyadh%22%20official)
 - ["Smart Cities Saudi Expo" "Riyadh" organizer](https://www.google.com/search?q=%22Smart%20Cities%20Saudi%20Expo%22%20%22Riyadh%22%20organizer)
 - ["Smart Cities Saudi Expo" "Riyadh" tickets](https://www.google.com/search?q=%22Smart%20Cities%20Saudi%20Expo%22%20%22Riyadh%22%20tickets)
-
-### Saudi International Marine Exhibition (SIMEC) 6th Edition 2027
-
-- [site:rfecc.sa "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh"](https://www.google.com/search?q=site%3Arfecc.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22)
-- [site:ricec.com "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh"](https://www.google.com/search?q=site%3Aricec.com%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22)
-- [site:dhahranexpo.com.sa "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh"](https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22)
-- [site:informaconnect.com "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh"](https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22)
-- [site:swa.gov.sa "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh"](https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22)
-- ["Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh" official](https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20official)
-- ["Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh" organizer](https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20organizer)
-- ["Saudi International Marine Exhibition (SIMEC) 6th Edition 2027" "Riyadh" tickets](https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20tickets)
 

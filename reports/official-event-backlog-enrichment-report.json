@@ -1,76 +1,146 @@
 {
-  "generated_at": "2026-12-27T13:15:57.131Z",
+  "generated_at": "2027-01-02T19:54:09.655Z",
   "totals": {
     "targets": 100,
     "enriched": 100,
-    "fetched": 74,
-    "images": 97,
-    "fetch_failures": 26
+    "fetched": 80,
+    "images": 96,
+    "fetch_failures": 20
   },
   "enriched": [
     {
-      "id": "event-dumplings-workshop",
-      "title": "Dumplings Workshop",
+      "id": "event-art-from-nature",
+      "title": "Art from Nature",
       "source_label": "Ithra Events",
       "source_method": "official-public-algolia-index",
-      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/dumplings-workshop",
+      "source_url": "https://www.ithra.com/en/programme/2026/ithra-winter-season-2026/art-nature",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-food-carts",
-      "title": "Food Carts",
-      "source_label": "Ithra Events",
-      "source_method": "official-public-algolia-index",
-      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/food-carts",
+      "id": "event-azka-farmers-market-honey-edition",
+      "title": "Azka Farmers Market: Honey Edition",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/azka-farmers-market-honey-edition-en/",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-live-food-stations",
-      "title": "Live Food Stations",
+      "id": "event-colors-from-nature",
+      "title": "Colors from Nature",
       "source_label": "Ithra Events",
       "source_method": "official-public-algolia-index",
-      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/live-food-stations",
+      "source_url": "https://www.ithra.com/en/programme/2026/ithra-winter-season-2026/colors-nature",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-pasta-workshop",
-      "title": "Pasta Workshop",
-      "source_label": "Ithra Events",
-      "source_method": "official-public-algolia-index",
-      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/pasta-workshop",
+      "id": "event-hayy-sounds-drumming-circle-weekly-sessions",
+      "title": "Hayy Sounds | Drumming Circle Weekly Sessions",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/hayy-sounds-drumming-circle-weekly-sessions-en/",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-youth-book-club-english",
-      "title": "Youth Book Club (English)",
-      "source_label": "Ithra Events",
-      "source_method": "official-public-algolia-index",
-      "source_url": "https://www.ithra.com/en/programme/2026/youth-book-club-english",
+      "id": "event-hayy-sounds-i-hayy-acapella",
+      "title": "Hayy Sounds I Hayy Acapella",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/hayy-sounds-i-hayy-acapella/",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-لقاء-النشر-في-المجلات-العلمية-المصُنفة",
-      "title": "لقاء (النشر في المجلات العلمية المصُنفة)",
+      "id": "event-jameel-library-january-community-programmes",
+      "title": "Jameel Library | January Community Programmes",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/jameel-library-january-community-programmes/",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-mud-kitchen",
+      "title": "Mud Kitchen",
+      "source_label": "Ithra Events",
+      "source_method": "official-public-algolia-index",
+      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/mud-kitchen",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-natural-resources",
+      "title": "Natural Resources",
+      "source_label": "Ithra Events",
+      "source_method": "official-public-algolia-index",
+      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/natural-resources",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-paper-making",
+      "title": "Paper Making",
+      "source_label": "Ithra Events",
+      "source_method": "official-public-algolia-index",
+      "source_url": "https://www.ithra.com/en/programme/2026/ithra-winter-season-2026/paper-making",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-roving-performances",
+      "title": "Roving Performances",
+      "source_label": "Ithra Events",
+      "source_method": "official-public-algolia-index",
+      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/roving-performances",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-soups-workshop",
+      "title": "Soups Workshop",
+      "source_label": "Ithra Events",
+      "source_method": "official-public-algolia-index",
+      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/soups-workshop",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-taco-workshop",
+      "title": "Taco Workshop",
+      "source_label": "Ithra Events",
+      "source_method": "official-public-algolia-index",
+      "source_url": "https://www.ithra.com/en/programme/2026/food-festival/taco-workshop",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-الذكاء-العاطفي-في-الحياة-الجامعية",
+      "title": "الذكاء العاطفي في الحياة الجامعية",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41493",
+      "source_url": "https://uqu.edu.sa/App/Events/41281",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-الاخطبوطية-كيدز",
-      "title": "األخطبوطية كيدز",
+      "id": "event-اوبن-مايك-للمواهب",
+      "title": "اوبن مايك للمواهب",
       "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
       "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
@@ -79,488 +149,118 @@
       "fetch_reason": ""
     },
     {
-      "id": "event-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم",
-      "title": "الترشح للدبلوم المشارك إدارة الحشود (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "id": "event-باتل-كارت-في-أبها",
+      "title": "باتل كارت في أبها",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-برنامج-بعنوان-أثر-البحثي",
+      "title": "برنامج بعنوان «أثر» البحثي!",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41096",
+      "source_url": "https://uqu.edu.sa/App/Events/41286",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت",
-      "title": "الترشح للدبلوم المشارك إدارة المشاريع (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
+      "id": "event-برنامج-محلل-power-bi",
+      "title": "برنامج محلل Power BI",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41097",
+      "source_url": "https://uqu.edu.sa/App/Events/41118",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-أمن-المعلومات-مع-الشركاء",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في أمن المعلومات مع الشركاء",
+      "id": "event-بسطة-القابل",
+      "title": "بسطة القابل",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-بطولة-elite-champions",
+      "title": "بطولة ELITE CHAMPIONS",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41065",
+      "source_url": "https://uqu.edu.sa/App/Events/41349",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-التسويق-التطبيقي-مع-الشركاء",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في التسويق التطبيقي مع الشركاء",
+      "id": "event-بلاتو",
+      "title": "بلاتو",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-بي-إف-إل-مينا-11-نصف-النهائي-في-الرياض",
+      "title": "بي إف إل مينا 11 - نصف النهائي في الرياض",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-تجربة-شاطئ-قالو",
+      "title": "تجربة شاطئ قالو",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-تجرييبية",
+      "title": "تجرييبية",
       "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41064",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-اللغة-الإنجليزية-المهنية-مع-الش",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في اللغة الإنجليزية المهنية مع الشركاء",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41066",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الإدارة-الفندقية-لخارج-مكة",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الإدارة الفندقية لخارج مكة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41057",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الخدمة-الاجتماعية-في-رعاية-الأيت",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الخدمة الاجتماعية في رعاية الأيتام لخارج مكة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41056",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-مساعد-في-التربية-الخاصة-وإدارة-ا",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في مساعد في التربية الخاصة وإدارة السلوك لخارج مكة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41058",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-الحشود-لخارج-مكة",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة الحشود لخارج مكة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41060",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-اللوجستيات-وسلاسل-الإمداد",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة اللوجستيات وسلاسل الإمداد لخارج مكة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41061",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-المشاريع-مع-الشركاء",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة المشاريع مع الشركاء",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41063",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الإرشاد-السياحي-لخارج-مكة",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الإرشاد السياحي لخارج مكة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41059",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الابتكار-في-ريادة-الأعمال-مع-ال",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الابتكار في ريادة الأعمال مع الشركاء",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41062",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التشكيل-الحر",
-      "title": "التشكيل الحر",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41073",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التعريف-بتقييم-الأداء-ومنظومة-تقييم-الأداء-للمقيمين",
-      "title": "التعريف بتقييم الأداء ومنظومة تقييم الأداء للمقيمين",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41245",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التعريف-بخدمات-مراكز-ناجز-العدلية",
-      "title": "التعريف بخدمات مراكز ناجز العدلية",
-      "source_label": "Jazan Chamber Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://events.jazancci.org.sa/ar/events/altaryf-bkhdmat-mrakz-najz-aladlyh",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التعريف-بلائحة-نشاط-النقل-التعليمي",
-      "title": "التعريف بلائحة نشاط النقل التعليمي",
-      "source_label": "Jazan Chamber Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://events.jazancci.org.sa/ar/events/altaryf-blaehh-nshat-alnql-altalymy",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-التقنيات-المستقبلية",
-      "title": "التقنيات المستقبلية",
-      "source_label": "Qassim Chamber Events",
       "source_method": "approved-source-row",
-      "source_url": "https://tc.qcc.org.sa/events/210",
-      "fetched": false,
-      "image": false,
-      "fetch_reason": "HTTP 404"
-    },
-    {
-      "id": "event-الجامعات-وصناعة-المستقبل",
-      "title": "الجامعات وصناعة المستقبل",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41384",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الحوكمة-والمخاطر-والامتثال",
-      "title": "الحوكمة والمخاطر والامتثال",
-      "source_label": "Qassim Chamber Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://tc.qcc.org.sa/events/207",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الخطة-c-مع-رضوان-الريمي-ليلة-كوميدية-طربية",
-      "title": "الخطة C مع رضوان الريمي ليلة كوميدية طربية",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الدليل-التنظيمي-ووثيقة-حقوق-وواجبات-عضو-هيئة-التدريس",
-      "title": "الدليل التنظيمي ووثيقة حقوق وواجبات عضو هيئة التدريس",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41144",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الدوري-السعودي-للرياضات-الالكترونية-القتالية",
-      "title": "الدوري السعودي للرياضات الالكترونية القتالية",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الطالب-الفعّال-في-بيئة-البلاك-بورد-الترا-الفترة-الصباحيه",
-      "title": "الطالب الفعّال في بيئة البلاك بورد الترا – الفترة الصباحيه",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41100",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الطالب-الفعّال-في-بيئة-البلاك-بورد-الترا-الفترة-المسائية",
-      "title": "الطالب الفعّال في بيئة البلاك بورد الترا – الفترة المسائية",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41101",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الفصول-الافتراضية-عبر-blackboard-ultra-الفترة-الصباحية",
-      "title": "الفصول الافتراضية عبر Blackboard Ultra – الفترة الصباحية",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41089",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الفصول-الافتراضية-عبر-blackboard-ultra-الفترة-المسائية",
-      "title": "الفصول الافتراضية عبر Blackboard Ultra – الفترة المسائية",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41090",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الكروشيه",
-      "title": "الكروشيه",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41072",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-اللقاء-التعريفي-بخدمات-عمادة-شؤون-الطلاب",
-      "title": "اللقاء التعريفي بخدمات عمادة شؤون الطلاب",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41146",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-اللقاء-الدوري-لطلبة-التدريب-التعاوني",
-      "title": "اللقاء الدوري لطلبة التدريب التعاوني",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41334",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-المحتوى-التفاعلي-والتقييم-الإلكتروني-في-blackboard-ultra-الفترة-الصباحية",
-      "title": "المحتوى التفاعلي والتقييم الإلكتروني في Blackboard Ultra – الفترة الصباحية",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41087",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-المحتوى-التفاعلي-والتقييم-الإلكتروني-في-blackboard-ultra-الفترة-المسائية",
-      "title": "المحتوى التفاعلي والتقييم الإلكتروني في Blackboard Ultra – الفترة المسائية",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41088",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-المهارات-الأساسية-للمبيعات",
-      "title": "المهارات الأساسية للمبيعات",
-      "source_label": "Qassim Chamber Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://tc.qcc.org.sa/events/213",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-الميداليات-المطرزة",
-      "title": "الميداليات المطرزة",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41071",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-انطلاق-المعسكر-التدريبي-الثالث-من-برنامج-حاضنة-ابتكار-5-في-جامعة-القصيم",
-      "title": "انطلاق المعسكر التدريبي الثالث من برنامج حاضنة ابتكار 5 في جامعة القصيم",
-      "source_label": "Qassim University Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.qu.edu.sa/events/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%B9%D8%B3%D9%83%D8%B1-%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D9%86-%D8%A8%D8%B1%D9%86/",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "HTTP 999"
-    },
-    {
-      "id": "event-تفعيل-بيئة-تعلم-إلكترونية-تفاعلية-بنمط-غير-متزامن-في-نسخته-العشرون",
-      "title": "تفعيل بيئة تعلم إلكترونية تفاعلية– بنمط غير متزامن في نسخته العشرون",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41328",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-حفل-أصيل-هميم-يف-فوكالي-الرياض",
-      "title": "حفل صابر الرباعي يف فوكالي الرياض",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-فعالية-بعنوان-معسكر-صنّاع-المشهد",
-      "title": "فعالية بعنوان معسكر صنّاع المشهد",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41325",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-لقاء-الجودة-بعين-الطالب-وعي،-مشاركة-وأثر",
-      "title": "لقاء (الجودة بعين الطالب: وعي، مشاركة وأثر)",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41329",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-لقاء-بعنوان-رواد-العلم-والأدب-في-الحضارة-الإسلامية",
-      "title": "لقاء بعنوان رواد العلم والأدب في الحضارة الإسلامية",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41332",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-لقاء-بعنوان-على-خُطى-أنبياء-الله",
-      "title": "لقاء بعنوان على خُطى أنبياء الله",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41386",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-ورشة-عمل-بعنوان-مسابقة-الباج-الذهبي",
-      "title": "ورشة عمل بعنوان مسابقة الباج الذهبي",
-      "source_label": "Umm Al-Qura University Events Center",
-      "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41330",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-blackberry-farm",
-      "title": "\"Blackberry Farm \"",
-      "source_label": "Discover Aseer Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://discoveraseer.com/en/experiences/toutaswad",
+      "source_url": "https://uqu.edu.sa/App/Events/41041",
       "fetched": false,
       "image": true,
       "fetch_reason": "HTTP 404"
     },
     {
-      "id": "event-cityscape-global",
-      "title": "Cityscape Global",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29962",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-combat-arena",
-      "title": "Combat Arena",
-      "source_label": "Visit Saudi Seasons",
+      "id": "event-تحليل-الاداء-وتحديد-نقاط-القوة-واولويات-التحسين",
+      "title": "تحليل الاداء وتحديد نقاط القوة واولويات التحسين",
+      "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/en/al-baha/events/combat-arena",
+      "source_url": "https://uqu.edu.sa/App/Events/41348",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-cowboy-town",
-      "title": "Cowboy Town",
-      "source_label": "Discover Aseer Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://discoveraseer.com/en/experiences/cowboy",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "HTTP 404"
-    },
-    {
-      "id": "event-hayy-makers-2",
-      "title": "Hayy Makers | Introduction to Pottery Course with Pharah Al-Ghalib",
-      "source_label": "Hayy Jameel What's On",
+      "id": "event-تفعيل-بيئة-تعلم-إلكترونية-تفاعلية-بنمط-غير-متزامن",
+      "title": "تفعيل بيئة تعلم إلكترونية تفاعلية– بنمط غير متزامن",
+      "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://hayyjameel.org/whats-on/hayy-makers-introduction-to-pottery-course-with-pharah-al-ghalib-3/",
+      "source_url": "https://uqu.edu.sa/App/Events/41082",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-hvac-r-saudi-arabia",
-      "title": "HVAC R Saudi Arabia",
-      "source_label": "dmg events Official",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.big5constructsaudi.com/specialised-events/hvacr-ksa/",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-in-act-act-ix",
-      "title": "IN ACT - ACT IX",
+      "id": "event-تكوة-شاكر",
+      "title": "تكوة شاكر",
       "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
       "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
@@ -569,8 +269,8 @@
       "fetch_reason": ""
     },
     {
-      "id": "event-in-act-act-x",
-      "title": "IN ACT - ACT X",
+      "id": "event-جلسة-طق",
+      "title": "جلسة طق",
       "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
       "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
@@ -579,8 +279,8 @@
       "fetch_reason": ""
     },
     {
-      "id": "event-in-act-anniversary-act-xi",
-      "title": "IN ACT ANNIVERSARY - ACT XI",
+      "id": "event-جولة-البقي-بين-جبال-الباحة",
+      "title": "جولة البقي بين جبال الباحة",
       "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
       "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
@@ -589,238 +289,568 @@
       "fetch_reason": ""
     },
     {
-      "id": "event-jameel-library",
-      "title": "Jameel Library | July Community Programmes",
-      "source_label": "Hayy Jameel What's On",
+      "id": "event-جولة-بقي-السريعة-الباحة",
+      "title": "جولة بقي السريعة الباحة",
+      "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
-      "source_url": "https://hayyjameel.org/whats-on/jameel-library-july-community-programmes/",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-jameel-library-november-community-programmes",
-      "title": "Jameel Library | November Community Programmes",
-      "source_label": "Hayy Jameel What's On",
+      "id": "event-حراك-يعود-من-جديد-بداية-جديدة-وأثر-مستدام",
+      "title": "حراك يعود من جديد .. بداية جديدة وأثر مستدام",
+      "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://hayyjameel.org/whats-on/jameel-library-november-community-programmes-1/",
+      "source_url": "https://uqu.edu.sa/App/Events/41178",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-jameel-library-summer-reading-challenge",
-      "title": "Jameel Library | Summer Reading Challenge",
-      "source_label": "Hayy Jameel What's On",
+      "id": "event-حفل-عايض-في-فوكالي-الرياض",
+      "title": "حفل عايض في فوكالي الرياض",
+      "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
-      "source_url": "https://hayyjameel.org/whats-on/jameel-library-summer-reading-challenge/",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-real-estate-future-forum",
-      "title": "Real Estate Future Forum",
-      "source_label": "Eye of Riyadh Official",
+      "id": "event-حفل-ماريلين-نعمان-الموسيقي",
+      "title": "حفل ماريلين نعمان الموسيقي",
+      "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
-      "source_url": "https://www.therff.com/",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-real-estate-supply-chain-forum",
-      "title": "Real Estate Supply Chain Forum",
-      "source_label": "Eye of Riyadh Official",
+      "id": "event-حفلة-أحام",
+      "title": "حفلة أحام",
+      "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
-      "source_url": "https://www.rscforum.com/",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-saudi-entertainment-and-amusement-expo",
-      "title": "Saudi Entertainment and Amusement Expo",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29307",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-saudi-falcons-club-auction",
-      "title": "Saudi Falcons Club Auction",
-      "source_label": "Visit Saudi Seasons",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/en/riyadh/events/saudi-falcons-club-auction",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-saudi-fm-clean",
-      "title": "Saudi FM & Clean",
-      "source_label": "dmg events Official",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.big5constructsaudi.com/specialised-events/saudi-fm-clean-ksa/",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "HTTP 404"
-    },
-    {
-      "id": "event-saudi-food-manufacturing-show",
-      "title": "Saudi Food Manufacturing show",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30155",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-saudi-light-and-sound-sls-expo",
-      "title": "Saudi Light and Sound (SLS) Expo",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29320",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-saudi-woodshow",
-      "title": "Saudi WoodShow",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30053",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-semi-finals-join-the-celebration-at-the-fifa-fan-zone",
-      "title": "Semi-Finals: Join the Celebration at the FIFA Fan Zone",
-      "source_label": "Saudi Universities and Technical Colleges",
-      "source_method": "official-page-meta",
-      "source_url": "https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/513",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
       "fetched": true,
       "image": false,
       "fetch_reason": ""
     },
     {
-      "id": "event-shaaf-event",
-      "title": "Sha'af Event",
-      "source_label": "Discover Aseer Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://discoveraseer.com/en/experiences/faaaly-shaaf",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "HTTP 404"
-    },
-    {
-      "id": "event-sikkat-al-atimah-street-food-fan-zone-fifa-world-cup-2026",
-      "title": "Sikkat Al-Atimah (Street Food) Fan Zone – FIFA World Cup 2026",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31094",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-sitar",
-      "title": "SITAR",
-      "source_label": "Ministry of Culture Commission Calendars",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Production%20Support%20Program%20in%20the%20Theater%20and%20Performing%20Arts%20Sector/EventDetail",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-skill-development-initiative",
-      "title": "Skill Development Initiative",
-      "source_label": "Ministry of Culture Commission Calendars",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Skills%20development/EventDetail",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-smart-cities-saudi-expo",
-      "title": "Smart Cities Saudi Expo",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30023",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-solitaire-fan-zone-fifa-world-cup-2026",
-      "title": "Solitaire Fan Zone – FIFA World Cup 2026",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31089",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-solo-art-exhibition-series",
-      "title": "Solo Art Exhibition Series",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30894",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-summer-camp-at-the-national-museum-summer-wonders",
-      "title": "Summer Camp at the National Museum: Summer Wonders",
-      "source_label": "Riyadh City Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31137",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-summer-career-guidance-courses",
-      "title": "Summer Career Guidance Courses",
-      "source_label": "King Abdulaziz University Events",
+      "id": "event-حملة-توعوية-تفاعلية-بعنوان-من-سيربح-المعلومة-الكشفية؟",
+      "title": "حملة توعوية تفاعلية بعنوان من سيربح المعلومة الكشفية؟",
+      "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://kau.edu.sa/en/event/summer-career-guidance-courses",
+      "source_url": "https://uqu.edu.sa/App/Events/41285",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-summer-fruits-season-in-alula",
-      "title": "Summer Fruits Season in AlUla",
+      "id": "event-خالد-جواد-ايف-في-جدة",
+      "title": "خالد جواد ايف في جدة",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-خريج-الكيمياء-في-سوق-العمل",
+      "title": "خريج الكيمياء في سوق العمل",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41336",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دبلوم-إدارة-المرافق",
+      "title": "دبلوم إدارة المرافق",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41036",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دبلوم-الإدارة-المكتبية",
+      "title": "دبلوم الإدارة المكتبية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41037",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دبلوم-التحول-الرقمي",
+      "title": "دبلوم التحول الرقمي",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41038",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دبلوم-المتوسط-في-التكنولوجيا-المالية",
+      "title": "دبلوم المتوسط في التكنولوجيا المالية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41044",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دبلوم-متوسط-في-أمن-المعلومات",
+      "title": "دبلوم متوسط في أمن المعلومات",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41042",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دبلوم-متوسط-في-إدارة-الموارد-البشرية",
+      "title": "دبلوم متوسط في إدارة الموارد البشرية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41043",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دورة-تدريبية-بعنوان-السلامة-في-المعامل-والمختبرات",
+      "title": "دورة تدريبية بعنوان (السلامة في المعامل والمختبرات)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41136",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دورة-تدريبية-بعنوان-السيرة-الذاتية-والتسويق-الشخصي",
+      "title": "دورة تدريبية بعنوان (السيرة الذاتية والتسويق الشخصي)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41119",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دورة-تدريبية-بعنوان-المرونة-النفسية-في-التعامل-مع-التحديات",
+      "title": "دورة تدريبية بعنوان (المرونة النفسية في التعامل مع التحديات)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41120",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دورة-تدريبية-بعنوان-الوعي-الأمني-الرقمي-للطالب-الجامعي",
+      "title": "دورة تدريبية بعنوان (الوعي الأمني الرقمي للطالب الجامعي)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41116",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-دورة-تدريبية-بعنوان-فن-إدارة-الوقت",
+      "title": "دورة تدريبية بعنوان (فن إدارة الوقت)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41123",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-عرض-ستاند-أب-كوميدي-مع-صلاح-الدالي",
+      "title": "ليلة ستاند أب كوميدي في جدة",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-لقاء-بعنوان-الفكرة-وحدها-لا-تكفي",
+      "title": "لقاء بعنوان الفكرة وحدها لا تكفي",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41390",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-لقاء-توعوي-بعنوان-التعقيم-وسلامة-الأدوات-الصحية",
+      "title": "لقاء توعوي بعنوان التعقيم وسلامة الأدوات الصحية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41338",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-ليالي-المباريات-في-ذا-هب",
+      "title": "ليالي المباريات في ذا هب",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": false,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-معسكر-المهارات-النفسية-فك-الشفرة-فهم-الصوت-الداخلي-وإدارة-الحوار-الذاتي",
+      "title": "معسكر المهارات النفسية (فك الشفرة: فهم الصوت الداخلي وإدارة الحوار الذاتي)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41241",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-مهرجان-أبها-للتسوق",
+      "title": "مهرجان أبها للتسوق",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-مهرجان-المأكولات-الشعبية",
+      "title": "مهرجان المأكولات الشعبية",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-نشاط-بعنوان-نعود-بشغف-وطموح",
+      "title": "نشاط بعنوان نعود بشغف وطموح",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41126",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-نشاط-رياضي-بعنوان-تدريبات-كرة-السلة",
+      "title": "نشاط رياضي بعنوان تدريبات كرة السلة",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41337",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-ورشة-عمل-بعنوان-أساسيات-الجري",
+      "title": "ورشة عمل بعنوان أساسيات الجري",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41339",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-ورشة-عمل-بعنوان-من-سؤال-إلى-اكتشاف-ابدأ-رحلتك-البحثية",
+      "title": "ورشة عمل بعنوان من سؤال إلى اكتشاف ابدأ رحلتك البحثية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41159",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-education-investment-saudi",
+      "title": "Education Investment Saudi",
+      "source_label": "Informa Connect Saudi Event Portfolio",
+      "source_method": "official-page-meta",
+      "source_url": "https://informaconnect.com/education-investment-saudi.com/",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-esports-nations-cup",
+      "title": "Esports Nations Cup",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30201",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-foodex-saudi",
+      "title": "Foodex Saudi",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/29961",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-future-investment-initiative",
+      "title": "Future Investment Initiative",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30206",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-future-projects-forum",
+      "title": "Future Projects Forum",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30723",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-general-aviation-airshow-aero-middle-east-x-sand-fun",
+      "title": "General Aviation Airshow — AERO Middle East x Sand & Fun",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30356",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-global-ai-summit",
+      "title": "Global AI Summit",
+      "source_label": "SDAIA Calendar and Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://sdaia.gov.sa/en/MediaCenter/Events/Pages/EventsDetails.aspx?EventID=123",
+      "fetched": false,
+      "image": false,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-global-csr-forum",
+      "title": "Global CSR Forum",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30258",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-global-forum-on-the-ethics-of-ai-gfeai",
+      "title": "Global Forum on the Ethics of AI (GFEAI)",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31186",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-global-health-exhibition",
+      "title": "Global Health Exhibition",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/29977",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-global-logistics-forum",
+      "title": "Global Logistics Forum",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30529",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-global-space-connectivity-and-sustainability-events",
+      "title": "Global Space Connectivity and Sustainability Events",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31159",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-hayy-explorers-in-september-as-told-by-the-land-constructed-worlds",
+      "title": "Hayy Explorers | As Told by the Land: Constructed Worlds",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/hayy-explorers-in-september-as-told-by-the-land-constructed-worlds/",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-hayy-sounds-listening-session-rotations-of-bismillah-with-atiyyah-khan-a",
+      "title": "Hayy Sounds | Listening Session: Rotations of Bismillah with Atiyyah Khan and Huda Tayob",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/hayy-sounds-listening-session-rotations-of-bismillah-with-atiyyah-khan-and-huda-tayob/",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-hayy-sounds-listening-stations-part-of-the-exhibition-red-wind-coral-wor",
+      "title": "Hayy Sounds | Listening Stations, Part of the Exhibition ‘Red Wind, Coral Worlds’",
+      "source_label": "Hayy Jameel What's On",
+      "source_method": "official-page-meta",
+      "source_url": "https://hayyjameel.org/whats-on/hayy-sounds-listening-stations-part-of-the-exhibition-red-wind-coral-worlds/",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-human-capability-initiative-conference",
+      "title": "Human Capability Initiative Conference",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30313",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-icegov-international-conference-on-electronic-governance",
+      "title": "ICEGOV – International Conference on Electronic Governance",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30890",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-industrial-transformation-saudi-arabia",
+      "title": "Industrial Transformation Saudi Arabia",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30221",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-winter-at-tantora",
+      "title": "Winter at Tantora",
       "source_label": "Experience AlUla Events",
       "source_method": "official-page-meta",
-      "source_url": "https://www.experiencealula.com/en/whats-on/events/summer-fruits-season-in-alula",
+      "source_url": "https://www.experiencealula.com/en/whats-on/festivals/winter-at-tantora",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-summer-splash-running-event",
-      "title": "Summer Splash Running event",
+      "id": "event-world-cup-2026-fan-zone-at-kimpton-kafd",
+      "title": "World Cup 2026 Fan Zone at Kimpton KAFD",
       "source_label": "Riyadh City Events",
       "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31163",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31091",
       "fetched": false,
       "image": true,
       "fetch_reason": "fetch failed"
     },
     {
-      "id": "event-taste-of-the-world",
-      "title": "Taste of the World",
+      "id": "event-wrth-summer-art-craft-program",
+      "title": "Wrth Summer Art & Craft Program",
+      "source_label": "Riyadh City Events",
+      "source_method": "approved-source-row",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31181",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-آلية-تسجيل-متطلبات-الجامعة-الاختيارية-والاجبارية",
+      "title": "آلية تسجيل متطلبات الجامعة (الاختيارية والاجبارية)",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41236",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-آلية-تقييم-المرافق-والتجهيزات-أثناء-زيارة-المراجعة-الداخلية",
+      "title": "آلية تقييم المرافق والتجهيزات أثناء زيارة المراجعة الداخلية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41249",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-آلية-تقييم-وثائق-الجودة-السنوية",
+      "title": "آلية تقييم وثائق الجودة السنوية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41248",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-أساسيات-الأمن-السيبراني-في-البيئة-الجامعية",
+      "title": "أساسيات الأمن السيبراني في البيئة الجامعية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41157",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-أساسيات-الذكاء-الاصطناعي-من-azure",
+      "title": "أساسيات الذكاء الاصطناعي من Azure",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41026",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-أسبوع-العطور",
+      "title": "أسبوع العطور",
       "source_label": "Visit Saudi Summer Calendar PDF",
       "source_method": "official-page-meta",
       "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
@@ -829,342 +859,276 @@
       "fetch_reason": ""
     },
     {
-      "id": "event-the-2nd-international-conference-of-sustainability-and-quality-of-life",
-      "title": "The 2nd International Conference of Sustainability and Quality of Life",
-      "source_label": "King Abdulaziz University Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://kau.edu.sa/en/event/the-2nd-international-conference-of-sustainability-and-quality-of-life",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-the-architecture-and-design-caf",
-      "title": "The Architecture and Design Café",
-      "source_label": "Ministry of Culture Commission Calendars",
+      "id": "event-أسبوع-العقار-والمقاولات-12-16-يوليو-2026م",
+      "title": "أسبوع العقار والمقاولات 12- 16 يوليو 2026م",
+      "source_label": "Monsha'at All Events",
       "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/The%20Architecture%20And%20Design%20Cafe/EventDetail",
+      "source_url": "http://www.monshaat.gov.sa/ar/node/489022",
       "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-the-comeback",
-      "title": "The Comeback",
-      "source_label": "Visit Saudi Summer Calendar PDF",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-the-continuing-professional-development-initiative",
-      "title": "The Continuing Professional Development Initiative",
-      "source_label": "Ministry of Culture Commission Calendars",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Continuous%20Professional%20Development%20Initiative/EventDetail",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-the-groves",
-      "title": "The Groves",
-      "source_label": "Visit Saudi Seasons",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/en/riyadh/events/the-groves",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-the-guidelines-for-culture-and-arts-in-the-public-realm",
-      "title": "The Guidelines for Culture and Arts in the Public Realm",
-      "source_label": "Ministry of Culture Commission Calendars",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/CAIPS_1/EventDetail",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-the-kaust-imaging-and-characterization-core-lab-presents-ai-for-microsco",
-      "title": "The KAUST Imaging and Characterization Core Lab presents: AI for Microscopy Workshop",
-      "source_label": "Saudi Universities and Technical Colleges",
-      "source_method": "official-page-meta",
-      "source_url": "https://kaustcentral-eventscalendar-userwebsite.cfapps.eu20.hana.ondemand.com/dashboard/event-details/521",
-      "fetched": true,
       "image": false,
+      "fetch_reason": "fetch failed"
+    },
+    {
+      "id": "event-أكمل-الفراغ-التالي",
+      "title": "أكمل الفراغ التالي",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-the-saudi-food-show",
-      "title": "The Saudi Food Show",
-      "source_label": "Riyadh City Events",
+      "id": "event-أمسية-كوبليه-في-الخبر",
+      "title": "أمسية كوبليه في الخبر",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-أوركسترا-game-of-thrones",
+      "title": "أوركسترا Game of Thrones",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-أوركسترا-harry-potter",
+      "title": "أوركسترا Harry Potter",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-إدارة-المشاريع-الأكاديمية",
+      "title": "إدارة المشاريع الأكاديمية",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41257",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-استراتيجيات-التعامل-مع-قلق-الاختبارات",
+      "title": "استراتيجيات التعامل مع قلق الاختبارات",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41224",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-الأسبوع-الصيني",
+      "title": "الأسبوع الصيني",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-البرنامج-الرياضي-الصيفي-لأبناء-منسوبي-جامعة-أم-القرى",
+      "title": "البرنامج الرياضي الصيفي لأبناء منسوبي جامعة أم القرى",
+      "source_label": "Umm Al-Qura University Events Center",
       "source_method": "approved-source-row",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30094",
+      "source_url": "https://uqu.edu.sa/App/Events/41015",
+      "fetched": false,
+      "image": true,
+      "fetch_reason": "HTTP 404"
+    },
+    {
+      "id": "event-البرنامج-الصيفي-بجامعة-الجوف-2026",
+      "title": "البرنامج الصيفي بجامعة الجوف 2026",
+      "source_label": "Jouf University Summer Programs",
+      "source_method": "approved-source-row",
+      "source_url": "https://ju.edu.sa/ar/university%E2%80%99s-2026-summer-program",
       "fetched": false,
       "image": true,
       "fetch_reason": "fetch failed"
     },
     {
-      "id": "event-the-saudi-music-hub",
-      "title": "The Saudi Music Hub",
-      "source_label": "Ministry of Culture Commission Calendars",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Saudi%20Music%20Center/EventDetail",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-ultra-gobi-alula",
-      "title": "Ultra Gobi AlUla",
-      "source_label": "Experience AlUla Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.experiencealula.com/en/whats-on/events/ultra-gobi-alula",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-urban-transformation-initiative",
-      "title": "Urban transformation Initiative",
-      "source_label": "Ministry of Culture Commission Calendars",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Urban%20transformation%20Initiative/EventDetail",
-      "fetched": false,
-      "image": true,
-      "fetch_reason": "fetch failed"
-    },
-    {
-      "id": "event-wagef-nemr-live-comedy-show-in-riyadh",
-      "title": "Wagef! Nemr Live Comedy Show in Riyadh",
-      "source_label": "Visit Saudi Seasons",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.visitsaudi.com/en/riyadh/events/wagef-nemr-live-comedy-show-in-riyadh",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-web-summit-lisbon-2026",
-      "title": "Web Summit Lisbon 2026",
-      "source_label": "Invest Saudi Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://www.investsaudi.sa/events",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-wheel-of-life-development-program-2026",
-      "title": "Wheel of Life Development Program 2026",
-      "source_label": "King Abdulaziz University Events",
-      "source_method": "official-page-meta",
-      "source_url": "https://kau.edu.sa/en/event/wheel-of-life-development-program-2026",
-      "fetched": true,
-      "image": true,
-      "fetch_reason": ""
-    },
-    {
-      "id": "event-إعداد-التقارير-الاحصائية",
-      "title": "إعداد التقارير الاحصائية",
+      "id": "event-التصيد-والاحتيال-والاستجابة-للحوادث-السيبرانية",
+      "title": "التصيد والاحتيال والاستجابة للحوادث السيبرانية",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41392",
+      "source_url": "https://uqu.edu.sa/App/Events/41222",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-إنجاز-العمل-باحترافية-بمساعدة-الذكاء-الاصطناعي",
-      "title": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي",
+      "id": "event-التطوع-وخدمة-المجتمع",
+      "title": "التطوع وخدمة المجتمع",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41393",
+      "source_url": "https://uqu.edu.sa/App/Events/41188",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-التعريف-بمنظومة-تقييم-الأداء-للمقيمين",
-      "title": "التعريف بمنظومة تقييم الأداء للمقيمين",
+      "id": "event-الحفلات-الغنائية",
+      "title": "الحفلات الغنائية",
+      "source_label": "Visit Saudi Summer Calendar PDF",
+      "source_method": "official-page-meta",
+      "source_url": "https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf",
+      "fetched": true,
+      "image": true,
+      "fetch_reason": ""
+    },
+    {
+      "id": "event-الخطة-الاستراتيجية-للجامعة-ودور-عضو-هيئة-التدريس-في-تحقيقها",
+      "title": "الخطة الاستراتيجية للجامعة ودور عضو هيئة التدريس في تحقيقها",
       "source_label": "Umm Al-Qura University Events Center",
       "source_method": "official-page-meta",
-      "source_url": "https://uqu.edu.sa/App/Events/41246",
+      "source_url": "https://uqu.edu.sa/App/Events/41149",
       "fetched": true,
       "image": true,
       "fetch_reason": ""
     },
     {
-      "id": "event-الذكاء-الاصطناعي-الرشيد-في-البحث-العلمي-باستخدام-leapspace-جزء-2",
-      "title": "الذكاء الاصطناعي الرشيد في البحث العلمي باستخدام LeapSpace – جزء 2",
-      "source_label": "Qassim University Events",
-      "source_method": "approved-source-row",
-      "source_url": "https://www.qu.edu.sa/events/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b4%d9%8a%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%a8%d8%ad%d8%ab-%d8%a7%d9%84%d8%b9%d9%84-2/",
-      "fetched": false,
+      "id": "event-الشهادة-الدولية-للحاسب-والإنترنت-ic3",
+      "title": "الشهادة الدولية للحاسب والإنترنت IC3",
+      "source_label": "Umm Al-Qura University Events Center",
+      "source_method": "official-page-meta",
+      "source_url": "https://uqu.edu.sa/App/Events/41025",
+      "fetched": true,
       "image": true,
-      "fetch_reason": "HTTP 999"
+      "fetch_reason": ""
     }
   ],
   "failed": [
     {
-      "id": "event-التقنيات-المستقبلية",
-      "title": "التقنيات المستقبلية",
-      "source_url": "https://tc.qcc.org.sa/events/210",
+      "id": "event-تجرييبية",
+      "title": "تجرييبية",
+      "source_url": "https://uqu.edu.sa/App/Events/41041",
       "reason": "HTTP 404"
     },
     {
-      "id": "event-انطلاق-المعسكر-التدريبي-الثالث-من-برنامج-حاضنة-ابتكار-5-في-جامعة-القصيم",
-      "title": "انطلاق المعسكر التدريبي الثالث من برنامج حاضنة ابتكار 5 في جامعة القصيم",
-      "source_url": "https://www.qu.edu.sa/events/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%B9%D8%B3%D9%83%D8%B1-%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D9%86-%D8%A8%D8%B1%D9%86/",
-      "reason": "HTTP 999"
+      "id": "event-esports-nations-cup",
+      "title": "Esports Nations Cup",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30201",
+      "reason": "fetch failed"
     },
     {
-      "id": "event-blackberry-farm",
-      "title": "\"Blackberry Farm \"",
-      "source_url": "https://discoveraseer.com/en/experiences/toutaswad",
+      "id": "event-foodex-saudi",
+      "title": "Foodex Saudi",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/29961",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-future-investment-initiative",
+      "title": "Future Investment Initiative",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30206",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-future-projects-forum",
+      "title": "Future Projects Forum",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30723",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-general-aviation-airshow-aero-middle-east-x-sand-fun",
+      "title": "General Aviation Airshow — AERO Middle East x Sand & Fun",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30356",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-global-ai-summit",
+      "title": "Global AI Summit",
+      "source_url": "https://sdaia.gov.sa/en/MediaCenter/Events/Pages/EventsDetails.aspx?EventID=123",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-global-csr-forum",
+      "title": "Global CSR Forum",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30258",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-global-forum-on-the-ethics-of-ai-gfeai",
+      "title": "Global Forum on the Ethics of AI (GFEAI)",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31186",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-global-health-exhibition",
+      "title": "Global Health Exhibition",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/29977",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-global-logistics-forum",
+      "title": "Global Logistics Forum",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30529",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-global-space-connectivity-and-sustainability-events",
+      "title": "Global Space Connectivity and Sustainability Events",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31159",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-human-capability-initiative-conference",
+      "title": "Human Capability Initiative Conference",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30313",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-icegov-international-conference-on-electronic-governance",
+      "title": "ICEGOV – International Conference on Electronic Governance",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30890",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-industrial-transformation-saudi-arabia",
+      "title": "Industrial Transformation Saudi Arabia",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/30221",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-world-cup-2026-fan-zone-at-kimpton-kafd",
+      "title": "World Cup 2026 Fan Zone at Kimpton KAFD",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31091",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-wrth-summer-art-craft-program",
+      "title": "Wrth Summer Art & Craft Program",
+      "source_url": "https://riyadh.sa/en/moment/events/item/event/31181",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-أسبوع-العقار-والمقاولات-12-16-يوليو-2026م",
+      "title": "أسبوع العقار والمقاولات 12- 16 يوليو 2026م",
+      "source_url": "http://www.monshaat.gov.sa/ar/node/489022",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "event-البرنامج-الرياضي-الصيفي-لأبناء-منسوبي-جامعة-أم-القرى",
+      "title": "البرنامج الرياضي الصيفي لأبناء منسوبي جامعة أم القرى",
+      "source_url": "https://uqu.edu.sa/App/Events/41015",
       "reason": "HTTP 404"
     },
     {
-      "id": "event-cityscape-global",
-      "title": "Cityscape Global",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29962",
+      "id": "event-البرنامج-الصيفي-بجامعة-الجوف-2026",
+      "title": "البرنامج الصيفي بجامعة الجوف 2026",
+      "source_url": "https://ju.edu.sa/ar/university%E2%80%99s-2026-summer-program",
       "reason": "fetch failed"
-    },
-    {
-      "id": "event-cowboy-town",
-      "title": "Cowboy Town",
-      "source_url": "https://discoveraseer.com/en/experiences/cowboy",
-      "reason": "HTTP 404"
-    },
-    {
-      "id": "event-saudi-entertainment-and-amusement-expo",
-      "title": "Saudi Entertainment and Amusement Expo",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29307",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-saudi-fm-clean",
-      "title": "Saudi FM & Clean",
-      "source_url": "https://www.big5constructsaudi.com/specialised-events/saudi-fm-clean-ksa/",
-      "reason": "HTTP 404"
-    },
-    {
-      "id": "event-saudi-food-manufacturing-show",
-      "title": "Saudi Food Manufacturing show",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30155",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-saudi-light-and-sound-sls-expo",
-      "title": "Saudi Light and Sound (SLS) Expo",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/29320",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-saudi-woodshow",
-      "title": "Saudi WoodShow",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30053",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-shaaf-event",
-      "title": "Sha'af Event",
-      "source_url": "https://discoveraseer.com/en/experiences/faaaly-shaaf",
-      "reason": "HTTP 404"
-    },
-    {
-      "id": "event-sikkat-al-atimah-street-food-fan-zone-fifa-world-cup-2026",
-      "title": "Sikkat Al-Atimah (Street Food) Fan Zone – FIFA World Cup 2026",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31094",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-sitar",
-      "title": "SITAR",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Production%20Support%20Program%20in%20the%20Theater%20and%20Performing%20Arts%20Sector/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-skill-development-initiative",
-      "title": "Skill Development Initiative",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Skills%20development/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-smart-cities-saudi-expo",
-      "title": "Smart Cities Saudi Expo",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30023",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-solitaire-fan-zone-fifa-world-cup-2026",
-      "title": "Solitaire Fan Zone – FIFA World Cup 2026",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31089",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-solo-art-exhibition-series",
-      "title": "Solo Art Exhibition Series",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30894",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-summer-camp-at-the-national-museum-summer-wonders",
-      "title": "Summer Camp at the National Museum: Summer Wonders",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31137",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-summer-splash-running-event",
-      "title": "Summer Splash Running event",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/31163",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-the-architecture-and-design-caf",
-      "title": "The Architecture and Design Café",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/The%20Architecture%20And%20Design%20Cafe/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-the-continuing-professional-development-initiative",
-      "title": "The Continuing Professional Development Initiative",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Continuous%20Professional%20Development%20Initiative/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-the-guidelines-for-culture-and-arts-in-the-public-realm",
-      "title": "The Guidelines for Culture and Arts in the Public Realm",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/CAIPS_1/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-the-saudi-food-show",
-      "title": "The Saudi Food Show",
-      "source_url": "https://riyadh.sa/en/moment/events/item/event/30094",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-the-saudi-music-hub",
-      "title": "The Saudi Music Hub",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Saudi%20Music%20Center/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-urban-transformation-initiative",
-      "title": "Urban transformation Initiative",
-      "source_url": "https://www.moc.gov.sa/en/Modules/Pages/Initiative/Urban%20transformation%20Initiative/EventDetail",
-      "reason": "fetch failed"
-    },
-    {
-      "id": "event-الذكاء-الاصطناعي-الرشيد-في-البحث-العلمي-باستخدام-leapspace-جزء-2",
-      "title": "الذكاء الاصطناعي الرشيد في البحث العلمي باستخدام LeapSpace – جزء 2",
-      "source_url": "https://www.qu.edu.sa/events/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b4%d9%8a%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%a8%d8%ad%d8%ab-%d8%a7%d9%84%d8%b9%d9%84-2/",
-      "reason": "HTTP 999"
     }
   ]
 }

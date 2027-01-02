@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T13:17:04.906Z",
+  "generated_at": "2027-01-02T19:54:44.153Z",
   "source_ops_report": "reports/source-ops-report.json",
   "source_registry": "data/source_registry.json",
   "totals": {
     "leads_seen": 10,
-    "tasks": 7,
+    "tasks": 6,
     "high_priority": 2
   },
   "tasks": [
@@ -195,43 +195,16 @@
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
     },
     {
-      "lead_id": "candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-riyadh-20270123-8910e0f6",
+      "lead_id": "candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-jeddah-20270122-edf24d83",
       "title": "التعليم العالي في ماليزيا",
-      "city": "Riyadh",
-      "starts_at": "2027-01-23T18:00:00+03:00",
+      "city": "Jeddah",
+      "starts_at": "2027-01-22T18:00:00+03:00",
       "source_label": "Eventbrite Saudi Arabia",
       "discovery_quality": "strong-lead",
       "discovery_score": 70,
       "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
       "resolver_priority": 109,
       "target_sources": [
-        {
-          "id": "code-mcit-programs",
-          "name": "CODE MCIT Programs",
-          "url": "https://code.mcit.gov.sa/en/our-programs",
-          "domain": "code.mcit.gov.sa",
-          "trust_level": "official",
-          "source_type": "government-calendar",
-          "score": 28
-        },
-        {
-          "id": "cst-events-news",
-          "name": "CST Events and News",
-          "url": "https://www.cst.gov.sa/en",
-          "domain": "cst.gov.sa",
-          "trust_level": "official",
-          "source_type": "government-calendar",
-          "score": 28
-        },
-        {
-          "id": "diriyah-season",
-          "name": "Diriyah Season",
-          "url": "https://diriyahseason.sa/en",
-          "domain": "diriyahseason.sa",
-          "trust_level": "official",
-          "source_type": "organizer-calendar",
-          "score": 28
-        },
         {
           "id": "enjoy-saudi-events",
           "name": "Enjoy Saudi Events",
@@ -242,88 +215,31 @@
           "score": 28
         },
         {
-          "id": "fii10-official-program",
-          "name": "FII 10th Edition Official Program",
-          "url": "https://fii-institute.org/conference/fii-10th-edition/",
-          "domain": "fii-institute.org",
+          "id": "gea-entertainment-events",
+          "name": "General Entertainment Authority Events",
+          "url": "https://gea.gov.sa/events/",
+          "domain": "gea.gov.sa",
           "trust_level": "official",
-          "source_type": "conference-organizer",
+          "source_type": "government-calendar",
           "score": 28
-        }
-      ],
-      "searches": [
-        {
-          "query": "site:code.mcit.gov.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Acode.mcit.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
         },
         {
-          "query": "site:cst.gov.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Acst.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:diriyahseason.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Adiriyahseason.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:enjoy.sa \"التعليم العالي في ماليزيا\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aenjoy.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:fii-institute.org \"التعليم العالي في ماليزيا\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Afii-institute.org%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22"
-        },
-        {
-          "query": "\"التعليم العالي في ماليزيا\" \"Riyadh\" official",
-          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20official"
-        },
-        {
-          "query": "\"التعليم العالي في ماليزيا\" \"Riyadh\" organizer",
-          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20organizer"
-        },
-        {
-          "query": "\"التعليم العالي في ماليزيا\" \"Riyadh\" tickets",
-          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Riyadh%22%20tickets"
-        }
-      ],
-      "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
-    },
-    {
-      "lead_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270601-0b3055eb",
-      "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
-      "city": "Riyadh",
-      "starts_at": "2027-06-01T08:00:00+03:00",
-      "source_label": "Eventbrite Saudi Arabia",
-      "discovery_quality": "strong-lead",
-      "discovery_score": 70,
-      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
-      "resolver_priority": 107,
-      "target_sources": [
-        {
-          "id": "rfecc-whats-on",
-          "name": "RFECC What's On",
-          "url": "https://rfecc.sa/whats-on/",
-          "domain": "rfecc.sa",
+          "id": "hayy-jameel-events",
+          "name": "Hayy Jameel What's On",
+          "url": "https://hayyjameel.org/whats-on/",
+          "domain": "hayyjameel.org",
           "trust_level": "venue-official",
           "source_type": "venue-calendar",
-          "score": 76
+          "score": 28
         },
         {
-          "id": "ricec-events",
-          "name": "Riyadh International Convention and Exhibition Center",
-          "url": "https://www.ricec.com/",
-          "domain": "ricec.com",
-          "trust_level": "venue-official",
-          "source_type": "venue-calendar",
-          "score": 76
-        },
-        {
-          "id": "dhahran-expo-calendar",
-          "name": "Dhahran Expo Calendar",
-          "url": "https://dhahranexpo.com.sa",
-          "domain": "dhahranexpo.com.sa",
-          "trust_level": "venue-official",
-          "source_type": "venue-calendar",
-          "score": 68
+          "id": "historic-jeddah-albalad",
+          "name": "Visit AlBalad / Historic Jeddah",
+          "url": "https://visitalbalad.com/",
+          "domain": "visitalbalad.com",
+          "trust_level": "official",
+          "source_type": "destination-calendar",
+          "score": 28
         },
         {
           "id": "informa-connect-saudi-events",
@@ -332,50 +248,41 @@
           "domain": "informaconnect.com",
           "trust_level": "official",
           "source_type": "conference-organizer",
-          "score": 66
-        },
-        {
-          "id": "saudi-water-authority-events",
-          "name": "Saudi Water Authority Events",
-          "url": "https://www.swa.gov.sa/en/events",
-          "domain": "swa.gov.sa",
-          "trust_level": "official",
-          "source_type": "government-calendar",
-          "score": 66
+          "score": 28
         }
       ],
       "searches": [
         {
-          "query": "site:rfecc.sa \"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Arfecc.sa%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22"
+          "query": "site:enjoy.sa \"التعليم العالي في ماليزيا\" \"Jeddah\"",
+          "url": "https://www.google.com/search?q=site%3Aenjoy.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22"
         },
         {
-          "query": "site:ricec.com \"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aricec.com%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22"
+          "query": "site:gea.gov.sa \"التعليم العالي في ماليزيا\" \"Jeddah\"",
+          "url": "https://www.google.com/search?q=site%3Agea.gov.sa%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22"
         },
         {
-          "query": "site:dhahranexpo.com.sa \"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22"
+          "query": "site:hayyjameel.org \"التعليم العالي في ماليزيا\" \"Jeddah\"",
+          "url": "https://www.google.com/search?q=site%3Ahayyjameel.org%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22"
         },
         {
-          "query": "site:informaconnect.com \"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22"
+          "query": "site:visitalbalad.com \"التعليم العالي في ماليزيا\" \"Jeddah\"",
+          "url": "https://www.google.com/search?q=site%3Avisitalbalad.com%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22"
         },
         {
-          "query": "site:swa.gov.sa \"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aswa.gov.sa%20%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22"
+          "query": "site:informaconnect.com \"التعليم العالي في ماليزيا\" \"Jeddah\"",
+          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22"
         },
         {
-          "query": "\"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\" official",
-          "url": "https://www.google.com/search?q=%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22%20official"
+          "query": "\"التعليم العالي في ماليزيا\" \"Jeddah\" official",
+          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22%20official"
         },
         {
-          "query": "\"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\" organizer",
-          "url": "https://www.google.com/search?q=%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22%20organizer"
+          "query": "\"التعليم العالي في ماليزيا\" \"Jeddah\" organizer",
+          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22%20organizer"
         },
         {
-          "query": "\"2nd Annual BICSI Saudi Arabia Conference and Exhibition\" \"Riyadh\" tickets",
-          "url": "https://www.google.com/search?q=%222nd%20Annual%20BICSI%20Saudi%20Arabia%20Conference%20and%20Exhibition%22%20%22Riyadh%22%20tickets"
+          "query": "\"التعليم العالي في ماليزيا\" \"Jeddah\" tickets",
+          "url": "https://www.google.com/search?q=%22%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%22%20%22Jeddah%22%20tickets"
         }
       ],
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
@@ -474,6 +381,99 @@
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
     },
     {
+      "lead_id": "candidate-eventbrite-saudi-livestock-future-expo-confrence-2027-20270328-556654be",
+      "title": "Livestock Future Expo & Confrence 2027",
+      "city": "Riyadh",
+      "starts_at": "2027-03-28T15:00:00+03:00",
+      "source_label": "Eventbrite Saudi Arabia",
+      "discovery_quality": "strong-lead",
+      "discovery_score": 70,
+      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
+      "resolver_priority": 107,
+      "target_sources": [
+        {
+          "id": "rfecc-whats-on",
+          "name": "RFECC What's On",
+          "url": "https://rfecc.sa/whats-on/",
+          "domain": "rfecc.sa",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 76
+        },
+        {
+          "id": "ricec-events",
+          "name": "Riyadh International Convention and Exhibition Center",
+          "url": "https://www.ricec.com/",
+          "domain": "ricec.com",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 76
+        },
+        {
+          "id": "dhahran-expo-calendar",
+          "name": "Dhahran Expo Calendar",
+          "url": "https://dhahranexpo.com.sa",
+          "domain": "dhahranexpo.com.sa",
+          "trust_level": "venue-official",
+          "source_type": "venue-calendar",
+          "score": 68
+        },
+        {
+          "id": "informa-connect-saudi-events",
+          "name": "Informa Connect Saudi Event Portfolio",
+          "url": "https://informaconnect.com/",
+          "domain": "informaconnect.com",
+          "trust_level": "official",
+          "source_type": "conference-organizer",
+          "score": 66
+        },
+        {
+          "id": "saudi-water-authority-events",
+          "name": "Saudi Water Authority Events",
+          "url": "https://www.swa.gov.sa/en/events",
+          "domain": "swa.gov.sa",
+          "trust_level": "official",
+          "source_type": "government-calendar",
+          "score": 66
+        }
+      ],
+      "searches": [
+        {
+          "query": "site:rfecc.sa \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Arfecc.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:ricec.com \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aricec.com%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:dhahranexpo.com.sa \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:informaconnect.com \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "site:swa.gov.sa \"Livestock Future Expo & Confrence 2027\" \"Riyadh\"",
+          "url": "https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22"
+        },
+        {
+          "query": "\"Livestock Future Expo & Confrence 2027\" \"Riyadh\" official",
+          "url": "https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20official"
+        },
+        {
+          "query": "\"Livestock Future Expo & Confrence 2027\" \"Riyadh\" organizer",
+          "url": "https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20organizer"
+        },
+        {
+          "query": "\"Livestock Future Expo & Confrence 2027\" \"Riyadh\" tickets",
+          "url": "https://www.google.com/search?q=%22Livestock%20Future%20Expo%20%26%20Confrence%202027%22%20%22Riyadh%22%20tickets"
+        }
+      ],
+      "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
+    },
+    {
       "lead_id": "candidate-eventbrite-saudi-smart-cities-saudi-expo-20270608-b503e746",
       "title": "Smart Cities Saudi Expo",
       "city": "Riyadh",
@@ -562,99 +562,6 @@
         {
           "query": "\"Smart Cities Saudi Expo\" \"Riyadh\" tickets",
           "url": "https://www.google.com/search?q=%22Smart%20Cities%20Saudi%20Expo%22%20%22Riyadh%22%20tickets"
-        }
-      ],
-      "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."
-    },
-    {
-      "lead_id": "candidate-eventbrite-saudi-saudi-international-marine-exhibition-simec-6th-edition-2027-20270328-47e72c19",
-      "title": "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027",
-      "city": "Riyadh",
-      "starts_at": "2027-03-28T15:00:00+03:00",
-      "source_label": "Eventbrite Saudi Arabia",
-      "discovery_quality": "strong-lead",
-      "discovery_score": 70,
-      "discovery_notes": "saudi-location-signal, specific-venue, event-topic-fit",
-      "resolver_priority": 97,
-      "target_sources": [
-        {
-          "id": "rfecc-whats-on",
-          "name": "RFECC What's On",
-          "url": "https://rfecc.sa/whats-on/",
-          "domain": "rfecc.sa",
-          "trust_level": "venue-official",
-          "source_type": "venue-calendar",
-          "score": 76
-        },
-        {
-          "id": "ricec-events",
-          "name": "Riyadh International Convention and Exhibition Center",
-          "url": "https://www.ricec.com/",
-          "domain": "ricec.com",
-          "trust_level": "venue-official",
-          "source_type": "venue-calendar",
-          "score": 76
-        },
-        {
-          "id": "dhahran-expo-calendar",
-          "name": "Dhahran Expo Calendar",
-          "url": "https://dhahranexpo.com.sa",
-          "domain": "dhahranexpo.com.sa",
-          "trust_level": "venue-official",
-          "source_type": "venue-calendar",
-          "score": 68
-        },
-        {
-          "id": "informa-connect-saudi-events",
-          "name": "Informa Connect Saudi Event Portfolio",
-          "url": "https://informaconnect.com/",
-          "domain": "informaconnect.com",
-          "trust_level": "official",
-          "source_type": "conference-organizer",
-          "score": 66
-        },
-        {
-          "id": "saudi-water-authority-events",
-          "name": "Saudi Water Authority Events",
-          "url": "https://www.swa.gov.sa/en/events",
-          "domain": "swa.gov.sa",
-          "trust_level": "official",
-          "source_type": "government-calendar",
-          "score": 66
-        }
-      ],
-      "searches": [
-        {
-          "query": "site:rfecc.sa \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Arfecc.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:ricec.com \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aricec.com%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:dhahranexpo.com.sa \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Adhahranexpo.com.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:informaconnect.com \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Ainformaconnect.com%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
-        },
-        {
-          "query": "site:swa.gov.sa \"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\"",
-          "url": "https://www.google.com/search?q=site%3Aswa.gov.sa%20%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22"
-        },
-        {
-          "query": "\"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\" official",
-          "url": "https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20official"
-        },
-        {
-          "query": "\"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\" organizer",
-          "url": "https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20organizer"
-        },
-        {
-          "query": "\"Saudi International Marine Exhibition (SIMEC) 6th Edition 2027\" \"Riyadh\" tickets",
-          "url": "https://www.google.com/search?q=%22Saudi%20International%20Marine%20Exhibition%20(SIMEC)%206th%20Edition%202027%22%20%22Riyadh%22%20tickets"
         }
       ],
       "next_action": "ابحث في المصادر الرسمية المستهدفة واربط lead بمصدر رسمي قبل أي نشر."

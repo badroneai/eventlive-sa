@@ -1,18 +1,18 @@
 {
-  "published_at": "2026-12-27T13:11:40.294Z",
+  "published_at": "2027-01-02T19:50:06.017Z",
   "dry_run": false,
   "include_partner": true,
   "source_candidates": "data/source_candidates.json",
   "events_catalog": "data/events_catalog.json",
-  "candidates_seen": 251,
+  "candidates_seen": 185,
   "totals": {
-    "candidates_seen": 251,
-    "published": 6,
-    "linked_existing": 155,
-    "blocked": 90,
-    "duplicate_review_alerts": 4,
+    "candidates_seen": 185,
+    "published": 18,
+    "linked_existing": 106,
+    "blocked": 61,
+    "duplicate_review_alerts": 6,
     "category_fallback_alerts": 0,
-    "reconciled": 161,
+    "reconciled": 124,
     "session_windows_reconciled": 0
   },
   "session_window_changes": [],
@@ -78,6 +78,42 @@
     },
     {
       "kind": "exact-title-city-source-conflict",
+      "candidate_id": "candidate-visit-saudi-calendar-hegra-childrens-tour-20261127-906b33e1",
+      "possible_event_id": "event-hegra-childrens-tour",
+      "conflict_fields": [
+        "source",
+        "venue",
+        "date"
+      ],
+      "title_key": "children hegra s tour",
+      "venue_key": "alula",
+      "candidate_source": "visitsaudi.com",
+      "existing_source": "experiencealula.com",
+      "candidate_starts_at": "2026-11-27T09:00:00+03:00",
+      "existing_starts_at": "2026-11-27T00:00:00+03:00",
+      "date_gap_days": 0,
+      "start_date_drift_days": 0.375
+    },
+    {
+      "kind": "exact-title-city-source-conflict",
+      "candidate_id": "candidate-visit-saudi-seasons-alula-trail-race-20270121-9e2c60b9",
+      "possible_event_id": "event-alula-trail-race",
+      "conflict_fields": [
+        "source",
+        "venue",
+        "date"
+      ],
+      "title_key": "alula race trail",
+      "venue_key": "alula",
+      "candidate_source": "visitsaudi.com",
+      "existing_source": "experiencealula.com",
+      "candidate_starts_at": "2027-01-21T05:00:00+03:00",
+      "existing_starts_at": "2027-01-21T00:00:00+03:00",
+      "date_gap_days": 0,
+      "start_date_drift_days": 0.208
+    },
+    {
+      "kind": "exact-title-city-source-conflict",
       "candidate_id": "candidate-visit-saudi-calendar-saudi-cup-2027-20270205-1876cb5f",
       "possible_event_id": "event-saudi-cup-2027",
       "conflict_fields": [
@@ -97,34 +133,94 @@
   ],
   "published": [
     {
-      "candidate_id": "candidate-umm-al-qura-events-لقاء-النشر-في-المجلات-العلمية-المصُنفة-20261227-e401ce78",
-      "event_id": "event-لقاء-النشر-في-المجلات-العلمية-المصُنفة",
-      "title": "لقاء (النشر في المجلات العلمية المصُنفة)"
+      "candidate_id": "candidate-visit-saudi-calendar-the-house-of-incense-20261126-96871a0c",
+      "event_id": "event-the-house-of-incense",
+      "title": "The House of Incense"
     },
     {
-      "candidate_id": "candidate-ithra-events-food-carts-20261231-e761f065",
-      "event_id": "event-food-carts",
-      "title": "Food Carts"
+      "candidate_id": "candidate-visit-saudi-calendar-levels-dj-nights-20261218-c1ec4726",
+      "event_id": "event-levels-dj-nights",
+      "title": "LEVELS DJ Nights"
     },
     {
-      "candidate_id": "candidate-ithra-events-live-food-stations-20261231-b6568748",
-      "event_id": "event-live-food-stations",
-      "title": "Live Food Stations"
+      "candidate_id": "candidate-visit-saudi-calendar-in-the-footsteps-of-ibn-battuta-20261219-0090c6af",
+      "event_id": "event-in-the-footsteps-of-ibn-battuta",
+      "title": "In the Footsteps of Ibn Battuta"
     },
     {
-      "candidate_id": "candidate-ithra-events-pasta-workshop-20261231-59730c22",
-      "event_id": "event-pasta-workshop",
-      "title": "Pasta Workshop"
+      "candidate_id": "candidate-ithra-events-natural-resources-20261228-578284fe",
+      "event_id": "event-natural-resources",
+      "title": "Natural Resources"
     },
     {
-      "candidate_id": "candidate-ithra-events-dumplings-workshop-20261231-28a02476",
-      "event_id": "event-dumplings-workshop",
-      "title": "Dumplings Workshop"
+      "candidate_id": "candidate-hayy-jameel-events-jameel-library-january-community-programmes-20270101-eeeaabc4",
+      "event_id": "event-jameel-library-january-community-programmes",
+      "title": "Jameel Library | January Community Programmes"
     },
     {
-      "candidate_id": "candidate-ithra-events-youth-book-club-english-20270111-8e880937",
-      "event_id": "event-youth-book-club-english",
-      "title": "Youth Book Club (English)"
+      "candidate_id": "candidate-ithra-events-mud-kitchen-20270104-1453930f",
+      "event_id": "event-mud-kitchen",
+      "title": "Mud Kitchen"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-roving-performances-20270104-d9096f18",
+      "event_id": "event-roving-performances",
+      "title": "Roving Performances"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-hayy-sounds-drumming-circle-weekly-sessions-20270104-4859c405",
+      "event_id": "event-hayy-sounds-drumming-circle-weekly-sessions",
+      "title": "Hayy Sounds | Drumming Circle Weekly Sessions"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-hayy-sounds-i-hayy-acapella-20270106-7f02107c",
+      "event_id": "event-hayy-sounds-i-hayy-acapella",
+      "title": "Hayy Sounds I Hayy Acapella"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-soups-workshop-20270107-4b46c56b",
+      "event_id": "event-soups-workshop",
+      "title": "Soups Workshop"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-rashed-al-majed-concert-20270108-53d37339",
+      "event_id": "event-rashed-al-majed-concert",
+      "title": "Rashed Al Majed Concert"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-art-from-nature-20270111-e5d818b5",
+      "event_id": "event-art-from-nature",
+      "title": "Art from Nature"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-taco-workshop-20270111-3bccd98e",
+      "event_id": "event-taco-workshop",
+      "title": "Taco Workshop"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-kadim-al-saher-concert-20270115-4f5200ab",
+      "event_id": "event-kadim-al-saher-concert",
+      "title": "Kadim Al Saher Concert"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-paper-making-20270116-d82b6310",
+      "event_id": "event-paper-making",
+      "title": "Paper Making"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-andrea-bocelli-candlelit-concert-in-alula-20270122-d92068db",
+      "event_id": "event-andrea-bocelli-candlelit-concert-in-alula",
+      "title": "Andrea Bocelli Candlelit Concert in AlUla"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-colors-from-nature-20270125-a2863ccb",
+      "event_id": "event-colors-from-nature",
+      "title": "Colors from Nature"
+    },
+    {
+      "candidate_id": "candidate-hayy-jameel-events-azka-farmers-market-honey-edition-20270128-4166de57",
+      "event_id": "event-azka-farmers-market-honey-edition",
+      "title": "Azka Farmers Market: Honey Edition"
     }
   ],
   "linked_existing": [
@@ -153,57 +249,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-arabic-language-exhibition-28-20260101-d1f2da19",
-      "event_id": "event-arabic-language-exhibition-28",
-      "title": "Arabic Language Exhibition 28",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-arabic-language-exhibition-for-kids-20260101-36979634",
-      "event_id": "event-arabic-language-exhibition-for-kids",
-      "title": "Arabic Language Exhibition for kids",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-moc-cultural-subportals-film-business-accelerator-20260119-254dca29",
-      "event_id": "event-film-business-accelerator",
-      "title": "Film Business Accelerator",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-moc-cultural-subportals-the-guidelines-for-culture-and-arts-in-the-public-realm-20260205-fbf08244",
       "event_id": "event-the-guidelines-for-culture-and-arts-in-the-public-realm",
       "title": "The Guidelines for Culture and Arts in the Public Realm",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-misk-hub-programs-misk-local-traineeship-program-20260401-200b6490",
-      "event_id": "event-misk-local-traineeship-program",
-      "title": "Misk Local Traineeship Program",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-سوق-الثلاثاء-الشعبي-20260501-4a38d19e",
-      "event_id": "event-سوق-الثلاثاء-الشعبي",
-      "title": "سوق الثلاثاء الشعبي",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-صندوق-أسامة-من-مخرج-ثمانية-20260505-4a38d19e",
-      "event_id": "event-صندوق-أسامة-من-مخرج-ثمانية",
-      "title": "صندوق أسامة من مخرج ثمانية",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-discover-aseer-events-muftaha-district-20260524-79f730f2",
-      "event_id": "event-muftaha-district",
-      "title": "Muftaha District",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع-م-20260823-c85a267f",
-      "event_id": "event-1-الترشح-للدبلوم-المتوسط-في-تكنولوجيا-التعدين-والمناجم-حضوري-بالتعاون-مع",
-      "title": "الترشح للدبلوم المتوسط في تكنولوجيا التعدين والمناجم (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
       "reason": "already linked to catalog event"
     },
     {
@@ -231,21 +279,9 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-misk-hub-programs-misk-launchpad-20260906-9e767f23",
-      "event_id": "event-misk-launchpad",
-      "title": "Misk Launchpad",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-tuwaiq-academy-bootcamps-دبلوم-الأمن-السيبراني-المتقدم-20260906-23af5636",
       "event_id": "event-دبلوم-الأمن-السيبراني-المتقدم",
       "title": "دبلوم الأمن السيبراني المتقدم",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-tuwaiq-academy-bootcamps-معسكر-الذكاء-الاصطناعي-في-تطوير-تطبيقات-الويب-باستخدام-python-و-django-20260913-fde7cd36",
-      "event_id": "event-معسكر-الذكاء-الاصطناعي-في-تطوير-تطبيقات-الويب-باستخدام-python-و-django",
-      "title": "معسكر الذكاء الاصطناعي في تطوير تطبيقات الويب باستخدام Python و Django",
       "reason": "already linked to catalog event"
     },
     {
@@ -255,34 +291,10 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-tuwaiq-academy-bootcamps-معسكر-طويق-السيبراني-20260913-0881f1b9",
-      "event_id": "event-معسكر-طويق-السيبراني-2",
-      "title": "معسكر طويق السيبراني",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-tuwaiq-academy-bootcamps-معسكر-حلول-الحوسبة-السحابية-aws-google-cloud-20260913-090a04a7",
-      "event_id": "event-معسكر-حلول-الحوسبة-السحابية-aws-google-cloud",
-      "title": "معسكر حلول الحوسبة السحابية: AWS & Google Cloud",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-tuwaiq-academy-bootcamps-معسكر-الذكاء-الاصطناعي-20260913-223671f0",
-      "event_id": "event-معسكر-الذكاء-الاصطناعي",
-      "title": "معسكر الذكاء الاصطناعي",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-experience-alula-events-qissa-bi-qissa-swap-a-story-20260924-a2d33a9a",
       "event_id": "event-qissa-bi-qissa-swap-a-story",
       "title": "Qissa bi Qissa (Swap a Story)",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-sdaia-calendar-events-priorities-for-supporting-ai-adoption-in-the-nonprofit-sector-20261004-ff6a07ef",
-      "event_id": "event-priorities-for-supporting-ai-adoption-in-the-nonprofit-sector",
-      "title": "Priorities for Supporting AI Adoption in the Nonprofit Sector",
-      "reason": "already linked to catalog event"
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-katheeb-trip-to-al-asfar-lake-20261004-b99aca14",
@@ -318,12 +330,6 @@
       "candidate_id": "candidate-visit-saudi-calendar-pdf-شتاء-اثراء-20261029-4a38d19e",
       "event_id": "event-شتاء-اثراء",
       "title": "شتاء اثراء",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-ithra-winter-season-2026-20261029-6e807ba5",
-      "event_id": "event-ithra-winter-season-2026",
-      "title": "Ithra Winter Season 2026",
       "reason": "already linked to catalog event"
     },
     {
@@ -405,87 +411,15 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-wind-energy-20261114-03067c4b",
-      "event_id": "event-wind-energy",
-      "title": "Wind Energy",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-experience-alula-events-hegra-childrens-tour-20261127-1258c39a",
       "event_id": "event-hegra-childrens-tour",
       "title": "Hegra Children's Tour",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-childrens-museum-20261130-7da7af7c",
-      "event_id": "event-childrens-museum",
-      "title": "Children's Museum",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-in-praise-of-the-artisan-20261130-14781307",
-      "event_id": "event-in-praise-of-the-artisan",
-      "title": "In Praise of the Artisan",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-tafasahu-make-room-20261130-562bc61d",
-      "event_id": "event-tafasahu-make-room",
-      "title": "Tafasahu: Make Room",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-adventure-around-the-kingdom-20261130-0217cd1b",
-      "event_id": "event-adventure-around-the-kingdom",
-      "title": "Adventure Around the Kingdom",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-treasure-hunt-20261130-3984a48b",
-      "event_id": "event-treasure-hunt",
-      "title": "Treasure Hunt",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-trivia-night-energy-memory-20261130-0b124a27",
-      "event_id": "event-trivia-night-energy-memory",
-      "title": "Trivia Night - Energy Memory",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-spot-of-inspiration-20261130-5bac584c",
-      "event_id": "event-spot-of-inspiration",
-      "title": "Spot of Inspiration",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-children-story-time-20261130-f545fa69",
-      "event_id": "event-children-story-time",
-      "title": "Children Story Time",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-imagination-oasis-20261130-104f8079",
-      "event_id": "event-imagination-oasis",
-      "title": "Imagination Oasis",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-trolley-show-20261130-56b483e3",
-      "event_id": "event-trolley-show",
-      "title": "Trolley Show",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-على-موج-الخبر-20261201-4a38d19e",
       "event_id": "event-على-موج-الخبر",
       "title": "على موج الخبر",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-احتفالية-طنطورة-بالتعاون-مع-صُ-نع-يف-السعودية-20261201-4a38d19e",
-      "event_id": "event-احتفالية-طنطورة-بالتعاون-مع-صُ-نع-يف-السعودية",
-      "title": "احتفالية طنطورة – بالتعاون مع صُ نع يف السعودية",
       "reason": "already linked to catalog event"
     },
     {
@@ -501,141 +435,15 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-tinkering-stations-20261201-5a2c4c0e",
-      "event_id": "event-tinkering-stations",
-      "title": "Tinkering Stations",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-toddler-tuesday-20261201-1afead7d",
-      "event_id": "event-toddler-tuesday",
-      "title": "Toddler Tuesday",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-ai-exhibition-20261201-323becb8",
-      "event_id": "event-ai-exhibition",
-      "title": "AI Exhibition",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-hayy-jameel-events-jameel-library-december-community-programmes-20261201-723811c3",
-      "event_id": "event-jameel-library-december-community-programmes",
-      "title": "Jameel Library | December Community Programmes",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-hayy-jameel-events-hayy-cinema-december-2026-20261201-e9191b91",
-      "event_id": "event-hayy-cinema-december-2026",
-      "title": "Hayy Cinema | December 2026",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-on-this-carpet-20261201-2972e041",
-      "event_id": "event-on-this-carpet",
-      "title": "On This Carpet",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-family-challenges-20261201-3726c868",
-      "event_id": "event-family-challenges",
-      "title": "Family Challenges",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-marine-missions-20261201-5739b78e",
-      "event_id": "event-marine-missions",
-      "title": "Marine Missions",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-seasons-global-city-20261201-485710fc",
-      "event_id": "event-global-city",
-      "title": "Global City",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-grand-art-space-20261201-e3acefbb",
-      "event_id": "event-grand-art-space",
-      "title": "Grand Art Space",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-story-land-20261202-bb5dc01b",
-      "event_id": "event-story-land",
-      "title": "Story Land",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-from-saudi-home-20261202-e97ae151",
-      "event_id": "event-from-saudi-home",
-      "title": "From Saudi Home",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-open-art-space-20261202-ac79cac6",
-      "event_id": "event-open-art-space-2",
-      "title": "Open Art Space",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-hayy-jameel-events-hayy-explorers-december-20261203-28e75e86",
-      "event_id": "event-hayy-explorers-december",
-      "title": "Hayy Explorers | December",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-energy-in-motion-20261203-e0404048",
-      "event_id": "event-energy-in-motion",
-      "title": "Energy in Motion",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-games-hub-20261203-fb83124c",
-      "event_id": "event-games-hub",
-      "title": "Games Hub",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-the-moral-of-the-story-20261203-bfa3f2a8",
-      "event_id": "event-the-moral-of-the-story",
-      "title": "The Moral of the Story",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-paint-like-an-artist-20261204-a67d8ec3",
-      "event_id": "event-paint-like-an-artist",
-      "title": "Paint Like an Artist",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-misk-hub-programs-misk-x-humain-traineeship-program-future-ai-builders-20261206-cb22e8d1",
       "event_id": "event-misk-x-humain-traineeship-program-future-ai-builders",
       "title": "Misk x HUMAIN Traineeship Program (Future AI Builders)",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-ithra-events-little-explorers-20261210-1cc1993f",
-      "event_id": "event-little-explorers",
-      "title": "Little Explorers",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-new-years-celebration-at-la-brasserie-terrace-20261211-660f76cc",
-      "event_id": "event-new-years-celebration-at-la-brasserie-terrace",
-      "title": "New Year's Celebration at La Brasserie Terrace",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-hayy-jameel-events-hayy-arts-made-with-your-magic-jeddah-20261205-fb5181fc",
       "event_id": "event-hayy-arts-made-with-your-magic-jeddah",
       "title": "Hayy Arts | Made With Your Magic - Jeddah",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-chess-hub-20261215-4919439a",
-      "event_id": "event-chess-hub",
-      "title": "Chess Hub",
       "reason": "already linked to catalog event"
     },
     {
@@ -651,57 +459,15 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-منتصف-النهار-يف-طنطورة-20261220-4a38d19e",
-      "event_id": "event-منتصف-النهار-يف-طنطورة",
-      "title": "منتصف النهار يف طنطورة",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-saudi-university-events-winter-camp-register-your-child-today-20261220-6c60046a",
-      "event_id": "event-winter-camp-register-your-child-today",
-      "title": "Winter Camp – Register your child today",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-seasons-al-ahsa-factory-dates-festival-20261220-686c27d3",
       "event_id": "event-al-ahsa-factory-dates-festival",
       "title": "Al Ahsa Factory Dates Festival",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-saudi-falcon-cup-20261221-dd540f33",
-      "event_id": "event-saudi-falcon-cup",
-      "title": "Saudi Falcon Cup",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-childrens-museum-story-time-20261221-ada8b9db",
-      "event_id": "event-childrens-museum-story-time",
-      "title": "Children's Museum Story Time",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-childrens-art-studio-20261221-2bf92d17",
-      "event_id": "event-childrens-art-studio",
-      "title": "Children's Art Studio",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-champions-challenge-20261222-92484ae4",
-      "event_id": "event-champions-challenge",
-      "title": "Champions' Challenge",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-فروستي-الند-20261223-4a38d19e",
       "event_id": "event-فروستي-الند",
       "title": "فروستي الند",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-ithra-events-roaming-kutubiya-20261224-b556aa25",
-      "event_id": "event-roaming-kutubiya",
-      "title": "Roaming Kutubiya",
       "reason": "already linked to catalog event"
     },
     {
@@ -723,22 +489,16 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-six-kings-slam-20261227-4a38d19e",
-      "event_id": "event-six-kings-slam-2",
-      "title": "Six Kings Slam",
-      "reason": "already linked to catalog event"
-    },
-    {
       "candidate_id": "candidate-ithra-events-ithra-winter-season-2026-20261227-8b51f2a2",
       "event_id": "event-ithra-winter-season-2026-2",
       "title": "Ithra Winter Season 2026",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-seasons-six-kings-slam-20261227-9f5e0969",
-      "event_id": "event-six-kings-slam-2",
-      "title": "Six Kings Slam",
-      "reason": "already linked to catalog event"
+      "candidate_id": "candidate-visit-saudi-calendar-al-ahsa-factory-dates-festival-20261227-686c27d3",
+      "event_id": "event-al-ahsa-factory-dates-festival",
+      "title": "Al Ahsa Factory Dates Festival",
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-فروزن-كاردز-20261228-4a38d19e",
@@ -777,27 +537,21 @@
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-الديفا-20261231-4a38d19e",
-      "event_id": "event-الديفا",
-      "title": "الديفا",
+      "candidate_id": "candidate-ithra-events-food-carts-20261231-e761f065",
+      "event_id": "event-food-carts",
+      "title": "Food Carts",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-mdlbeast-events-unstable-20261231-5647df2e",
-      "event_id": "event-unstable",
-      "title": "Unstable",
+      "candidate_id": "candidate-ithra-events-live-food-stations-20261231-b6568748",
+      "event_id": "event-live-food-stations",
+      "title": "Live Food Stations",
       "reason": "already linked to catalog event"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-in-act-act-xii-new-years-eve-20261231-2421333f",
-      "event_id": "event-in-act-act-xii-new-years-eve",
-      "title": "IN ACT - ACT XII - NEW YEAR'S EVE",
-      "reason": "already linked to catalog event"
-    },
-    {
-      "candidate_id": "candidate-mdlbeast-events-beast-house-20261231-83049a2a",
-      "event_id": "event-beast-house",
-      "title": "Beast House",
+      "candidate_id": "candidate-ithra-events-pasta-workshop-20261231-59730c22",
+      "event_id": "event-pasta-workshop",
+      "title": "Pasta Workshop",
       "reason": "already linked to catalog event"
     },
     {
@@ -805,6 +559,36 @@
       "event_id": "event-childrens-museum-free-monday",
       "title": "Children's Museum - Free Monday",
       "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-childrens-art-studio-20270104-2bf92d17",
+      "event_id": "event-childrens-art-studio",
+      "title": "Children's Art Studio",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-childrens-museum-20270104-7da7af7c",
+      "event_id": "event-childrens-museum",
+      "title": "Children's Museum",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-in-praise-of-the-artisan-20270104-14781307",
+      "event_id": "event-in-praise-of-the-artisan",
+      "title": "In Praise of the Artisan",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-tafasahu-make-room-20270104-562bc61d",
+      "event_id": "event-tafasahu-make-room",
+      "title": "Tafasahu: Make Room",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-energy-lab-20270104-60155d60",
+      "event_id": "event-energy-lab",
+      "title": "Energy Lab",
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-umm-al-qura-events-إعداد-التقارير-الاحصائية-2-20270105-3074f2a5",
@@ -831,9 +615,21 @@
       "reason": "reviewed same-event listing linked to the primary record"
     },
     {
+      "candidate_id": "candidate-ithra-events-games-hub-20270107-fb83124c",
+      "event_id": "event-games-hub",
+      "title": "Games Hub",
+      "reason": "trusted duplicate linked to existing catalog event"
+    },
+    {
       "candidate_id": "candidate-saudi-university-events-2027-kaust-community-badminton-singles-tournament-20270108-b2bbae7b",
       "event_id": "event-2027-kaust-community-badminton-singles-tournament",
       "title": "2027 KAUST Community Badminton Singles Tournament",
+      "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-youth-book-club-english-20270111-8e880937",
+      "event_id": "event-youth-book-club-english",
+      "title": "Youth Book Club (English)",
       "reason": "already linked to catalog event"
     },
     {
@@ -841,6 +637,12 @@
       "event_id": "event-ultra-gobi-alula",
       "title": "Ultra Gobi AlUla",
       "reason": "already linked to catalog event"
+    },
+    {
+      "candidate_id": "candidate-ithra-events-english-children-book-club-10-12-20270113-efa3d7e3",
+      "event_id": "event-english-children-book-club-10-12",
+      "title": "English Children Book Club (10 - 12)",
+      "reason": "trusted duplicate linked to existing catalog event"
     },
     {
       "candidate_id": "candidate-experience-alula-events-alula-arts-festival-20270115-3e7c4732",
@@ -1061,136 +863,6 @@
   ],
   "blocked": [
     {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-البصريات-لخارج-مكة-20260801-70d68f2f",
-      "title": "نموذج التسجيل والسداد للدبلوم المتوسط في البصريات لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-للدبلوم-المتوسط-في-جودة-وسلامة-الغذاء-لخارج-مكة-20260802-75445a94",
-      "title": "نموذج التسجيل والسداد للدبلوم المتوسط في جودة وسلامة الغذاء لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-الآلي-لخارج-20260802-fe10cf73",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في البرمجة وعلوم الحاسب الآلي لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-المحاسبة-المالية-لخارج-مكة-20260802-5e9247a5",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في المحاسبة المالية لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-إدارة-الموارد-البشرية-لخارج-مكة-20260802-1f2c5a59",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في إدارة الموارد البشرية لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الأنظمة-لخارج-مكة-20260802-8ad724e4",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في الأنظمة لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التكنولوجيا-المالية-لخارج-مكة-20260802-f765a86a",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في التكنولوجيا المالية لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقم-20260802-79aa8071",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في التصميم الجرافيكي والوسائط الرقمية لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-نموذج-التسجيل-والسداد-لدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-لخارج-مكة-20260802-06e96187",
-      "title": "نموذج التسجيل والسداد لدبلوم المتوسط في الصحة والسلامة المهنية لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الخدمة-الاجتماعية-في-رعاية-الأيت-20260802-6d335d51",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الخدمة الاجتماعية في رعاية الأيتام لخارج مكة",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-الإدارة-الفندقية-مع-الشركاء-20260802-8fcabfa2",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في الإدارة الفندقية مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-حضوري-في-مساعد-في-التربية-الخاصة-وإدارة-ا-20260802-c78c9317",
-      "title": "التسجيل والسداد لدبلوم المشارك (حضوري) في مساعد في التربية الخاصة وإدارة السلوك مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الإرشاد-السياحي-مع-الشركاء-20260802-c06e19e4",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الإرشاد السياحي مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-الحشود-مع-الشركاء-20260802-224c1c76",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة الحشود مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-اللوجستيات-وسلاسل-الإمداد-20260802-84ca967e",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة اللوجستيات وسلاسل الإمداد مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-الابتكار-في-ريادة-الأعمال-مع-ال-20260802-6e46a52a",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في الابتكار في ريادة الأعمال مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المشارك-عن-بعد-في-إدارة-المشاريع-مع-الشركاء-20260802-28e810a6",
-      "title": "التسجيل والسداد لدبلوم المشارك (عن بعد) في إدارة المشاريع مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-التسويق-التطبيقي-مع-الشركاء-20260802-c19f7ac5",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في التسويق التطبيقي مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-أمن-المعلومات-مع-الشركاء-20260802-1a84c3bc",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في أمن المعلومات مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-التسجيل-والسداد-لدبلوم-المتوسط-عن-بعد-في-اللغة-الإنجليزية-المهنية-مع-الش-20260802-7ea2fdc6",
-      "title": "التسجيل والسداد لدبلوم المتوسط (عن بعد) في اللغة الإنجليزية المهنية مع الشركاء",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-البرمجة-وعلوم-الحاسب-في-الجبيل-بالتعاون-مع-كلي-20260805-5ba68667",
-      "title": "الترشح للدبلوم المتوسط في البرمجة وعلوم الحاسب في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-في-إدارة-المشاريع-بالرياض-20260823-babac01b",
-      "title": "الترشح للدبلوم المشارك في إدارة المشاريع بالرياض",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التحول-الرقمي-حضوري-بالتعاون-مع-معهد-الدراسات--20260823-4b67a4d5",
-      "title": "الترشح للدبلوم المتوسط في التحول الرقمي (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-حضوري-بالتعاون-مع-معهد-الدراس-20260823-b047d321",
-      "title": "الترشح للدبلوم المتوسط في الإدارة المكتبية (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-التصميم-الجرافيكي-والوسائط-الرقمية-حضوري-بالتع-20260823-0f40ac79",
-      "title": "الترشح للدبلوم المتوسط في التصميم الجرافيكي والوسائط الرقمية (حضوري) بالتعاون مع معهد الدراسات والخدمات الاستشارية بجامعة الإمام عبد الرحمن بن فيصل",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-قصة-بقصة-20260924-4a38d19e",
-      "title": "قصة بقصة",
-      "reason": "linked catalog row event-قصة-بقصة was superseded by dedupe"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-riyadh-racing-season-20261016-7ddb5364",
       "title": "Riyadh Racing Season",
       "reason": "possible duplicate requires review: exact-title-city-source-conflict",
@@ -1205,8 +877,13 @@
       "possible_event_id": "event-blvd-world-at-riyadh-season"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-هبقة-20261104-4a38d19e",
-      "title": "هبقة",
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-المزارع-الصغير-20261101-4a38d19e",
+      "title": "المزارع الصغير",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-قرية-النخيل-20261111-4a38d19e",
+      "title": "قرية النخيل",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
@@ -1217,18 +894,8 @@
       "possible_event_id": "event-palms-village-in-al-ahsa"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-شتاًء-الشبيلي-ُجراند-مول-20261112-4a38d19e",
-      "title": "شتاًء الشبيلي ُجراند مول",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-شتوية-خليج-الدانة-20261112-4a38d19e",
       "title": "شتوية خليج الدانة",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-تجارب-الطعام-يف-باي-فرونت-20261112-4a38d19e",
-      "title": "تجارب الطعام يف باي فرونت",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
@@ -1237,69 +904,26 @@
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-المدينة-العالمية-20261119-4a38d19e",
-      "title": "المدينة العالمية",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-المشاريع-حضوري-بالتعاون-مع-جمعية-الرياض-للت-20261120-ccc663ee",
-      "title": "الترشح للدبلوم المشارك إدارة المشاريع (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-امن-المعلومات-حضوري-بالتعاون-مع-جمعية-الرياض-للتن-20261123-1b46965d",
-      "title": "الترشح للدبلوم المتوسط امن المعلومات (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-مكونات-البخور-20261126-4a38d19e",
-      "title": "مكونات البخور",
-      "reason": "quality-legacy-pdf-needs-event-specific-evidence"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-تاريخ-الفن-عىل-طريق-البخور-20261126-4a38d19e",
-      "title": "تاريخ الفن عىل طريق البخور",
-      "reason": "quality-legacy-pdf-needs-event-specific-evidence"
-    },
-    {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-ُجولة-األطفال-يف-الحِ-جر-20261127-4a38d19e",
       "title": "جولة الأطفال في الحِجر",
       "reason": "linked catalog row event-ُجولة-األطفال-يف-الحِ-جر was superseded by dedupe"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المشارك-إدارة-الحشود-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261128-bdfe3080",
-      "title": "الترشح للدبلوم المشارك إدارة الحشود (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-اللوجستيات-وسلاسل-الإمداد-حضوري-بالتعاون-مع-20261130-361c7e56",
-      "title": "الترشح للدبلوم المتوسط إدارة اللوجستيات وسلاسل الإمداد (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-معرض-الذكاًء-الألصطناعي-20261201-4a38d19e",
-      "title": "معرض الذكاًء الألصطناعي",
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-جولة-األطفال-يف-الحِ-جر-20261127-4a38d19e",
+      "title": "جولة األطفال يف الحِ جر",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-إدارة-الموارد-البشرية-حضوري-بالتعاون-مع-جمعية-الر-20261201-52a01fe0",
-      "title": "الترشح للدبلوم المتوسط إدارة الموارد البشرية (حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
+      "candidate_id": "candidate-visit-saudi-calendar-hegra-childrens-tour-20261127-906b33e1",
+      "title": "Hegra Children's Tour",
+      "reason": "possible duplicate requires review: exact-title-city-source-conflict",
+      "kind": "exact-title-city-source-conflict",
+      "possible_event_id": "event-hegra-childrens-tour"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-الخبر-بروميناد-20261210-4a38d19e",
-      "title": "الخبر بروميناد",
-      "reason": "publication gate source-evidence is not auto-publishable"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-تجربة-العميل-حضوري-بالتعاون-مع-جمعية-الرياض-للتنم-20261216-f306f86c",
-      "title": "الترشح للدبلوم المتوسط تجربة العميل(حضوري) بالتعاون مع جمعية الرياض للتنمية والدراسات والخدمات الاستشارية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-نسيم-الخبر-20261217-4a38d19e",
-      "title": "نسيم الخبر",
-      "reason": "publication gate source-evidence is not auto-publishable"
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-سوق-المزارعين-20261216-4a38d19e",
+      "title": "سوق المزارعين",
+      "reason": "possible duplicate already exists: event-riyadh-farmers-market-2026"
     },
     {
       "candidate_id": "candidate-visit-saudi-calendar-pdf-عىل-خطى-ابن-بطوطة-20261218-4a38d19e",
@@ -1307,8 +931,13 @@
       "reason": "quality-legacy-pdf-needs-event-specific-evidence"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-معرض-نادي-الصقور-السعودي-20261221-4a38d19e",
-      "title": "معرض نادي الصقور السعودي",
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-زهر-الليمون-يف-الواحة-20261218-4a38d19e",
+      "title": "زهر الليمون يف الواحة",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-جولة-األطفال-يف-البلدة-القديمة-20261219-4a38d19e",
+      "title": "جولة األطفال يف البلدة القديمة",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
@@ -1317,38 +946,43 @@
       "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-الخبر-بروميناد-20261222-4a38d19e",
+      "title": "الخبر بروميناد",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
       "candidate_id": "candidate-hayy-jameel-events-open-call-art-jameel-research-grant-mapping-the-arts-in-ksa-1940-2000-20261222-57fe86f3",
       "title": "Open Call | Art Jameel Research Grant: Mapping the Arts in KSA (1940-2000)",
       "reason": "not an attendable event: open-call"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-احتفاالت-نهاية-العام-20261231-4a38d19e",
-      "title": "احتفاالت نهاية العام",
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-مهرجان-تمور-األحساء-المصنعة-20261227-4a38d19e",
+      "title": "مهرجان تمور األحساء المصنعة",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-visit-saudi-calendar-pdf-نهاية-العام-يف-أماال-20261231-4a38d19e",
-      "title": "نهاية العام يف أماال",
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-ونتر-وندرالند-20261228-4a38d19e",
+      "title": "ونتر وندرالند",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-أمن-المعلومات-في-الجبيل-بالتعاون-مع-كليات-الفي-20261231-c4b0ec06",
-      "title": "الترشح للدبلوم المتوسط في أمن المعلومات في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-بلدة-الكاوبوي-يف-جدة-20261230-4a38d19e",
+      "title": "بلدة الكاوبوي يف جدة",
+      "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-المحاسبة-المالية-في-الجبيل-بالتعاون-مع-كليات-ا-20261231-93e5e6a0",
-      "title": "الترشح للدبلوم المتوسط في المحاسبة المالية في الجبيل بالتعاون مع كليات الفيحاء الأهلية",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
+      "candidate_id": "candidate-hayy-jameel-events-hayy-cinema-open-call-kef-hayyak-2027-20261230-7a1f58de",
+      "title": "Hayy Cinema | Open Call: Kef Hayyak? 2027",
+      "reason": "not an attendable event: open-call"
+    },
+    {
+      "candidate_id": "candidate-visit-saudi-calendar-pdf-مهرجان-الطعام-بإثراء-20261231-4a38d19e",
+      "title": "مهرجان الطعام بإثراء",
+      "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
       "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الإدارة-المكتبية-في-جازان-بالتعاون-مع-أكاديمية-20270101-91502b5d",
       "title": "الترشح للدبلوم المتوسط في الإدارة المكتبية في جازان بالتعاون مع أكاديمية غرفة جازان.",
-      "reason": "MCCI own detail title is not confirmed for this exact circular"
-    },
-    {
-      "candidate_id": "candidate-umm-al-qura-events-رابط-التسجيل-والسداد-للدبلوم-المتوسط-في-المحاسبة-المالية-في-عنيزة-بالتعا-20270101-50a5e932",
-      "title": "رابط التسجيل والسداد للدبلوم المتوسط في المحاسبة المالية في عنيزة بالتعاون مع أكاديمية حمد عبدالرحمن الحنطي للتدريب العالي.",
       "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
@@ -1377,9 +1011,19 @@
       "reason": "MCCI own detail title is not confirmed for this exact circular"
     },
     {
-      "candidate_id": "candidate-eventbrite-saudi-nextgen2030-2-0-youth-ai-summit-jeddah-2027-registration-ticket-20270102-8149f007",
-      "title": "NextGen2030 2.0",
-      "reason": "unknown category requires review"
+      "candidate_id": "candidate-saudicon-events-2027-20270110-39e67ecd",
+      "title": "2027年会计人员就业市场资格培训工作坊",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-ورشة-عمل-تأهيل-المحاسب-لسوق-العمل-2027-20270110-f4da48ca",
+      "title": "ورشة عمل تأهيل المحاسب لسوق العمل 2027",
+      "reason": "publication gate source-evidence is not auto-publishable"
+    },
+    {
+      "candidate_id": "candidate-saudicon-events-accountant-qualification-for-the-job-market-workshop-2027-20270110-375e61ed",
+      "title": "Accountant Qualification for the Job Market Workshop 2027",
+      "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
       "candidate_id": "candidate-umm-al-qura-events-الترشح-للدبلوم-المتوسط-في-الصحة-والسلامة-المهنية-حضوري-بالتعاون-مع-جمعية-20270117-f68bba8b",
@@ -1397,8 +1041,20 @@
       "reason": "unknown category requires review"
     },
     {
+      "candidate_id": "candidate-visit-saudi-seasons-alula-trail-race-20270121-9e2c60b9",
+      "title": "AlUla Trail Race",
+      "reason": "possible duplicate requires review: exact-title-city-source-conflict",
+      "kind": "exact-title-city-source-conflict",
+      "possible_event_id": "event-alula-trail-race"
+    },
+    {
       "candidate_id": "candidate-eventbrite-saudi-التعليم-العالي-في-ماليزيا-malaysian-higher-education-info-day-jeddah-20270122-edf24d83",
       "title": "التعليم العالي في ماليزيا",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-trusted-connect-2027-ngk-20270122-e4ed0517",
+      "title": "TRUSTED CONNECT 2027",
       "reason": "unknown category requires review"
     },
     {
@@ -1429,8 +1085,8 @@
       "possible_event_id": "event-saudi-cup-2027"
     },
     {
-      "candidate_id": "candidate-eventbrite-saudi-saudi-international-marine-exhibition-simec-6th-edition-2027-20270328-47e72c19",
-      "title": "Saudi International Marine Exhibition (SIMEC) 6th Edition 2027",
+      "candidate_id": "candidate-eventbrite-saudi-livestock-future-expo-confrence-2027-20270328-556654be",
+      "title": "Livestock Future Expo & Confrence 2027",
       "reason": "unknown category requires review"
     },
     {
@@ -1441,6 +1097,11 @@
     {
       "candidate_id": "candidate-eventbrite-saudi-2nd-annual-bicsi-saudi-arabia-conference-and-exhibition-20270601-0b3055eb",
       "title": "2nd Annual BICSI Saudi Arabia Conference and Exhibition",
+      "reason": "unknown category requires review"
+    },
+    {
+      "candidate_id": "candidate-eventbrite-saudi-world-grc-summit-20270607-730d5b10",
+      "title": "World GRC Summit",
       "reason": "unknown category requires review"
     },
     {
@@ -1484,18 +1145,18 @@
       "reason": "unknown category requires review"
     },
     {
-      "candidate_id": "candidate-saudicon-events-2026-accounting-business-expo-saudi-arabia-2026-20271102-50f99a83",
-      "title": "2026年沙特阿拉伯会计与商业博览会（Accounting & Business Expo Saudi Arabia 2026）",
+      "candidate_id": "candidate-saudicon-events-معرض-المحاسبة-والأعمال-السعودية-2027-20271102-ab1f6a93",
+      "title": "معرض المحاسبة والأعمال السعودية 2027",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-saudicon-events-معرض-المحاسبة-والأعمال-السعودية-2026-20271102-ab1f6a93",
-      "title": "معرض المحاسبة والأعمال السعودية 2026",
+      "candidate_id": "candidate-saudicon-events-accounting-business-expo-saudi-arabia-2027-20271102-b071363c",
+      "title": "Accounting & Business Expo Saudi Arabia 2027",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {
-      "candidate_id": "candidate-saudicon-events-accounting-business-expo-saudi-arabia-2026-20271102-b071363c",
-      "title": "Accounting & Business Expo Saudi Arabia 2026",
+      "candidate_id": "candidate-saudicon-events-2027-accounting-business-expo-saudi-arabia-2027-20271102-50f99a83",
+      "title": "2027年沙特阿拉伯会计与商业博览会（Accounting & Business Expo Saudi Arabia 2027）",
       "reason": "publication gate source-evidence is not auto-publishable"
     },
     {

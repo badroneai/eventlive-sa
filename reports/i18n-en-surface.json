@@ -1,15 +1,15 @@
 {
   "schema": "eventlive.i18n-en-surface.v1",
-  "generated_at": "2026-12-27T13:28:43.297Z",
-  "pages_scanned": 2319,
-  "pages_with_arabic": 1914,
+  "generated_at": "2027-01-02T20:05:11.690Z",
+  "pages_scanned": 2338,
+  "pages_with_arabic": 1926,
   "template_regressions": [],
   "script_template_regressions": [],
   "style_template_regressions": [],
   "recurring_surface_debt": [
     {
       "text": "Organizer: مركز الملك عبدالعزيز الثقافي العالمي / إثراء",
-      "pages": 262,
+      "pages": 270,
       "example": "events/event-1-2-3-a-little-space-for-me-2.html"
     },
     {
@@ -24,28 +24,23 @@
       "script": true
     },
     {
-      "text": "لقاء (النشر في المجلات العلمية المصُنفة)",
-      "pages": 191,
+      "text": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)",
+      "pages": 194,
       "example": "categories/education-training.html"
     },
     {
-      "text": "إنجاز العمل باحترافية بمساعدة الذكاء الاصطناعي (2)",
-      "pages": 187,
-      "example": "cities/makkah.html"
-    },
-    {
       "text": "إعداد التقارير الاحصائية (2)",
-      "pages": 186,
-      "example": "cities/makkah.html"
+      "pages": 193,
+      "example": "categories/education-training.html"
     },
     {
       "text": "حراك يعود من جديد .. بداية جديدة وأثر مستدام",
-      "pages": 185,
+      "pages": 187,
       "example": "categories/education-training.html"
     },
     {
       "text": "التهيئة لاستقبال رمضان",
-      "pages": 185,
+      "pages": 187,
       "example": "cities/makkah.html"
     },
     {
@@ -55,8 +50,18 @@
     },
     {
       "text": "دبلوم الأمن السيبراني المتقدم",
-      "pages": 109,
+      "pages": 131,
       "example": "audiences.html"
+    },
+    {
+      "text": "معسكر تطوير حلول الذكاء الاصطناعي",
+      "pages": 109,
+      "example": "categories/technology-innovation.html"
+    },
+    {
+      "text": "معسكر تطوير تطبيقات الويب باستخدام لغة Python (الفترة الصباحية)",
+      "pages": 108,
+      "example": "categories/technology-innovation.html"
     },
     {
       "text": "معسكر طويق السيبراني",
@@ -64,28 +69,13 @@
       "example": "categories/technology-innovation.html"
     },
     {
-      "text": "معسكر الذكاء الاصطناعي في تطوير تطبيقات الويب باستخدام Python و Django",
-      "pages": 107,
-      "example": "categories/technology-innovation.html"
-    },
-    {
-      "text": "معسكر حلول الحوسبة السحابية: AWS &amp; Google Cloud",
-      "pages": 107,
-      "example": "categories/technology-innovation.html"
-    },
-    {
-      "text": "معسكر الذكاء الاصطناعي",
-      "pages": 107,
-      "example": "categories/technology-innovation.html"
-    },
-    {
       "text": "Organizer: الهيئة السعودية للسياحة",
-      "pages": 61,
+      "pages": 58,
       "example": "events/event-20th-al-jouf-international-olive-festival.html"
     },
     {
       "text": "دكة نخل",
-      "pages": 45,
+      "pages": 48,
       "example": "categories/tourism-experiences.html"
     },
     {
@@ -150,6 +140,6 @@
       "script": true
     }
   ],
-  "recurring_total": 27,
-  "content_prose_lines": 9711
+  "recurring_total": 25,
+  "content_prose_lines": 9720
 }

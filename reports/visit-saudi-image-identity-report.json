@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:11:46.447Z",
+  "generated_at": "2027-01-02T19:50:10.171Z",
   "catalog": "data/events_catalog.json",
   "candidates": "data/source_candidates.json",
   "manifest": "data/event_image_cache_manifest.json",
@@ -10,28 +10,24 @@
   },
   "totals": {
     "pdf_crop_assignments": 18,
-    "verified": 15,
-    "struck": 3,
-    "slots_seen_this_cycle": 29
+    "verified": 12,
+    "struck": 6,
+    "slots_seen_this_cycle": 21
   },
   "struck": [
     {
-      "id": "event-موسم-سباقات-ميدان-فروسية-األحساًء",
-      "title": "موسم سباقات ميدان فروسية األحساًء",
-      "file": "visit-saudi-summer-2026-p058-top-right.jpg",
-      "reason": "identity-mismatch",
-      "detail": "page 58 top-right is now \"معرض نادي الصقور السعودي\"",
-      "matched_tokens": [],
-      "ratio": 0
+      "id": "event-سوق-الثلاثاء-الشعبي",
+      "title": "سوق الثلاثاء الشعبي",
+      "file": "visit-saudi-summer-2026-p024-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 24 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     },
     {
-      "id": "event-سوالف-الحي",
-      "title": "سوالف الحي",
-      "file": "visit-saudi-summer-2026-p053-top-right.jpg",
-      "reason": "identity-mismatch",
-      "detail": "page 53 top-right is now \"هبقة\"",
-      "matched_tokens": [],
-      "ratio": 0
+      "id": "event-صندوق-أسامة-من-مخرج-ثمانية",
+      "title": "صندوق أسامة من مخرج ثمانية",
+      "file": "visit-saudi-summer-2026-p010-top-right.png",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 10 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     },
     {
       "id": "event-دكة-نخل",
@@ -39,30 +35,30 @@
       "file": "visit-saudi-summer-2026-p004-bottom-right.jpg",
       "reason": "slot-vacated",
       "detail": "no dated card currently occupies page 4 bottom-right of https://webook.com/ar/events/dakkah-nakhl-shai-cafe-1"
+    },
+    {
+      "id": "event-احتفالية-طنطورة-بالتعاون-مع-صُ-نع-يف-السعودية",
+      "title": "احتفالية طنطورة – بالتعاون مع صُ نع يف السعودية",
+      "file": "visit-saudi-summer-2026-p040-top-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 40 top-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-منتصف-النهار-يف-طنطورة",
+      "title": "منتصف النهار يف طنطورة",
+      "file": "visit-saudi-summer-2026-p042-top-left.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 42 top-left of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
+    },
+    {
+      "id": "event-الديفا",
+      "title": "الديفا",
+      "file": "visit-saudi-summer-2026-p009-bottom-right.jpg",
+      "reason": "slot-vacated",
+      "detail": "no dated card currently occupies page 9 bottom-right of https://www.visitsaudi.com/content/dam/documents/saudi-calendar-ar.pdf"
     }
   ],
   "verified": [
-    {
-      "id": "event-سوق-الثلاثاء-الشعبي",
-      "title": "سوق الثلاثاء الشعبي",
-      "file": "visit-saudi-summer-2026-p024-top-left.jpg",
-      "matched_tokens": [
-        "سوق",
-        "الثلاثاء",
-        "الشعبي"
-      ]
-    },
-    {
-      "id": "event-صندوق-أسامة-من-مخرج-ثمانية",
-      "title": "صندوق أسامة من مخرج ثمانية",
-      "file": "visit-saudi-summer-2026-p010-top-right.png",
-      "matched_tokens": [
-        "صندوق",
-        "اسامه",
-        "مخرج",
-        "ثمانيه"
-      ]
-    },
     {
       "id": "event-شتاء-اثراء",
       "title": "شتاء اثراء",
@@ -73,12 +69,33 @@
       ]
     },
     {
+      "id": "event-موسم-سباقات-ميدان-فروسية-األحساًء",
+      "title": "موسم سباقات ميدان فروسية األحساًء",
+      "file": "visit-saudi-summer-2026-p058-top-right.jpg",
+      "matched_tokens": [
+        "موسم",
+        "سباقات",
+        "ميدان",
+        "فروسيه",
+        "االحساء"
+      ]
+    },
+    {
       "id": "event-نسيم-الخبر",
       "title": "نسيم الخبر",
       "file": "visit-saudi-summer-2026-p053-top-left.jpg",
       "matched_tokens": [
         "نسيم",
         "الخبر"
+      ]
+    },
+    {
+      "id": "event-سوالف-الحي",
+      "title": "سوالف الحي",
+      "file": "visit-saudi-summer-2026-p053-top-right.jpg",
+      "matched_tokens": [
+        "سوالف",
+        "الحي"
       ]
     },
     {
@@ -98,17 +115,6 @@
         "علي",
         "موج",
         "الخبر"
-      ]
-    },
-    {
-      "id": "event-احتفالية-طنطورة-بالتعاون-مع-صُ-نع-يف-السعودية",
-      "title": "احتفالية طنطورة – بالتعاون مع صُ نع يف السعودية",
-      "file": "visit-saudi-summer-2026-p040-top-right.jpg",
-      "matched_tokens": [
-        "احتفاليه",
-        "طنطوره",
-        "بالتعاون",
-        "السعوديه"
       ]
     },
     {
@@ -145,16 +151,6 @@
       ]
     },
     {
-      "id": "event-منتصف-النهار-يف-طنطورة",
-      "title": "منتصف النهار يف طنطورة",
-      "file": "visit-saudi-summer-2026-p042-top-left.jpg",
-      "matched_tokens": [
-        "منتصف",
-        "النهار",
-        "طنطوره"
-      ]
-    },
-    {
       "id": "event-فروستي-الند",
       "title": "فروستي الند",
       "file": "visit-saudi-summer-2026-p084-top-left.jpg",
@@ -180,14 +176,6 @@
       "matched_tokens": [
         "فروزن",
         "كاردز"
-      ]
-    },
-    {
-      "id": "event-الديفا",
-      "title": "الديفا",
-      "file": "visit-saudi-summer-2026-p009-bottom-right.jpg",
-      "matched_tokens": [
-        "الديفا"
       ]
     }
   ],

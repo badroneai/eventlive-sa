@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-27T13:26:17.377Z",
+  "generated_at": "2027-01-02T20:03:20.783Z",
   "entries": {
     "1f91543d6769d9abda47f221ba86f9f9ebf27443": {
       "source": "Skill Development Initiative",
@@ -105138,46 +105138,6 @@
       "method": "primary-source-factual-review",
       "translated_at": "2026-12-27T06:30:00.000Z"
     },
-    "d209192811f2b0a28312eca262ab521462000581": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-in-riyadh.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-27T13:24:41.704Z"
-    },
-    "b353732d9851862efda16437acfe18d8578203d6": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/arabic-language-exhibition-for-kids.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-27T13:24:41.760Z"
-    },
-    "1b6d9690d2be78a1c903fec548b6ed7644461978": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-27T13:24:43.275Z"
-    },
-    "cc825fe9fe7170e2e383c07724a58fca93e80874": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-27T13:24:43.835Z"
-    },
-    "1b13eb4f1b2c6566bee357d3e6976a3a2fc0a037": {
-      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
-      "source_lang": "en",
-      "target_lang": "ar",
-      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/saudi-falcon-cup-new.jpg",
-      "method": "identity-pass",
-      "translated_at": "2026-12-27T13:24:44.241Z"
-    },
     "a03bb078d882ef29fd073bc184806472e8f84ad6": {
       "source": "حوكمة وقيادة المشاريع والبرامج والمحافظ وفق عائلة ISO 21500",
       "source_lang": "ar",
@@ -105225,6 +105185,78 @@
       "text": "Check the official source and any update before attending.",
       "method": "primary-source-factual-review",
       "translated_at": "2027-01-02T18:30:00.000Z"
+    },
+    "1b6d9690d2be78a1c903fec548b6ed7644461978": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/katheeb-trip-to-al-asfar-lake.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:01.815Z"
+    },
+    "cc825fe9fe7170e2e383c07724a58fca93e80874": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/food-experience-at-bayfront.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.231Z"
+    },
+    "1200e1737fc44530a745ae5c2ca58cdfd1b7f0c7": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/the-house-of-incense.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/the-house-of-incense.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.420Z"
+    },
+    "d2b59b25749eece043169f269d62b898ab0e0c65": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/levels-dj-nights.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/levels-dj-nights.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.556Z"
+    },
+    "f6221b09c186cf0758b0201e07aa337f690b154c": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/in-the-footsteps-of-ibn-battuta.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/in-the-footsteps-of-ibn-battuta.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.593Z"
+    },
+    "cb8fc2db1445b61f5d0a8752161610caef4aecb6": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/rashid-al-majid-concert-alula.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/rashid-al-majid-concert-alula.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.692Z"
+    },
+    "fbe26bf9b989845115505d2cdeb2afa35727489d": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/candlelight-the-best-of-fairuz.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/candlelight-the-best-of-fairuz.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.734Z"
+    },
+    "fbb4e1456bbf3cd0af6d240cb87d14e974b4840f": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/kadim-al-sahir-concert-alula.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/kadim-al-sahir-concert-alula.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.772Z"
+    },
+    "87a2eaf241b650ce83f2c9892e34c4856c3200d6": {
+      "source": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/andrea-bocelli-at-hegra-candlelit-classics.jpg",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "text": "الصورة الرسمية: https://www.visitsaudi.com/content/dam/wvs/calendar/andrea-bocelli-at-hegra-candlelit-classics.jpg",
+      "method": "identity-pass",
+      "translated_at": "2027-01-02T20:02:02.815Z"
     }
   }
 }

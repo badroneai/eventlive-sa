@@ -1,6 +1,6 @@
 # Dhahran Expo Calendar Enrichment Report
 
-- generated_at: 2026-12-27T13:13:33.242Z
+- generated_at: 2027-01-02T19:52:26.576Z
 - targets: 16
 - candidates: 0
 - enriched: 15

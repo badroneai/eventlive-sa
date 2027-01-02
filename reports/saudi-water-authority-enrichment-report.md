@@ -1,6 +1,6 @@
 # Saudi Water Authority Enrichment Report
 
-- generated_at: 2026-12-27T13:14:46.614Z
+- generated_at: 2027-01-02T19:53:40.633Z
 - targets: 7
 - candidates: 2
 - enriched: 0
