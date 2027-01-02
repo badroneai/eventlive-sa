@@ -16,11 +16,15 @@
 //   2026-12-22  a VENUE name, «واجهة الرياض للمعارض والمؤتمرات», was read as
 //               chrome once a Riyadh day turned and that event entered the screen
 //               shell's embedded data. It stopped the check on every branch.
+//   2026-12-30  a TITLE with «&», «معسكر حلول الحوسبة السحابية: AWS & Google
+//               Cloud», was read as chrome: the page holds «&amp;». Text is
+//               compared decoded on both sides.
 //
 // All were real catalog content, and each cost a red pipeline. Extracted here so
 // the rule can be tested against the exact strings that defeated it, without a
 // build.
 
+import { decodeHtmlEntities } from './html-entities.mjs';
 import { PUBLIC_VENUE_UNANNOUNCED } from './public-catalog-quality.mjs';
 
 // Word joiners and bidi controls carry no meaning for a text comparison and are
@@ -31,7 +35,7 @@ import { PUBLIC_VENUE_UNANNOUNCED } from './public-catalog-quality.mjs';
 const INVISIBLE_FORMATTING = /[​-‏⁠-⁤⁦-⁩﻿]/g;
 
 export function normalizeForMatch(value = '') {
-  return String(value || '')
+  return decodeHtmlEntities(value || '')
     .normalize('NFC')
     .replace(INVISIBLE_FORMATTING, '')
     .replace(/\s+/g, ' ')

@@ -69,6 +69,13 @@ assert.equal(
   'a truncated summary is still that summary'
 );
 
+// 2026-12-30, run 52857516453: the sweep reads built HTML, where «&» is «&amp;», so a title did not match itself
+// once its event entered the home shell.
+const ampersand = buildCatalogContentMatcher([{ file_slug: 'ev', title: 'معسكر حلول الحوسبة السحابية: AWS & Google Cloud' }]);
+assert.equal(ampersand('معسكر حلول الحوسبة السحابية: AWS &amp; Google Cloud'), true, 'an escaped title is still that title');
+assert.equal(ampersand('معسكر حلول الحوسبة السحابية: AWS & Google Cloud'), true);
+assert.equal(ampersand('المدن &amp; التصنيفات'), false, 'escaped chrome stays catchable');
+
 // ---------- each path isolated ----------
 // The two rules that rescue the CCNP case overlap on that string, so removing
 // either one alone left the suite green. These cases can only be satisfied by one
@@ -136,9 +143,9 @@ if (fs.existsSync(distPath)) {
   if (withAlt) {
     assert.equal(matcher(withAlt.image_alt), true, `${withAlt.file_slug}: a live event's own alt text must be recognised as catalog content`);
   }
-  console.log(`CATALOG_CONTENT_MATCH_OK cases=11 live_events=${live.length}`);
+  console.log(`CATALOG_CONTENT_MATCH_OK cases=14 live_events=${live.length}`);
 } else {
-  console.log('CATALOG_CONTENT_MATCH_OK cases=11 live_events=not-built');
+  console.log('CATALOG_CONTENT_MATCH_OK cases=14 live_events=not-built');
 }
 
 const imageResource = '../assets/event-images/الشهادة-الدولية-للحاسب-والإنترنت-ic3-a46ba6d2eb.jpg';
